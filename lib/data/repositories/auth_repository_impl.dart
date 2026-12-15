@@ -1,6 +1,7 @@
 import 'package:katan/core/compat/katan_server_compat.dart';
 import 'package:katan/core/error/failures.dart';
 import 'package:katan/core/storage/session_storage.dart';
+import 'package:katan/core/utils/app_log.dart';
 import 'package:katan/data/data_sources/remote/app_remote_datasource.dart';
 import 'package:katan/data/data_sources/remote/auth_remote_datasource.dart';
 import 'package:katan/domain/entities/auth_tokens.dart';
@@ -27,6 +28,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }) async {
     host = host.trim();
     username = username.trim();
+    AppLog.d('начало входа: $username @ $host', tag: 'вход');
     await ensureServerCompatible(host);
 
     final tokens = await _remote.login(
@@ -41,20 +43,31 @@ class AuthRepositoryImpl implements AuthRepository {
       accessToken: tokens.accessToken,
       refreshToken: tokens.refreshToken,
     );
+    AppLog.d('сессия сохранена', tag: 'вход');
 
     return tokens;
   }
 
   @override
   Future<void> ensureServerCompatible(String host) async {
+    AppLog.d(
+      'нужен сервер от ${KatanServerCompat.minServerVersion} (build ${KatanServerCompat.minServerBuild})',
+      tag: 'вход',
+    );
     final info = await _appRemote.fetchEvent(host);
-    if (KatanServerCompat.isServerCompatible(
+    final ok = KatanServerCompat.isServerCompatible(
       version: info.version,
       build: info.build,
-    )) {
+    );
+    if (ok) {
+      AppLog.d('версия сервера подходит', tag: 'вход');
       return;
     }
 
+    AppLog.e(
+      'сервер устарел: ${info.version}, build ${info.build}',
+      tag: 'вход',
+    );
     throw IncompatibleServerFailure(
       KatanServerCompat.incompatibleMessage(
         serverVersion: info.version,

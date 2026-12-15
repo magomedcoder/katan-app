@@ -1,6 +1,7 @@
 import 'package:grpc/grpc.dart';
 
 import 'package:katan/core/storage/session_storage.dart';
+import 'package:katan/core/utils/app_log.dart';
 
 class HostEndpoint {
   const HostEndpoint({
@@ -62,6 +63,11 @@ class GrpcClientFactory {
 
   ClientChannel channelFor(String host) {
     final endpoint = HostEndpoint.parse(host);
+    AppLog.d(
+      'подключение ${endpoint.host}:${endpoint.port}'
+      '${endpoint.useTls ? ' (TLS)' : ''}',
+      tag: 'вход',
+    );
     _channel?.shutdown();
     _channel = ClientChannel(
       endpoint.host,

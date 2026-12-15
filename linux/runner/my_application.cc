@@ -19,18 +19,62 @@ static void first_frame_cb(MyApplication* self, FlView* view) {
   gtk_widget_show(gtk_widget_get_toplevel(GTK_WIDGET(view)));
 }
 
+static GdkPixbuf* load_app_icon() {
+  g_autoptr(GError) error = nullptr;
+  g_autofree gchar* exe = g_file_read_link("/proc/self/exe", &error);
+  if (exe != nullptr) {
+    g_autofree gchar* dir = g_path_get_dirname(exe);
+    const gchar* relatives[] = {
+        "data/app_icon.png",
+        "app_icon.png",
+        nullptr,
+    };
+
+    for (const gchar** rel = relatives; *rel != nullptr; ++rel) {
+      g_autofree gchar* path = g_build_filename(dir, *rel, nullptr);
+      if (!g_file_test(path, G_FILE_TEST_EXISTS)) {
+        continue;
+      }
+
+      GdkPixbuf* icon = gdk_pixbuf_new_from_file(path, nullptr);
+      if (icon != nullptr) {
+        return icon;
+      }
+    }
+  }
+
+  const gchar* fallbacks[] = {
+      "data/app_icon.png",
+      "linux/runner/resources/app_icon.png",
+      nullptr,
+  };
+  for (const gchar** path = fallbacks; *path != nullptr; ++path) {
+    if (!g_file_test(*path, G_FILE_TEST_EXISTS)) {
+      continue;
+    }
+    
+    GdkPixbuf* icon = gdk_pixbuf_new_from_file(*path, nullptr);
+    if (icon != nullptr) {
+      return icon;
+    }
+  }
+
+  return nullptr;
+}
+
 // Implements GApplication::activate.
 static void my_application_activate(GApplication* application) {
   MyApplication* self = MY_APPLICATION(application);
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
 
-  GdkPixbuf *icon = gdk_pixbuf_new_from_file("linux/runner/resources/app_icon.png", nullptr);
+  GdkPixbuf* icon = load_app_icon();
   if (icon != nullptr) {
+    gtk_window_set_default_icon(icon);
     gtk_window_set_icon(window, icon);
     g_object_unref(icon);
   } else {
-    g_warning("Не удалось загрузить иконку из linux/runner/resources/app_icon.png");
+    g_warning("Не удалось загрузить иконку приложения");
   }
 
   // Use a header bar when running in GNOME as this is the common style used

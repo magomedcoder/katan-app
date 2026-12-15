@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:katan/core/error/failures.dart';
 import 'package:katan/core/network/grpc_error_message.dart';
+import 'package:katan/core/utils/app_log.dart';
 import 'package:katan/data/realtime/account_realtime_service.dart';
 import 'package:katan/domain/usecases/ensure_server_compatible_usecase.dart';
 import 'package:katan/domain/usecases/get_saved_host_usecase.dart';
@@ -77,20 +78,27 @@ class AuthCubit extends Cubit<AuthState> {
     final host = await _getSavedHostUseCase();
     final username = await _getSavedUsernameUseCase();
     final hasSession = await _hasSessionUseCase();
+    AppLog.d(
+      hasSession
+          ? 'старт: есть сессия ($username @ $host)'
+          : 'старт: без сессии',
+      tag: 'вход',
+    );
 
     if (hasSession) {
       if (host != null && host.trim().isNotEmpty) {
         try {
           await _ensureServerCompatibleUseCase(host);
         } on Failure catch (e) {
+          AppLog.e('сессия сброшена: ${e.message}', tag: 'вход', error: e);
           try {
             await _realtime?.stop();
             await _logoutUseCase();
           } catch (_) {}
           emit(AuthUnauthenticated(host: host, username: username, message: e.message));
           return;
-        } catch (e) {
-          //
+        } catch (e, st) {
+          AppLog.e('проверка сервера пропущена', tag: 'вход', error: e, stackTrace: st);
         }
       }
       emit(AuthAuthenticated(host: host, username: username));
@@ -105,14 +113,17 @@ class AuthCubit extends Cubit<AuthState> {
     required String password,
   }) async {
     emit(const AuthLoading());
+    AppLog.d('попытка входа: $username @ $host', tag: 'вход');
     try {
       await _loginUseCase(
         host: host,
         username: username,
         password: password,
       );
+      AppLog.d('вход выполнен', tag: 'вход');
       emit(AuthAuthenticated(host: host.trim(), username: username.trim()));
     } on Failure catch (e) {
+      AppLog.e('вход не удался: ${e.message}', tag: 'вход', error: e);
       emit(
         AuthUnauthenticated(
           host: host,
@@ -120,15 +131,17 @@ class AuthCubit extends Cubit<AuthState> {
           message: e.message,
         ),
       );
-    } catch (e) {
+    } catch (e, st) {
+      final message = mapThrownErrorMessage(
+        e,
+        fallback: 'Не удалось войти',
+      );
+      AppLog.e('вход не удался: $message', tag: 'вход', error: e, stackTrace: st);
       emit(
         AuthUnauthenticated(
           host: host,
           username: username,
-          message: mapThrownErrorMessage(
-            e,
-            fallback: 'Не удалось войти',
-          ),
+          message: message,
         ),
       );
     }
