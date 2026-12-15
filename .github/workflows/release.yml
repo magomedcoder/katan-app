@@ -1,10 +1,13 @@
-# Сборка и публикация при создании тега v*
 name: Release
 
 on:
   push:
     tags:
       - 'v*'
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -13,83 +16,65 @@ jobs:
       version: ${{ github.ref_name }}
     secrets: inherit
 
-  release:
-    name: Upload GitHub Release
+  publish:
+    name: Publish Release
     needs: [build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
-
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download all artifacts
+      - name: Resolve version
+        id: ver
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          [[ "$VER" =~ ^[0-9] ]] || VER="1.0.0"
+          echo "value=$VER" >> "$GITHUB_OUTPUT"
+
+      - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
           path: artifacts
 
-      - name: Prepare release files
+      - name: Prepare files
         run: |
-          VER="${GITHUB_REF_NAME#v}"
-          [[ "$VER" =~ ^[0-9] ]] || VER="1.0.0"
-          echo "VER=$VER" >> $GITHUB_ENV
-
+          set -euo pipefail
+          VER="${{ steps.ver.outputs.value }}"
           cd artifacts
 
-          if [ -f android-apk/app-release.apk ]; then
-            mv android-apk/app-release.apk ../katan-android-$VER.apk
-          else
-            echo "APK not found!" && exit 1
-          fi
+          mv android-apk/app-release.apk ../katan-android-$VER.apk
+          mv ios-app ../katan-ios-$VER.app
+          mv linux-installer/katan-linux.tar.gz ../katan-linux-$VER.tar.gz
 
-          if [ -d ios-app ]; then
-            mv ios-app ../katan-ios-$VER.app
-          else
-            echo "ios-app not found!" && exit 1
-          fi
-
-          if [ -f linux-installer/katan-linux.tar.gz ]; then
-            mv linux-installer/katan-linux.tar.gz ../katan-linux-$VER.tar.gz
-          else
-            echo "linux-installer artifact not found!" && exit 1
-          fi
-
-          DEB=$(find linux-installer -maxdepth 1 -name 'katan-*-amd64.deb' -print -quit)
+          DEB=$(find linux-installer -maxdepth 1 -name 'katan-*-amd64.deb' -print -quit || true)
           if [ -z "$DEB" ] || [ ! -f "$DEB" ]; then
             DEB="linux-installer/katan-amd64.deb"
           fi
-          if [ -f "$DEB" ]; then
-            cp "$DEB" ../katan-linux-$VER.deb
-          else
-            echo "linux .deb not found! Contents of linux-installer:"
-            ls -la linux-installer/
-            exit 1
-          fi
+          cp "$DEB" ../katan-linux-$VER.deb
 
           if [ -f windows-installer/KatanSetup.exe ]; then
             mv windows-installer/KatanSetup.exe ../katan-windows-$VER.exe
-          elif [ -f KatanSetup.exe ]; then
+          else
             mv KatanSetup.exe ../katan-windows-$VER.exe
-          else
-            echo "windows-installer artifact not found!" && exit 1
           fi
 
-          if [ -f macos-installer/katan-macos.dmg ]; then
-            mv macos-installer/katan-macos.dmg ../katan-macos-$VER.dmg
-          else
-            echo "macos-installer artifact not found!" && exit 1
-          fi
+          mv macos-installer/katan-macos.dmg ../katan-macos-$VER.dmg
 
-      - name: Upload Release to GitHub
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          generate_release_notes: true
           files: |
-            katan-android-${{ env.VER }}.apk
-            katan-ios-${{ env.VER }}.app
-            katan-linux-${{ env.VER }}.tar.gz
-            katan-linux-${{ env.VER }}.deb
-            katan-windows-${{ env.VER }}.exe
-            katan-macos-${{ env.VER }}.dmg
+            katan-android-${{ steps.ver.outputs.value }}.apk
+            katan-ios-${{ steps.ver.outputs.value }}.app
+            katan-linux-${{ steps.ver.outputs.value }}.tar.gz
+            katan-linux-${{ steps.ver.outputs.value }}.deb
+            katan-windows-${{ steps.ver.outputs.value }}.exe
+            katan-macos-${{ steps.ver.outputs.value }}.dmg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

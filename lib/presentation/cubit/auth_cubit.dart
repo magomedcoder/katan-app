@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:katan/core/error/failures.dart';
+import 'package:katan/core/network/grpc_error_message.dart';
 import 'package:katan/data/realtime/account_realtime_service.dart';
 import 'package:katan/domain/usecases/ensure_server_compatible_usecase.dart';
 import 'package:katan/domain/usecases/get_saved_host_usecase.dart';
@@ -124,7 +125,10 @@ class AuthCubit extends Cubit<AuthState> {
         AuthUnauthenticated(
           host: host,
           username: username,
-          message: e.toString(),
+          message: mapThrownErrorMessage(
+            e,
+            fallback: 'Не удалось войти',
+          ),
         ),
       );
     }

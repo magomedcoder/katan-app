@@ -64,16 +64,13 @@ class _LoginScreenState extends State<LoginScreen> {
             constraints: const BoxConstraints(maxWidth: 420),
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-              child: BlocConsumer<AuthCubit, AuthState>(
-                listener: (context, state) {
-                  if (state is AuthUnauthenticated && state.message != null) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(state.message!)),
-                    );
-                  }
-                },
+              child: BlocBuilder<AuthCubit, AuthState>(
                 builder: (context, state) {
                   final loading = state is AuthLoading;
+                  final errorMessage = switch (state) {
+                    AuthUnauthenticated(:final message) => message,
+                    _ => null,
+                  };
 
                   return Form(
                     key: _formKey,
@@ -171,6 +168,16 @@ class _LoginScreenState extends State<LoginScreen> {
                             return null;
                           },
                         ),
+                        if (errorMessage != null && errorMessage.isNotEmpty) ...[
+                          const SizedBox(height: 16),
+                          Text(
+                            errorMessage,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: theme.colorScheme.error,
+                            ),
+                          ),
+                        ],
                         const SizedBox(height: 28),
                         FilledButton(
                           onPressed: loading ? null : _submit,

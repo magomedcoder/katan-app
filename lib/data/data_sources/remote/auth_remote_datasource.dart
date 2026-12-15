@@ -1,6 +1,7 @@
 import 'package:grpc/grpc.dart';
 import 'package:katan/core/error/failures.dart';
 import 'package:katan/core/network/grpc_client_factory.dart';
+import 'package:katan/core/network/grpc_error_message.dart';
 import 'package:katan/core/storage/session_storage.dart';
 import 'package:katan/domain/entities/auth_tokens.dart';
 import 'package:katan/generated/pb/auth.pbgrpc.dart';
@@ -29,12 +30,18 @@ class AuthRemoteDataSource {
         refreshToken: response.refreshToken,
         expiresIn: response.expiresIn.toInt(),
       );
+    } on Failure {
+      rethrow;
     } on GrpcError catch (e) {
-      throw AuthFailure(e.message ?? 'Не удалось войти');
+      throw mapGrpcFailure(e, fallback: 'Не удалось войти');
     } on FormatException catch (e) {
-      throw NetworkFailure(e.message);
+      throw NetworkFailure(
+        mapThrownErrorMessage(e, fallback: 'Некорректный хост'),
+      );
     } catch (e) {
-      throw NetworkFailure(e.toString());
+      throw NetworkFailure(
+        mapThrownErrorMessage(e, fallback: 'Не удалось войти'),
+      );
     }
   }
 

@@ -1,4 +1,3 @@
-# Сборка при push в main и обновление тега dev-build
 name: CI
 
 on:
@@ -8,15 +7,24 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     uses: ./.github/workflows/build.yml
     with:
-      version: ${{ github.event_name == 'push' && 'dev-build' || (github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number)) || 'dev-build' }}
+      version: >-
+        ${{
+          github.event_name == 'pull_request'
+            && format('pr-{0}', github.event.pull_request.number)
+            || 'dev-build'
+        }}
     secrets: inherit
 
-  update-dev-build-tag:
-    name: Update dev-build tag
+  publish-dev:
+    name: Publish Dev build
     needs: [build]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -24,90 +32,44 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Delete and recreate dev-build tag
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag -d dev-build 2>/dev/null || true
-          git push origin :refs/tags/dev-build 2>/dev/null || true
-          git tag dev-build
-          git push origin dev-build
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  dev-release:
-    name: Upload Dev-Build Release
-    needs: [build, update-dev-build-tag]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Download all artifacts
+      - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
           path: artifacts
 
-      - name: Prepare dev-build artifacts
+      - name: Prepare files
         run: |
+          set -euo pipefail
           cd artifacts
 
-          if [ -f android-apk/app-release.apk ]; then
-            mv android-apk/app-release.apk ../katan-android-dev.apk
-          else
-            echo "APK not found!" && exit 1
-          fi
+          mv android-apk/app-release.apk ../katan-android-dev.apk
+          mv ios-app ../katan-ios-dev.app
+          mv linux-installer/katan-linux.tar.gz ../katan-linux-dev.tar.gz
 
-          if [ -d ios-app ]; then
-            mv ios-app ../katan-ios-dev.app
-          else
-            echo "ios-app not found!" && exit 1
-          fi
-
-          if [ -f linux-installer/katan-linux.tar.gz ]; then
-            mv linux-installer/katan-linux.tar.gz ../katan-linux-dev.tar.gz
-          else
-            echo "linux-installer artifact not found!" && exit 1
-          fi
-
-          DEB=$(find linux-installer -maxdepth 1 -name 'katan-*-amd64.deb' -print -quit)
+          DEB=$(find linux-installer -maxdepth 1 -name 'katan-*-amd64.deb' -print -quit || true)
           if [ -z "$DEB" ] || [ ! -f "$DEB" ]; then
             DEB="linux-installer/katan-amd64.deb"
           fi
-          if [ -f "$DEB" ]; then
-            cp "$DEB" ../katan-linux-dev.deb
-          else
-            echo "linux .deb not found! Contents of linux-installer:"
-            ls -la linux-installer/
-            exit 1
-          fi
+          cp "$DEB" ../katan-linux-dev.deb
 
           if [ -f windows-installer/KatanSetup.exe ]; then
             mv windows-installer/KatanSetup.exe ../katan-windows-dev.exe
-          elif [ -f KatanSetup.exe ]; then
+          else
             mv KatanSetup.exe ../katan-windows-dev.exe
-          else
-            echo "windows-installer artifact not found!" && exit 1
           fi
 
-          if [ -f macos-installer/katan-macos.dmg ]; then
-            mv macos-installer/katan-macos.dmg ../katan-macos-dev.dmg
-          else
-            echo "macos-installer artifact not found!" && exit 1
-          fi
+          mv macos-installer/katan-macos.dmg ../katan-macos-dev.dmg
 
-      - name: Upload Dev-Build Release to GitHub
+      - name: Publish prerelease
         uses: softprops/action-gh-release@v2
         with:
           tag_name: dev-build
-          name: "Dev build"
+          name: Dev build
+          target_commitish: ${{ github.sha }}
           draft: false
           prerelease: true
+          make_latest: false
           files: |
             katan-android-dev.apk
             katan-ios-dev.app
