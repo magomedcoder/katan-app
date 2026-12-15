@@ -103,6 +103,13 @@ class ChatServiceClient extends $grpc.Client {
     return $createUnaryCall(_$leaveRoom, request, options: options);
   }
 
+  $grpc.ResponseFuture<$1.Empty> clearHistory(
+    $0.ChatClearHistoryRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$clearHistory, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.ChatRoom> createDirect(
     $0.ChatCreateDirectRequest request, {
     $grpc.CallOptions? options,
@@ -152,6 +159,13 @@ class ChatServiceClient extends $grpc.Client {
     $grpc.CallOptions? options,
   }) {
     return $createUnaryCall(_$search, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ChatMessage> forwardMessage(
+    $0.ChatForwardMessageRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$forwardMessage, request, options: options);
   }
 
   // method descriptors
@@ -206,6 +220,11 @@ class ChatServiceClient extends $grpc.Client {
           '/katan.ChatService/LeaveRoom',
           ($0.ChatLeaveRoomRequest value) => value.writeToBuffer(),
           $1.Empty.fromBuffer);
+  static final _$clearHistory =
+      $grpc.ClientMethod<$0.ChatClearHistoryRequest, $1.Empty>(
+          '/katan.ChatService/ClearHistory',
+          ($0.ChatClearHistoryRequest value) => value.writeToBuffer(),
+          $1.Empty.fromBuffer);
   static final _$createDirect =
       $grpc.ClientMethod<$0.ChatCreateDirectRequest, $0.ChatRoom>(
           '/katan.ChatService/CreateDirect',
@@ -241,6 +260,11 @@ class ChatServiceClient extends $grpc.Client {
           '/katan.ChatService/Search',
           ($0.ChatSearchRequest value) => value.writeToBuffer(),
           $0.ChatSearchResponse.fromBuffer);
+  static final _$forwardMessage =
+      $grpc.ClientMethod<$0.ChatForwardMessageRequest, $0.ChatMessage>(
+          '/katan.ChatService/ForwardMessage',
+          ($0.ChatForwardMessageRequest value) => value.writeToBuffer(),
+          $0.ChatMessage.fromBuffer);
 }
 
 @$pb.GrpcServiceName('katan.ChatService')
@@ -331,6 +355,14 @@ abstract class ChatServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ChatLeaveRoomRequest.fromBuffer(value),
         ($1.Empty value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ChatClearHistoryRequest, $1.Empty>(
+        'ClearHistory',
+        clearHistory_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ChatClearHistoryRequest.fromBuffer(value),
+        ($1.Empty value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ChatCreateDirectRequest, $0.ChatRoom>(
         'CreateDirect',
         createDirect_Pre,
@@ -388,6 +420,15 @@ abstract class ChatServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.ChatSearchRequest.fromBuffer(value),
         ($0.ChatSearchResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.ChatForwardMessageRequest, $0.ChatMessage>(
+            'ForwardMessage',
+            forwardMessage_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.ChatForwardMessageRequest.fromBuffer(value),
+            ($0.ChatMessage value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.ChatListRoomsResponse> listRooms_Pre($grpc.ServiceCall $call,
@@ -472,6 +513,14 @@ abstract class ChatServiceBase extends $grpc.Service {
   $async.Future<$1.Empty> leaveRoom(
       $grpc.ServiceCall call, $0.ChatLeaveRoomRequest request);
 
+  $async.Future<$1.Empty> clearHistory_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.ChatClearHistoryRequest> $request) async {
+    return clearHistory($call, await $request);
+  }
+
+  $async.Future<$1.Empty> clearHistory(
+      $grpc.ServiceCall call, $0.ChatClearHistoryRequest request);
+
   $async.Future<$0.ChatRoom> createDirect_Pre($grpc.ServiceCall $call,
       $async.Future<$0.ChatCreateDirectRequest> $request) async {
     return createDirect($call, await $request);
@@ -523,4 +572,12 @@ abstract class ChatServiceBase extends $grpc.Service {
 
   $async.Future<$0.ChatSearchResponse> search(
       $grpc.ServiceCall call, $0.ChatSearchRequest request);
+
+  $async.Future<$0.ChatMessage> forwardMessage_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.ChatForwardMessageRequest> $request) async {
+    return forwardMessage($call, await $request);
+  }
+
+  $async.Future<$0.ChatMessage> forwardMessage(
+      $grpc.ServiceCall call, $0.ChatForwardMessageRequest request);
 }

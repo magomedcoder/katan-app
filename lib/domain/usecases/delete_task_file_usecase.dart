@@ -1,3 +1,4 @@
+import 'package:katan/domain/entities/file_attachment.dart';
 import 'package:katan/domain/repositories/file_repository.dart';
 
 class DeleteTaskFileUseCase {
@@ -5,7 +6,9 @@ class DeleteTaskFileUseCase {
 
   final FileRepository _repository;
 
-  Future<void> call(int attachmentId) => _repository.deleteFile(
+  Future<void> call({
+    required int attachmentId,
+  }) => _repository.deleteFile(
     objectType: FileObjectType.task,
     attachmentId: attachmentId,
   );

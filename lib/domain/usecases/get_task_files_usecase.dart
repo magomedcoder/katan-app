@@ -7,8 +7,14 @@ class GetTaskFilesUseCase {
 
   final FileRepository _repository;
 
-  Future<PagedResult<FileAttachment>> call(int taskId) => _repository.getFiles(
+  Future<PagedResult<FileAttachment>> call({
+    required int taskId,
+    int page = 1,
+    int limit = 50,
+  }) => _repository.getFiles(
     objectType: FileObjectType.task,
     objectId: taskId,
+    page: page,
+    limit: limit,
   );
 }

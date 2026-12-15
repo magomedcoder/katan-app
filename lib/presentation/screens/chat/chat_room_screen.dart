@@ -8,8 +8,9 @@ import 'package:katan/core/utils/chat_attachments.dart';
 import 'package:katan/core/utils/formatters.dart';
 import 'package:katan/data/realtime/account_realtime_service.dart';
 import 'package:katan/domain/entities/chat.dart';
-import 'package:katan/domain/repositories/chat_repository.dart';
 import 'package:katan/domain/usecases/add_chat_members_usecase.dart';
+import 'package:katan/domain/usecases/chat_attachment_download_url_usecase.dart';
+import 'package:katan/domain/usecases/chat_attachment_view_url_usecase.dart';
 import 'package:katan/domain/usecases/delete_chat_message_usecase.dart';
 import 'package:katan/domain/usecases/edit_chat_message_usecase.dart';
 import 'package:katan/domain/usecases/get_chat_room_usecase.dart';
@@ -52,20 +53,21 @@ class ChatRoomScreen extends StatelessWidget {
         currentUsername: currentUsername,
         canWrite: canWrite,
         canManage: canManage,
-        getRoomUseCase: getIt<GetChatRoomUseCase>(),
-        listMessagesUseCase: getIt<ListChatMessagesUseCase>(),
-        sendMessageUseCase: getIt<SendChatMessageUseCase>(),
-        markReadUseCase: getIt<MarkChatReadUseCase>(),
-        editMessageUseCase: getIt<EditChatMessageUseCase>(),
-        deleteMessageUseCase: getIt<DeleteChatMessageUseCase>(),
-        refreshMessageUseCase: getIt<RefreshChatMessageUseCase>(),
-        uploadAttachmentUseCase: getIt<UploadChatAttachmentUseCase>(),
-        updateGroupUseCase: getIt<UpdateGroupChatUseCase>(),
-        addMembersUseCase: getIt<AddChatMembersUseCase>(),
-        removeMemberUseCase: getIt<RemoveChatMemberUseCase>(),
-        leaveRoomUseCase: getIt<LeaveChatRoomUseCase>(),
+        chatAttachmentViewUrlUseCase: getIt<ChatAttachmentViewUrlUseCase>(),
+        chatAttachmentDownloadUrlUseCase: getIt<ChatAttachmentDownloadUrlUseCase>(),
+        getChatRoomUseCase: getIt<GetChatRoomUseCase>(),
+        listChatMessagesUseCase: getIt<ListChatMessagesUseCase>(),
+        sendChatMessageUseCase: getIt<SendChatMessageUseCase>(),
+        uploadChatAttachmentUseCase: getIt<UploadChatAttachmentUseCase>(),
+        refreshChatMessageUseCase: getIt<RefreshChatMessageUseCase>(),
+        editChatMessageUseCase: getIt<EditChatMessageUseCase>(),
+        deleteChatMessageUseCase: getIt<DeleteChatMessageUseCase>(),
+        updateGroupChatUseCase: getIt<UpdateGroupChatUseCase>(),
+        addChatMembersUseCase: getIt<AddChatMembersUseCase>(),
+        removeChatMemberUseCase: getIt<RemoveChatMemberUseCase>(),
+        leaveChatRoomUseCase: getIt<LeaveChatRoomUseCase>(),
         searchChatUseCase: getIt<SearchChatUseCase>(),
-        chatRepository: getIt<ChatRepository>(),
+        markChatReadUseCase: getIt<MarkChatReadUseCase>(),
         realtime: getIt<AccountRealtimeService>(),
         authCubit: context.read<AuthCubit>(),
       )..load(),
@@ -133,20 +135,21 @@ class _ChatRoomViewState extends State<_ChatRoomView> {
   }
 
   Future<void> _pickFiles() async {
-    final result = await FilePicker.platform.pickFiles(
-      allowMultiple: true,
-      withData: true,
+    final files = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: chatAttachmentExtensions,
     );
-    if (!mounted || result == null) {
+    if (!mounted || files.isEmpty) {
       return;
     }
 
     final cubit = context.read<ChatRoomCubit>();
-    for (final file in result.files) {
-      final bytes = file.bytes;
-      if (bytes == null || bytes.isEmpty) {
+    for (final file in files) {
+      final bytes = await file.readAsBytes();
+      if (!mounted) {
+        return;
+      }
+      if (bytes.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Не удалось прочитать ${file.name}')),
         );

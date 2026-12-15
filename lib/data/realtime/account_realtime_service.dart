@@ -32,8 +32,6 @@ class AccountRealtimeService {
 
   Stream<ChatEvent> get chatEvents => _controller.stream;
 
-  bool get isRunning => _running;
-
   void start() {
     if (_running) {
       return;

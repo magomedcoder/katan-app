@@ -7,8 +7,6 @@ abstract class AiChatRepository {
 
   Future<AiChatSession> createSession({
     String title = '',
-    String systemPrompt = '',
-    String templateId = '',
     AiChatMapContext? mapContext,
   });
 
@@ -17,11 +15,6 @@ abstract class AiChatRepository {
   Future<AiChatSession> updateSessionTitle({
     required int sessionId,
     required String title,
-  });
-
-  Future<AiChatSession> updateSessionSystemPrompt({
-    required int sessionId,
-    required String systemPrompt,
   });
 
   Future<AiChatSession> forkSession(int sessionId);
@@ -72,14 +65,4 @@ abstract class AiChatRepository {
     required int sessionId,
     required int fileId,
   });
-}
-
-class AiChatStreamHandle {
-  AiChatStreamHandle({
-    required this.chunks,
-    required this.cancel,
-  });
-
-  final Stream<AiChatChunk> chunks;
-  final Future<void> Function() cancel;
 }

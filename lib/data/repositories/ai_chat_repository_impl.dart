@@ -16,13 +16,9 @@ class AiChatRepositoryImpl implements AiChatRepository {
   @override
   Future<AiChatSession> createSession({
     String title = '',
-    String systemPrompt = '',
-    String templateId = '',
     AiChatMapContext? mapContext,
   }) => _remote.createSession(
     title: title,
-    systemPrompt: systemPrompt,
-    templateId: templateId,
     mapContext: mapContext,
   );
 
@@ -34,15 +30,6 @@ class AiChatRepositoryImpl implements AiChatRepository {
     required int sessionId,
     required String title,
   }) => _remote.updateSessionTitle(sessionId: sessionId, title: title);
-
-  @override
-  Future<AiChatSession> updateSessionSystemPrompt({
-    required int sessionId,
-    required String systemPrompt,
-  }) => _remote.updateSessionSystemPrompt(
-    sessionId: sessionId,
-    systemPrompt: systemPrompt,
-  );
 
   @override
   Future<AiChatSession> forkSession(int sessionId) => _remote.forkSession(sessionId);

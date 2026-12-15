@@ -204,6 +204,151 @@ class MapServiceClient extends $grpc.Client {
     return $createUnaryCall(_$getArSchemeHint, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.AiAnalyzeMapFrameResponse> analyzeMapFrame(
+    $0.AiAnalyzeMapFrameRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$analyzeMapFrame, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiStudyMapZoneResponse> studyMapZone(
+    $0.AiStudyMapZoneRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$studyMapZone, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiCreateMapAnalyzerPolygonsResponse>
+      createMapAnalyzerPolygons(
+    $0.AiCreateMapAnalyzerPolygonsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$createMapAnalyzerPolygons, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiEnqueueAnalyzeMapFrameResponse>
+      enqueueAnalyzeMapFrame(
+    $0.AiEnqueueAnalyzeMapFrameRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$enqueueAnalyzeMapFrame, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiGetMapAnalyzerJobResponse> getMapAnalyzerJob(
+    $0.AiGetMapAnalyzerJobRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getMapAnalyzerJob, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiListMapAnalyzerJobsResponse> listMapAnalyzerJobs(
+    $0.AiListMapAnalyzerJobsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listMapAnalyzerJobs, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiRefineMapAnalyzerBuildingResponse>
+      refineMapAnalyzerBuilding(
+    $0.AiRefineMapAnalyzerBuildingRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$refineMapAnalyzerBuilding, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiAcceptMapAnalyzerStreetsResponse>
+      acceptMapAnalyzerStreets(
+    $0.AiAcceptMapAnalyzerStreetsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$acceptMapAnalyzerStreets, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiAcceptMapAnalyzerBuildingsResponse>
+      acceptMapAnalyzerBuildings(
+    $0.AiAcceptMapAnalyzerBuildingsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$acceptMapAnalyzerBuildings, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiUpsertMapDraftResponse> upsertMapDraft(
+    $0.AiUpsertMapDraftRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$upsertMapDraft, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiGetMapDraftResponse> getMapDraft(
+    $0.AiGetMapDraftRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getMapDraft, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiListMapDraftsResponse> listMapDrafts(
+    $0.AiListMapDraftsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listMapDrafts, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiClearMapDraftResponse> clearMapDraft(
+    $0.AiClearMapDraftRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$clearMapDraft, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiPatchMapDraftFeatureResponse> patchMapDraftFeature(
+    $0.AiPatchMapDraftFeatureRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$patchMapDraftFeature, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiCommitMapDraftResponse> commitMapDraft(
+    $0.AiCommitMapDraftRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$commitMapDraft, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiCompareMapDraftVariantsResponse>
+      compareMapDraftVariants(
+    $0.AiCompareMapDraftVariantsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$compareMapDraftVariants, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiShareMapDraftResponse> shareMapDraft(
+    $0.AiShareMapDraftRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$shareMapDraft, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiGetSharedMapDraftResponse> getSharedMapDraft(
+    $0.AiGetSharedMapDraftRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getSharedMapDraft, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AiListMapDraftEventsResponse> listMapDraftEvents(
+    $0.AiListMapDraftEventsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listMapDraftEvents, request, options: options);
+  }
+
   // method descriptors
 
   static final _$getTiles =
@@ -326,6 +471,107 @@ class MapServiceClient extends $grpc.Client {
           '/katan.MapService/GetArSchemeHint',
           ($0.GetArSchemeHintRequest value) => value.writeToBuffer(),
           $0.GetArSchemeHintResponse.fromBuffer);
+  static final _$analyzeMapFrame = $grpc.ClientMethod<
+          $0.AiAnalyzeMapFrameRequest, $0.AiAnalyzeMapFrameResponse>(
+      '/katan.MapService/AnalyzeMapFrame',
+      ($0.AiAnalyzeMapFrameRequest value) => value.writeToBuffer(),
+      $0.AiAnalyzeMapFrameResponse.fromBuffer);
+  static final _$studyMapZone =
+      $grpc.ClientMethod<$0.AiStudyMapZoneRequest, $0.AiStudyMapZoneResponse>(
+          '/katan.MapService/StudyMapZone',
+          ($0.AiStudyMapZoneRequest value) => value.writeToBuffer(),
+          $0.AiStudyMapZoneResponse.fromBuffer);
+  static final _$createMapAnalyzerPolygons = $grpc.ClientMethod<
+          $0.AiCreateMapAnalyzerPolygonsRequest,
+          $0.AiCreateMapAnalyzerPolygonsResponse>(
+      '/katan.MapService/CreateMapAnalyzerPolygons',
+      ($0.AiCreateMapAnalyzerPolygonsRequest value) => value.writeToBuffer(),
+      $0.AiCreateMapAnalyzerPolygonsResponse.fromBuffer);
+  static final _$enqueueAnalyzeMapFrame = $grpc.ClientMethod<
+          $0.AiEnqueueAnalyzeMapFrameRequest,
+          $0.AiEnqueueAnalyzeMapFrameResponse>(
+      '/katan.MapService/EnqueueAnalyzeMapFrame',
+      ($0.AiEnqueueAnalyzeMapFrameRequest value) => value.writeToBuffer(),
+      $0.AiEnqueueAnalyzeMapFrameResponse.fromBuffer);
+  static final _$getMapAnalyzerJob = $grpc.ClientMethod<
+          $0.AiGetMapAnalyzerJobRequest, $0.AiGetMapAnalyzerJobResponse>(
+      '/katan.MapService/GetMapAnalyzerJob',
+      ($0.AiGetMapAnalyzerJobRequest value) => value.writeToBuffer(),
+      $0.AiGetMapAnalyzerJobResponse.fromBuffer);
+  static final _$listMapAnalyzerJobs = $grpc.ClientMethod<
+          $0.AiListMapAnalyzerJobsRequest, $0.AiListMapAnalyzerJobsResponse>(
+      '/katan.MapService/ListMapAnalyzerJobs',
+      ($0.AiListMapAnalyzerJobsRequest value) => value.writeToBuffer(),
+      $0.AiListMapAnalyzerJobsResponse.fromBuffer);
+  static final _$refineMapAnalyzerBuilding = $grpc.ClientMethod<
+          $0.AiRefineMapAnalyzerBuildingRequest,
+          $0.AiRefineMapAnalyzerBuildingResponse>(
+      '/katan.MapService/RefineMapAnalyzerBuilding',
+      ($0.AiRefineMapAnalyzerBuildingRequest value) => value.writeToBuffer(),
+      $0.AiRefineMapAnalyzerBuildingResponse.fromBuffer);
+  static final _$acceptMapAnalyzerStreets = $grpc.ClientMethod<
+          $0.AiAcceptMapAnalyzerStreetsRequest,
+          $0.AiAcceptMapAnalyzerStreetsResponse>(
+      '/katan.MapService/AcceptMapAnalyzerStreets',
+      ($0.AiAcceptMapAnalyzerStreetsRequest value) => value.writeToBuffer(),
+      $0.AiAcceptMapAnalyzerStreetsResponse.fromBuffer);
+  static final _$acceptMapAnalyzerBuildings = $grpc.ClientMethod<
+          $0.AiAcceptMapAnalyzerBuildingsRequest,
+          $0.AiAcceptMapAnalyzerBuildingsResponse>(
+      '/katan.MapService/AcceptMapAnalyzerBuildings',
+      ($0.AiAcceptMapAnalyzerBuildingsRequest value) => value.writeToBuffer(),
+      $0.AiAcceptMapAnalyzerBuildingsResponse.fromBuffer);
+  static final _$upsertMapDraft = $grpc.ClientMethod<$0.AiUpsertMapDraftRequest,
+          $0.AiUpsertMapDraftResponse>(
+      '/katan.MapService/UpsertMapDraft',
+      ($0.AiUpsertMapDraftRequest value) => value.writeToBuffer(),
+      $0.AiUpsertMapDraftResponse.fromBuffer);
+  static final _$getMapDraft =
+      $grpc.ClientMethod<$0.AiGetMapDraftRequest, $0.AiGetMapDraftResponse>(
+          '/katan.MapService/GetMapDraft',
+          ($0.AiGetMapDraftRequest value) => value.writeToBuffer(),
+          $0.AiGetMapDraftResponse.fromBuffer);
+  static final _$listMapDrafts =
+      $grpc.ClientMethod<$0.AiListMapDraftsRequest, $0.AiListMapDraftsResponse>(
+          '/katan.MapService/ListMapDrafts',
+          ($0.AiListMapDraftsRequest value) => value.writeToBuffer(),
+          $0.AiListMapDraftsResponse.fromBuffer);
+  static final _$clearMapDraft =
+      $grpc.ClientMethod<$0.AiClearMapDraftRequest, $0.AiClearMapDraftResponse>(
+          '/katan.MapService/ClearMapDraft',
+          ($0.AiClearMapDraftRequest value) => value.writeToBuffer(),
+          $0.AiClearMapDraftResponse.fromBuffer);
+  static final _$patchMapDraftFeature = $grpc.ClientMethod<
+          $0.AiPatchMapDraftFeatureRequest, $0.AiPatchMapDraftFeatureResponse>(
+      '/katan.MapService/PatchMapDraftFeature',
+      ($0.AiPatchMapDraftFeatureRequest value) => value.writeToBuffer(),
+      $0.AiPatchMapDraftFeatureResponse.fromBuffer);
+  static final _$commitMapDraft = $grpc.ClientMethod<$0.AiCommitMapDraftRequest,
+          $0.AiCommitMapDraftResponse>(
+      '/katan.MapService/CommitMapDraft',
+      ($0.AiCommitMapDraftRequest value) => value.writeToBuffer(),
+      $0.AiCommitMapDraftResponse.fromBuffer);
+  static final _$compareMapDraftVariants = $grpc.ClientMethod<
+          $0.AiCompareMapDraftVariantsRequest,
+          $0.AiCompareMapDraftVariantsResponse>(
+      '/katan.MapService/CompareMapDraftVariants',
+      ($0.AiCompareMapDraftVariantsRequest value) => value.writeToBuffer(),
+      $0.AiCompareMapDraftVariantsResponse.fromBuffer);
+  static final _$shareMapDraft =
+      $grpc.ClientMethod<$0.AiShareMapDraftRequest, $0.AiShareMapDraftResponse>(
+          '/katan.MapService/ShareMapDraft',
+          ($0.AiShareMapDraftRequest value) => value.writeToBuffer(),
+          $0.AiShareMapDraftResponse.fromBuffer);
+  static final _$getSharedMapDraft = $grpc.ClientMethod<
+          $0.AiGetSharedMapDraftRequest, $0.AiGetSharedMapDraftResponse>(
+      '/katan.MapService/GetSharedMapDraft',
+      ($0.AiGetSharedMapDraftRequest value) => value.writeToBuffer(),
+      $0.AiGetSharedMapDraftResponse.fromBuffer);
+  static final _$listMapDraftEvents = $grpc.ClientMethod<
+          $0.AiListMapDraftEventsRequest, $0.AiListMapDraftEventsResponse>(
+      '/katan.MapService/ListMapDraftEvents',
+      ($0.AiListMapDraftEventsRequest value) => value.writeToBuffer(),
+      $0.AiListMapDraftEventsResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('katan.MapService')
@@ -545,6 +791,181 @@ abstract class MapServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.GetArSchemeHintRequest.fromBuffer(value),
         ($0.GetArSchemeHintResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiAnalyzeMapFrameRequest,
+            $0.AiAnalyzeMapFrameResponse>(
+        'AnalyzeMapFrame',
+        analyzeMapFrame_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiAnalyzeMapFrameRequest.fromBuffer(value),
+        ($0.AiAnalyzeMapFrameResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiStudyMapZoneRequest,
+            $0.AiStudyMapZoneResponse>(
+        'StudyMapZone',
+        studyMapZone_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiStudyMapZoneRequest.fromBuffer(value),
+        ($0.AiStudyMapZoneResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiCreateMapAnalyzerPolygonsRequest,
+            $0.AiCreateMapAnalyzerPolygonsResponse>(
+        'CreateMapAnalyzerPolygons',
+        createMapAnalyzerPolygons_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiCreateMapAnalyzerPolygonsRequest.fromBuffer(value),
+        ($0.AiCreateMapAnalyzerPolygonsResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiEnqueueAnalyzeMapFrameRequest,
+            $0.AiEnqueueAnalyzeMapFrameResponse>(
+        'EnqueueAnalyzeMapFrame',
+        enqueueAnalyzeMapFrame_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiEnqueueAnalyzeMapFrameRequest.fromBuffer(value),
+        ($0.AiEnqueueAnalyzeMapFrameResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiGetMapAnalyzerJobRequest,
+            $0.AiGetMapAnalyzerJobResponse>(
+        'GetMapAnalyzerJob',
+        getMapAnalyzerJob_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiGetMapAnalyzerJobRequest.fromBuffer(value),
+        ($0.AiGetMapAnalyzerJobResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiListMapAnalyzerJobsRequest,
+            $0.AiListMapAnalyzerJobsResponse>(
+        'ListMapAnalyzerJobs',
+        listMapAnalyzerJobs_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiListMapAnalyzerJobsRequest.fromBuffer(value),
+        ($0.AiListMapAnalyzerJobsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiRefineMapAnalyzerBuildingRequest,
+            $0.AiRefineMapAnalyzerBuildingResponse>(
+        'RefineMapAnalyzerBuilding',
+        refineMapAnalyzerBuilding_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiRefineMapAnalyzerBuildingRequest.fromBuffer(value),
+        ($0.AiRefineMapAnalyzerBuildingResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiAcceptMapAnalyzerStreetsRequest,
+            $0.AiAcceptMapAnalyzerStreetsResponse>(
+        'AcceptMapAnalyzerStreets',
+        acceptMapAnalyzerStreets_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiAcceptMapAnalyzerStreetsRequest.fromBuffer(value),
+        ($0.AiAcceptMapAnalyzerStreetsResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiAcceptMapAnalyzerBuildingsRequest,
+            $0.AiAcceptMapAnalyzerBuildingsResponse>(
+        'AcceptMapAnalyzerBuildings',
+        acceptMapAnalyzerBuildings_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiAcceptMapAnalyzerBuildingsRequest.fromBuffer(value),
+        ($0.AiAcceptMapAnalyzerBuildingsResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiUpsertMapDraftRequest,
+            $0.AiUpsertMapDraftResponse>(
+        'UpsertMapDraft',
+        upsertMapDraft_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiUpsertMapDraftRequest.fromBuffer(value),
+        ($0.AiUpsertMapDraftResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.AiGetMapDraftRequest, $0.AiGetMapDraftResponse>(
+            'GetMapDraft',
+            getMapDraft_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.AiGetMapDraftRequest.fromBuffer(value),
+            ($0.AiGetMapDraftResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiListMapDraftsRequest,
+            $0.AiListMapDraftsResponse>(
+        'ListMapDrafts',
+        listMapDrafts_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiListMapDraftsRequest.fromBuffer(value),
+        ($0.AiListMapDraftsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiClearMapDraftRequest,
+            $0.AiClearMapDraftResponse>(
+        'ClearMapDraft',
+        clearMapDraft_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiClearMapDraftRequest.fromBuffer(value),
+        ($0.AiClearMapDraftResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiPatchMapDraftFeatureRequest,
+            $0.AiPatchMapDraftFeatureResponse>(
+        'PatchMapDraftFeature',
+        patchMapDraftFeature_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiPatchMapDraftFeatureRequest.fromBuffer(value),
+        ($0.AiPatchMapDraftFeatureResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiCommitMapDraftRequest,
+            $0.AiCommitMapDraftResponse>(
+        'CommitMapDraft',
+        commitMapDraft_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiCommitMapDraftRequest.fromBuffer(value),
+        ($0.AiCommitMapDraftResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiCompareMapDraftVariantsRequest,
+            $0.AiCompareMapDraftVariantsResponse>(
+        'CompareMapDraftVariants',
+        compareMapDraftVariants_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiCompareMapDraftVariantsRequest.fromBuffer(value),
+        ($0.AiCompareMapDraftVariantsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiShareMapDraftRequest,
+            $0.AiShareMapDraftResponse>(
+        'ShareMapDraft',
+        shareMapDraft_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiShareMapDraftRequest.fromBuffer(value),
+        ($0.AiShareMapDraftResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiGetSharedMapDraftRequest,
+            $0.AiGetSharedMapDraftResponse>(
+        'GetSharedMapDraft',
+        getSharedMapDraft_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiGetSharedMapDraftRequest.fromBuffer(value),
+        ($0.AiGetSharedMapDraftResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AiListMapDraftEventsRequest,
+            $0.AiListMapDraftEventsResponse>(
+        'ListMapDraftEvents',
+        listMapDraftEvents_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AiListMapDraftEventsRequest.fromBuffer(value),
+        ($0.AiListMapDraftEventsResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.GetTilesResponse> getTiles_Pre($grpc.ServiceCall $call,
@@ -754,4 +1175,180 @@ abstract class MapServiceBase extends $grpc.Service {
 
   $async.Future<$0.GetArSchemeHintResponse> getArSchemeHint(
       $grpc.ServiceCall call, $0.GetArSchemeHintRequest request);
+
+  $async.Future<$0.AiAnalyzeMapFrameResponse> analyzeMapFrame_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiAnalyzeMapFrameRequest> $request) async {
+    return analyzeMapFrame($call, await $request);
+  }
+
+  $async.Future<$0.AiAnalyzeMapFrameResponse> analyzeMapFrame(
+      $grpc.ServiceCall call, $0.AiAnalyzeMapFrameRequest request);
+
+  $async.Future<$0.AiStudyMapZoneResponse> studyMapZone_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiStudyMapZoneRequest> $request) async {
+    return studyMapZone($call, await $request);
+  }
+
+  $async.Future<$0.AiStudyMapZoneResponse> studyMapZone(
+      $grpc.ServiceCall call, $0.AiStudyMapZoneRequest request);
+
+  $async.Future<$0.AiCreateMapAnalyzerPolygonsResponse>
+      createMapAnalyzerPolygons_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.AiCreateMapAnalyzerPolygonsRequest> $request) async {
+    return createMapAnalyzerPolygons($call, await $request);
+  }
+
+  $async.Future<$0.AiCreateMapAnalyzerPolygonsResponse>
+      createMapAnalyzerPolygons($grpc.ServiceCall call,
+          $0.AiCreateMapAnalyzerPolygonsRequest request);
+
+  $async.Future<$0.AiEnqueueAnalyzeMapFrameResponse> enqueueAnalyzeMapFrame_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiEnqueueAnalyzeMapFrameRequest> $request) async {
+    return enqueueAnalyzeMapFrame($call, await $request);
+  }
+
+  $async.Future<$0.AiEnqueueAnalyzeMapFrameResponse> enqueueAnalyzeMapFrame(
+      $grpc.ServiceCall call, $0.AiEnqueueAnalyzeMapFrameRequest request);
+
+  $async.Future<$0.AiGetMapAnalyzerJobResponse> getMapAnalyzerJob_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiGetMapAnalyzerJobRequest> $request) async {
+    return getMapAnalyzerJob($call, await $request);
+  }
+
+  $async.Future<$0.AiGetMapAnalyzerJobResponse> getMapAnalyzerJob(
+      $grpc.ServiceCall call, $0.AiGetMapAnalyzerJobRequest request);
+
+  $async.Future<$0.AiListMapAnalyzerJobsResponse> listMapAnalyzerJobs_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiListMapAnalyzerJobsRequest> $request) async {
+    return listMapAnalyzerJobs($call, await $request);
+  }
+
+  $async.Future<$0.AiListMapAnalyzerJobsResponse> listMapAnalyzerJobs(
+      $grpc.ServiceCall call, $0.AiListMapAnalyzerJobsRequest request);
+
+  $async.Future<$0.AiRefineMapAnalyzerBuildingResponse>
+      refineMapAnalyzerBuilding_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.AiRefineMapAnalyzerBuildingRequest> $request) async {
+    return refineMapAnalyzerBuilding($call, await $request);
+  }
+
+  $async.Future<$0.AiRefineMapAnalyzerBuildingResponse>
+      refineMapAnalyzerBuilding($grpc.ServiceCall call,
+          $0.AiRefineMapAnalyzerBuildingRequest request);
+
+  $async.Future<$0.AiAcceptMapAnalyzerStreetsResponse>
+      acceptMapAnalyzerStreets_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.AiAcceptMapAnalyzerStreetsRequest> $request) async {
+    return acceptMapAnalyzerStreets($call, await $request);
+  }
+
+  $async.Future<$0.AiAcceptMapAnalyzerStreetsResponse> acceptMapAnalyzerStreets(
+      $grpc.ServiceCall call, $0.AiAcceptMapAnalyzerStreetsRequest request);
+
+  $async.Future<$0.AiAcceptMapAnalyzerBuildingsResponse>
+      acceptMapAnalyzerBuildings_Pre(
+          $grpc.ServiceCall $call,
+          $async.Future<$0.AiAcceptMapAnalyzerBuildingsRequest>
+              $request) async {
+    return acceptMapAnalyzerBuildings($call, await $request);
+  }
+
+  $async.Future<$0.AiAcceptMapAnalyzerBuildingsResponse>
+      acceptMapAnalyzerBuildings($grpc.ServiceCall call,
+          $0.AiAcceptMapAnalyzerBuildingsRequest request);
+
+  $async.Future<$0.AiUpsertMapDraftResponse> upsertMapDraft_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiUpsertMapDraftRequest> $request) async {
+    return upsertMapDraft($call, await $request);
+  }
+
+  $async.Future<$0.AiUpsertMapDraftResponse> upsertMapDraft(
+      $grpc.ServiceCall call, $0.AiUpsertMapDraftRequest request);
+
+  $async.Future<$0.AiGetMapDraftResponse> getMapDraft_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiGetMapDraftRequest> $request) async {
+    return getMapDraft($call, await $request);
+  }
+
+  $async.Future<$0.AiGetMapDraftResponse> getMapDraft(
+      $grpc.ServiceCall call, $0.AiGetMapDraftRequest request);
+
+  $async.Future<$0.AiListMapDraftsResponse> listMapDrafts_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiListMapDraftsRequest> $request) async {
+    return listMapDrafts($call, await $request);
+  }
+
+  $async.Future<$0.AiListMapDraftsResponse> listMapDrafts(
+      $grpc.ServiceCall call, $0.AiListMapDraftsRequest request);
+
+  $async.Future<$0.AiClearMapDraftResponse> clearMapDraft_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiClearMapDraftRequest> $request) async {
+    return clearMapDraft($call, await $request);
+  }
+
+  $async.Future<$0.AiClearMapDraftResponse> clearMapDraft(
+      $grpc.ServiceCall call, $0.AiClearMapDraftRequest request);
+
+  $async.Future<$0.AiPatchMapDraftFeatureResponse> patchMapDraftFeature_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiPatchMapDraftFeatureRequest> $request) async {
+    return patchMapDraftFeature($call, await $request);
+  }
+
+  $async.Future<$0.AiPatchMapDraftFeatureResponse> patchMapDraftFeature(
+      $grpc.ServiceCall call, $0.AiPatchMapDraftFeatureRequest request);
+
+  $async.Future<$0.AiCommitMapDraftResponse> commitMapDraft_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiCommitMapDraftRequest> $request) async {
+    return commitMapDraft($call, await $request);
+  }
+
+  $async.Future<$0.AiCommitMapDraftResponse> commitMapDraft(
+      $grpc.ServiceCall call, $0.AiCommitMapDraftRequest request);
+
+  $async.Future<$0.AiCompareMapDraftVariantsResponse>
+      compareMapDraftVariants_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.AiCompareMapDraftVariantsRequest> $request) async {
+    return compareMapDraftVariants($call, await $request);
+  }
+
+  $async.Future<$0.AiCompareMapDraftVariantsResponse> compareMapDraftVariants(
+      $grpc.ServiceCall call, $0.AiCompareMapDraftVariantsRequest request);
+
+  $async.Future<$0.AiShareMapDraftResponse> shareMapDraft_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiShareMapDraftRequest> $request) async {
+    return shareMapDraft($call, await $request);
+  }
+
+  $async.Future<$0.AiShareMapDraftResponse> shareMapDraft(
+      $grpc.ServiceCall call, $0.AiShareMapDraftRequest request);
+
+  $async.Future<$0.AiGetSharedMapDraftResponse> getSharedMapDraft_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiGetSharedMapDraftRequest> $request) async {
+    return getSharedMapDraft($call, await $request);
+  }
+
+  $async.Future<$0.AiGetSharedMapDraftResponse> getSharedMapDraft(
+      $grpc.ServiceCall call, $0.AiGetSharedMapDraftRequest request);
+
+  $async.Future<$0.AiListMapDraftEventsResponse> listMapDraftEvents_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AiListMapDraftEventsRequest> $request) async {
+    return listMapDraftEvents($call, await $request);
+  }
+
+  $async.Future<$0.AiListMapDraftEventsResponse> listMapDraftEvents(
+      $grpc.ServiceCall call, $0.AiListMapDraftEventsRequest request);
 }

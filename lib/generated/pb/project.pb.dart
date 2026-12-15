@@ -34,7 +34,7 @@ class ProjectItem extends $pb.GeneratedMessage {
     $fixnum.Int64? closedAt,
     $1.BaseUser? closedBy,
   }) {
-    final result = create();
+    final result = ProjectItem._();
     if (id != null) result.id = id;
     if (title != null) result.title = title;
     if (description != null) result.description = description;
@@ -54,20 +54,20 @@ class ProjectItem extends $pb.GeneratedMessage {
 
   factory ProjectItem.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ProjectItem()..mergeFromBuffer(data, registry);
   factory ProjectItem.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ProjectItem()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ProjectItem',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ProjectItem.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..aOS(3, _omitFieldNames ? '' : 'description')
     ..aOM<$1.BaseUser>(4, _omitFieldNames ? '' : 'owner',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..aInt64(5, _omitFieldNames ? '' : 'createdAt')
     ..aInt64(6, _omitFieldNames ? '' : 'updatedAt')
     ..aI(7, _omitFieldNames ? '' : 'tasksCount')
@@ -76,7 +76,7 @@ class ProjectItem extends $pb.GeneratedMessage {
     ..aOS(10, _omitFieldNames ? '' : 'status')
     ..aInt64(11, _omitFieldNames ? '' : 'closedAt')
     ..aOM<$1.BaseUser>(12, _omitFieldNames ? '' : 'closedBy',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -90,12 +90,15 @@ class ProjectItem extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ProjectItem() / ProjectItem.new instead')
   static ProjectItem create() => ProjectItem._();
+  static $pb.GeneratedMessage $_createMessage() => ProjectItem._();
   @$core.override
-  ProjectItem createEmptyInstance() => create();
+  ProjectItem createEmptyInstance() => ProjectItem._();
   @$core.pragma('dart2js:noInline')
-  static ProjectItem getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ProjectItem>(create);
+  static ProjectItem getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ProjectItem>(
+          ProjectItem.$_createMessage);
   static ProjectItem? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -217,7 +220,7 @@ class ProjectMember extends $pb.GeneratedMessage {
     $1.BaseUser? user,
     $core.String? role,
   }) {
-    final result = create();
+    final result = ProjectMember._();
     if (id != null) result.id = id;
     if (user != null) result.user = user;
     if (role != null) result.role = role;
@@ -228,18 +231,18 @@ class ProjectMember extends $pb.GeneratedMessage {
 
   factory ProjectMember.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ProjectMember()..mergeFromBuffer(data, registry);
   factory ProjectMember.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ProjectMember()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ProjectMember',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ProjectMember.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOM<$1.BaseUser>(2, _omitFieldNames ? '' : 'user',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..aOS(3, _omitFieldNames ? '' : 'role')
     ..hasRequiredFields = false;
 
@@ -254,12 +257,15 @@ class ProjectMember extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ProjectMember() / ProjectMember.new instead')
   static ProjectMember create() => ProjectMember._();
+  static $pb.GeneratedMessage $_createMessage() => ProjectMember._();
   @$core.override
-  ProjectMember createEmptyInstance() => create();
+  ProjectMember createEmptyInstance() => ProjectMember._();
   @$core.pragma('dart2js:noInline')
-  static ProjectMember getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ProjectMember>(create);
+  static ProjectMember getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ProjectMember>(
+          ProjectMember.$_createMessage);
   static ProjectMember? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -297,7 +303,7 @@ class ProjectMemberInput extends $pb.GeneratedMessage {
     $fixnum.Int64? userId,
     $core.String? role,
   }) {
-    final result = create();
+    final result = ProjectMemberInput._();
     if (userId != null) result.userId = userId;
     if (role != null) result.role = role;
     return result;
@@ -307,15 +313,15 @@ class ProjectMemberInput extends $pb.GeneratedMessage {
 
   factory ProjectMemberInput.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ProjectMemberInput()..mergeFromBuffer(data, registry);
   factory ProjectMemberInput.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ProjectMemberInput()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ProjectMemberInput',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ProjectMemberInput.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'userId')
     ..aOS(2, _omitFieldNames ? '' : 'role')
     ..hasRequiredFields = false;
@@ -331,12 +337,15 @@ class ProjectMemberInput extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ProjectMemberInput() / ProjectMemberInput.new instead')
   static ProjectMemberInput create() => ProjectMemberInput._();
+  static $pb.GeneratedMessage $_createMessage() => ProjectMemberInput._();
   @$core.override
-  ProjectMemberInput createEmptyInstance() => create();
+  ProjectMemberInput createEmptyInstance() => ProjectMemberInput._();
   @$core.pragma('dart2js:noInline')
   static ProjectMemberInput getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ProjectMemberInput>(create);
+      $pb.GeneratedMessage.$_defaultFor<ProjectMemberInput>(
+          ProjectMemberInput.$_createMessage);
   static ProjectMemberInput? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -366,7 +375,7 @@ class KanbanColumn extends $pb.GeneratedMessage {
     $core.String? color,
     $core.Iterable<TaskCard>? tasks,
   }) {
-    final result = create();
+    final result = KanbanColumn._();
     if (id != null) result.id = id;
     if (title != null) result.title = title;
     if (sortOrder != null) result.sortOrder = sortOrder;
@@ -379,21 +388,21 @@ class KanbanColumn extends $pb.GeneratedMessage {
 
   factory KanbanColumn.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      KanbanColumn()..mergeFromBuffer(data, registry);
   factory KanbanColumn.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      KanbanColumn()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'KanbanColumn',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: KanbanColumn.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..aI(3, _omitFieldNames ? '' : 'sortOrder')
     ..aOS(4, _omitFieldNames ? '' : 'color')
     ..pPM<TaskCard>(5, _omitFieldNames ? '' : 'tasks',
-        subBuilder: TaskCard.create)
+        subBuilder: TaskCard.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -407,12 +416,15 @@ class KanbanColumn extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use KanbanColumn() / KanbanColumn.new instead')
   static KanbanColumn create() => KanbanColumn._();
+  static $pb.GeneratedMessage $_createMessage() => KanbanColumn._();
   @$core.override
-  KanbanColumn createEmptyInstance() => create();
+  KanbanColumn createEmptyInstance() => KanbanColumn._();
   @$core.pragma('dart2js:noInline')
-  static KanbanColumn getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<KanbanColumn>(create);
+  static KanbanColumn getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<KanbanColumn>(
+          KanbanColumn.$_createMessage);
   static KanbanColumn? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -463,7 +475,7 @@ class TaskCard extends $pb.GeneratedMessage {
     $core.int? position,
     $core.int? storyPoints,
   }) {
-    final result = create();
+    final result = TaskCard._();
     if (id != null) result.id = id;
     if (title != null) result.title = title;
     if (assignee != null) result.assignee = assignee;
@@ -476,19 +488,19 @@ class TaskCard extends $pb.GeneratedMessage {
 
   factory TaskCard.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TaskCard()..mergeFromBuffer(data, registry);
   factory TaskCard.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TaskCard()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TaskCard',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: TaskCard.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..aOM<$1.BaseUser>(3, _omitFieldNames ? '' : 'assignee',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..aI(4, _omitFieldNames ? '' : 'position')
     ..aI(5, _omitFieldNames ? '' : 'storyPoints')
     ..hasRequiredFields = false;
@@ -503,12 +515,14 @@ class TaskCard extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TaskCard() / TaskCard.new instead')
   static TaskCard create() => TaskCard._();
+  static $pb.GeneratedMessage $_createMessage() => TaskCard._();
   @$core.override
-  TaskCard createEmptyInstance() => create();
+  TaskCard createEmptyInstance() => TaskCard._();
   @$core.pragma('dart2js:noInline')
-  static TaskCard getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TaskCard>(create);
+  static TaskCard getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TaskCard>(TaskCard.$_createMessage);
   static TaskCard? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -566,7 +580,7 @@ class CreateProjectRequest extends $pb.GeneratedMessage {
     $core.Iterable<ProjectMemberInput>? members,
     $core.int? storyPoints,
   }) {
-    final result = create();
+    final result = CreateProjectRequest._();
     if (title != null) result.title = title;
     if (description != null) result.description = description;
     if (members != null) result.members.addAll(members);
@@ -578,19 +592,19 @@ class CreateProjectRequest extends $pb.GeneratedMessage {
 
   factory CreateProjectRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CreateProjectRequest()..mergeFromBuffer(data, registry);
   factory CreateProjectRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CreateProjectRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CreateProjectRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: CreateProjectRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'title')
     ..aOS(2, _omitFieldNames ? '' : 'description')
     ..pPM<ProjectMemberInput>(3, _omitFieldNames ? '' : 'members',
-        subBuilder: ProjectMemberInput.create)
+        subBuilder: ProjectMemberInput.$_createMessage)
     ..aI(4, _omitFieldNames ? '' : 'storyPoints')
     ..hasRequiredFields = false;
 
@@ -605,12 +619,16 @@ class CreateProjectRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CreateProjectRequest() / CreateProjectRequest.new instead')
   static CreateProjectRequest create() => CreateProjectRequest._();
+  static $pb.GeneratedMessage $_createMessage() => CreateProjectRequest._();
   @$core.override
-  CreateProjectRequest createEmptyInstance() => create();
+  CreateProjectRequest createEmptyInstance() => CreateProjectRequest._();
   @$core.pragma('dart2js:noInline')
   static CreateProjectRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CreateProjectRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<CreateProjectRequest>(
+          CreateProjectRequest.$_createMessage);
   static CreateProjectRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -651,7 +669,7 @@ class UpdateProjectRequest extends $pb.GeneratedMessage {
     $core.String? description,
     $core.int? storyPoints,
   }) {
-    final result = create();
+    final result = UpdateProjectRequest._();
     if (id != null) result.id = id;
     if (title != null) result.title = title;
     if (description != null) result.description = description;
@@ -663,15 +681,15 @@ class UpdateProjectRequest extends $pb.GeneratedMessage {
 
   factory UpdateProjectRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateProjectRequest()..mergeFromBuffer(data, registry);
   factory UpdateProjectRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateProjectRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateProjectRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateProjectRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..aOS(3, _omitFieldNames ? '' : 'description')
@@ -689,12 +707,16 @@ class UpdateProjectRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UpdateProjectRequest() / UpdateProjectRequest.new instead')
   static UpdateProjectRequest create() => UpdateProjectRequest._();
+  static $pb.GeneratedMessage $_createMessage() => UpdateProjectRequest._();
   @$core.override
-  UpdateProjectRequest createEmptyInstance() => create();
+  UpdateProjectRequest createEmptyInstance() => UpdateProjectRequest._();
   @$core.pragma('dart2js:noInline')
   static UpdateProjectRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateProjectRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<UpdateProjectRequest>(
+          UpdateProjectRequest.$_createMessage);
   static UpdateProjectRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -738,7 +760,7 @@ class CloseProjectRequest extends $pb.GeneratedMessage {
   factory CloseProjectRequest({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = CloseProjectRequest._();
     if (id != null) result.id = id;
     return result;
   }
@@ -747,15 +769,15 @@ class CloseProjectRequest extends $pb.GeneratedMessage {
 
   factory CloseProjectRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CloseProjectRequest()..mergeFromBuffer(data, registry);
   factory CloseProjectRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CloseProjectRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CloseProjectRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: CloseProjectRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -770,12 +792,16 @@ class CloseProjectRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use CloseProjectRequest() / CloseProjectRequest.new instead')
   static CloseProjectRequest create() => CloseProjectRequest._();
+  static $pb.GeneratedMessage $_createMessage() => CloseProjectRequest._();
   @$core.override
-  CloseProjectRequest createEmptyInstance() => create();
+  CloseProjectRequest createEmptyInstance() => CloseProjectRequest._();
   @$core.pragma('dart2js:noInline')
   static CloseProjectRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CloseProjectRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<CloseProjectRequest>(
+          CloseProjectRequest.$_createMessage);
   static CloseProjectRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -792,7 +818,7 @@ class CreateProjectResponse extends $pb.GeneratedMessage {
   factory CreateProjectResponse({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = CreateProjectResponse._();
     if (id != null) result.id = id;
     return result;
   }
@@ -801,15 +827,15 @@ class CreateProjectResponse extends $pb.GeneratedMessage {
 
   factory CreateProjectResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CreateProjectResponse()..mergeFromBuffer(data, registry);
   factory CreateProjectResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CreateProjectResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CreateProjectResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: CreateProjectResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -825,12 +851,16 @@ class CreateProjectResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CreateProjectResponse() / CreateProjectResponse.new instead')
   static CreateProjectResponse create() => CreateProjectResponse._();
+  static $pb.GeneratedMessage $_createMessage() => CreateProjectResponse._();
   @$core.override
-  CreateProjectResponse createEmptyInstance() => create();
+  CreateProjectResponse createEmptyInstance() => CreateProjectResponse._();
   @$core.pragma('dart2js:noInline')
   static CreateProjectResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CreateProjectResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<CreateProjectResponse>(
+          CreateProjectResponse.$_createMessage);
   static CreateProjectResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -848,7 +878,7 @@ class GetProjectsRequest extends $pb.GeneratedMessage {
     $1.Pagination? pagination,
     $core.String? query,
   }) {
-    final result = create();
+    final result = GetProjectsRequest._();
     if (pagination != null) result.pagination = pagination;
     if (query != null) result.query = query;
     return result;
@@ -858,17 +888,17 @@ class GetProjectsRequest extends $pb.GeneratedMessage {
 
   factory GetProjectsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetProjectsRequest()..mergeFromBuffer(data, registry);
   factory GetProjectsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetProjectsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetProjectsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetProjectsRequest.$_createMessage)
     ..aOM<$1.Pagination>(1, _omitFieldNames ? '' : 'pagination',
-        subBuilder: $1.Pagination.create)
+        subBuilder: $1.Pagination.$_createMessage)
     ..aOS(2, _omitFieldNames ? '' : 'query')
     ..hasRequiredFields = false;
 
@@ -883,12 +913,15 @@ class GetProjectsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetProjectsRequest() / GetProjectsRequest.new instead')
   static GetProjectsRequest create() => GetProjectsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetProjectsRequest._();
   @$core.override
-  GetProjectsRequest createEmptyInstance() => create();
+  GetProjectsRequest createEmptyInstance() => GetProjectsRequest._();
   @$core.pragma('dart2js:noInline')
   static GetProjectsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetProjectsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetProjectsRequest>(
+          GetProjectsRequest.$_createMessage);
   static GetProjectsRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -917,7 +950,7 @@ class GetProjectsResponse extends $pb.GeneratedMessage {
     $fixnum.Int64? total,
     $core.Iterable<ProjectItem>? items,
   }) {
-    final result = create();
+    final result = GetProjectsResponse._();
     if (total != null) result.total = total;
     if (items != null) result.items.addAll(items);
     return result;
@@ -927,18 +960,18 @@ class GetProjectsResponse extends $pb.GeneratedMessage {
 
   factory GetProjectsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetProjectsResponse()..mergeFromBuffer(data, registry);
   factory GetProjectsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetProjectsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetProjectsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetProjectsResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'total')
     ..pPM<ProjectItem>(2, _omitFieldNames ? '' : 'items',
-        subBuilder: ProjectItem.create)
+        subBuilder: ProjectItem.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -952,12 +985,16 @@ class GetProjectsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use GetProjectsResponse() / GetProjectsResponse.new instead')
   static GetProjectsResponse create() => GetProjectsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetProjectsResponse._();
   @$core.override
-  GetProjectsResponse createEmptyInstance() => create();
+  GetProjectsResponse createEmptyInstance() => GetProjectsResponse._();
   @$core.pragma('dart2js:noInline')
   static GetProjectsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetProjectsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetProjectsResponse>(
+          GetProjectsResponse.$_createMessage);
   static GetProjectsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -977,7 +1014,7 @@ class GetProjectRequest extends $pb.GeneratedMessage {
   factory GetProjectRequest({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = GetProjectRequest._();
     if (id != null) result.id = id;
     return result;
   }
@@ -986,15 +1023,15 @@ class GetProjectRequest extends $pb.GeneratedMessage {
 
   factory GetProjectRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetProjectRequest()..mergeFromBuffer(data, registry);
   factory GetProjectRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetProjectRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetProjectRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetProjectRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -1009,12 +1046,15 @@ class GetProjectRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetProjectRequest() / GetProjectRequest.new instead')
   static GetProjectRequest create() => GetProjectRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetProjectRequest._();
   @$core.override
-  GetProjectRequest createEmptyInstance() => create();
+  GetProjectRequest createEmptyInstance() => GetProjectRequest._();
   @$core.pragma('dart2js:noInline')
-  static GetProjectRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetProjectRequest>(create);
+  static GetProjectRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GetProjectRequest>(
+          GetProjectRequest.$_createMessage);
   static GetProjectRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1031,7 +1071,7 @@ class GetProjectResponse extends $pb.GeneratedMessage {
   factory GetProjectResponse({
     ProjectItem? project,
   }) {
-    final result = create();
+    final result = GetProjectResponse._();
     if (project != null) result.project = project;
     return result;
   }
@@ -1040,17 +1080,17 @@ class GetProjectResponse extends $pb.GeneratedMessage {
 
   factory GetProjectResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetProjectResponse()..mergeFromBuffer(data, registry);
   factory GetProjectResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetProjectResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetProjectResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetProjectResponse.$_createMessage)
     ..aOM<ProjectItem>(1, _omitFieldNames ? '' : 'project',
-        subBuilder: ProjectItem.create)
+        subBuilder: ProjectItem.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1064,12 +1104,15 @@ class GetProjectResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetProjectResponse() / GetProjectResponse.new instead')
   static GetProjectResponse create() => GetProjectResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetProjectResponse._();
   @$core.override
-  GetProjectResponse createEmptyInstance() => create();
+  GetProjectResponse createEmptyInstance() => GetProjectResponse._();
   @$core.pragma('dart2js:noInline')
   static GetProjectResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetProjectResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetProjectResponse>(
+          GetProjectResponse.$_createMessage);
   static GetProjectResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1088,7 +1131,7 @@ class DeleteProjectRequest extends $pb.GeneratedMessage {
   factory DeleteProjectRequest({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = DeleteProjectRequest._();
     if (id != null) result.id = id;
     return result;
   }
@@ -1097,15 +1140,15 @@ class DeleteProjectRequest extends $pb.GeneratedMessage {
 
   factory DeleteProjectRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteProjectRequest()..mergeFromBuffer(data, registry);
   factory DeleteProjectRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteProjectRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteProjectRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteProjectRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -1120,12 +1163,16 @@ class DeleteProjectRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteProjectRequest() / DeleteProjectRequest.new instead')
   static DeleteProjectRequest create() => DeleteProjectRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteProjectRequest._();
   @$core.override
-  DeleteProjectRequest createEmptyInstance() => create();
+  DeleteProjectRequest createEmptyInstance() => DeleteProjectRequest._();
   @$core.pragma('dart2js:noInline')
   static DeleteProjectRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteProjectRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<DeleteProjectRequest>(
+          DeleteProjectRequest.$_createMessage);
   static DeleteProjectRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1142,7 +1189,7 @@ class GetProjectKanbanRequest extends $pb.GeneratedMessage {
   factory GetProjectKanbanRequest({
     $fixnum.Int64? projectId,
   }) {
-    final result = create();
+    final result = GetProjectKanbanRequest._();
     if (projectId != null) result.projectId = projectId;
     return result;
   }
@@ -1151,15 +1198,15 @@ class GetProjectKanbanRequest extends $pb.GeneratedMessage {
 
   factory GetProjectKanbanRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetProjectKanbanRequest()..mergeFromBuffer(data, registry);
   factory GetProjectKanbanRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetProjectKanbanRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetProjectKanbanRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetProjectKanbanRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'projectId')
     ..hasRequiredFields = false;
 
@@ -1175,12 +1222,16 @@ class GetProjectKanbanRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetProjectKanbanRequest() / GetProjectKanbanRequest.new instead')
   static GetProjectKanbanRequest create() => GetProjectKanbanRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetProjectKanbanRequest._();
   @$core.override
-  GetProjectKanbanRequest createEmptyInstance() => create();
+  GetProjectKanbanRequest createEmptyInstance() => GetProjectKanbanRequest._();
   @$core.pragma('dart2js:noInline')
   static GetProjectKanbanRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetProjectKanbanRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetProjectKanbanRequest>(
+          GetProjectKanbanRequest.$_createMessage);
   static GetProjectKanbanRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1198,7 +1249,7 @@ class GetProjectKanbanResponse extends $pb.GeneratedMessage {
     ProjectItem? project,
     $core.Iterable<KanbanColumn>? columns,
   }) {
-    final result = create();
+    final result = GetProjectKanbanResponse._();
     if (project != null) result.project = project;
     if (columns != null) result.columns.addAll(columns);
     return result;
@@ -1208,19 +1259,19 @@ class GetProjectKanbanResponse extends $pb.GeneratedMessage {
 
   factory GetProjectKanbanResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetProjectKanbanResponse()..mergeFromBuffer(data, registry);
   factory GetProjectKanbanResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetProjectKanbanResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetProjectKanbanResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetProjectKanbanResponse.$_createMessage)
     ..aOM<ProjectItem>(1, _omitFieldNames ? '' : 'project',
-        subBuilder: ProjectItem.create)
+        subBuilder: ProjectItem.$_createMessage)
     ..pPM<KanbanColumn>(2, _omitFieldNames ? '' : 'columns',
-        subBuilder: KanbanColumn.create)
+        subBuilder: KanbanColumn.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1235,12 +1286,17 @@ class GetProjectKanbanResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetProjectKanbanResponse() / GetProjectKanbanResponse.new instead')
   static GetProjectKanbanResponse create() => GetProjectKanbanResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetProjectKanbanResponse._();
   @$core.override
-  GetProjectKanbanResponse createEmptyInstance() => create();
+  GetProjectKanbanResponse createEmptyInstance() =>
+      GetProjectKanbanResponse._();
   @$core.pragma('dart2js:noInline')
   static GetProjectKanbanResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetProjectKanbanResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetProjectKanbanResponse>(
+          GetProjectKanbanResponse.$_createMessage);
   static GetProjectKanbanResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1264,7 +1320,7 @@ class CreateKanbanColumnRequest extends $pb.GeneratedMessage {
     $core.String? title,
     $core.String? color,
   }) {
-    final result = create();
+    final result = CreateKanbanColumnRequest._();
     if (projectId != null) result.projectId = projectId;
     if (title != null) result.title = title;
     if (color != null) result.color = color;
@@ -1275,15 +1331,15 @@ class CreateKanbanColumnRequest extends $pb.GeneratedMessage {
 
   factory CreateKanbanColumnRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CreateKanbanColumnRequest()..mergeFromBuffer(data, registry);
   factory CreateKanbanColumnRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CreateKanbanColumnRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CreateKanbanColumnRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: CreateKanbanColumnRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'projectId')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..aOS(3, _omitFieldNames ? '' : 'color')
@@ -1301,12 +1357,18 @@ class CreateKanbanColumnRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CreateKanbanColumnRequest() / CreateKanbanColumnRequest.new instead')
   static CreateKanbanColumnRequest create() => CreateKanbanColumnRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CreateKanbanColumnRequest._();
   @$core.override
-  CreateKanbanColumnRequest createEmptyInstance() => create();
+  CreateKanbanColumnRequest createEmptyInstance() =>
+      CreateKanbanColumnRequest._();
   @$core.pragma('dart2js:noInline')
   static CreateKanbanColumnRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CreateKanbanColumnRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<CreateKanbanColumnRequest>(
+          CreateKanbanColumnRequest.$_createMessage);
   static CreateKanbanColumnRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1343,7 +1405,7 @@ class UpdateKanbanColumnRequest extends $pb.GeneratedMessage {
     $core.String? title,
     $core.String? color,
   }) {
-    final result = create();
+    final result = UpdateKanbanColumnRequest._();
     if (id != null) result.id = id;
     if (title != null) result.title = title;
     if (color != null) result.color = color;
@@ -1354,15 +1416,15 @@ class UpdateKanbanColumnRequest extends $pb.GeneratedMessage {
 
   factory UpdateKanbanColumnRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateKanbanColumnRequest()..mergeFromBuffer(data, registry);
   factory UpdateKanbanColumnRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateKanbanColumnRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateKanbanColumnRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateKanbanColumnRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..aOS(3, _omitFieldNames ? '' : 'color')
@@ -1380,12 +1442,18 @@ class UpdateKanbanColumnRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UpdateKanbanColumnRequest() / UpdateKanbanColumnRequest.new instead')
   static UpdateKanbanColumnRequest create() => UpdateKanbanColumnRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      UpdateKanbanColumnRequest._();
   @$core.override
-  UpdateKanbanColumnRequest createEmptyInstance() => create();
+  UpdateKanbanColumnRequest createEmptyInstance() =>
+      UpdateKanbanColumnRequest._();
   @$core.pragma('dart2js:noInline')
   static UpdateKanbanColumnRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateKanbanColumnRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<UpdateKanbanColumnRequest>(
+          UpdateKanbanColumnRequest.$_createMessage);
   static UpdateKanbanColumnRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1420,7 +1488,7 @@ class DeleteKanbanColumnRequest extends $pb.GeneratedMessage {
   factory DeleteKanbanColumnRequest({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = DeleteKanbanColumnRequest._();
     if (id != null) result.id = id;
     return result;
   }
@@ -1429,15 +1497,15 @@ class DeleteKanbanColumnRequest extends $pb.GeneratedMessage {
 
   factory DeleteKanbanColumnRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteKanbanColumnRequest()..mergeFromBuffer(data, registry);
   factory DeleteKanbanColumnRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteKanbanColumnRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteKanbanColumnRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteKanbanColumnRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -1453,12 +1521,18 @@ class DeleteKanbanColumnRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteKanbanColumnRequest() / DeleteKanbanColumnRequest.new instead')
   static DeleteKanbanColumnRequest create() => DeleteKanbanColumnRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      DeleteKanbanColumnRequest._();
   @$core.override
-  DeleteKanbanColumnRequest createEmptyInstance() => create();
+  DeleteKanbanColumnRequest createEmptyInstance() =>
+      DeleteKanbanColumnRequest._();
   @$core.pragma('dart2js:noInline')
   static DeleteKanbanColumnRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteKanbanColumnRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<DeleteKanbanColumnRequest>(
+          DeleteKanbanColumnRequest.$_createMessage);
   static DeleteKanbanColumnRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1476,7 +1550,7 @@ class ReorderKanbanColumnsRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? projectId,
     $core.Iterable<$fixnum.Int64>? columnIds,
   }) {
-    final result = create();
+    final result = ReorderKanbanColumnsRequest._();
     if (projectId != null) result.projectId = projectId;
     if (columnIds != null) result.columnIds.addAll(columnIds);
     return result;
@@ -1486,15 +1560,15 @@ class ReorderKanbanColumnsRequest extends $pb.GeneratedMessage {
 
   factory ReorderKanbanColumnsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ReorderKanbanColumnsRequest()..mergeFromBuffer(data, registry);
   factory ReorderKanbanColumnsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ReorderKanbanColumnsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ReorderKanbanColumnsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ReorderKanbanColumnsRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'projectId')
     ..p<$fixnum.Int64>(
         2, _omitFieldNames ? '' : 'columnIds', $pb.PbFieldType.K6)
@@ -1513,13 +1587,19 @@ class ReorderKanbanColumnsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReorderKanbanColumnsRequest() / ReorderKanbanColumnsRequest.new instead')
   static ReorderKanbanColumnsRequest create() =>
       ReorderKanbanColumnsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ReorderKanbanColumnsRequest._();
   @$core.override
-  ReorderKanbanColumnsRequest createEmptyInstance() => create();
+  ReorderKanbanColumnsRequest createEmptyInstance() =>
+      ReorderKanbanColumnsRequest._();
   @$core.pragma('dart2js:noInline')
   static ReorderKanbanColumnsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ReorderKanbanColumnsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ReorderKanbanColumnsRequest>(
+          ReorderKanbanColumnsRequest.$_createMessage);
   static ReorderKanbanColumnsRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1541,7 +1621,7 @@ class MoveTaskRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? columnId,
     $core.int? position,
   }) {
-    final result = create();
+    final result = MoveTaskRequest._();
     if (taskId != null) result.taskId = taskId;
     if (columnId != null) result.columnId = columnId;
     if (position != null) result.position = position;
@@ -1552,15 +1632,15 @@ class MoveTaskRequest extends $pb.GeneratedMessage {
 
   factory MoveTaskRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      MoveTaskRequest()..mergeFromBuffer(data, registry);
   factory MoveTaskRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      MoveTaskRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'MoveTaskRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: MoveTaskRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'taskId')
     ..aInt64(2, _omitFieldNames ? '' : 'columnId')
     ..aI(3, _omitFieldNames ? '' : 'position')
@@ -1577,12 +1657,15 @@ class MoveTaskRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MoveTaskRequest() / MoveTaskRequest.new instead')
   static MoveTaskRequest create() => MoveTaskRequest._();
+  static $pb.GeneratedMessage $_createMessage() => MoveTaskRequest._();
   @$core.override
-  MoveTaskRequest createEmptyInstance() => create();
+  MoveTaskRequest createEmptyInstance() => MoveTaskRequest._();
   @$core.pragma('dart2js:noInline')
-  static MoveTaskRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<MoveTaskRequest>(create);
+  static MoveTaskRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<MoveTaskRequest>(
+          MoveTaskRequest.$_createMessage);
   static MoveTaskRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1617,7 +1700,7 @@ class GetProjectMembersRequest extends $pb.GeneratedMessage {
   factory GetProjectMembersRequest({
     $fixnum.Int64? projectId,
   }) {
-    final result = create();
+    final result = GetProjectMembersRequest._();
     if (projectId != null) result.projectId = projectId;
     return result;
   }
@@ -1626,15 +1709,15 @@ class GetProjectMembersRequest extends $pb.GeneratedMessage {
 
   factory GetProjectMembersRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetProjectMembersRequest()..mergeFromBuffer(data, registry);
   factory GetProjectMembersRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetProjectMembersRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetProjectMembersRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetProjectMembersRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'projectId')
     ..hasRequiredFields = false;
 
@@ -1650,12 +1733,17 @@ class GetProjectMembersRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetProjectMembersRequest() / GetProjectMembersRequest.new instead')
   static GetProjectMembersRequest create() => GetProjectMembersRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetProjectMembersRequest._();
   @$core.override
-  GetProjectMembersRequest createEmptyInstance() => create();
+  GetProjectMembersRequest createEmptyInstance() =>
+      GetProjectMembersRequest._();
   @$core.pragma('dart2js:noInline')
   static GetProjectMembersRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetProjectMembersRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetProjectMembersRequest>(
+          GetProjectMembersRequest.$_createMessage);
   static GetProjectMembersRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1672,7 +1760,7 @@ class GetProjectMembersResponse extends $pb.GeneratedMessage {
   factory GetProjectMembersResponse({
     $core.Iterable<ProjectMember>? items,
   }) {
-    final result = create();
+    final result = GetProjectMembersResponse._();
     if (items != null) result.items.addAll(items);
     return result;
   }
@@ -1681,17 +1769,17 @@ class GetProjectMembersResponse extends $pb.GeneratedMessage {
 
   factory GetProjectMembersResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetProjectMembersResponse()..mergeFromBuffer(data, registry);
   factory GetProjectMembersResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetProjectMembersResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetProjectMembersResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetProjectMembersResponse.$_createMessage)
     ..pPM<ProjectMember>(1, _omitFieldNames ? '' : 'items',
-        subBuilder: ProjectMember.create)
+        subBuilder: ProjectMember.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1706,12 +1794,18 @@ class GetProjectMembersResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetProjectMembersResponse() / GetProjectMembersResponse.new instead')
   static GetProjectMembersResponse create() => GetProjectMembersResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetProjectMembersResponse._();
   @$core.override
-  GetProjectMembersResponse createEmptyInstance() => create();
+  GetProjectMembersResponse createEmptyInstance() =>
+      GetProjectMembersResponse._();
   @$core.pragma('dart2js:noInline')
   static GetProjectMembersResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetProjectMembersResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetProjectMembersResponse>(
+          GetProjectMembersResponse.$_createMessage);
   static GetProjectMembersResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1723,7 +1817,7 @@ class SetProjectMembersRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? projectId,
     $core.Iterable<ProjectMemberInput>? members,
   }) {
-    final result = create();
+    final result = SetProjectMembersRequest._();
     if (projectId != null) result.projectId = projectId;
     if (members != null) result.members.addAll(members);
     return result;
@@ -1733,18 +1827,18 @@ class SetProjectMembersRequest extends $pb.GeneratedMessage {
 
   factory SetProjectMembersRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SetProjectMembersRequest()..mergeFromBuffer(data, registry);
   factory SetProjectMembersRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SetProjectMembersRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SetProjectMembersRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: SetProjectMembersRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'projectId')
     ..pPM<ProjectMemberInput>(2, _omitFieldNames ? '' : 'members',
-        subBuilder: ProjectMemberInput.create)
+        subBuilder: ProjectMemberInput.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1759,12 +1853,17 @@ class SetProjectMembersRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SetProjectMembersRequest() / SetProjectMembersRequest.new instead')
   static SetProjectMembersRequest create() => SetProjectMembersRequest._();
+  static $pb.GeneratedMessage $_createMessage() => SetProjectMembersRequest._();
   @$core.override
-  SetProjectMembersRequest createEmptyInstance() => create();
+  SetProjectMembersRequest createEmptyInstance() =>
+      SetProjectMembersRequest._();
   @$core.pragma('dart2js:noInline')
   static SetProjectMembersRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SetProjectMembersRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<SetProjectMembersRequest>(
+          SetProjectMembersRequest.$_createMessage);
   static SetProjectMembersRequest? _defaultInstance;
 
   @$pb.TagNumber(1)

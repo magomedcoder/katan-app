@@ -2,7 +2,10 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:katan/core/error/failures.dart';
 import 'package:katan/data/realtime/account_realtime_service.dart';
-import 'package:katan/domain/repositories/auth_repository.dart';
+import 'package:katan/domain/usecases/ensure_server_compatible_usecase.dart';
+import 'package:katan/domain/usecases/get_saved_host_usecase.dart';
+import 'package:katan/domain/usecases/get_saved_username_usecase.dart';
+import 'package:katan/domain/usecases/has_session_usecase.dart';
 import 'package:katan/domain/usecases/login_usecase.dart';
 import 'package:katan/domain/usecases/logout_usecase.dart';
 
@@ -46,26 +49,49 @@ class AuthCubit extends Cubit<AuthState> {
   AuthCubit({
     required LoginUseCase loginUseCase,
     required LogoutUseCase logoutUseCase,
-    required AuthRepository authRepository,
+    required EnsureServerCompatibleUseCase ensureServerCompatibleUseCase,
+    required HasSessionUseCase hasSessionUseCase,
+    required GetSavedHostUseCase getSavedHostUseCase,
+    required GetSavedUsernameUseCase getSavedUsernameUseCase,
     AccountRealtimeService? realtime,
   })  : _loginUseCase = loginUseCase,
         _logoutUseCase = logoutUseCase,
-        _authRepository = authRepository,
+        _ensureServerCompatibleUseCase = ensureServerCompatibleUseCase,
+        _hasSessionUseCase = hasSessionUseCase,
+        _getSavedHostUseCase = getSavedHostUseCase,
+        _getSavedUsernameUseCase = getSavedUsernameUseCase,
         _realtime = realtime,
         super(const AuthInitial());
 
   final LoginUseCase _loginUseCase;
   final LogoutUseCase _logoutUseCase;
-  final AuthRepository _authRepository;
+  final EnsureServerCompatibleUseCase _ensureServerCompatibleUseCase;
+  final HasSessionUseCase _hasSessionUseCase;
+  final GetSavedHostUseCase _getSavedHostUseCase;
+  final GetSavedUsernameUseCase _getSavedUsernameUseCase;
   final AccountRealtimeService? _realtime;
 
   Future<void> bootstrap() async {
     emit(const AuthLoading());
-    final host = await _authRepository.savedHost();
-    final username = await _authRepository.savedUsername();
-    final hasSession = await _authRepository.hasSession();
+    final host = await _getSavedHostUseCase();
+    final username = await _getSavedUsernameUseCase();
+    final hasSession = await _hasSessionUseCase();
 
     if (hasSession) {
+      if (host != null && host.trim().isNotEmpty) {
+        try {
+          await _ensureServerCompatibleUseCase(host);
+        } on Failure catch (e) {
+          try {
+            await _realtime?.stop();
+            await _logoutUseCase();
+          } catch (_) {}
+          emit(AuthUnauthenticated(host: host, username: username, message: e.message));
+          return;
+        } catch (e) {
+          //
+        }
+      }
       emit(AuthAuthenticated(host: host, username: username));
     } else {
       emit(AuthUnauthenticated(host: host, username: username));

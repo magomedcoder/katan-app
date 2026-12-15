@@ -17,22 +17,16 @@ import 'package:protobuf/protobuf.dart' as $pb;
 class AiChatChunkKind extends $pb.ProtobufEnum {
   static const AiChatChunkKind AI_CHAT_CHUNK_TEXT =
       AiChatChunkKind._(0, _omitEnumNames ? '' : 'AI_CHAT_CHUNK_TEXT');
-  static const AiChatChunkKind AI_CHAT_CHUNK_REASONING =
-      AiChatChunkKind._(1, _omitEnumNames ? '' : 'AI_CHAT_CHUNK_REASONING');
-  static const AiChatChunkKind AI_CHAT_CHUNK_NOTICE =
-      AiChatChunkKind._(2, _omitEnumNames ? '' : 'AI_CHAT_CHUNK_NOTICE');
   static const AiChatChunkKind AI_CHAT_CHUNK_TOOL_STATUS =
-      AiChatChunkKind._(3, _omitEnumNames ? '' : 'AI_CHAT_CHUNK_TOOL_STATUS');
+      AiChatChunkKind._(1, _omitEnumNames ? '' : 'AI_CHAT_CHUNK_TOOL_STATUS');
 
   static const $core.List<AiChatChunkKind> values = <AiChatChunkKind>[
     AI_CHAT_CHUNK_TEXT,
-    AI_CHAT_CHUNK_REASONING,
-    AI_CHAT_CHUNK_NOTICE,
     AI_CHAT_CHUNK_TOOL_STATUS,
   ];
 
   static final $core.List<AiChatChunkKind?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 3);
+      $pb.ProtobufEnum.$_initByValueList(values, 1);
   static AiChatChunkKind? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

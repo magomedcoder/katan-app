@@ -16,6 +16,6 @@ class ServerFailure extends Failure {
   const ServerFailure([super.message = 'Ошибка сервера']);
 }
 
-class UnexpectedFailure extends Failure {
-  const UnexpectedFailure([super.message = 'Неизвестная ошибка']);
+class IncompatibleServerFailure extends Failure {
+  const IncompatibleServerFailure([super.message = 'Несовместимая версия сервера']);
 }

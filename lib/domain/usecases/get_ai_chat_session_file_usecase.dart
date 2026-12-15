@@ -9,8 +9,5 @@ class GetAiChatSessionFileUseCase {
   Future<AiChatSessionFile> call({
     required int sessionId,
     required int fileId,
-  }) => _repository.getSessionFile(
-      sessionId: sessionId,
-      fileId: fileId
-  );
+  }) => _repository.getSessionFile(sessionId: sessionId, fileId: fileId);
 }

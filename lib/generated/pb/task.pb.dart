@@ -27,7 +27,7 @@ class TaskWorkPause extends $pb.GeneratedMessage {
     $fixnum.Int64? workSecondsBefore,
     $1.BaseUser? user,
   }) {
-    final result = create();
+    final result = TaskWorkPause._();
     if (id != null) result.id = id;
     if (pausedAt != null) result.pausedAt = pausedAt;
     if (resumedAt != null) result.resumedAt = resumedAt;
@@ -40,21 +40,21 @@ class TaskWorkPause extends $pb.GeneratedMessage {
 
   factory TaskWorkPause.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TaskWorkPause()..mergeFromBuffer(data, registry);
   factory TaskWorkPause.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TaskWorkPause()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TaskWorkPause',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: TaskWorkPause.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aInt64(2, _omitFieldNames ? '' : 'pausedAt')
     ..aInt64(3, _omitFieldNames ? '' : 'resumedAt')
     ..aInt64(4, _omitFieldNames ? '' : 'workSecondsBefore')
     ..aOM<$1.BaseUser>(5, _omitFieldNames ? '' : 'user',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -68,12 +68,15 @@ class TaskWorkPause extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TaskWorkPause() / TaskWorkPause.new instead')
   static TaskWorkPause create() => TaskWorkPause._();
+  static $pb.GeneratedMessage $_createMessage() => TaskWorkPause._();
   @$core.override
-  TaskWorkPause createEmptyInstance() => create();
+  TaskWorkPause createEmptyInstance() => TaskWorkPause._();
   @$core.pragma('dart2js:noInline')
-  static TaskWorkPause getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<TaskWorkPause>(create);
+  static TaskWorkPause getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TaskWorkPause>(
+          TaskWorkPause.$_createMessage);
   static TaskWorkPause? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -157,7 +160,7 @@ class TaskItem extends $pb.GeneratedMessage {
     $core.Iterable<TaskItem>? subtasks,
     $core.int? storyPoints,
   }) {
-    final result = create();
+    final result = TaskItem._();
     if (id != null) result.id = id;
     if (title != null) result.title = title;
     if (description != null) result.description = description;
@@ -196,24 +199,24 @@ class TaskItem extends $pb.GeneratedMessage {
 
   factory TaskItem.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TaskItem()..mergeFromBuffer(data, registry);
   factory TaskItem.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TaskItem()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TaskItem',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: TaskItem.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..aOS(3, _omitFieldNames ? '' : 'description')
     ..aOM<$1.BaseUser>(4, _omitFieldNames ? '' : 'creator',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..aOM<$1.BaseUser>(5, _omitFieldNames ? '' : 'assignee',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..pPM<$1.BaseUser>(6, _omitFieldNames ? '' : 'observers',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..aInt64(7, _omitFieldNames ? '' : 'createdAt')
     ..aInt64(8, _omitFieldNames ? '' : 'updatedAt')
     ..aInt64(9, _omitFieldNames ? '' : 'projectId')
@@ -221,7 +224,8 @@ class TaskItem extends $pb.GeneratedMessage {
     ..aI(11, _omitFieldNames ? '' : 'position')
     ..aOS(12, _omitFieldNames ? '' : 'projectTitle')
     ..aInt64(13, _omitFieldNames ? '' : 'dueAt')
-    ..pPM<$1.Tag>(14, _omitFieldNames ? '' : 'tags', subBuilder: $1.Tag.create)
+    ..pPM<$1.Tag>(14, _omitFieldNames ? '' : 'tags',
+        subBuilder: $1.Tag.$_createMessage)
     ..aOB(15, _omitFieldNames ? '' : 'isOverdue')
     ..aI(16, _omitFieldNames ? '' : 'objectType')
     ..aInt64(17, _omitFieldNames ? '' : 'objectId')
@@ -231,14 +235,14 @@ class TaskItem extends $pb.GeneratedMessage {
     ..aInt64(21, _omitFieldNames ? '' : 'workStartedAt')
     ..aInt64(22, _omitFieldNames ? '' : 'timeSpentSeconds')
     ..pPM<TaskWorkPause>(23, _omitFieldNames ? '' : 'workPauses',
-        subBuilder: TaskWorkPause.create)
+        subBuilder: TaskWorkPause.$_createMessage)
     ..aOB(24, _omitFieldNames ? '' : 'isPaused')
     ..aInt64(25, _omitFieldNames ? '' : 'parentId')
     ..aOS(26, _omitFieldNames ? '' : 'parentTitle')
     ..aI(27, _omitFieldNames ? '' : 'subtaskCount')
     ..aI(28, _omitFieldNames ? '' : 'subtaskCompletedCount')
     ..pPM<TaskItem>(29, _omitFieldNames ? '' : 'subtasks',
-        subBuilder: TaskItem.create)
+        subBuilder: TaskItem.$_createMessage)
     ..aI(30, _omitFieldNames ? '' : 'storyPoints')
     ..hasRequiredFields = false;
 
@@ -252,12 +256,14 @@ class TaskItem extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TaskItem() / TaskItem.new instead')
   static TaskItem create() => TaskItem._();
+  static $pb.GeneratedMessage $_createMessage() => TaskItem._();
   @$core.override
-  TaskItem createEmptyInstance() => create();
+  TaskItem createEmptyInstance() => TaskItem._();
   @$core.pragma('dart2js:noInline')
-  static TaskItem getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TaskItem>(create);
+  static TaskItem getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TaskItem>(TaskItem.$_createMessage);
   static TaskItem? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -519,14 +525,16 @@ class TaskComment extends $pb.GeneratedMessage {
     $core.String? content,
     $fixnum.Int64? createdAt,
     $fixnum.Int64? updatedAt,
+    $fixnum.Int64? parentId,
   }) {
-    final result = create();
+    final result = TaskComment._();
     if (id != null) result.id = id;
     if (taskId != null) result.taskId = taskId;
     if (author != null) result.author = author;
     if (content != null) result.content = content;
     if (createdAt != null) result.createdAt = createdAt;
     if (updatedAt != null) result.updatedAt = updatedAt;
+    if (parentId != null) result.parentId = parentId;
     return result;
   }
 
@@ -534,22 +542,23 @@ class TaskComment extends $pb.GeneratedMessage {
 
   factory TaskComment.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TaskComment()..mergeFromBuffer(data, registry);
   factory TaskComment.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TaskComment()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TaskComment',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: TaskComment.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aInt64(2, _omitFieldNames ? '' : 'taskId')
     ..aOM<$1.BaseUser>(3, _omitFieldNames ? '' : 'author',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..aOS(4, _omitFieldNames ? '' : 'content')
     ..aInt64(5, _omitFieldNames ? '' : 'createdAt')
     ..aInt64(6, _omitFieldNames ? '' : 'updatedAt')
+    ..aInt64(7, _omitFieldNames ? '' : 'parentId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -563,12 +572,15 @@ class TaskComment extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TaskComment() / TaskComment.new instead')
   static TaskComment create() => TaskComment._();
+  static $pb.GeneratedMessage $_createMessage() => TaskComment._();
   @$core.override
-  TaskComment createEmptyInstance() => create();
+  TaskComment createEmptyInstance() => TaskComment._();
   @$core.pragma('dart2js:noInline')
-  static TaskComment getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<TaskComment>(create);
+  static TaskComment getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TaskComment>(
+          TaskComment.$_createMessage);
   static TaskComment? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -626,6 +638,15 @@ class TaskComment extends $pb.GeneratedMessage {
   $core.bool hasUpdatedAt() => $_has(5);
   @$pb.TagNumber(6)
   void clearUpdatedAt() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get parentId => $_getI64(6);
+  @$pb.TagNumber(7)
+  set parentId($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasParentId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearParentId() => $_clearField(7);
 }
 
 class CreateTaskRequest extends $pb.GeneratedMessage {
@@ -644,7 +665,7 @@ class CreateTaskRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? parentId,
     $core.int? storyPoints,
   }) {
-    final result = create();
+    final result = CreateTaskRequest._();
     if (title != null) result.title = title;
     if (description != null) result.description = description;
     if (creatorId != null) result.creatorId = creatorId;
@@ -665,15 +686,15 @@ class CreateTaskRequest extends $pb.GeneratedMessage {
 
   factory CreateTaskRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CreateTaskRequest()..mergeFromBuffer(data, registry);
   factory CreateTaskRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CreateTaskRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CreateTaskRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: CreateTaskRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'title')
     ..aOS(2, _omitFieldNames ? '' : 'description')
     ..aInt64(3, _omitFieldNames ? '' : 'creatorId')
@@ -701,12 +722,15 @@ class CreateTaskRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use CreateTaskRequest() / CreateTaskRequest.new instead')
   static CreateTaskRequest create() => CreateTaskRequest._();
+  static $pb.GeneratedMessage $_createMessage() => CreateTaskRequest._();
   @$core.override
-  CreateTaskRequest createEmptyInstance() => create();
+  CreateTaskRequest createEmptyInstance() => CreateTaskRequest._();
   @$core.pragma('dart2js:noInline')
-  static CreateTaskRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CreateTaskRequest>(create);
+  static CreateTaskRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<CreateTaskRequest>(
+          CreateTaskRequest.$_createMessage);
   static CreateTaskRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -819,7 +843,7 @@ class CreateTaskResponse extends $pb.GeneratedMessage {
   factory CreateTaskResponse({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = CreateTaskResponse._();
     if (id != null) result.id = id;
     return result;
   }
@@ -828,15 +852,15 @@ class CreateTaskResponse extends $pb.GeneratedMessage {
 
   factory CreateTaskResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CreateTaskResponse()..mergeFromBuffer(data, registry);
   factory CreateTaskResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CreateTaskResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CreateTaskResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: CreateTaskResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -851,12 +875,15 @@ class CreateTaskResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use CreateTaskResponse() / CreateTaskResponse.new instead')
   static CreateTaskResponse create() => CreateTaskResponse._();
+  static $pb.GeneratedMessage $_createMessage() => CreateTaskResponse._();
   @$core.override
-  CreateTaskResponse createEmptyInstance() => create();
+  CreateTaskResponse createEmptyInstance() => CreateTaskResponse._();
   @$core.pragma('dart2js:noInline')
   static CreateTaskResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CreateTaskResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<CreateTaskResponse>(
+          CreateTaskResponse.$_createMessage);
   static CreateTaskResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -878,8 +905,10 @@ class GetTasksRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? parentId,
     $core.int? objectType,
     $fixnum.Int64? objectId,
+    $core.String? sortField,
+    $core.String? sortOrder,
   }) {
-    final result = create();
+    final result = GetTasksRequest._();
     if (pagination != null) result.pagination = pagination;
     if (query != null) result.query = query;
     if (projectId != null) result.projectId = projectId;
@@ -887,6 +916,8 @@ class GetTasksRequest extends $pb.GeneratedMessage {
     if (parentId != null) result.parentId = parentId;
     if (objectType != null) result.objectType = objectType;
     if (objectId != null) result.objectId = objectId;
+    if (sortField != null) result.sortField = sortField;
+    if (sortOrder != null) result.sortOrder = sortOrder;
     return result;
   }
 
@@ -894,23 +925,25 @@ class GetTasksRequest extends $pb.GeneratedMessage {
 
   factory GetTasksRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetTasksRequest()..mergeFromBuffer(data, registry);
   factory GetTasksRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetTasksRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetTasksRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetTasksRequest.$_createMessage)
     ..aOM<$1.Pagination>(1, _omitFieldNames ? '' : 'pagination',
-        subBuilder: $1.Pagination.create)
+        subBuilder: $1.Pagination.$_createMessage)
     ..aOS(2, _omitFieldNames ? '' : 'query')
     ..aInt64(3, _omitFieldNames ? '' : 'projectId')
     ..aOS(4, _omitFieldNames ? '' : 'status')
     ..aInt64(5, _omitFieldNames ? '' : 'parentId')
     ..aI(6, _omitFieldNames ? '' : 'objectType')
     ..aInt64(7, _omitFieldNames ? '' : 'objectId')
+    ..aOS(8, _omitFieldNames ? '' : 'sortField')
+    ..aOS(9, _omitFieldNames ? '' : 'sortOrder')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -924,12 +957,15 @@ class GetTasksRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetTasksRequest() / GetTasksRequest.new instead')
   static GetTasksRequest create() => GetTasksRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetTasksRequest._();
   @$core.override
-  GetTasksRequest createEmptyInstance() => create();
+  GetTasksRequest createEmptyInstance() => GetTasksRequest._();
   @$core.pragma('dart2js:noInline')
-  static GetTasksRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetTasksRequest>(create);
+  static GetTasksRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GetTasksRequest>(
+          GetTasksRequest.$_createMessage);
   static GetTasksRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -996,6 +1032,24 @@ class GetTasksRequest extends $pb.GeneratedMessage {
   $core.bool hasObjectId() => $_has(6);
   @$pb.TagNumber(7)
   void clearObjectId() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get sortField => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set sortField($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasSortField() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearSortField() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get sortOrder => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set sortOrder($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasSortOrder() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearSortOrder() => $_clearField(9);
 }
 
 class GetTasksResponse extends $pb.GeneratedMessage {
@@ -1003,7 +1057,7 @@ class GetTasksResponse extends $pb.GeneratedMessage {
     $fixnum.Int64? total,
     $core.Iterable<TaskItem>? items,
   }) {
-    final result = create();
+    final result = GetTasksResponse._();
     if (total != null) result.total = total;
     if (items != null) result.items.addAll(items);
     return result;
@@ -1013,18 +1067,18 @@ class GetTasksResponse extends $pb.GeneratedMessage {
 
   factory GetTasksResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetTasksResponse()..mergeFromBuffer(data, registry);
   factory GetTasksResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetTasksResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetTasksResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetTasksResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'total')
     ..pPM<TaskItem>(2, _omitFieldNames ? '' : 'items',
-        subBuilder: TaskItem.create)
+        subBuilder: TaskItem.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1038,12 +1092,15 @@ class GetTasksResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetTasksResponse() / GetTasksResponse.new instead')
   static GetTasksResponse create() => GetTasksResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetTasksResponse._();
   @$core.override
-  GetTasksResponse createEmptyInstance() => create();
+  GetTasksResponse createEmptyInstance() => GetTasksResponse._();
   @$core.pragma('dart2js:noInline')
-  static GetTasksResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetTasksResponse>(create);
+  static GetTasksResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GetTasksResponse>(
+          GetTasksResponse.$_createMessage);
   static GetTasksResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1063,7 +1120,7 @@ class GetTaskRequest extends $pb.GeneratedMessage {
   factory GetTaskRequest({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = GetTaskRequest._();
     if (id != null) result.id = id;
     return result;
   }
@@ -1072,15 +1129,15 @@ class GetTaskRequest extends $pb.GeneratedMessage {
 
   factory GetTaskRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetTaskRequest()..mergeFromBuffer(data, registry);
   factory GetTaskRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetTaskRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetTaskRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetTaskRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -1095,12 +1152,15 @@ class GetTaskRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetTaskRequest() / GetTaskRequest.new instead')
   static GetTaskRequest create() => GetTaskRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetTaskRequest._();
   @$core.override
-  GetTaskRequest createEmptyInstance() => create();
+  GetTaskRequest createEmptyInstance() => GetTaskRequest._();
   @$core.pragma('dart2js:noInline')
-  static GetTaskRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetTaskRequest>(create);
+  static GetTaskRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GetTaskRequest>(
+          GetTaskRequest.$_createMessage);
   static GetTaskRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1117,7 +1177,7 @@ class GetTaskResponse extends $pb.GeneratedMessage {
   factory GetTaskResponse({
     TaskItem? task,
   }) {
-    final result = create();
+    final result = GetTaskResponse._();
     if (task != null) result.task = task;
     return result;
   }
@@ -1126,17 +1186,17 @@ class GetTaskResponse extends $pb.GeneratedMessage {
 
   factory GetTaskResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetTaskResponse()..mergeFromBuffer(data, registry);
   factory GetTaskResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetTaskResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetTaskResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetTaskResponse.$_createMessage)
     ..aOM<TaskItem>(1, _omitFieldNames ? '' : 'task',
-        subBuilder: TaskItem.create)
+        subBuilder: TaskItem.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1150,12 +1210,15 @@ class GetTaskResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetTaskResponse() / GetTaskResponse.new instead')
   static GetTaskResponse create() => GetTaskResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetTaskResponse._();
   @$core.override
-  GetTaskResponse createEmptyInstance() => create();
+  GetTaskResponse createEmptyInstance() => GetTaskResponse._();
   @$core.pragma('dart2js:noInline')
-  static GetTaskResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetTaskResponse>(create);
+  static GetTaskResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GetTaskResponse>(
+          GetTaskResponse.$_createMessage);
   static GetTaskResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1183,7 +1246,7 @@ class UpdateTaskRequest extends $pb.GeneratedMessage {
     $core.Iterable<$fixnum.Int64>? tagIds,
     $core.int? storyPoints,
   }) {
-    final result = create();
+    final result = UpdateTaskRequest._();
     if (id != null) result.id = id;
     if (title != null) result.title = title;
     if (description != null) result.description = description;
@@ -1201,15 +1264,15 @@ class UpdateTaskRequest extends $pb.GeneratedMessage {
 
   factory UpdateTaskRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateTaskRequest()..mergeFromBuffer(data, registry);
   factory UpdateTaskRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateTaskRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateTaskRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateTaskRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..aOS(3, _omitFieldNames ? '' : 'description')
@@ -1234,12 +1297,15 @@ class UpdateTaskRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use UpdateTaskRequest() / UpdateTaskRequest.new instead')
   static UpdateTaskRequest create() => UpdateTaskRequest._();
+  static $pb.GeneratedMessage $_createMessage() => UpdateTaskRequest._();
   @$core.override
-  UpdateTaskRequest createEmptyInstance() => create();
+  UpdateTaskRequest createEmptyInstance() => UpdateTaskRequest._();
   @$core.pragma('dart2js:noInline')
-  static UpdateTaskRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateTaskRequest>(create);
+  static UpdateTaskRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UpdateTaskRequest>(
+          UpdateTaskRequest.$_createMessage);
   static UpdateTaskRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1322,21 +1388,21 @@ class UpdateTaskRequest extends $pb.GeneratedMessage {
 }
 
 class UpdateTaskResponse extends $pb.GeneratedMessage {
-  factory UpdateTaskResponse() => create();
+  factory UpdateTaskResponse() => UpdateTaskResponse._();
 
   UpdateTaskResponse._();
 
   factory UpdateTaskResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateTaskResponse()..mergeFromBuffer(data, registry);
   factory UpdateTaskResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateTaskResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateTaskResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateTaskResponse.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1350,12 +1416,15 @@ class UpdateTaskResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use UpdateTaskResponse() / UpdateTaskResponse.new instead')
   static UpdateTaskResponse create() => UpdateTaskResponse._();
+  static $pb.GeneratedMessage $_createMessage() => UpdateTaskResponse._();
   @$core.override
-  UpdateTaskResponse createEmptyInstance() => create();
+  UpdateTaskResponse createEmptyInstance() => UpdateTaskResponse._();
   @$core.pragma('dart2js:noInline')
   static UpdateTaskResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateTaskResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<UpdateTaskResponse>(
+          UpdateTaskResponse.$_createMessage);
   static UpdateTaskResponse? _defaultInstance;
 }
 
@@ -1370,7 +1439,7 @@ class TaskHistoryItem extends $pb.GeneratedMessage {
     $core.String? newValue,
     $fixnum.Int64? createdAt,
   }) {
-    final result = create();
+    final result = TaskHistoryItem._();
     if (id != null) result.id = id;
     if (user != null) result.user = user;
     if (action != null) result.action = action;
@@ -1386,18 +1455,18 @@ class TaskHistoryItem extends $pb.GeneratedMessage {
 
   factory TaskHistoryItem.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TaskHistoryItem()..mergeFromBuffer(data, registry);
   factory TaskHistoryItem.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TaskHistoryItem()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TaskHistoryItem',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: TaskHistoryItem.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOM<$1.BaseUser>(2, _omitFieldNames ? '' : 'user',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..aOS(3, _omitFieldNames ? '' : 'action')
     ..aOS(4, _omitFieldNames ? '' : 'message')
     ..aOS(5, _omitFieldNames ? '' : 'fieldName')
@@ -1417,12 +1486,15 @@ class TaskHistoryItem extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TaskHistoryItem() / TaskHistoryItem.new instead')
   static TaskHistoryItem create() => TaskHistoryItem._();
+  static $pb.GeneratedMessage $_createMessage() => TaskHistoryItem._();
   @$core.override
-  TaskHistoryItem createEmptyInstance() => create();
+  TaskHistoryItem createEmptyInstance() => TaskHistoryItem._();
   @$core.pragma('dart2js:noInline')
-  static TaskHistoryItem getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<TaskHistoryItem>(create);
+  static TaskHistoryItem getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TaskHistoryItem>(
+          TaskHistoryItem.$_createMessage);
   static TaskHistoryItem? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1504,7 +1576,7 @@ class GetTaskHistoryRequest extends $pb.GeneratedMessage {
   factory GetTaskHistoryRequest({
     $fixnum.Int64? taskId,
   }) {
-    final result = create();
+    final result = GetTaskHistoryRequest._();
     if (taskId != null) result.taskId = taskId;
     return result;
   }
@@ -1513,15 +1585,15 @@ class GetTaskHistoryRequest extends $pb.GeneratedMessage {
 
   factory GetTaskHistoryRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetTaskHistoryRequest()..mergeFromBuffer(data, registry);
   factory GetTaskHistoryRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetTaskHistoryRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetTaskHistoryRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetTaskHistoryRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'taskId')
     ..hasRequiredFields = false;
 
@@ -1537,12 +1609,16 @@ class GetTaskHistoryRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetTaskHistoryRequest() / GetTaskHistoryRequest.new instead')
   static GetTaskHistoryRequest create() => GetTaskHistoryRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetTaskHistoryRequest._();
   @$core.override
-  GetTaskHistoryRequest createEmptyInstance() => create();
+  GetTaskHistoryRequest createEmptyInstance() => GetTaskHistoryRequest._();
   @$core.pragma('dart2js:noInline')
   static GetTaskHistoryRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetTaskHistoryRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetTaskHistoryRequest>(
+          GetTaskHistoryRequest.$_createMessage);
   static GetTaskHistoryRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1559,7 +1635,7 @@ class GetTaskHistoryResponse extends $pb.GeneratedMessage {
   factory GetTaskHistoryResponse({
     $core.Iterable<TaskHistoryItem>? items,
   }) {
-    final result = create();
+    final result = GetTaskHistoryResponse._();
     if (items != null) result.items.addAll(items);
     return result;
   }
@@ -1568,17 +1644,17 @@ class GetTaskHistoryResponse extends $pb.GeneratedMessage {
 
   factory GetTaskHistoryResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetTaskHistoryResponse()..mergeFromBuffer(data, registry);
   factory GetTaskHistoryResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetTaskHistoryResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetTaskHistoryResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetTaskHistoryResponse.$_createMessage)
     ..pPM<TaskHistoryItem>(1, _omitFieldNames ? '' : 'items',
-        subBuilder: TaskHistoryItem.create)
+        subBuilder: TaskHistoryItem.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1593,12 +1669,16 @@ class GetTaskHistoryResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetTaskHistoryResponse() / GetTaskHistoryResponse.new instead')
   static GetTaskHistoryResponse create() => GetTaskHistoryResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetTaskHistoryResponse._();
   @$core.override
-  GetTaskHistoryResponse createEmptyInstance() => create();
+  GetTaskHistoryResponse createEmptyInstance() => GetTaskHistoryResponse._();
   @$core.pragma('dart2js:noInline')
   static GetTaskHistoryResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetTaskHistoryResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetTaskHistoryResponse>(
+          GetTaskHistoryResponse.$_createMessage);
   static GetTaskHistoryResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1609,7 +1689,7 @@ class DeleteTaskRequest extends $pb.GeneratedMessage {
   factory DeleteTaskRequest({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = DeleteTaskRequest._();
     if (id != null) result.id = id;
     return result;
   }
@@ -1618,15 +1698,15 @@ class DeleteTaskRequest extends $pb.GeneratedMessage {
 
   factory DeleteTaskRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteTaskRequest()..mergeFromBuffer(data, registry);
   factory DeleteTaskRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteTaskRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteTaskRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteTaskRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -1641,12 +1721,15 @@ class DeleteTaskRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DeleteTaskRequest() / DeleteTaskRequest.new instead')
   static DeleteTaskRequest create() => DeleteTaskRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteTaskRequest._();
   @$core.override
-  DeleteTaskRequest createEmptyInstance() => create();
+  DeleteTaskRequest createEmptyInstance() => DeleteTaskRequest._();
   @$core.pragma('dart2js:noInline')
-  static DeleteTaskRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteTaskRequest>(create);
+  static DeleteTaskRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<DeleteTaskRequest>(
+          DeleteTaskRequest.$_createMessage);
   static DeleteTaskRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1663,7 +1746,7 @@ class GetTaskCommentsRequest extends $pb.GeneratedMessage {
   factory GetTaskCommentsRequest({
     $fixnum.Int64? taskId,
   }) {
-    final result = create();
+    final result = GetTaskCommentsRequest._();
     if (taskId != null) result.taskId = taskId;
     return result;
   }
@@ -1672,15 +1755,15 @@ class GetTaskCommentsRequest extends $pb.GeneratedMessage {
 
   factory GetTaskCommentsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetTaskCommentsRequest()..mergeFromBuffer(data, registry);
   factory GetTaskCommentsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetTaskCommentsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetTaskCommentsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetTaskCommentsRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'taskId')
     ..hasRequiredFields = false;
 
@@ -1696,12 +1779,16 @@ class GetTaskCommentsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetTaskCommentsRequest() / GetTaskCommentsRequest.new instead')
   static GetTaskCommentsRequest create() => GetTaskCommentsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetTaskCommentsRequest._();
   @$core.override
-  GetTaskCommentsRequest createEmptyInstance() => create();
+  GetTaskCommentsRequest createEmptyInstance() => GetTaskCommentsRequest._();
   @$core.pragma('dart2js:noInline')
   static GetTaskCommentsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetTaskCommentsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetTaskCommentsRequest>(
+          GetTaskCommentsRequest.$_createMessage);
   static GetTaskCommentsRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1718,7 +1805,7 @@ class GetTaskCommentsResponse extends $pb.GeneratedMessage {
   factory GetTaskCommentsResponse({
     $core.Iterable<TaskComment>? items,
   }) {
-    final result = create();
+    final result = GetTaskCommentsResponse._();
     if (items != null) result.items.addAll(items);
     return result;
   }
@@ -1727,17 +1814,17 @@ class GetTaskCommentsResponse extends $pb.GeneratedMessage {
 
   factory GetTaskCommentsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetTaskCommentsResponse()..mergeFromBuffer(data, registry);
   factory GetTaskCommentsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetTaskCommentsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetTaskCommentsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetTaskCommentsResponse.$_createMessage)
     ..pPM<TaskComment>(1, _omitFieldNames ? '' : 'items',
-        subBuilder: TaskComment.create)
+        subBuilder: TaskComment.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1752,12 +1839,16 @@ class GetTaskCommentsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetTaskCommentsResponse() / GetTaskCommentsResponse.new instead')
   static GetTaskCommentsResponse create() => GetTaskCommentsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetTaskCommentsResponse._();
   @$core.override
-  GetTaskCommentsResponse createEmptyInstance() => create();
+  GetTaskCommentsResponse createEmptyInstance() => GetTaskCommentsResponse._();
   @$core.pragma('dart2js:noInline')
   static GetTaskCommentsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetTaskCommentsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetTaskCommentsResponse>(
+          GetTaskCommentsResponse.$_createMessage);
   static GetTaskCommentsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1768,10 +1859,12 @@ class AddTaskCommentRequest extends $pb.GeneratedMessage {
   factory AddTaskCommentRequest({
     $fixnum.Int64? taskId,
     $core.String? content,
+    $fixnum.Int64? parentId,
   }) {
-    final result = create();
+    final result = AddTaskCommentRequest._();
     if (taskId != null) result.taskId = taskId;
     if (content != null) result.content = content;
+    if (parentId != null) result.parentId = parentId;
     return result;
   }
 
@@ -1779,17 +1872,18 @@ class AddTaskCommentRequest extends $pb.GeneratedMessage {
 
   factory AddTaskCommentRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AddTaskCommentRequest()..mergeFromBuffer(data, registry);
   factory AddTaskCommentRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AddTaskCommentRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AddTaskCommentRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AddTaskCommentRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'taskId')
     ..aOS(2, _omitFieldNames ? '' : 'content')
+    ..aInt64(3, _omitFieldNames ? '' : 'parentId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1804,12 +1898,16 @@ class AddTaskCommentRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AddTaskCommentRequest() / AddTaskCommentRequest.new instead')
   static AddTaskCommentRequest create() => AddTaskCommentRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AddTaskCommentRequest._();
   @$core.override
-  AddTaskCommentRequest createEmptyInstance() => create();
+  AddTaskCommentRequest createEmptyInstance() => AddTaskCommentRequest._();
   @$core.pragma('dart2js:noInline')
   static AddTaskCommentRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AddTaskCommentRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AddTaskCommentRequest>(
+          AddTaskCommentRequest.$_createMessage);
   static AddTaskCommentRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1829,13 +1927,22 @@ class AddTaskCommentRequest extends $pb.GeneratedMessage {
   $core.bool hasContent() => $_has(1);
   @$pb.TagNumber(2)
   void clearContent() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get parentId => $_getI64(2);
+  @$pb.TagNumber(3)
+  set parentId($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasParentId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearParentId() => $_clearField(3);
 }
 
 class DeleteTaskCommentRequest extends $pb.GeneratedMessage {
   factory DeleteTaskCommentRequest({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = DeleteTaskCommentRequest._();
     if (id != null) result.id = id;
     return result;
   }
@@ -1844,15 +1951,15 @@ class DeleteTaskCommentRequest extends $pb.GeneratedMessage {
 
   factory DeleteTaskCommentRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteTaskCommentRequest()..mergeFromBuffer(data, registry);
   factory DeleteTaskCommentRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteTaskCommentRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteTaskCommentRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteTaskCommentRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -1868,12 +1975,17 @@ class DeleteTaskCommentRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteTaskCommentRequest() / DeleteTaskCommentRequest.new instead')
   static DeleteTaskCommentRequest create() => DeleteTaskCommentRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteTaskCommentRequest._();
   @$core.override
-  DeleteTaskCommentRequest createEmptyInstance() => create();
+  DeleteTaskCommentRequest createEmptyInstance() =>
+      DeleteTaskCommentRequest._();
   @$core.pragma('dart2js:noInline')
   static DeleteTaskCommentRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteTaskCommentRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<DeleteTaskCommentRequest>(
+          DeleteTaskCommentRequest.$_createMessage);
   static DeleteTaskCommentRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1891,7 +2003,7 @@ class SetTaskAssigneeRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? taskId,
     $fixnum.Int64? assigneeId,
   }) {
-    final result = create();
+    final result = SetTaskAssigneeRequest._();
     if (taskId != null) result.taskId = taskId;
     if (assigneeId != null) result.assigneeId = assigneeId;
     return result;
@@ -1901,15 +2013,15 @@ class SetTaskAssigneeRequest extends $pb.GeneratedMessage {
 
   factory SetTaskAssigneeRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SetTaskAssigneeRequest()..mergeFromBuffer(data, registry);
   factory SetTaskAssigneeRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SetTaskAssigneeRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SetTaskAssigneeRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: SetTaskAssigneeRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'taskId')
     ..aInt64(2, _omitFieldNames ? '' : 'assigneeId')
     ..hasRequiredFields = false;
@@ -1926,12 +2038,16 @@ class SetTaskAssigneeRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SetTaskAssigneeRequest() / SetTaskAssigneeRequest.new instead')
   static SetTaskAssigneeRequest create() => SetTaskAssigneeRequest._();
+  static $pb.GeneratedMessage $_createMessage() => SetTaskAssigneeRequest._();
   @$core.override
-  SetTaskAssigneeRequest createEmptyInstance() => create();
+  SetTaskAssigneeRequest createEmptyInstance() => SetTaskAssigneeRequest._();
   @$core.pragma('dart2js:noInline')
   static SetTaskAssigneeRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SetTaskAssigneeRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<SetTaskAssigneeRequest>(
+          SetTaskAssigneeRequest.$_createMessage);
   static SetTaskAssigneeRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1958,7 +2074,7 @@ class SetTaskObserversRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? taskId,
     $core.Iterable<$fixnum.Int64>? observerIds,
   }) {
-    final result = create();
+    final result = SetTaskObserversRequest._();
     if (taskId != null) result.taskId = taskId;
     if (observerIds != null) result.observerIds.addAll(observerIds);
     return result;
@@ -1968,15 +2084,15 @@ class SetTaskObserversRequest extends $pb.GeneratedMessage {
 
   factory SetTaskObserversRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SetTaskObserversRequest()..mergeFromBuffer(data, registry);
   factory SetTaskObserversRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SetTaskObserversRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SetTaskObserversRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: SetTaskObserversRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'taskId')
     ..p<$fixnum.Int64>(
         2, _omitFieldNames ? '' : 'observerIds', $pb.PbFieldType.K6)
@@ -1994,12 +2110,16 @@ class SetTaskObserversRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SetTaskObserversRequest() / SetTaskObserversRequest.new instead')
   static SetTaskObserversRequest create() => SetTaskObserversRequest._();
+  static $pb.GeneratedMessage $_createMessage() => SetTaskObserversRequest._();
   @$core.override
-  SetTaskObserversRequest createEmptyInstance() => create();
+  SetTaskObserversRequest createEmptyInstance() => SetTaskObserversRequest._();
   @$core.pragma('dart2js:noInline')
   static SetTaskObserversRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SetTaskObserversRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<SetTaskObserversRequest>(
+          SetTaskObserversRequest.$_createMessage);
   static SetTaskObserversRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2020,7 +2140,7 @@ class SetTaskTagsRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? taskId,
     $core.Iterable<$fixnum.Int64>? tagIds,
   }) {
-    final result = create();
+    final result = SetTaskTagsRequest._();
     if (taskId != null) result.taskId = taskId;
     if (tagIds != null) result.tagIds.addAll(tagIds);
     return result;
@@ -2030,15 +2150,15 @@ class SetTaskTagsRequest extends $pb.GeneratedMessage {
 
   factory SetTaskTagsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SetTaskTagsRequest()..mergeFromBuffer(data, registry);
   factory SetTaskTagsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SetTaskTagsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SetTaskTagsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: SetTaskTagsRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'taskId')
     ..p<$fixnum.Int64>(2, _omitFieldNames ? '' : 'tagIds', $pb.PbFieldType.K6)
     ..hasRequiredFields = false;
@@ -2054,12 +2174,15 @@ class SetTaskTagsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SetTaskTagsRequest() / SetTaskTagsRequest.new instead')
   static SetTaskTagsRequest create() => SetTaskTagsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => SetTaskTagsRequest._();
   @$core.override
-  SetTaskTagsRequest createEmptyInstance() => create();
+  SetTaskTagsRequest createEmptyInstance() => SetTaskTagsRequest._();
   @$core.pragma('dart2js:noInline')
   static SetTaskTagsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SetTaskTagsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<SetTaskTagsRequest>(
+          SetTaskTagsRequest.$_createMessage);
   static SetTaskTagsRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2081,7 +2204,7 @@ class TaskTagLabel extends $pb.GeneratedMessage {
     $core.String? name,
     $core.String? color,
   }) {
-    final result = create();
+    final result = TaskTagLabel._();
     if (id != null) result.id = id;
     if (name != null) result.name = name;
     if (color != null) result.color = color;
@@ -2092,15 +2215,15 @@ class TaskTagLabel extends $pb.GeneratedMessage {
 
   factory TaskTagLabel.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TaskTagLabel()..mergeFromBuffer(data, registry);
   factory TaskTagLabel.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TaskTagLabel()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TaskTagLabel',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: TaskTagLabel.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'name')
     ..aOS(3, _omitFieldNames ? '' : 'color')
@@ -2117,12 +2240,15 @@ class TaskTagLabel extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TaskTagLabel() / TaskTagLabel.new instead')
   static TaskTagLabel create() => TaskTagLabel._();
+  static $pb.GeneratedMessage $_createMessage() => TaskTagLabel._();
   @$core.override
-  TaskTagLabel createEmptyInstance() => create();
+  TaskTagLabel createEmptyInstance() => TaskTagLabel._();
   @$core.pragma('dart2js:noInline')
-  static TaskTagLabel getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<TaskTagLabel>(create);
+  static TaskTagLabel getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TaskTagLabel>(
+          TaskTagLabel.$_createMessage);
   static TaskTagLabel? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2157,7 +2283,7 @@ class GetTaskLabelsRequest extends $pb.GeneratedMessage {
   factory GetTaskLabelsRequest({
     $fixnum.Int64? projectId,
   }) {
-    final result = create();
+    final result = GetTaskLabelsRequest._();
     if (projectId != null) result.projectId = projectId;
     return result;
   }
@@ -2166,15 +2292,15 @@ class GetTaskLabelsRequest extends $pb.GeneratedMessage {
 
   factory GetTaskLabelsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetTaskLabelsRequest()..mergeFromBuffer(data, registry);
   factory GetTaskLabelsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetTaskLabelsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetTaskLabelsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetTaskLabelsRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'projectId')
     ..hasRequiredFields = false;
 
@@ -2189,12 +2315,16 @@ class GetTaskLabelsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetTaskLabelsRequest() / GetTaskLabelsRequest.new instead')
   static GetTaskLabelsRequest create() => GetTaskLabelsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetTaskLabelsRequest._();
   @$core.override
-  GetTaskLabelsRequest createEmptyInstance() => create();
+  GetTaskLabelsRequest createEmptyInstance() => GetTaskLabelsRequest._();
   @$core.pragma('dart2js:noInline')
   static GetTaskLabelsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetTaskLabelsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetTaskLabelsRequest>(
+          GetTaskLabelsRequest.$_createMessage);
   static GetTaskLabelsRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2211,7 +2341,7 @@ class GetTaskLabelsResponse extends $pb.GeneratedMessage {
   factory GetTaskLabelsResponse({
     $core.Iterable<TaskTagLabel>? items,
   }) {
-    final result = create();
+    final result = GetTaskLabelsResponse._();
     if (items != null) result.items.addAll(items);
     return result;
   }
@@ -2220,17 +2350,17 @@ class GetTaskLabelsResponse extends $pb.GeneratedMessage {
 
   factory GetTaskLabelsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetTaskLabelsResponse()..mergeFromBuffer(data, registry);
   factory GetTaskLabelsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetTaskLabelsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetTaskLabelsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetTaskLabelsResponse.$_createMessage)
     ..pPM<TaskTagLabel>(1, _omitFieldNames ? '' : 'items',
-        subBuilder: TaskTagLabel.create)
+        subBuilder: TaskTagLabel.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2245,12 +2375,16 @@ class GetTaskLabelsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetTaskLabelsResponse() / GetTaskLabelsResponse.new instead')
   static GetTaskLabelsResponse create() => GetTaskLabelsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetTaskLabelsResponse._();
   @$core.override
-  GetTaskLabelsResponse createEmptyInstance() => create();
+  GetTaskLabelsResponse createEmptyInstance() => GetTaskLabelsResponse._();
   @$core.pragma('dart2js:noInline')
   static GetTaskLabelsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetTaskLabelsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetTaskLabelsResponse>(
+          GetTaskLabelsResponse.$_createMessage);
   static GetTaskLabelsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2263,7 +2397,7 @@ class CreateTaskLabelRequest extends $pb.GeneratedMessage {
     $core.String? color,
     $fixnum.Int64? projectId,
   }) {
-    final result = create();
+    final result = CreateTaskLabelRequest._();
     if (name != null) result.name = name;
     if (color != null) result.color = color;
     if (projectId != null) result.projectId = projectId;
@@ -2274,15 +2408,15 @@ class CreateTaskLabelRequest extends $pb.GeneratedMessage {
 
   factory CreateTaskLabelRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CreateTaskLabelRequest()..mergeFromBuffer(data, registry);
   factory CreateTaskLabelRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CreateTaskLabelRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CreateTaskLabelRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: CreateTaskLabelRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..aOS(2, _omitFieldNames ? '' : 'color')
     ..aInt64(3, _omitFieldNames ? '' : 'projectId')
@@ -2300,12 +2434,16 @@ class CreateTaskLabelRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CreateTaskLabelRequest() / CreateTaskLabelRequest.new instead')
   static CreateTaskLabelRequest create() => CreateTaskLabelRequest._();
+  static $pb.GeneratedMessage $_createMessage() => CreateTaskLabelRequest._();
   @$core.override
-  CreateTaskLabelRequest createEmptyInstance() => create();
+  CreateTaskLabelRequest createEmptyInstance() => CreateTaskLabelRequest._();
   @$core.pragma('dart2js:noInline')
   static CreateTaskLabelRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CreateTaskLabelRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<CreateTaskLabelRequest>(
+          CreateTaskLabelRequest.$_createMessage);
   static CreateTaskLabelRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2340,7 +2478,7 @@ class DeleteTaskLabelRequest extends $pb.GeneratedMessage {
   factory DeleteTaskLabelRequest({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = DeleteTaskLabelRequest._();
     if (id != null) result.id = id;
     return result;
   }
@@ -2349,15 +2487,15 @@ class DeleteTaskLabelRequest extends $pb.GeneratedMessage {
 
   factory DeleteTaskLabelRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteTaskLabelRequest()..mergeFromBuffer(data, registry);
   factory DeleteTaskLabelRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteTaskLabelRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteTaskLabelRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteTaskLabelRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -2373,12 +2511,16 @@ class DeleteTaskLabelRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteTaskLabelRequest() / DeleteTaskLabelRequest.new instead')
   static DeleteTaskLabelRequest create() => DeleteTaskLabelRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteTaskLabelRequest._();
   @$core.override
-  DeleteTaskLabelRequest createEmptyInstance() => create();
+  DeleteTaskLabelRequest createEmptyInstance() => DeleteTaskLabelRequest._();
   @$core.pragma('dart2js:noInline')
   static DeleteTaskLabelRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteTaskLabelRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<DeleteTaskLabelRequest>(
+          DeleteTaskLabelRequest.$_createMessage);
   static DeleteTaskLabelRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2396,7 +2538,7 @@ class RunTaskWorkflowActionRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? taskId,
     $core.String? action,
   }) {
-    final result = create();
+    final result = RunTaskWorkflowActionRequest._();
     if (taskId != null) result.taskId = taskId;
     if (action != null) result.action = action;
     return result;
@@ -2406,15 +2548,15 @@ class RunTaskWorkflowActionRequest extends $pb.GeneratedMessage {
 
   factory RunTaskWorkflowActionRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      RunTaskWorkflowActionRequest()..mergeFromBuffer(data, registry);
   factory RunTaskWorkflowActionRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      RunTaskWorkflowActionRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'RunTaskWorkflowActionRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: RunTaskWorkflowActionRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'taskId')
     ..aOS(2, _omitFieldNames ? '' : 'action')
     ..hasRequiredFields = false;
@@ -2432,13 +2574,19 @@ class RunTaskWorkflowActionRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RunTaskWorkflowActionRequest() / RunTaskWorkflowActionRequest.new instead')
   static RunTaskWorkflowActionRequest create() =>
       RunTaskWorkflowActionRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      RunTaskWorkflowActionRequest._();
   @$core.override
-  RunTaskWorkflowActionRequest createEmptyInstance() => create();
+  RunTaskWorkflowActionRequest createEmptyInstance() =>
+      RunTaskWorkflowActionRequest._();
   @$core.pragma('dart2js:noInline')
   static RunTaskWorkflowActionRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<RunTaskWorkflowActionRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<RunTaskWorkflowActionRequest>(
+          RunTaskWorkflowActionRequest.$_createMessage);
   static RunTaskWorkflowActionRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2466,7 +2614,7 @@ class RunTaskWorkflowActionResponse extends $pb.GeneratedMessage {
     $core.bool? changed,
     $core.String? message,
   }) {
-    final result = create();
+    final result = RunTaskWorkflowActionResponse._();
     if (task != null) result.task = task;
     if (changed != null) result.changed = changed;
     if (message != null) result.message = message;
@@ -2477,17 +2625,17 @@ class RunTaskWorkflowActionResponse extends $pb.GeneratedMessage {
 
   factory RunTaskWorkflowActionResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      RunTaskWorkflowActionResponse()..mergeFromBuffer(data, registry);
   factory RunTaskWorkflowActionResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      RunTaskWorkflowActionResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'RunTaskWorkflowActionResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: RunTaskWorkflowActionResponse.$_createMessage)
     ..aOM<TaskItem>(1, _omitFieldNames ? '' : 'task',
-        subBuilder: TaskItem.create)
+        subBuilder: TaskItem.$_createMessage)
     ..aOB(2, _omitFieldNames ? '' : 'changed')
     ..aOS(3, _omitFieldNames ? '' : 'message')
     ..hasRequiredFields = false;
@@ -2505,13 +2653,19 @@ class RunTaskWorkflowActionResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RunTaskWorkflowActionResponse() / RunTaskWorkflowActionResponse.new instead')
   static RunTaskWorkflowActionResponse create() =>
       RunTaskWorkflowActionResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      RunTaskWorkflowActionResponse._();
   @$core.override
-  RunTaskWorkflowActionResponse createEmptyInstance() => create();
+  RunTaskWorkflowActionResponse createEmptyInstance() =>
+      RunTaskWorkflowActionResponse._();
   @$core.pragma('dart2js:noInline')
   static RunTaskWorkflowActionResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<RunTaskWorkflowActionResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<RunTaskWorkflowActionResponse>(
+          RunTaskWorkflowActionResponse.$_createMessage);
   static RunTaskWorkflowActionResponse? _defaultInstance;
 
   @$pb.TagNumber(1)

@@ -9,9 +9,5 @@ class MoveTaskUseCase {
     required int taskId,
     required int columnId,
     int position = 0,
-  }) => _repository.moveTask(
-    taskId: taskId,
-    columnId: columnId,
-    position: position,
-  );
+  }) => _repository.moveTask(taskId: taskId, columnId: columnId, position: position);
 }

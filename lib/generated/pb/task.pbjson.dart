@@ -252,6 +252,7 @@ const TaskComment$json = {
     {'1': 'content', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'content'},
     {'1': 'created_at', '3': 5, '4': 1, '5': 3, '8': {}, '10': 'createdAt'},
     {'1': 'updated_at', '3': 6, '4': 1, '5': 3, '8': {}, '10': 'updatedAt'},
+    {'1': 'parent_id', '3': 7, '4': 1, '5': 3, '8': {}, '10': 'parentId'},
   ],
 };
 
@@ -263,7 +264,9 @@ final $typed_data.Uint8List taskCommentDescriptor = $convert.base64Decode(
     'C+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgZhdXRob3ISOgoHY29udGVudBgEIAEoCUIgkkEdMhvR'
     'gdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSB2NvbnRlbnQSPwoKY3JlYXRlZF9hdBgFIAEoA0'
     'IgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSCWNyZWF0ZWRBdBI/Cgp1cGRhdGVk'
-    'X2F0GAYgASgDQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIJdXBkYXRlZEF0');
+    'X2F0GAYgASgDQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIJdXBkYXRlZEF0Em'
+    'MKCXBhcmVudF9pZBgHIAEoA0JGkkFDMkFpZCDRgNC+0LTQuNGC0LXQu9GM0YHQutC+0LPQviDQ'
+    'utC+0LzQvNC10L3RgtCw0YDQuNGPICjQvtGC0LLQtdGCKVIIcGFyZW50SWQ=');
 
 @$core.Deprecated('Use createTaskRequestDescriptor instead')
 const CreateTaskRequest$json = {
@@ -343,6 +346,8 @@ const GetTasksRequest$json = {
     {'1': 'parent_id', '3': 5, '4': 1, '5': 3, '8': {}, '10': 'parentId'},
     {'1': 'object_type', '3': 6, '4': 1, '5': 5, '8': {}, '10': 'objectType'},
     {'1': 'object_id', '3': 7, '4': 1, '5': 3, '8': {}, '10': 'objectId'},
+    {'1': 'sort_field', '3': 8, '4': 1, '5': 9, '8': {}, '10': 'sortField'},
+    {'1': 'sort_order', '3': 9, '4': 1, '5': 9, '8': {}, '10': 'sortOrder'},
   ],
 };
 
@@ -357,7 +362,9 @@ final $typed_data.Uint8List getTasksRequestDescriptor = $convert.base64Decode(
     'tVIIcGFyZW50SWQSUAoLb2JqZWN0X3R5cGUYBiABKAVCL5JBLDIq0YLQuNC/INGB0LLRj9C30L'
     'DQvdC90L7Qs9C+INC+0LHRitC10LrRgtCwUgpvYmplY3RUeXBlEmAKCW9iamVjdF9pZBgHIAEo'
     'A0JDkkFAMj7QuNC00LXQvdGC0LjRhNC40LrQsNGC0L7RgCDRgdCy0Y/Qt9Cw0L3QvdC+0LPQvi'
-    'DQvtCx0YrQtdC60YLQsFIIb2JqZWN0SWQ=');
+    'DQvtCx0YrQtdC60YLQsFIIb2JqZWN0SWQSQQoKc29ydF9maWVsZBgIIAEoCUIikkEfMh3Qv9C+'
+    '0LvQtSDRgdC+0YDRgtC40YDQvtCy0LrQuFIJc29ydEZpZWxkEiwKCnNvcnRfb3JkZXIYCSABKA'
+    'lCDZJBCjIIQVNDfERFU0NSCXNvcnRPcmRlcg==');
 
 @$core.Deprecated('Use getTasksResponseDescriptor instead')
 const GetTasksResponse$json = {
@@ -590,6 +597,7 @@ const AddTaskCommentRequest$json = {
   '2': [
     {'1': 'task_id', '3': 1, '4': 1, '5': 3, '8': {}, '10': 'taskId'},
     {'1': 'content', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'content'},
+    {'1': 'parent_id', '3': 3, '4': 1, '5': 3, '8': {}, '10': 'parentId'},
   ],
 };
 
@@ -597,7 +605,9 @@ const AddTaskCommentRequest$json = {
 final $typed_data.Uint8List addTaskCommentRequestDescriptor = $convert.base64Decode(
     'ChVBZGRUYXNrQ29tbWVudFJlcXVlc3QSOQoHdGFza19pZBgBIAEoA0IgkkEdMhvRgdC60L7RgN'
     'C+INC+0L/QuNGB0LDQvdC40LVSBnRhc2tJZBI6Cgdjb250ZW50GAIgASgJQiCSQR0yG9GB0LrQ'
-    'vtGA0L4g0L7Qv9C40YHQsNC90LjQtVIHY29udGVudA==');
+    'vtGA0L4g0L7Qv9C40YHQsNC90LjQtVIHY29udGVudBJhCglwYXJlbnRfaWQYAyABKANCRJJBQT'
+    'I/aWQg0LrQvtC80LzQtdC90YLQsNGA0LjRjywg0L3QsCDQutC+0YLQvtGA0YvQuSDQvtGC0LLQ'
+    'tdGH0LDRjtGCUghwYXJlbnRJZA==');
 
 @$core.Deprecated('Use deleteTaskCommentRequestDescriptor instead')
 const DeleteTaskCommentRequest$json = {

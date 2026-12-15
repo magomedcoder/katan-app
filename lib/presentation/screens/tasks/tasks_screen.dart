@@ -9,8 +9,8 @@ import 'package:katan/core/utils/task_status.dart';
 import 'package:katan/domain/entities/account.dart';
 import 'package:katan/domain/entities/project.dart';
 import 'package:katan/domain/entities/task.dart';
-import 'package:katan/domain/repositories/account_repository.dart';
 import 'package:katan/domain/usecases/delete_task_usecase.dart';
+import 'package:katan/domain/usecases/get_cached_account_usecase.dart';
 import 'package:katan/domain/usecases/get_projects_usecase.dart';
 import 'package:katan/domain/usecases/get_tasks_usecase.dart';
 import 'package:katan/domain/usecases/run_task_workflow_action_usecase.dart';
@@ -43,7 +43,7 @@ class TasksScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final account = getIt<AccountRepository>().cachedAccount;
+    final account = getIt<GetCachedAccountUseCase>()();
 
     return BlocProvider(
       create: (context) => TasksCubit(
@@ -91,7 +91,7 @@ class _TasksViewState extends State<_TasksView> {
   Timer? _debounce;
   List<ProjectSummary> _projects = const [];
 
-  Account? get _account => getIt<AccountRepository>().cachedAccount;
+  Account? get _account => getIt<GetCachedAccountUseCase>()();
 
   @override
   void initState() {

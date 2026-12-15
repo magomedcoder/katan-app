@@ -220,6 +220,47 @@ final $typed_data.Uint8List accountMapDisplayDefaultsDescriptor = $convert.base6
     'GgoIcG9seWdvbnMYBCADKAlSCHBvbHlnb25zEhwKCWJ1aWxkaW5ncxgFIAMoCVIJYnVpbGRpbm'
     'dzEhIKBHRhZ3MYBiADKANSBHRhZ3M=');
 
+@$core.Deprecated('Use accountTableColumnPrefDescriptor instead')
+const AccountTableColumnPref$json = {
+  '1': 'AccountTableColumnPref',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'id'},
+    {'1': 'visible', '3': 2, '4': 1, '5': 8, '10': 'visible'},
+    {'1': 'width', '3': 3, '4': 1, '5': 5, '8': {}, '10': 'width'},
+    {'1': 'order', '3': 4, '4': 1, '5': 5, '10': 'order'},
+  ],
+};
+
+/// Descriptor for `AccountTableColumnPref`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List accountTableColumnPrefDescriptor = $convert.base64Decode(
+    'ChZBY2NvdW50VGFibGVDb2x1bW5QcmVmEjsKAmlkGAEgASgJQiuSQSgyJtCh0YLQsNCx0LjQu9'
+    'GM0L3Ri9C5IGlkINC60L7Qu9C+0L3QutC4UgJpZBIYCgd2aXNpYmxlGAIgASgIUgd2aXNpYmxl'
+    'ElMKBXdpZHRoGAMgASgFQj2SQToyONCo0LjRgNC40L3QsCDQutC+0LvQvtC90LrQuCDQsiBweD'
+    'sgMCA9INC90LUg0LfQsNC00LDQvdCwUgV3aWR0aBIUCgVvcmRlchgEIAEoBVIFb3JkZXI=');
+
+@$core.Deprecated('Use accountTablePrefsDescriptor instead')
+const AccountTablePrefs$json = {
+  '1': 'AccountTablePrefs',
+  '2': [
+    {
+      '1': 'columns',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.katan.AccountTableColumnPref',
+      '10': 'columns'
+    },
+    {'1': 'page_size', '3': 2, '4': 1, '5': 5, '8': {}, '10': 'pageSize'},
+  ],
+};
+
+/// Descriptor for `AccountTablePrefs`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List accountTablePrefsDescriptor = $convert.base64Decode(
+    'ChFBY2NvdW50VGFibGVQcmVmcxI3Cgdjb2x1bW5zGAEgAygLMh0ua2F0YW4uQWNjb3VudFRhYm'
+    'xlQ29sdW1uUHJlZlIHY29sdW1ucxJsCglwYWdlX3NpemUYAiABKAVCT5JBTDJK0JvQuNGH0L3R'
+    'i9C5INGA0LDQt9C80LXRgCDRgdGC0YDQsNC90LjRhtGLOyAwID0g0YHQuNGB0YLQtdC80L3Ri9'
+    'C5IGRlZmF1bHRSCHBhZ2VTaXpl');
+
 @$core.Deprecated('Use accountInterfacePrefsDescriptor instead')
 const AccountInterfacePrefs$json = {
   '1': 'AccountInterfacePrefs',
@@ -233,14 +274,45 @@ const AccountInterfacePrefs$json = {
       '10': 'mapDisplay'
     },
     {'1': 'hide_metrika', '3': 2, '4': 1, '5': 8, '10': 'hideMetrika'},
+    {
+      '1': 'tables',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.katan.AccountInterfacePrefs.TablesEntry',
+      '8': {},
+      '10': 'tables'
+    },
   ],
+  '3': [AccountInterfacePrefs_TablesEntry$json],
+};
+
+@$core.Deprecated('Use accountInterfacePrefsDescriptor instead')
+const AccountInterfacePrefs_TablesEntry$json = {
+  '1': 'TablesEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {
+      '1': 'value',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.katan.AccountTablePrefs',
+      '10': 'value'
+    },
+  ],
+  '7': {'7': true},
 };
 
 /// Descriptor for `AccountInterfacePrefs`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List accountInterfacePrefsDescriptor = $convert.base64Decode(
     'ChVBY2NvdW50SW50ZXJmYWNlUHJlZnMSQQoLbWFwX2Rpc3BsYXkYASABKAsyIC5rYXRhbi5BY2'
     'NvdW50TWFwRGlzcGxheURlZmF1bHRzUgptYXBEaXNwbGF5EiEKDGhpZGVfbWV0cmlrYRgCIAEo'
-    'CFILaGlkZU1ldHJpa2E=');
+    'CFILaGlkZU1ldHJpa2ESjAEKBnRhYmxlcxgDIAMoCzIoLmthdGFuLkFjY291bnRJbnRlcmZhY2'
+    'VQcmVmcy5UYWJsZXNFbnRyeUJKkkFHMkXQn9C10YDRgdC+0L3QsNC70YzQvdGL0LUg0L3QsNGB'
+    '0YLRgNC+0LnQutC4INGC0LDQsdC70LjRhiDQv9C+IHRhYmxlSWRSBnRhYmxlcxpTCgtUYWJsZX'
+    'NFbnRyeRIQCgNrZXkYASABKAlSA2tleRIuCgV2YWx1ZRgCIAEoCzIYLmthdGFuLkFjY291bnRU'
+    'YWJsZVByZWZzUgV2YWx1ZToCOAE=');
 
 @$core.Deprecated('Use editInterfacePrefsRequestDescriptor instead')
 const EditInterfacePrefsRequest$json = {
@@ -656,3 +728,100 @@ final $typed_data.Uint8List updateAllowedLoginIpsRequestDescriptor =
         'ChxVcGRhdGVBbGxvd2VkTG9naW5JcHNSZXF1ZXN0ElkKA2lwcxgBIAMoCUJHkkFEMkJJUCDQuN'
         'C70LggQ0lEUiDQuNC70LggKNC/0YPRgdGC0L4gLSDQsdC10Lcg0L7Qs9GA0LDQvdC40YfQtdC9'
         '0LjQuSlSA2lwcw==');
+
+@$core.Deprecated('Use accountBillingItemDescriptor instead')
+const AccountBillingItem$json = {
+  '1': 'AccountBillingItem',
+  '2': [
+    {'1': 'name', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'name'},
+    {'1': 'type', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'type'},
+    {'1': 'host', '3': 3, '4': 1, '5': 9, '8': {}, '10': 'host'},
+    {'1': 'username', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'username'},
+    {'1': 'has_password', '3': 5, '4': 1, '5': 8, '8': {}, '10': 'hasPassword'},
+  ],
+};
+
+/// Descriptor for `AccountBillingItem`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List accountBillingItemDescriptor = $convert.base64Decode(
+    'ChJBY2NvdW50QmlsbGluZ0l0ZW0SKQoEbmFtZRgBIAEoCUIVkkESMhDQvdCw0LfQstCw0L3QuN'
+    'C1UgRuYW1lEjAKBHR5cGUYAiABKAlCHJJBGTIX0YLQuNC/INC00YDQsNC50LLQtdGA0LBSBHR5'
+    'cGUSHQoEaG9zdBgDIAEoCUIJkkEGMgRob3N0UgRob3N0EkQKCHVzZXJuYW1lGAQgASgJQiiSQS'
+    'UyI9C70L7Qs9C40L0g0L/QvtC70YzQt9C+0LLQsNGC0LXQu9GPUgh1c2VybmFtZRJFCgxoYXNf'
+    'cGFzc3dvcmQYBSABKAhCIpJBHzId0YHQvtGF0YDQsNC90ZHQvSDQv9Cw0YDQvtC70YxSC2hhc1'
+    'Bhc3N3b3Jk');
+
+@$core.Deprecated('Use listAccountBillingsRequestDescriptor instead')
+const ListAccountBillingsRequest$json = {
+  '1': 'ListAccountBillingsRequest',
+};
+
+/// Descriptor for `ListAccountBillingsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listAccountBillingsRequestDescriptor =
+    $convert.base64Decode('ChpMaXN0QWNjb3VudEJpbGxpbmdzUmVxdWVzdA==');
+
+@$core.Deprecated('Use listAccountBillingsResponseDescriptor instead')
+const ListAccountBillingsResponse$json = {
+  '1': 'ListAccountBillingsResponse',
+  '2': [
+    {
+      '1': 'items',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.katan.AccountBillingItem',
+      '10': 'items'
+    },
+    {
+      '1': 'billing_enabled',
+      '3': 2,
+      '4': 1,
+      '5': 8,
+      '8': {},
+      '10': 'billingEnabled'
+    },
+    {
+      '1': 'credentials_mode',
+      '3': 3,
+      '4': 1,
+      '5': 9,
+      '8': {},
+      '10': 'credentialsMode'
+    },
+    {
+      '1': 'profile_credentials_enabled',
+      '3': 4,
+      '4': 1,
+      '5': 8,
+      '8': {},
+      '10': 'profileCredentialsEnabled'
+    },
+  ],
+};
+
+/// Descriptor for `ListAccountBillingsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listAccountBillingsResponseDescriptor = $convert.base64Decode(
+    'ChtMaXN0QWNjb3VudEJpbGxpbmdzUmVzcG9uc2USLwoFaXRlbXMYASADKAsyGS5rYXRhbi5BY2'
+    'NvdW50QmlsbGluZ0l0ZW1SBWl0ZW1zEnwKD2JpbGxpbmdfZW5hYmxlZBgCIAEoCEJTkkFQMk7Q'
+    's9C70L7QsdCw0LvRjNC90L4g0LLQutC70Y7Rh9C10L3QsCDQuNC90YLQtdCz0YDQsNGG0LjRjy'
+    'DRgSDQsdC40LvQu9C40L3Qs9C+0LxSDmJpbGxpbmdFbmFibGVkEkUKEGNyZWRlbnRpYWxzX21v'
+    'ZGUYAyABKAlCGpJBFzIVcHJvZmlsZXxzZXR0aW5nc3xib3RoUg9jcmVkZW50aWFsc01vZGUSlw'
+    'EKG3Byb2ZpbGVfY3JlZGVudGlhbHNfZW5hYmxlZBgEIAEoCEJXkkFUMlLQvNC+0LbQvdC+L9C9'
+    '0YPQttC90L4g0YPQutCw0LfRi9Cy0LDRgtGMINC70L7Qs9C40L0v0L/QsNGA0L7Qu9GMINCyIN'
+    'C/0YDQvtGE0LjQu9C1Uhlwcm9maWxlQ3JlZGVudGlhbHNFbmFibGVk');
+
+@$core.Deprecated('Use setAccountBillingCredentialsRequestDescriptor instead')
+const SetAccountBillingCredentialsRequest$json = {
+  '1': 'SetAccountBillingCredentialsRequest',
+  '2': [
+    {'1': 'username', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'username'},
+    {'1': 'password', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'password'},
+  ],
+};
+
+/// Descriptor for `SetAccountBillingCredentialsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setAccountBillingCredentialsRequestDescriptor =
+    $convert.base64Decode(
+        'CiNTZXRBY2NvdW50QmlsbGluZ0NyZWRlbnRpYWxzUmVxdWVzdBIrCgh1c2VybmFtZRgBIAEoCU'
+        'IPkkEMMgrQu9C+0LPQuNC9Ugh1c2VybmFtZRJdCghwYXNzd29yZBgCIAEoCUJBkkE+MjzQv9Cw'
+        '0YDQvtC70Yw7INC/0YPRgdGC0L7QuSAtINC+0YHRgtCw0LLQuNGC0Ywg0YLQtdC60YPRidC40L'
+        'lSCHBhc3N3b3Jk');

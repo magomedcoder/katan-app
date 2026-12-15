@@ -128,6 +128,21 @@ class AccountServiceClient extends $grpc.Client {
     return $createUnaryCall(_$editInterfacePrefs, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.ListAccountBillingsResponse> listAccountBillings(
+    $0.ListAccountBillingsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listAccountBillings, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$1.Empty> setAccountBillingCredentials(
+    $0.SetAccountBillingCredentialsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$setAccountBillingCredentials, request,
+        options: options);
+  }
+
   // method descriptors
 
   static final _$getAccount =
@@ -195,6 +210,17 @@ class AccountServiceClient extends $grpc.Client {
       '/katan.AccountService/EditInterfacePrefs',
       ($0.EditInterfacePrefsRequest value) => value.writeToBuffer(),
       $0.EditInterfacePrefsResponse.fromBuffer);
+  static final _$listAccountBillings = $grpc.ClientMethod<
+          $0.ListAccountBillingsRequest, $0.ListAccountBillingsResponse>(
+      '/katan.AccountService/ListAccountBillings',
+      ($0.ListAccountBillingsRequest value) => value.writeToBuffer(),
+      $0.ListAccountBillingsResponse.fromBuffer);
+  static final _$setAccountBillingCredentials =
+      $grpc.ClientMethod<$0.SetAccountBillingCredentialsRequest, $1.Empty>(
+          '/katan.AccountService/SetAccountBillingCredentials',
+          ($0.SetAccountBillingCredentialsRequest value) =>
+              value.writeToBuffer(),
+          $1.Empty.fromBuffer);
 }
 
 @$pb.GrpcServiceName('katan.AccountService')
@@ -314,6 +340,24 @@ abstract class AccountServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.EditInterfacePrefsRequest.fromBuffer(value),
         ($0.EditInterfacePrefsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListAccountBillingsRequest,
+            $0.ListAccountBillingsResponse>(
+        'ListAccountBillings',
+        listAccountBillings_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListAccountBillingsRequest.fromBuffer(value),
+        ($0.ListAccountBillingsResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.SetAccountBillingCredentialsRequest, $1.Empty>(
+            'SetAccountBillingCredentials',
+            setAccountBillingCredentials_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.SetAccountBillingCredentialsRequest.fromBuffer(value),
+            ($1.Empty value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.GetAccountResponse> getAccount_Pre($grpc.ServiceCall $call,
@@ -426,4 +470,22 @@ abstract class AccountServiceBase extends $grpc.Service {
 
   $async.Future<$0.EditInterfacePrefsResponse> editInterfacePrefs(
       $grpc.ServiceCall call, $0.EditInterfacePrefsRequest request);
+
+  $async.Future<$0.ListAccountBillingsResponse> listAccountBillings_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListAccountBillingsRequest> $request) async {
+    return listAccountBillings($call, await $request);
+  }
+
+  $async.Future<$0.ListAccountBillingsResponse> listAccountBillings(
+      $grpc.ServiceCall call, $0.ListAccountBillingsRequest request);
+
+  $async.Future<$1.Empty> setAccountBillingCredentials_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SetAccountBillingCredentialsRequest> $request) async {
+    return setAccountBillingCredentials($call, await $request);
+  }
+
+  $async.Future<$1.Empty> setAccountBillingCredentials(
+      $grpc.ServiceCall call, $0.SetAccountBillingCredentialsRequest request);
 }

@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:katan/domain/entities/file_attachment.dart';
 import 'package:katan/domain/repositories/file_repository.dart';
 
 class UploadTaskFileUseCase {

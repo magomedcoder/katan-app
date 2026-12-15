@@ -4,7 +4,6 @@ import 'package:katan/core/error/failures.dart';
 import 'package:katan/core/network/grpc_client_factory.dart';
 import 'package:katan/core/storage/session_storage.dart';
 import 'package:katan/domain/entities/ar_object.dart';
-import 'package:katan/domain/repositories/ar_objects_repository.dart';
 import 'package:katan/generated/pb/map.pbgrpc.dart';
 
 class MapRemoteDataSource {

@@ -209,6 +209,21 @@ final $typed_data.Uint8List paginationDescriptor = $convert.base64Decode(
     'C90LjQtVIFbGltaXQSNAoEcGFnZRgCIAEoA0IgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQ'
     'vdC40LVSBHBhZ2U=');
 
+@$core.Deprecated('Use exportColumnDescriptor instead')
+const ExportColumn$json = {
+  '1': 'ExportColumn',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'id'},
+    {'1': 'label', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'label'},
+  ],
+};
+
+/// Descriptor for `ExportColumn`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List exportColumnDescriptor = $convert.base64Decode(
+    'CgxFeHBvcnRDb2x1bW4STAoCaWQYASABKAlCPJJBOTI3aWQg0YHRgtC+0LvQsdGG0LAsINC90L'
+    'DQv9GA0LjQvNC10YAgZmllbGQ6MSDQuNC70LggcG9ydFICaWQSPAoFbGFiZWwYAiABKAlCJpJB'
+    'IzIh0LfQsNCz0L7Qu9C+0LLQvtC6INGB0YLQvtC70LHRhtCwUgVsYWJlbA==');
+
 @$core.Deprecated('Use breadcrumbItemDescriptor instead')
 const BreadcrumbItem$json = {
   '1': 'BreadcrumbItem',
@@ -981,3 +996,18 @@ final $typed_data.Uint8List peerSchemeDescriptor = $convert.base64Decode(
     'CgpQZWVyU2NoZW1lEjsKB25vZGVfaWQYASABKANCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgd'
     'Cw0L3QuNC1SABSBm5vZGVJZBJDCgtidWlsZGluZ19pZBgCIAEoA0IgkkEdMhvRgdC60L7RgNC+'
     'INC+0L/QuNGB0LDQvdC40LVIAFIKYnVpbGRpbmdJZEINCgtwZWVyX3NjaGVtZQ==');
+
+@$core.Deprecated('Use attrFilterDescriptor instead')
+const AttrFilter$json = {
+  '1': 'AttrFilter',
+  '2': [
+    {'1': 'attr_code', '3': 1, '4': 1, '5': 3, '8': {}, '10': 'attrCode'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'value'},
+  ],
+};
+
+/// Descriptor for `AttrFilter`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List attrFilterDescriptor = $convert.base64Decode(
+    'CgpBdHRyRmlsdGVyEjUKCWF0dHJfY29kZRgBIAEoA0IYkkEVMhNpZCDQtNC+0L8uINC/0L7Qu9'
+    'GPUghhdHRyQ29kZRI6CgV2YWx1ZRgCIAEoCUIkkkEhMh/Qt9C90LDRh9C10L3QuNC1INGE0LjQ'
+    'u9GM0YLRgNCwUgV2YWx1ZQ==');

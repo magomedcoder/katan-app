@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:katan/core/compat/katan_server_compat.dart';
 import 'package:katan/presentation/cubit/auth_cubit.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -93,6 +94,14 @@ class _LoginScreenState extends State<LoginScreen> {
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodyLarge?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Работает с Katan от ${KatanServerCompat.minServerVersion} ',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.outline,
                           ),
                         ),
                         const SizedBox(height: 32),

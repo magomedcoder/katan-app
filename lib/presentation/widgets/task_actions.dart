@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:katan/app/theme.dart';
 import 'package:katan/core/utils/task_status.dart';
-import 'package:katan/domain/usecases/run_task_workflow_action_usecase.dart';
+import 'package:katan/domain/entities/task_workflow_actions.dart';
 
 enum TaskAction {
   start,

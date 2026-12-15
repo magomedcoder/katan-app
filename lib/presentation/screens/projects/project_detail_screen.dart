@@ -6,9 +6,9 @@ import 'package:katan/core/utils/formatters.dart';
 import 'package:katan/domain/entities/account.dart';
 import 'package:katan/domain/entities/kanban.dart';
 import 'package:katan/domain/entities/project.dart';
-import 'package:katan/domain/repositories/account_repository.dart';
 import 'package:katan/domain/usecases/close_project_usecase.dart';
 import 'package:katan/domain/usecases/delete_project_usecase.dart';
+import 'package:katan/domain/usecases/get_cached_account_usecase.dart';
 import 'package:katan/domain/usecases/get_project_kanban_usecase.dart';
 import 'package:katan/domain/usecases/get_project_members_usecase.dart';
 import 'package:katan/domain/usecases/move_task_usecase.dart';
@@ -39,9 +39,9 @@ class ProjectDetailScreen extends StatelessWidget {
       create: (context) => ProjectDetailCubit(
         projectId: projectId,
         getProjectKanbanUseCase: getIt<GetProjectKanbanUseCase>(),
-        moveTaskUseCase: getIt<MoveTaskUseCase>(),
         getProjectMembersUseCase: getIt<GetProjectMembersUseCase>(),
         setProjectMembersUseCase: getIt<SetProjectMembersUseCase>(),
+        moveTaskUseCase: getIt<MoveTaskUseCase>(),
         closeProjectUseCase: getIt<CloseProjectUseCase>(),
         deleteProjectUseCase: getIt<DeleteProjectUseCase>(),
         authCubit: context.read<AuthCubit>(),
@@ -70,7 +70,7 @@ class _ProjectDetailView extends StatefulWidget {
 class _ProjectDetailViewState extends State<_ProjectDetailView> with SingleTickerProviderStateMixin {
   late final TabController _tabController = TabController(length: 2, vsync: this);
 
-  Account? get _account => getIt<AccountRepository>().cachedAccount;
+  Account? get _account => getIt<GetCachedAccountUseCase>()();
 
   @override
   void dispose() {

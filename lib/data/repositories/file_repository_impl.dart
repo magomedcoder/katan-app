@@ -47,7 +47,4 @@ class FileRepositoryImpl implements FileRepository {
 
   @override
   String downloadUrl(String fileUrl) => _remote.downloadUrl(fileUrl);
-
-  @override
-  String viewUrl(String fileUrl) => _remote.viewUrl(fileUrl);
 }

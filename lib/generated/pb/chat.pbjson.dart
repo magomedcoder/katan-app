@@ -192,6 +192,23 @@ const ChatMessage$json = {
       '8': {},
       '10': 'attachments'
     },
+    {'1': 'quote_text', '3': 9, '4': 1, '5': 9, '8': {}, '10': 'quoteText'},
+    {
+      '1': 'forwarded_from_message_id',
+      '3': 10,
+      '4': 1,
+      '5': 3,
+      '8': {},
+      '10': 'forwardedFromMessageId'
+    },
+    {
+      '1': 'forwarded_from_author',
+      '3': 11,
+      '4': 1,
+      '5': 9,
+      '8': {},
+      '10': 'forwardedFromAuthor'
+    },
   ],
 };
 
@@ -206,7 +223,15 @@ final $typed_data.Uint8List chatMessageDescriptor = $convert.base64Decode(
     'IAEoA0IgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSCWNyZWF0ZWRBdBI9CgllZG'
     'l0ZWRfYXQYByABKANCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UghlZGl0ZWRB'
     'dBJZCgthdHRhY2htZW50cxgIIAMoCzIVLmthdGFuLkNoYXRBdHRhY2htZW50QiCSQR0yG9GB0L'
-    'rQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVILYXR0YWNobWVudHM=');
+    'rQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVILYXR0YWNobWVudHMSgwEKCnF1b3RlX3RleHQYCSAB'
+    'KAlCZJJBYTJf0KbQuNGC0LjRgNGD0LXQvNGL0Lkg0YTRgNCw0LPQvNC10L3RgiDQuNGB0YXQvt'
+    'C00L3QvtCz0L4g0YHQvtC+0LHRidC10L3QuNGPINC/0YDQuCDQvtGC0LLQtdGC0LVSCXF1b3Rl'
+    'VGV4dBKaAQoZZm9yd2FyZGVkX2Zyb21fbWVzc2FnZV9pZBgKIAEoA0JfkkFcMlrQmNC00LXQvd'
+    'GC0LjRhNC40LrQsNGC0L7RgCDQuNGB0YXQvtC00L3QvtCz0L4g0YHQvtC+0LHRidC10L3QuNGP'
+    'INC/0YDQuCDQv9C10YDQtdGB0YvQu9C60LVSFmZvcndhcmRlZEZyb21NZXNzYWdlSWQSjAEKFW'
+    'ZvcndhcmRlZF9mcm9tX2F1dGhvchgLIAEoCUJYkkFVMlPQmNC80Y8g0LDQstGC0L7RgNCwINC4'
+    '0YHRhdC+0LTQvdC+0LPQviDRgdC+0L7QsdGJ0LXQvdC40Y8g0L/RgNC4INC/0LXRgNC10YHRi9'
+    'C70LrQtVITZm9yd2FyZGVkRnJvbUF1dGhvcg==');
 
 @$core.Deprecated('Use chatListRoomsRequestDescriptor instead')
 const ChatListRoomsRequest$json = {
@@ -298,6 +323,7 @@ const ChatSendMessageRequest$json = {
     {'1': 'body', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'body'},
     {'1': 'reply_to_id', '3': 3, '4': 1, '5': 3, '8': {}, '10': 'replyToId'},
     {'1': 'has_media', '3': 4, '4': 1, '5': 8, '8': {}, '10': 'hasMedia'},
+    {'1': 'quote_text', '3': 5, '4': 1, '5': 9, '8': {}, '10': 'quoteText'},
   ],
 };
 
@@ -307,7 +333,32 @@ final $typed_data.Uint8List chatSendMessageRequestDescriptor = $convert.base64De
     'DQviDQvtC/0LjRgdCw0L3QuNC1UgZyb29tSWQSNAoEYm9keRgCIAEoCUIgkkEdMhvRgdC60L7R'
     'gNC+INC+0L/QuNGB0LDQvdC40LVSBGJvZHkSQAoLcmVwbHlfdG9faWQYAyABKANCIJJBHTIb0Y'
     'HQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UglyZXBseVRvSWQSPQoJaGFzX21lZGlhGAQgASgI'
-    'QiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIIaGFzTWVkaWE=');
+    'QiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIIaGFzTWVkaWESdQoKcXVvdGVfdG'
+    'V4dBgFIAEoCUJWkkFTMlHQptC40YLQuNGA0YPQtdC80YvQuSDRhNGA0LDQs9C80LXQvdGCINC/'
+    '0YDQuCDQvtGC0LLQtdGC0LUg0L3QsCDRgdC+0L7QsdGJ0LXQvdC40LVSCXF1b3RlVGV4dA==');
+
+@$core.Deprecated('Use chatForwardMessageRequestDescriptor instead')
+const ChatForwardMessageRequest$json = {
+  '1': 'ChatForwardMessageRequest',
+  '2': [
+    {'1': 'message_id', '3': 1, '4': 1, '5': 3, '8': {}, '10': 'messageId'},
+    {
+      '1': 'target_room_id',
+      '3': 2,
+      '4': 1,
+      '5': 3,
+      '8': {},
+      '10': 'targetRoomId'
+    },
+  ],
+};
+
+/// Descriptor for `ChatForwardMessageRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List chatForwardMessageRequestDescriptor = $convert.base64Decode(
+    'ChlDaGF0Rm9yd2FyZE1lc3NhZ2VSZXF1ZXN0EmwKCm1lc3NhZ2VfaWQYASABKANCTZJBSjJI0J'
+    'jQtNC10L3RgtC40YTQuNC60LDRgtC+0YAg0L/QtdGA0LXRgdGL0LvQsNC10LzQvtCz0L4g0YHQ'
+    'vtC+0LHRidC10L3QuNGPUgltZXNzYWdlSWQSTgoOdGFyZ2V0X3Jvb21faWQYAiABKANCKJJBJT'
+    'Ij0JrQvtC80L3QsNGC0LAg0L3QsNC30L3QsNGH0LXQvdC40Y9SDHRhcmdldFJvb21JZA==');
 
 @$core.Deprecated('Use chatRefreshMessageRequestDescriptor instead')
 const ChatRefreshMessageRequest$json = {
@@ -511,6 +562,20 @@ const ChatLeaveRoomRequest$json = {
 final $typed_data.Uint8List chatLeaveRoomRequestDescriptor = $convert.base64Decode(
     'ChRDaGF0TGVhdmVSb29tUmVxdWVzdBI5Cgdyb29tX2lkGAEgASgDQiCSQR0yG9GB0LrQvtGA0L'
     '4g0L7Qv9C40YHQsNC90LjQtVIGcm9vbUlk');
+
+@$core.Deprecated('Use chatClearHistoryRequestDescriptor instead')
+const ChatClearHistoryRequest$json = {
+  '1': 'ChatClearHistoryRequest',
+  '2': [
+    {'1': 'room_id', '3': 1, '4': 1, '5': 3, '8': {}, '10': 'roomId'},
+  ],
+};
+
+/// Descriptor for `ChatClearHistoryRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List chatClearHistoryRequestDescriptor =
+    $convert.base64Decode(
+        'ChdDaGF0Q2xlYXJIaXN0b3J5UmVxdWVzdBIvCgdyb29tX2lkGAEgASgDQhaSQRMyEWlkINC60L'
+        '7QvNC90LDRgtGLUgZyb29tSWQ=');
 
 @$core.Deprecated('Use chatCreateDirectRequestDescriptor instead')
 const ChatCreateDirectRequest$json = {

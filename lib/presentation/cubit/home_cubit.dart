@@ -42,7 +42,9 @@ class HomeCubit extends Cubit<HomeState> {
   HomeCubit({
     required GetAccountUseCase getAccountUseCase,
     required AuthCubit authCubit,
-  })  : _getAccountUseCase = getAccountUseCase, _authCubit = authCubit, super(const HomeInitial());
+  })  : _getAccountUseCase = getAccountUseCase,
+        _authCubit = authCubit,
+        super(const HomeInitial());
 
   final GetAccountUseCase _getAccountUseCase;
   final AuthCubit _authCubit;

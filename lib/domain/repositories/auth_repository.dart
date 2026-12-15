@@ -7,6 +7,8 @@ abstract class AuthRepository {
     required String password,
   });
 
+  Future<void> ensureServerCompatible(String host);
+
   Future<void> logout();
 
   Future<bool> hasSession();

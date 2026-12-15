@@ -101,32 +101,32 @@ class ChatRoomsFailure extends ChatRoomsState {
 
 class ChatRoomsCubit extends Cubit<ChatRoomsState> {
   ChatRoomsCubit({
-    required ListChatRoomsUseCase listRoomsUseCase,
-    required GetChatUnreadCountsUseCase getUnreadCountsUseCase,
+    required ListChatRoomsUseCase listChatRoomsUseCase,
+    required GetChatUnreadCountsUseCase getChatUnreadCountsUseCase,
     required SearchChatUseCase searchChatUseCase,
-    required CreateDirectChatUseCase createDirectUseCase,
-    required CreateGroupChatUseCase createGroupUseCase,
-    required LeaveChatRoomUseCase leaveRoomUseCase,
+    required CreateDirectChatUseCase createDirectChatUseCase,
+    required CreateGroupChatUseCase createGroupChatUseCase,
+    required LeaveChatRoomUseCase leaveChatRoomUseCase,
     required AccountRealtimeService realtime,
     required AuthCubit authCubit,
-  })  : _listRoomsUseCase = listRoomsUseCase,
-        _getUnreadCountsUseCase = getUnreadCountsUseCase,
+  })  : _listChatRoomsUseCase = listChatRoomsUseCase,
+        _getChatUnreadCountsUseCase = getChatUnreadCountsUseCase,
         _searchChatUseCase = searchChatUseCase,
-        _createDirectUseCase = createDirectUseCase,
-        _createGroupUseCase = createGroupUseCase,
-        _leaveRoomUseCase = leaveRoomUseCase,
+        _createDirectChatUseCase = createDirectChatUseCase,
+        _createGroupChatUseCase = createGroupChatUseCase,
+        _leaveChatRoomUseCase = leaveChatRoomUseCase,
         _realtime = realtime,
         _authCubit = authCubit,
         super(const ChatRoomsInitial()) {
     _eventsSub = _realtime.chatEvents.listen(_onChatEvent);
   }
 
-  final ListChatRoomsUseCase _listRoomsUseCase;
-  final GetChatUnreadCountsUseCase _getUnreadCountsUseCase;
+  final ListChatRoomsUseCase _listChatRoomsUseCase;
+  final GetChatUnreadCountsUseCase _getChatUnreadCountsUseCase;
   final SearchChatUseCase _searchChatUseCase;
-  final CreateDirectChatUseCase _createDirectUseCase;
-  final CreateGroupChatUseCase _createGroupUseCase;
-  final LeaveChatRoomUseCase _leaveRoomUseCase;
+  final CreateDirectChatUseCase _createDirectChatUseCase;
+  final CreateGroupChatUseCase _createGroupChatUseCase;
+  final LeaveChatRoomUseCase _leaveChatRoomUseCase;
   final AccountRealtimeService _realtime;
   final AuthCubit _authCubit;
 
@@ -141,10 +141,10 @@ class ChatRoomsCubit extends Cubit<ChatRoomsState> {
     }
 
     try {
-      final rooms = await _listRoomsUseCase();
+      final rooms = await _listChatRoomsUseCase();
       var unreadTotal = 0;
       try {
-        unreadTotal = (await _getUnreadCountsUseCase()).total;
+        unreadTotal = (await _getChatUnreadCountsUseCase()).total;
       } on Failure {
         unreadTotal = rooms.fold<int>(0, (sum, room) => sum + room.unreadCount);
       }
@@ -242,7 +242,7 @@ class ChatRoomsCubit extends Cubit<ChatRoomsState> {
 
     emit(current.copyWith(actionBusy: true, clearActionError: true));
     try {
-      final room = await _createDirectUseCase(userId);
+      final room = await _createDirectChatUseCase(userId);
       await load();
       final stateNow = state;
       if (stateNow is ChatRoomsLoaded) {
@@ -278,7 +278,7 @@ class ChatRoomsCubit extends Cubit<ChatRoomsState> {
 
     emit(current.copyWith(actionBusy: true, clearActionError: true));
     try {
-      final room = await _createGroupUseCase(title: trimmed, userIds: userIds);
+      final room = await _createGroupChatUseCase(title: trimmed, userIds: userIds);
       await load();
       final stateNow = state;
       if (stateNow is ChatRoomsLoaded) {
@@ -306,7 +306,7 @@ class ChatRoomsCubit extends Cubit<ChatRoomsState> {
 
     emit(current.copyWith(actionBusy: true, clearActionError: true));
     try {
-      await _leaveRoomUseCase(roomId);
+      await _leaveChatRoomUseCase(roomId);
       await load();
       final stateNow = state;
       if (stateNow is ChatRoomsLoaded) {

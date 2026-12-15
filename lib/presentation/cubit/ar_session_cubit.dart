@@ -9,7 +9,13 @@ import 'package:katan/core/sensors/ar_world_tracker.dart';
 import 'package:katan/core/utils/ar_world_math.dart';
 import 'package:katan/core/utils/geo.dart';
 import 'package:katan/domain/entities/ar_object.dart';
-import 'package:katan/domain/repositories/ar_objects_repository.dart';
+import 'package:katan/domain/usecases/add_cable_reserve_usecase.dart';
+import 'package:katan/domain/usecases/clear_device_cover_usecase.dart';
+import 'package:katan/domain/usecases/get_ar_by_ref_usecase.dart';
+import 'package:katan/domain/usecases/get_ar_scheme_hint_usecase.dart';
+import 'package:katan/domain/usecases/load_ar_around_usecase.dart';
+import 'package:katan/domain/usecases/set_device_cover_usecase.dart';
+import 'package:katan/domain/usecases/set_node_here_usecase.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 sealed class ArSessionState extends Equatable {
@@ -187,13 +193,32 @@ class ArSessionFailure extends ArSessionState {
 
 class ArSessionCubit extends Cubit<ArSessionState> {
   ArSessionCubit({
-    required ArObjectsRepository objectsRepository,
+    required LoadArAroundUseCase loadArAroundUseCase,
+    required GetArByRefUseCase getArByRefUseCase,
+    required SetDeviceCoverUseCase setDeviceCoverUseCase,
+    required ClearDeviceCoverUseCase clearDeviceCoverUseCase,
+    required SetNodeHereUseCase setNodeHereUseCase,
+    required AddCableReserveUseCase addCableReserveUseCase,
+    required GetArSchemeHintUseCase getArSchemeHintUseCase,
     required this.allowedKinds,
     this.canWriteNode = false,
     this.canWriteCable = false,
-  })  : _objectsRepository = objectsRepository, super(const ArSessionInitial());
+  })  : _loadArAroundUseCase = loadArAroundUseCase,
+        _getArByRefUseCase = getArByRefUseCase,
+        _setDeviceCoverUseCase = setDeviceCoverUseCase,
+        _clearDeviceCoverUseCase = clearDeviceCoverUseCase,
+        _setNodeHereUseCase = setNodeHereUseCase,
+        _addCableReserveUseCase = addCableReserveUseCase,
+        _getArSchemeHintUseCase = getArSchemeHintUseCase,
+        super(const ArSessionInitial());
 
-  final ArObjectsRepository _objectsRepository;
+  final LoadArAroundUseCase _loadArAroundUseCase;
+  final GetArByRefUseCase _getArByRefUseCase;
+  final SetDeviceCoverUseCase _setDeviceCoverUseCase;
+  final ClearDeviceCoverUseCase _clearDeviceCoverUseCase;
+  final SetNodeHereUseCase _setNodeHereUseCase;
+  final AddCableReserveUseCase _addCableReserveUseCase;
+  final GetArSchemeHintUseCase _getArSchemeHintUseCase;
   final Set<ArObjectKind> allowedKinds;
   final bool canWriteNode;
   final bool canWriteCable;
@@ -515,7 +540,7 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       return;
     }
 
-    final covered = await _objectsRepository.setDeviceCover(
+    final covered = await _setDeviceCoverUseCase(
       deviceId: deviceId,
       params: ArCoverParams(
         lat: _lat,
@@ -619,7 +644,7 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       throw const ServerFailure('Нет якоря peer - войдите внутрь сооружения');
     }
 
-    final covered = await _objectsRepository.setDeviceCover(
+    final covered = await _setDeviceCoverUseCase(
       deviceId: p.deviceId,
       params: ArCoverParams(
         lat: _lat,
@@ -751,7 +776,7 @@ class ArSessionCubit extends Cubit<ArSessionState> {
   }
 
   Future<void> uncoverDevice(int deviceId) async {
-    await _objectsRepository.clearDeviceCover(deviceId);
+    await _clearDeviceCoverUseCase(deviceId);
     _selected = null;
     await _reloadObjectsSafely();
     _emitReady();
@@ -766,7 +791,7 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       throw const ServerFailure('Нет права node|write');
     }
 
-    await _objectsRepository.setNodeHere(nodeId: nodeId, lat: _lat, lng: _lng);
+    await _setNodeHereUseCase(nodeId: nodeId, lat: _lat, lng: _lng);
     await _reloadObjectsSafely(force: true);
     _emitReady();
   }
@@ -780,7 +805,7 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       throw const ServerFailure('Нет права cable|write');
     }
 
-    await _objectsRepository.addCableReserve(
+    await _addCableReserveUseCase(
       cableId: cableId,
       lat: _lat,
       lng: _lng,
@@ -799,7 +824,7 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     }
 
     try {
-      final hint = await _objectsRepository.schemeHint(ref);
+      final hint = await _getArSchemeHintUseCase(ref);
       if (_selected?.object.ref != ref) {
         return;
       }
@@ -817,7 +842,7 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     try {
       final existing = _all.where((o) => o.ref == ref);
       ArMapObject? obj = existing.isEmpty ? null : existing.first;
-      obj ??= await _objectsRepository.getByRef(ref);
+      obj ??= await _getArByRefUseCase(ref);
       if (obj == null) {
         return null;
       }
@@ -873,7 +898,7 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     final kinds = indoor != null
       ? {ArObjectKind.device}
       : allowedKinds;
-    _all = await _objectsRepository.loadAround(
+    _all = await _loadArAroundUseCase(
       lat: _lat,
       lng: _lng,
       radiusMeters: _radiusM,

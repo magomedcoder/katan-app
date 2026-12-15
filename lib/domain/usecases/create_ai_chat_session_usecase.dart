@@ -8,13 +8,6 @@ class CreateAiChatSessionUseCase {
 
   Future<AiChatSession> call({
     String title = '',
-    String systemPrompt = '',
-    String templateId = '',
     AiChatMapContext? mapContext,
-  }) => _repository.createSession(
-    title: title,
-    systemPrompt: systemPrompt,
-    templateId: templateId,
-    mapContext: mapContext,
-  );
+  }) => _repository.createSession(title: title, mapContext: mapContext);
 }

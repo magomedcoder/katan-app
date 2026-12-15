@@ -13,7 +13,10 @@ abstract final class AppAgent {
 
     final info = await PackageInfo.fromPlatform();
     final build = int.tryParse(info.buildNumber) ?? 0;
-    final value = '${_clientLabel()}|$build';
+    final label = info.version.trim().isEmpty
+        ? _clientLabel()
+        : '${_clientLabel()}/${info.version}';
+    final value = '$label|$build';
     _cached = value;
     return value;
   }

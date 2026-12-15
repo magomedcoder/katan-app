@@ -21,122 +21,6 @@ export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 export 'ai_chat.pbenum.dart';
 
-class AiChatSessionTemplate extends $pb.GeneratedMessage {
-  factory AiChatSessionTemplate({
-    $core.String? id,
-    $core.String? title,
-    $core.String? description,
-    $core.String? systemPrompt,
-    $core.bool? integrationsEnabled,
-    $core.bool? mcpEnabled,
-  }) {
-    final result = create();
-    if (id != null) result.id = id;
-    if (title != null) result.title = title;
-    if (description != null) result.description = description;
-    if (systemPrompt != null) result.systemPrompt = systemPrompt;
-    if (integrationsEnabled != null)
-      result.integrationsEnabled = integrationsEnabled;
-    if (mcpEnabled != null) result.mcpEnabled = mcpEnabled;
-    return result;
-  }
-
-  AiChatSessionTemplate._();
-
-  factory AiChatSessionTemplate.fromBuffer($core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatSessionTemplate.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatSessionTemplate',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..aOS(1, _omitFieldNames ? '' : 'id')
-    ..aOS(2, _omitFieldNames ? '' : 'title')
-    ..aOS(3, _omitFieldNames ? '' : 'description')
-    ..aOS(4, _omitFieldNames ? '' : 'systemPrompt')
-    ..aOB(5, _omitFieldNames ? '' : 'integrationsEnabled')
-    ..aOB(6, _omitFieldNames ? '' : 'mcpEnabled')
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatSessionTemplate clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatSessionTemplate copyWith(
-          void Function(AiChatSessionTemplate) updates) =>
-      super.copyWith((message) => updates(message as AiChatSessionTemplate))
-          as AiChatSessionTemplate;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatSessionTemplate create() => AiChatSessionTemplate._();
-  @$core.override
-  AiChatSessionTemplate createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatSessionTemplate getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatSessionTemplate>(create);
-  static AiChatSessionTemplate? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $core.String get id => $_getSZ(0);
-  @$pb.TagNumber(1)
-  set id($core.String value) => $_setString(0, value);
-  @$pb.TagNumber(1)
-  $core.bool hasId() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearId() => $_clearField(1);
-
-  @$pb.TagNumber(2)
-  $core.String get title => $_getSZ(1);
-  @$pb.TagNumber(2)
-  set title($core.String value) => $_setString(1, value);
-  @$pb.TagNumber(2)
-  $core.bool hasTitle() => $_has(1);
-  @$pb.TagNumber(2)
-  void clearTitle() => $_clearField(2);
-
-  @$pb.TagNumber(3)
-  $core.String get description => $_getSZ(2);
-  @$pb.TagNumber(3)
-  set description($core.String value) => $_setString(2, value);
-  @$pb.TagNumber(3)
-  $core.bool hasDescription() => $_has(2);
-  @$pb.TagNumber(3)
-  void clearDescription() => $_clearField(3);
-
-  @$pb.TagNumber(4)
-  $core.String get systemPrompt => $_getSZ(3);
-  @$pb.TagNumber(4)
-  set systemPrompt($core.String value) => $_setString(3, value);
-  @$pb.TagNumber(4)
-  $core.bool hasSystemPrompt() => $_has(3);
-  @$pb.TagNumber(4)
-  void clearSystemPrompt() => $_clearField(4);
-
-  @$pb.TagNumber(5)
-  $core.bool get integrationsEnabled => $_getBF(4);
-  @$pb.TagNumber(5)
-  set integrationsEnabled($core.bool value) => $_setBool(4, value);
-  @$pb.TagNumber(5)
-  $core.bool hasIntegrationsEnabled() => $_has(4);
-  @$pb.TagNumber(5)
-  void clearIntegrationsEnabled() => $_clearField(5);
-
-  @$pb.TagNumber(6)
-  $core.bool get mcpEnabled => $_getBF(5);
-  @$pb.TagNumber(6)
-  set mcpEnabled($core.bool value) => $_setBool(5, value);
-  @$pb.TagNumber(6)
-  $core.bool hasMcpEnabled() => $_has(5);
-  @$pb.TagNumber(6)
-  void clearMcpEnabled() => $_clearField(6);
-}
-
 class AiChatQuickPrompt extends $pb.GeneratedMessage {
   factory AiChatQuickPrompt({
     $core.String? id,
@@ -144,7 +28,7 @@ class AiChatQuickPrompt extends $pb.GeneratedMessage {
     $core.String? text,
     $core.bool? integrationsOnly,
   }) {
-    final result = create();
+    final result = AiChatQuickPrompt._();
     if (id != null) result.id = id;
     if (label != null) result.label = label;
     if (text != null) result.text = text;
@@ -156,15 +40,15 @@ class AiChatQuickPrompt extends $pb.GeneratedMessage {
 
   factory AiChatQuickPrompt.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatQuickPrompt()..mergeFromBuffer(data, registry);
   factory AiChatQuickPrompt.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatQuickPrompt()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatQuickPrompt',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatQuickPrompt.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'label')
     ..aOS(3, _omitFieldNames ? '' : 'text')
@@ -182,12 +66,15 @@ class AiChatQuickPrompt extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AiChatQuickPrompt() / AiChatQuickPrompt.new instead')
   static AiChatQuickPrompt create() => AiChatQuickPrompt._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatQuickPrompt._();
   @$core.override
-  AiChatQuickPrompt createEmptyInstance() => create();
+  AiChatQuickPrompt createEmptyInstance() => AiChatQuickPrompt._();
   @$core.pragma('dart2js:noInline')
-  static AiChatQuickPrompt getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatQuickPrompt>(create);
+  static AiChatQuickPrompt getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AiChatQuickPrompt>(
+          AiChatQuickPrompt.$_createMessage);
   static AiChatQuickPrompt? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -235,7 +122,7 @@ class AiChatMapContext extends $pb.GeneratedMessage {
     $core.String? path,
     $core.String? summary,
   }) {
-    final result = create();
+    final result = AiChatMapContext._();
     if (kind != null) result.kind = kind;
     if (objectId != null) result.objectId = objectId;
     if (title != null) result.title = title;
@@ -248,15 +135,15 @@ class AiChatMapContext extends $pb.GeneratedMessage {
 
   factory AiChatMapContext.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatMapContext()..mergeFromBuffer(data, registry);
   factory AiChatMapContext.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatMapContext()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatMapContext',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatMapContext.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'kind')
     ..aInt64(2, _omitFieldNames ? '' : 'objectId')
     ..aOS(3, _omitFieldNames ? '' : 'title')
@@ -275,12 +162,15 @@ class AiChatMapContext extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AiChatMapContext() / AiChatMapContext.new instead')
   static AiChatMapContext create() => AiChatMapContext._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatMapContext._();
   @$core.override
-  AiChatMapContext createEmptyInstance() => create();
+  AiChatMapContext createEmptyInstance() => AiChatMapContext._();
   @$core.pragma('dart2js:noInline')
-  static AiChatMapContext getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatMapContext>(create);
+  static AiChatMapContext getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AiChatMapContext>(
+          AiChatMapContext.$_createMessage);
   static AiChatMapContext? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -341,15 +231,12 @@ class AiChatSession extends $pb.GeneratedMessage {
     $core.int? timeoutSeconds,
     $core.Iterable<$core.String>? stopSequences,
     $core.bool? modelReasoningEnabled,
-    $core.bool? toolsEnabled,
-    $core.bool? webSearchEnabled,
-    $core.String? webSearchProvider,
     $core.bool? mcpEnabled,
     $core.Iterable<$fixnum.Int64>? mcpServerIds,
     AiChatMapContext? mapContext,
     $core.bool? integrationsEnabled,
   }) {
-    final result = create();
+    final result = AiChatSession._();
     if (id != null) result.id = id;
     if (title != null) result.title = title;
     if (updatedAt != null) result.updatedAt = updatedAt;
@@ -361,9 +248,6 @@ class AiChatSession extends $pb.GeneratedMessage {
     if (stopSequences != null) result.stopSequences.addAll(stopSequences);
     if (modelReasoningEnabled != null)
       result.modelReasoningEnabled = modelReasoningEnabled;
-    if (toolsEnabled != null) result.toolsEnabled = toolsEnabled;
-    if (webSearchEnabled != null) result.webSearchEnabled = webSearchEnabled;
-    if (webSearchProvider != null) result.webSearchProvider = webSearchProvider;
     if (mcpEnabled != null) result.mcpEnabled = mcpEnabled;
     if (mcpServerIds != null) result.mcpServerIds.addAll(mcpServerIds);
     if (mapContext != null) result.mapContext = mapContext;
@@ -376,15 +260,15 @@ class AiChatSession extends $pb.GeneratedMessage {
 
   factory AiChatSession.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatSession()..mergeFromBuffer(data, registry);
   factory AiChatSession.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatSession()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatSession',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatSession.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..aInt64(3, _omitFieldNames ? '' : 'updatedAt')
@@ -395,15 +279,12 @@ class AiChatSession extends $pb.GeneratedMessage {
     ..aI(8, _omitFieldNames ? '' : 'timeoutSeconds')
     ..pPS(9, _omitFieldNames ? '' : 'stopSequences')
     ..aOB(10, _omitFieldNames ? '' : 'modelReasoningEnabled')
-    ..aOB(11, _omitFieldNames ? '' : 'toolsEnabled')
-    ..aOB(12, _omitFieldNames ? '' : 'webSearchEnabled')
-    ..aOS(13, _omitFieldNames ? '' : 'webSearchProvider')
-    ..aOB(14, _omitFieldNames ? '' : 'mcpEnabled')
+    ..aOB(11, _omitFieldNames ? '' : 'mcpEnabled')
     ..p<$fixnum.Int64>(
-        15, _omitFieldNames ? '' : 'mcpServerIds', $pb.PbFieldType.K6)
-    ..aOM<AiChatMapContext>(16, _omitFieldNames ? '' : 'mapContext',
-        subBuilder: AiChatMapContext.create)
-    ..aOB(17, _omitFieldNames ? '' : 'integrationsEnabled')
+        12, _omitFieldNames ? '' : 'mcpServerIds', $pb.PbFieldType.K6)
+    ..aOM<AiChatMapContext>(13, _omitFieldNames ? '' : 'mapContext',
+        subBuilder: AiChatMapContext.$_createMessage)
+    ..aOB(14, _omitFieldNames ? '' : 'integrationsEnabled')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -417,12 +298,15 @@ class AiChatSession extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AiChatSession() / AiChatSession.new instead')
   static AiChatSession create() => AiChatSession._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatSession._();
   @$core.override
-  AiChatSession createEmptyInstance() => create();
+  AiChatSession createEmptyInstance() => AiChatSession._();
   @$core.pragma('dart2js:noInline')
-  static AiChatSession getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatSession>(create);
+  static AiChatSession getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AiChatSession>(
+          AiChatSession.$_createMessage);
   static AiChatSession? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -510,63 +394,105 @@ class AiChatSession extends $pb.GeneratedMessage {
   void clearModelReasoningEnabled() => $_clearField(10);
 
   @$pb.TagNumber(11)
-  $core.bool get toolsEnabled => $_getBF(10);
+  $core.bool get mcpEnabled => $_getBF(10);
   @$pb.TagNumber(11)
-  set toolsEnabled($core.bool value) => $_setBool(10, value);
+  set mcpEnabled($core.bool value) => $_setBool(10, value);
   @$pb.TagNumber(11)
-  $core.bool hasToolsEnabled() => $_has(10);
+  $core.bool hasMcpEnabled() => $_has(10);
   @$pb.TagNumber(11)
-  void clearToolsEnabled() => $_clearField(11);
+  void clearMcpEnabled() => $_clearField(11);
 
   @$pb.TagNumber(12)
-  $core.bool get webSearchEnabled => $_getBF(11);
-  @$pb.TagNumber(12)
-  set webSearchEnabled($core.bool value) => $_setBool(11, value);
-  @$pb.TagNumber(12)
-  $core.bool hasWebSearchEnabled() => $_has(11);
-  @$pb.TagNumber(12)
-  void clearWebSearchEnabled() => $_clearField(12);
+  $pb.PbList<$fixnum.Int64> get mcpServerIds => $_getList(11);
 
   @$pb.TagNumber(13)
-  $core.String get webSearchProvider => $_getSZ(12);
+  AiChatMapContext get mapContext => $_getN(12);
   @$pb.TagNumber(13)
-  set webSearchProvider($core.String value) => $_setString(12, value);
+  set mapContext(AiChatMapContext value) => $_setField(13, value);
   @$pb.TagNumber(13)
-  $core.bool hasWebSearchProvider() => $_has(12);
+  $core.bool hasMapContext() => $_has(12);
   @$pb.TagNumber(13)
-  void clearWebSearchProvider() => $_clearField(13);
+  void clearMapContext() => $_clearField(13);
+  @$pb.TagNumber(13)
+  AiChatMapContext ensureMapContext() => $_ensure(12);
 
   @$pb.TagNumber(14)
-  $core.bool get mcpEnabled => $_getBF(13);
+  $core.bool get integrationsEnabled => $_getBF(13);
   @$pb.TagNumber(14)
-  set mcpEnabled($core.bool value) => $_setBool(13, value);
+  set integrationsEnabled($core.bool value) => $_setBool(13, value);
   @$pb.TagNumber(14)
-  $core.bool hasMcpEnabled() => $_has(13);
+  $core.bool hasIntegrationsEnabled() => $_has(13);
   @$pb.TagNumber(14)
-  void clearMcpEnabled() => $_clearField(14);
+  void clearIntegrationsEnabled() => $_clearField(14);
+}
 
-  @$pb.TagNumber(15)
-  $pb.PbList<$fixnum.Int64> get mcpServerIds => $_getList(14);
+class AiChatToolField extends $pb.GeneratedMessage {
+  factory AiChatToolField({
+    $core.String? label,
+    $core.String? value,
+  }) {
+    final result = AiChatToolField._();
+    if (label != null) result.label = label;
+    if (value != null) result.value = value;
+    return result;
+  }
 
-  @$pb.TagNumber(16)
-  AiChatMapContext get mapContext => $_getN(15);
-  @$pb.TagNumber(16)
-  set mapContext(AiChatMapContext value) => $_setField(16, value);
-  @$pb.TagNumber(16)
-  $core.bool hasMapContext() => $_has(15);
-  @$pb.TagNumber(16)
-  void clearMapContext() => $_clearField(16);
-  @$pb.TagNumber(16)
-  AiChatMapContext ensureMapContext() => $_ensure(15);
+  AiChatToolField._();
 
-  @$pb.TagNumber(17)
-  $core.bool get integrationsEnabled => $_getBF(16);
-  @$pb.TagNumber(17)
-  set integrationsEnabled($core.bool value) => $_setBool(16, value);
-  @$pb.TagNumber(17)
-  $core.bool hasIntegrationsEnabled() => $_has(16);
-  @$pb.TagNumber(17)
-  void clearIntegrationsEnabled() => $_clearField(17);
+  factory AiChatToolField.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AiChatToolField()..mergeFromBuffer(data, registry);
+  factory AiChatToolField.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AiChatToolField()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AiChatToolField',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
+      createEmptyInstance: AiChatToolField.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'label')
+    ..aOS(2, _omitFieldNames ? '' : 'value')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AiChatToolField clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AiChatToolField copyWith(void Function(AiChatToolField) updates) =>
+      super.copyWith((message) => updates(message as AiChatToolField))
+          as AiChatToolField;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AiChatToolField() / AiChatToolField.new instead')
+  static AiChatToolField create() => AiChatToolField._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatToolField._();
+  @$core.override
+  AiChatToolField createEmptyInstance() => AiChatToolField._();
+  @$core.pragma('dart2js:noInline')
+  static AiChatToolField getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AiChatToolField>(
+          AiChatToolField.$_createMessage);
+  static AiChatToolField? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get label => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set label($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasLabel() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearLabel() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get value => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set value($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasValue() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearValue() => $_clearField(2);
 }
 
 class AiChatToolStep extends $pb.GeneratedMessage {
@@ -574,11 +500,17 @@ class AiChatToolStep extends $pb.GeneratedMessage {
     $core.String? displayName,
     $core.String? status,
     $core.String? category,
+    $core.String? toolName,
+    $core.String? summary,
+    $core.Iterable<AiChatToolField>? fields,
   }) {
-    final result = create();
+    final result = AiChatToolStep._();
     if (displayName != null) result.displayName = displayName;
     if (status != null) result.status = status;
     if (category != null) result.category = category;
+    if (toolName != null) result.toolName = toolName;
+    if (summary != null) result.summary = summary;
+    if (fields != null) result.fields.addAll(fields);
     return result;
   }
 
@@ -586,18 +518,22 @@ class AiChatToolStep extends $pb.GeneratedMessage {
 
   factory AiChatToolStep.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatToolStep()..mergeFromBuffer(data, registry);
   factory AiChatToolStep.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatToolStep()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatToolStep',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatToolStep.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'displayName')
     ..aOS(2, _omitFieldNames ? '' : 'status')
     ..aOS(3, _omitFieldNames ? '' : 'category')
+    ..aOS(4, _omitFieldNames ? '' : 'toolName')
+    ..aOS(5, _omitFieldNames ? '' : 'summary')
+    ..pPM<AiChatToolField>(6, _omitFieldNames ? '' : 'fields',
+        subBuilder: AiChatToolField.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -611,12 +547,15 @@ class AiChatToolStep extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AiChatToolStep() / AiChatToolStep.new instead')
   static AiChatToolStep create() => AiChatToolStep._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatToolStep._();
   @$core.override
-  AiChatToolStep createEmptyInstance() => create();
+  AiChatToolStep createEmptyInstance() => AiChatToolStep._();
   @$core.pragma('dart2js:noInline')
-  static AiChatToolStep getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatToolStep>(create);
+  static AiChatToolStep getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AiChatToolStep>(
+          AiChatToolStep.$_createMessage);
   static AiChatToolStep? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -645,6 +584,27 @@ class AiChatToolStep extends $pb.GeneratedMessage {
   $core.bool hasCategory() => $_has(2);
   @$pb.TagNumber(3)
   void clearCategory() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get toolName => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set toolName($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasToolName() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearToolName() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get summary => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set summary($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSummary() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSummary() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<AiChatToolField> get fields => $_getList(5);
 }
 
 class AiChatMessage extends $pb.GeneratedMessage {
@@ -652,17 +612,15 @@ class AiChatMessage extends $pb.GeneratedMessage {
     $fixnum.Int64? id,
     $core.String? role,
     $core.String? content,
-    $core.String? reasoning,
     $fixnum.Int64? createdAt,
     $fixnum.Int64? attachmentFileId,
     $core.String? attachmentName,
     $core.Iterable<AiChatToolStep>? toolSteps,
   }) {
-    final result = create();
+    final result = AiChatMessage._();
     if (id != null) result.id = id;
     if (role != null) result.role = role;
     if (content != null) result.content = content;
-    if (reasoning != null) result.reasoning = reasoning;
     if (createdAt != null) result.createdAt = createdAt;
     if (attachmentFileId != null) result.attachmentFileId = attachmentFileId;
     if (attachmentName != null) result.attachmentName = attachmentName;
@@ -674,24 +632,23 @@ class AiChatMessage extends $pb.GeneratedMessage {
 
   factory AiChatMessage.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatMessage()..mergeFromBuffer(data, registry);
   factory AiChatMessage.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatMessage()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatMessage',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatMessage.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'role')
     ..aOS(3, _omitFieldNames ? '' : 'content')
-    ..aOS(4, _omitFieldNames ? '' : 'reasoning')
     ..aInt64(5, _omitFieldNames ? '' : 'createdAt')
     ..aInt64(6, _omitFieldNames ? '' : 'attachmentFileId')
     ..aOS(7, _omitFieldNames ? '' : 'attachmentName')
     ..pPM<AiChatToolStep>(8, _omitFieldNames ? '' : 'toolSteps',
-        subBuilder: AiChatToolStep.create)
+        subBuilder: AiChatToolStep.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -705,12 +662,15 @@ class AiChatMessage extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AiChatMessage() / AiChatMessage.new instead')
   static AiChatMessage create() => AiChatMessage._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatMessage._();
   @$core.override
-  AiChatMessage createEmptyInstance() => create();
+  AiChatMessage createEmptyInstance() => AiChatMessage._();
   @$core.pragma('dart2js:noInline')
-  static AiChatMessage getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatMessage>(create);
+  static AiChatMessage getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AiChatMessage>(
+          AiChatMessage.$_createMessage);
   static AiChatMessage? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -740,44 +700,35 @@ class AiChatMessage extends $pb.GeneratedMessage {
   @$pb.TagNumber(3)
   void clearContent() => $_clearField(3);
 
-  @$pb.TagNumber(4)
-  $core.String get reasoning => $_getSZ(3);
-  @$pb.TagNumber(4)
-  set reasoning($core.String value) => $_setString(3, value);
-  @$pb.TagNumber(4)
-  $core.bool hasReasoning() => $_has(3);
-  @$pb.TagNumber(4)
-  void clearReasoning() => $_clearField(4);
-
   @$pb.TagNumber(5)
-  $fixnum.Int64 get createdAt => $_getI64(4);
+  $fixnum.Int64 get createdAt => $_getI64(3);
   @$pb.TagNumber(5)
-  set createdAt($fixnum.Int64 value) => $_setInt64(4, value);
+  set createdAt($fixnum.Int64 value) => $_setInt64(3, value);
   @$pb.TagNumber(5)
-  $core.bool hasCreatedAt() => $_has(4);
+  $core.bool hasCreatedAt() => $_has(3);
   @$pb.TagNumber(5)
   void clearCreatedAt() => $_clearField(5);
 
   @$pb.TagNumber(6)
-  $fixnum.Int64 get attachmentFileId => $_getI64(5);
+  $fixnum.Int64 get attachmentFileId => $_getI64(4);
   @$pb.TagNumber(6)
-  set attachmentFileId($fixnum.Int64 value) => $_setInt64(5, value);
+  set attachmentFileId($fixnum.Int64 value) => $_setInt64(4, value);
   @$pb.TagNumber(6)
-  $core.bool hasAttachmentFileId() => $_has(5);
+  $core.bool hasAttachmentFileId() => $_has(4);
   @$pb.TagNumber(6)
   void clearAttachmentFileId() => $_clearField(6);
 
   @$pb.TagNumber(7)
-  $core.String get attachmentName => $_getSZ(6);
+  $core.String get attachmentName => $_getSZ(5);
   @$pb.TagNumber(7)
-  set attachmentName($core.String value) => $_setString(6, value);
+  set attachmentName($core.String value) => $_setString(5, value);
   @$pb.TagNumber(7)
-  $core.bool hasAttachmentName() => $_has(6);
+  $core.bool hasAttachmentName() => $_has(5);
   @$pb.TagNumber(7)
   void clearAttachmentName() => $_clearField(7);
 
   @$pb.TagNumber(8)
-  $pb.PbList<AiChatToolStep> get toolSteps => $_getList(7);
+  $pb.PbList<AiChatToolStep> get toolSteps => $_getList(6);
 }
 
 class AiChatSendRequest extends $pb.GeneratedMessage {
@@ -791,7 +742,7 @@ class AiChatSendRequest extends $pb.GeneratedMessage {
     $core.String? fileRagEmbedModel,
     $core.bool? fileRagForceVector,
   }) {
-    final result = create();
+    final result = AiChatSendRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (userMessage != null) result.userMessage = userMessage;
     if (attachmentFileIds != null)
@@ -809,22 +760,22 @@ class AiChatSendRequest extends $pb.GeneratedMessage {
 
   factory AiChatSendRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatSendRequest()..mergeFromBuffer(data, registry);
   factory AiChatSendRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatSendRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatSendRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatSendRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..aOS(2, _omitFieldNames ? '' : 'userMessage')
     ..p<$fixnum.Int64>(
         3, _omitFieldNames ? '' : 'attachmentFileIds', $pb.PbFieldType.K6)
     ..aOB(4, _omitFieldNames ? '' : 'useFileRag')
     ..aOM<AiChatMapContext>(5, _omitFieldNames ? '' : 'mapContext',
-        subBuilder: AiChatMapContext.create)
+        subBuilder: AiChatMapContext.$_createMessage)
     ..aI(6, _omitFieldNames ? '' : 'fileRagTopK')
     ..aOS(7, _omitFieldNames ? '' : 'fileRagEmbedModel')
     ..aOB(8, _omitFieldNames ? '' : 'fileRagForceVector')
@@ -841,12 +792,15 @@ class AiChatSendRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AiChatSendRequest() / AiChatSendRequest.new instead')
   static AiChatSendRequest create() => AiChatSendRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatSendRequest._();
   @$core.override
-  AiChatSendRequest createEmptyInstance() => create();
+  AiChatSendRequest createEmptyInstance() => AiChatSendRequest._();
   @$core.pragma('dart2js:noInline')
-  static AiChatSendRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatSendRequest>(create);
+  static AiChatSendRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AiChatSendRequest>(
+          AiChatSendRequest.$_createMessage);
   static AiChatSendRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -925,7 +879,7 @@ class AiChatPutSessionFileRequest extends $pb.GeneratedMessage {
     $core.List<$core.int>? content,
     $core.int? ttlSeconds,
   }) {
-    final result = create();
+    final result = AiChatPutSessionFileRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (filename != null) result.filename = filename;
     if (content != null) result.content = content;
@@ -937,15 +891,15 @@ class AiChatPutSessionFileRequest extends $pb.GeneratedMessage {
 
   factory AiChatPutSessionFileRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatPutSessionFileRequest()..mergeFromBuffer(data, registry);
   factory AiChatPutSessionFileRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatPutSessionFileRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatPutSessionFileRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatPutSessionFileRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..aOS(2, _omitFieldNames ? '' : 'filename')
     ..a<$core.List<$core.int>>(
@@ -966,13 +920,19 @@ class AiChatPutSessionFileRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatPutSessionFileRequest() / AiChatPutSessionFileRequest.new instead')
   static AiChatPutSessionFileRequest create() =>
       AiChatPutSessionFileRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatPutSessionFileRequest._();
   @$core.override
-  AiChatPutSessionFileRequest createEmptyInstance() => create();
+  AiChatPutSessionFileRequest createEmptyInstance() =>
+      AiChatPutSessionFileRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatPutSessionFileRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatPutSessionFileRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatPutSessionFileRequest>(
+          AiChatPutSessionFileRequest.$_createMessage);
   static AiChatPutSessionFileRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1016,7 +976,7 @@ class AiChatPutSessionFileResponse extends $pb.GeneratedMessage {
   factory AiChatPutSessionFileResponse({
     $fixnum.Int64? fileId,
   }) {
-    final result = create();
+    final result = AiChatPutSessionFileResponse._();
     if (fileId != null) result.fileId = fileId;
     return result;
   }
@@ -1025,15 +985,15 @@ class AiChatPutSessionFileResponse extends $pb.GeneratedMessage {
 
   factory AiChatPutSessionFileResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatPutSessionFileResponse()..mergeFromBuffer(data, registry);
   factory AiChatPutSessionFileResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatPutSessionFileResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatPutSessionFileResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatPutSessionFileResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'fileId')
     ..hasRequiredFields = false;
 
@@ -1050,13 +1010,19 @@ class AiChatPutSessionFileResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatPutSessionFileResponse() / AiChatPutSessionFileResponse.new instead')
   static AiChatPutSessionFileResponse create() =>
       AiChatPutSessionFileResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatPutSessionFileResponse._();
   @$core.override
-  AiChatPutSessionFileResponse createEmptyInstance() => create();
+  AiChatPutSessionFileResponse createEmptyInstance() =>
+      AiChatPutSessionFileResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatPutSessionFileResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatPutSessionFileResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatPutSessionFileResponse>(
+          AiChatPutSessionFileResponse.$_createMessage);
   static AiChatPutSessionFileResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1074,7 +1040,7 @@ class AiChatGetSessionFileRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? sessionId,
     $fixnum.Int64? fileId,
   }) {
-    final result = create();
+    final result = AiChatGetSessionFileRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (fileId != null) result.fileId = fileId;
     return result;
@@ -1084,15 +1050,15 @@ class AiChatGetSessionFileRequest extends $pb.GeneratedMessage {
 
   factory AiChatGetSessionFileRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatGetSessionFileRequest()..mergeFromBuffer(data, registry);
   factory AiChatGetSessionFileRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatGetSessionFileRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatGetSessionFileRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatGetSessionFileRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..aInt64(2, _omitFieldNames ? '' : 'fileId')
     ..hasRequiredFields = false;
@@ -1110,13 +1076,19 @@ class AiChatGetSessionFileRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatGetSessionFileRequest() / AiChatGetSessionFileRequest.new instead')
   static AiChatGetSessionFileRequest create() =>
       AiChatGetSessionFileRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatGetSessionFileRequest._();
   @$core.override
-  AiChatGetSessionFileRequest createEmptyInstance() => create();
+  AiChatGetSessionFileRequest createEmptyInstance() =>
+      AiChatGetSessionFileRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatGetSessionFileRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatGetSessionFileRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatGetSessionFileRequest>(
+          AiChatGetSessionFileRequest.$_createMessage);
   static AiChatGetSessionFileRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1145,7 +1117,7 @@ class AiChatGetSessionFileResponse extends $pb.GeneratedMessage {
     $core.String? mimeType,
     $core.List<$core.int>? content,
   }) {
-    final result = create();
+    final result = AiChatGetSessionFileResponse._();
     if (fileId != null) result.fileId = fileId;
     if (filename != null) result.filename = filename;
     if (mimeType != null) result.mimeType = mimeType;
@@ -1157,15 +1129,15 @@ class AiChatGetSessionFileResponse extends $pb.GeneratedMessage {
 
   factory AiChatGetSessionFileResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatGetSessionFileResponse()..mergeFromBuffer(data, registry);
   factory AiChatGetSessionFileResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatGetSessionFileResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatGetSessionFileResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatGetSessionFileResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'fileId')
     ..aOS(2, _omitFieldNames ? '' : 'filename')
     ..aOS(3, _omitFieldNames ? '' : 'mimeType')
@@ -1186,13 +1158,19 @@ class AiChatGetSessionFileResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatGetSessionFileResponse() / AiChatGetSessionFileResponse.new instead')
   static AiChatGetSessionFileResponse create() =>
       AiChatGetSessionFileResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatGetSessionFileResponse._();
   @$core.override
-  AiChatGetSessionFileResponse createEmptyInstance() => create();
+  AiChatGetSessionFileResponse createEmptyInstance() =>
+      AiChatGetSessionFileResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatGetSessionFileResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatGetSessionFileResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatGetSessionFileResponse>(
+          AiChatGetSessionFileResponse.$_createMessage);
   static AiChatGetSessionFileResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1236,14 +1214,12 @@ class AiChatAssistantFinal extends $pb.GeneratedMessage {
   factory AiChatAssistantFinal({
     $fixnum.Int64? assistantMessageId,
     $core.String? text,
-    $core.String? reasoning,
     $core.Iterable<AiChatToolStep>? toolSteps,
   }) {
-    final result = create();
+    final result = AiChatAssistantFinal._();
     if (assistantMessageId != null)
       result.assistantMessageId = assistantMessageId;
     if (text != null) result.text = text;
-    if (reasoning != null) result.reasoning = reasoning;
     if (toolSteps != null) result.toolSteps.addAll(toolSteps);
     return result;
   }
@@ -1252,20 +1228,19 @@ class AiChatAssistantFinal extends $pb.GeneratedMessage {
 
   factory AiChatAssistantFinal.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatAssistantFinal()..mergeFromBuffer(data, registry);
   factory AiChatAssistantFinal.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatAssistantFinal()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatAssistantFinal',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatAssistantFinal.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'assistantMessageId')
     ..aOS(2, _omitFieldNames ? '' : 'text')
-    ..aOS(3, _omitFieldNames ? '' : 'reasoning')
-    ..pPM<AiChatToolStep>(4, _omitFieldNames ? '' : 'toolSteps',
-        subBuilder: AiChatToolStep.create)
+    ..pPM<AiChatToolStep>(3, _omitFieldNames ? '' : 'toolSteps',
+        subBuilder: AiChatToolStep.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1279,12 +1254,16 @@ class AiChatAssistantFinal extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatAssistantFinal() / AiChatAssistantFinal.new instead')
   static AiChatAssistantFinal create() => AiChatAssistantFinal._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatAssistantFinal._();
   @$core.override
-  AiChatAssistantFinal createEmptyInstance() => create();
+  AiChatAssistantFinal createEmptyInstance() => AiChatAssistantFinal._();
   @$core.pragma('dart2js:noInline')
   static AiChatAssistantFinal getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatAssistantFinal>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatAssistantFinal>(
+          AiChatAssistantFinal.$_createMessage);
   static AiChatAssistantFinal? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1306,22 +1285,12 @@ class AiChatAssistantFinal extends $pb.GeneratedMessage {
   void clearText() => $_clearField(2);
 
   @$pb.TagNumber(3)
-  $core.String get reasoning => $_getSZ(2);
-  @$pb.TagNumber(3)
-  set reasoning($core.String value) => $_setString(2, value);
-  @$pb.TagNumber(3)
-  $core.bool hasReasoning() => $_has(2);
-  @$pb.TagNumber(3)
-  void clearReasoning() => $_clearField(3);
-
-  @$pb.TagNumber(4)
-  $pb.PbList<AiChatToolStep> get toolSteps => $_getList(3);
+  $pb.PbList<AiChatToolStep> get toolSteps => $_getList(2);
 }
 
 class AiChatChunk extends $pb.GeneratedMessage {
   factory AiChatChunk({
     $core.String? content,
-    $core.String? reasoning,
     $core.bool? done,
     $fixnum.Int64? sessionId,
     $core.String? sessionTitle,
@@ -1331,10 +1300,10 @@ class AiChatChunk extends $pb.GeneratedMessage {
     $core.String? toolDisplayName,
     $core.String? toolStatus,
     $core.String? toolCategory,
+    $core.Iterable<AiChatToolField>? toolFields,
   }) {
-    final result = create();
+    final result = AiChatChunk._();
     if (content != null) result.content = content;
-    if (reasoning != null) result.reasoning = reasoning;
     if (done != null) result.done = done;
     if (sessionId != null) result.sessionId = sessionId;
     if (sessionTitle != null) result.sessionTitle = sessionTitle;
@@ -1344,6 +1313,7 @@ class AiChatChunk extends $pb.GeneratedMessage {
     if (toolDisplayName != null) result.toolDisplayName = toolDisplayName;
     if (toolStatus != null) result.toolStatus = toolStatus;
     if (toolCategory != null) result.toolCategory = toolCategory;
+    if (toolFields != null) result.toolFields.addAll(toolFields);
     return result;
   }
 
@@ -1351,28 +1321,29 @@ class AiChatChunk extends $pb.GeneratedMessage {
 
   factory AiChatChunk.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatChunk()..mergeFromBuffer(data, registry);
   factory AiChatChunk.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatChunk()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatChunk',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatChunk.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'content')
-    ..aOS(2, _omitFieldNames ? '' : 'reasoning')
-    ..aOB(3, _omitFieldNames ? '' : 'done')
-    ..aInt64(4, _omitFieldNames ? '' : 'sessionId')
-    ..aOS(5, _omitFieldNames ? '' : 'sessionTitle')
-    ..aE<AiChatChunkKind>(6, _omitFieldNames ? '' : 'kind',
+    ..aOB(2, _omitFieldNames ? '' : 'done')
+    ..aInt64(3, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(4, _omitFieldNames ? '' : 'sessionTitle')
+    ..aE<AiChatChunkKind>(5, _omitFieldNames ? '' : 'kind',
         enumValues: AiChatChunkKind.values)
-    ..aOM<AiChatAssistantFinal>(7, _omitFieldNames ? '' : 'assistantFinal',
-        subBuilder: AiChatAssistantFinal.create)
-    ..aOS(8, _omitFieldNames ? '' : 'toolName')
-    ..aOS(9, _omitFieldNames ? '' : 'toolDisplayName')
-    ..aOS(10, _omitFieldNames ? '' : 'toolStatus')
-    ..aOS(11, _omitFieldNames ? '' : 'toolCategory')
+    ..aOM<AiChatAssistantFinal>(6, _omitFieldNames ? '' : 'assistantFinal',
+        subBuilder: AiChatAssistantFinal.$_createMessage)
+    ..aOS(7, _omitFieldNames ? '' : 'toolName')
+    ..aOS(8, _omitFieldNames ? '' : 'toolDisplayName')
+    ..aOS(9, _omitFieldNames ? '' : 'toolStatus')
+    ..aOS(10, _omitFieldNames ? '' : 'toolCategory')
+    ..pPM<AiChatToolField>(11, _omitFieldNames ? '' : 'toolFields',
+        subBuilder: AiChatToolField.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1386,12 +1357,15 @@ class AiChatChunk extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AiChatChunk() / AiChatChunk.new instead')
   static AiChatChunk create() => AiChatChunk._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatChunk._();
   @$core.override
-  AiChatChunk createEmptyInstance() => create();
+  AiChatChunk createEmptyInstance() => AiChatChunk._();
   @$core.pragma('dart2js:noInline')
-  static AiChatChunk getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatChunk>(create);
+  static AiChatChunk getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AiChatChunk>(
+          AiChatChunk.$_createMessage);
   static AiChatChunk? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1404,114 +1378,108 @@ class AiChatChunk extends $pb.GeneratedMessage {
   void clearContent() => $_clearField(1);
 
   @$pb.TagNumber(2)
-  $core.String get reasoning => $_getSZ(1);
+  $core.bool get done => $_getBF(1);
   @$pb.TagNumber(2)
-  set reasoning($core.String value) => $_setString(1, value);
+  set done($core.bool value) => $_setBool(1, value);
   @$pb.TagNumber(2)
-  $core.bool hasReasoning() => $_has(1);
+  $core.bool hasDone() => $_has(1);
   @$pb.TagNumber(2)
-  void clearReasoning() => $_clearField(2);
+  void clearDone() => $_clearField(2);
 
   @$pb.TagNumber(3)
-  $core.bool get done => $_getBF(2);
+  $fixnum.Int64 get sessionId => $_getI64(2);
   @$pb.TagNumber(3)
-  set done($core.bool value) => $_setBool(2, value);
+  set sessionId($fixnum.Int64 value) => $_setInt64(2, value);
   @$pb.TagNumber(3)
-  $core.bool hasDone() => $_has(2);
+  $core.bool hasSessionId() => $_has(2);
   @$pb.TagNumber(3)
-  void clearDone() => $_clearField(3);
+  void clearSessionId() => $_clearField(3);
 
   @$pb.TagNumber(4)
-  $fixnum.Int64 get sessionId => $_getI64(3);
+  $core.String get sessionTitle => $_getSZ(3);
   @$pb.TagNumber(4)
-  set sessionId($fixnum.Int64 value) => $_setInt64(3, value);
+  set sessionTitle($core.String value) => $_setString(3, value);
   @$pb.TagNumber(4)
-  $core.bool hasSessionId() => $_has(3);
+  $core.bool hasSessionTitle() => $_has(3);
   @$pb.TagNumber(4)
-  void clearSessionId() => $_clearField(4);
+  void clearSessionTitle() => $_clearField(4);
 
   @$pb.TagNumber(5)
-  $core.String get sessionTitle => $_getSZ(4);
+  AiChatChunkKind get kind => $_getN(4);
   @$pb.TagNumber(5)
-  set sessionTitle($core.String value) => $_setString(4, value);
+  set kind(AiChatChunkKind value) => $_setField(5, value);
   @$pb.TagNumber(5)
-  $core.bool hasSessionTitle() => $_has(4);
+  $core.bool hasKind() => $_has(4);
   @$pb.TagNumber(5)
-  void clearSessionTitle() => $_clearField(5);
+  void clearKind() => $_clearField(5);
 
   @$pb.TagNumber(6)
-  AiChatChunkKind get kind => $_getN(5);
+  AiChatAssistantFinal get assistantFinal => $_getN(5);
   @$pb.TagNumber(6)
-  set kind(AiChatChunkKind value) => $_setField(6, value);
+  set assistantFinal(AiChatAssistantFinal value) => $_setField(6, value);
   @$pb.TagNumber(6)
-  $core.bool hasKind() => $_has(5);
+  $core.bool hasAssistantFinal() => $_has(5);
   @$pb.TagNumber(6)
-  void clearKind() => $_clearField(6);
+  void clearAssistantFinal() => $_clearField(6);
+  @$pb.TagNumber(6)
+  AiChatAssistantFinal ensureAssistantFinal() => $_ensure(5);
 
   @$pb.TagNumber(7)
-  AiChatAssistantFinal get assistantFinal => $_getN(6);
+  $core.String get toolName => $_getSZ(6);
   @$pb.TagNumber(7)
-  set assistantFinal(AiChatAssistantFinal value) => $_setField(7, value);
+  set toolName($core.String value) => $_setString(6, value);
   @$pb.TagNumber(7)
-  $core.bool hasAssistantFinal() => $_has(6);
+  $core.bool hasToolName() => $_has(6);
   @$pb.TagNumber(7)
-  void clearAssistantFinal() => $_clearField(7);
-  @$pb.TagNumber(7)
-  AiChatAssistantFinal ensureAssistantFinal() => $_ensure(6);
+  void clearToolName() => $_clearField(7);
 
   @$pb.TagNumber(8)
-  $core.String get toolName => $_getSZ(7);
+  $core.String get toolDisplayName => $_getSZ(7);
   @$pb.TagNumber(8)
-  set toolName($core.String value) => $_setString(7, value);
+  set toolDisplayName($core.String value) => $_setString(7, value);
   @$pb.TagNumber(8)
-  $core.bool hasToolName() => $_has(7);
+  $core.bool hasToolDisplayName() => $_has(7);
   @$pb.TagNumber(8)
-  void clearToolName() => $_clearField(8);
+  void clearToolDisplayName() => $_clearField(8);
 
   @$pb.TagNumber(9)
-  $core.String get toolDisplayName => $_getSZ(8);
+  $core.String get toolStatus => $_getSZ(8);
   @$pb.TagNumber(9)
-  set toolDisplayName($core.String value) => $_setString(8, value);
+  set toolStatus($core.String value) => $_setString(8, value);
   @$pb.TagNumber(9)
-  $core.bool hasToolDisplayName() => $_has(8);
+  $core.bool hasToolStatus() => $_has(8);
   @$pb.TagNumber(9)
-  void clearToolDisplayName() => $_clearField(9);
+  void clearToolStatus() => $_clearField(9);
 
   @$pb.TagNumber(10)
-  $core.String get toolStatus => $_getSZ(9);
+  $core.String get toolCategory => $_getSZ(9);
   @$pb.TagNumber(10)
-  set toolStatus($core.String value) => $_setString(9, value);
+  set toolCategory($core.String value) => $_setString(9, value);
   @$pb.TagNumber(10)
-  $core.bool hasToolStatus() => $_has(9);
+  $core.bool hasToolCategory() => $_has(9);
   @$pb.TagNumber(10)
-  void clearToolStatus() => $_clearField(10);
+  void clearToolCategory() => $_clearField(10);
 
   @$pb.TagNumber(11)
-  $core.String get toolCategory => $_getSZ(10);
-  @$pb.TagNumber(11)
-  set toolCategory($core.String value) => $_setString(10, value);
-  @$pb.TagNumber(11)
-  $core.bool hasToolCategory() => $_has(10);
-  @$pb.TagNumber(11)
-  void clearToolCategory() => $_clearField(11);
+  $pb.PbList<AiChatToolField> get toolFields => $_getList(10);
 }
 
 class AiChatStatusRequest extends $pb.GeneratedMessage {
-  factory AiChatStatusRequest() => create();
+  factory AiChatStatusRequest() => AiChatStatusRequest._();
 
   AiChatStatusRequest._();
 
   factory AiChatStatusRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatStatusRequest()..mergeFromBuffer(data, registry);
   factory AiChatStatusRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatStatusRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatStatusRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatStatusRequest.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1525,12 +1493,16 @@ class AiChatStatusRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use AiChatStatusRequest() / AiChatStatusRequest.new instead')
   static AiChatStatusRequest create() => AiChatStatusRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatStatusRequest._();
   @$core.override
-  AiChatStatusRequest createEmptyInstance() => create();
+  AiChatStatusRequest createEmptyInstance() => AiChatStatusRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatStatusRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatStatusRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatStatusRequest>(
+          AiChatStatusRequest.$_createMessage);
   static AiChatStatusRequest? _defaultInstance;
 }
 
@@ -1542,8 +1514,6 @@ class AiChatRuntimeDefaults extends $pb.GeneratedMessage {
     $core.int? timeoutSeconds,
     $core.Iterable<$core.String>? stopSequences,
     $core.bool? modelReasoningEnabled,
-    $core.bool? webSearchEnabled,
-    $core.String? webSearchProvider,
     $core.bool? mcpEnabled,
     $core.Iterable<$fixnum.Int64>? mcpServerIds,
     $core.bool? integrationsEnabled,
@@ -1553,7 +1523,7 @@ class AiChatRuntimeDefaults extends $pb.GeneratedMessage {
     $core.bool? fileRagForceVector,
     $core.int? mapSelectionMaxItems,
   }) {
-    final result = create();
+    final result = AiChatRuntimeDefaults._();
     if (temperature != null) result.temperature = temperature;
     if (topP != null) result.topP = topP;
     if (topK != null) result.topK = topK;
@@ -1561,8 +1531,6 @@ class AiChatRuntimeDefaults extends $pb.GeneratedMessage {
     if (stopSequences != null) result.stopSequences.addAll(stopSequences);
     if (modelReasoningEnabled != null)
       result.modelReasoningEnabled = modelReasoningEnabled;
-    if (webSearchEnabled != null) result.webSearchEnabled = webSearchEnabled;
-    if (webSearchProvider != null) result.webSearchProvider = webSearchProvider;
     if (mcpEnabled != null) result.mcpEnabled = mcpEnabled;
     if (mcpServerIds != null) result.mcpServerIds.addAll(mcpServerIds);
     if (integrationsEnabled != null)
@@ -1581,32 +1549,30 @@ class AiChatRuntimeDefaults extends $pb.GeneratedMessage {
 
   factory AiChatRuntimeDefaults.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatRuntimeDefaults()..mergeFromBuffer(data, registry);
   factory AiChatRuntimeDefaults.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatRuntimeDefaults()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatRuntimeDefaults',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatRuntimeDefaults.$_createMessage)
     ..aD(1, _omitFieldNames ? '' : 'temperature', fieldType: $pb.PbFieldType.OF)
     ..aD(2, _omitFieldNames ? '' : 'topP', fieldType: $pb.PbFieldType.OF)
     ..aI(3, _omitFieldNames ? '' : 'topK')
     ..aI(4, _omitFieldNames ? '' : 'timeoutSeconds')
     ..pPS(5, _omitFieldNames ? '' : 'stopSequences')
     ..aOB(6, _omitFieldNames ? '' : 'modelReasoningEnabled')
-    ..aOB(7, _omitFieldNames ? '' : 'webSearchEnabled')
-    ..aOS(8, _omitFieldNames ? '' : 'webSearchProvider')
-    ..aOB(9, _omitFieldNames ? '' : 'mcpEnabled')
+    ..aOB(7, _omitFieldNames ? '' : 'mcpEnabled')
     ..p<$fixnum.Int64>(
-        10, _omitFieldNames ? '' : 'mcpServerIds', $pb.PbFieldType.K6)
-    ..aOB(11, _omitFieldNames ? '' : 'integrationsEnabled')
-    ..aOB(12, _omitFieldNames ? '' : 'fileRagEnabled')
-    ..aI(13, _omitFieldNames ? '' : 'fileRagTopK')
-    ..aOS(14, _omitFieldNames ? '' : 'fileRagEmbedModel')
-    ..aOB(15, _omitFieldNames ? '' : 'fileRagForceVector')
-    ..aI(16, _omitFieldNames ? '' : 'mapSelectionMaxItems')
+        8, _omitFieldNames ? '' : 'mcpServerIds', $pb.PbFieldType.K6)
+    ..aOB(9, _omitFieldNames ? '' : 'integrationsEnabled')
+    ..aOB(10, _omitFieldNames ? '' : 'fileRagEnabled')
+    ..aI(11, _omitFieldNames ? '' : 'fileRagTopK')
+    ..aOS(12, _omitFieldNames ? '' : 'fileRagEmbedModel')
+    ..aOB(13, _omitFieldNames ? '' : 'fileRagForceVector')
+    ..aI(14, _omitFieldNames ? '' : 'mapSelectionMaxItems')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1621,12 +1587,16 @@ class AiChatRuntimeDefaults extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatRuntimeDefaults() / AiChatRuntimeDefaults.new instead')
   static AiChatRuntimeDefaults create() => AiChatRuntimeDefaults._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatRuntimeDefaults._();
   @$core.override
-  AiChatRuntimeDefaults createEmptyInstance() => create();
+  AiChatRuntimeDefaults createEmptyInstance() => AiChatRuntimeDefaults._();
   @$core.pragma('dart2js:noInline')
   static AiChatRuntimeDefaults getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatRuntimeDefaults>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatRuntimeDefaults>(
+          AiChatRuntimeDefaults.$_createMessage);
   static AiChatRuntimeDefaults? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1678,88 +1648,70 @@ class AiChatRuntimeDefaults extends $pb.GeneratedMessage {
   void clearModelReasoningEnabled() => $_clearField(6);
 
   @$pb.TagNumber(7)
-  $core.bool get webSearchEnabled => $_getBF(6);
+  $core.bool get mcpEnabled => $_getBF(6);
   @$pb.TagNumber(7)
-  set webSearchEnabled($core.bool value) => $_setBool(6, value);
+  set mcpEnabled($core.bool value) => $_setBool(6, value);
   @$pb.TagNumber(7)
-  $core.bool hasWebSearchEnabled() => $_has(6);
+  $core.bool hasMcpEnabled() => $_has(6);
   @$pb.TagNumber(7)
-  void clearWebSearchEnabled() => $_clearField(7);
+  void clearMcpEnabled() => $_clearField(7);
 
   @$pb.TagNumber(8)
-  $core.String get webSearchProvider => $_getSZ(7);
-  @$pb.TagNumber(8)
-  set webSearchProvider($core.String value) => $_setString(7, value);
-  @$pb.TagNumber(8)
-  $core.bool hasWebSearchProvider() => $_has(7);
-  @$pb.TagNumber(8)
-  void clearWebSearchProvider() => $_clearField(8);
+  $pb.PbList<$fixnum.Int64> get mcpServerIds => $_getList(7);
 
   @$pb.TagNumber(9)
-  $core.bool get mcpEnabled => $_getBF(8);
+  $core.bool get integrationsEnabled => $_getBF(8);
   @$pb.TagNumber(9)
-  set mcpEnabled($core.bool value) => $_setBool(8, value);
+  set integrationsEnabled($core.bool value) => $_setBool(8, value);
   @$pb.TagNumber(9)
-  $core.bool hasMcpEnabled() => $_has(8);
+  $core.bool hasIntegrationsEnabled() => $_has(8);
   @$pb.TagNumber(9)
-  void clearMcpEnabled() => $_clearField(9);
+  void clearIntegrationsEnabled() => $_clearField(9);
 
   @$pb.TagNumber(10)
-  $pb.PbList<$fixnum.Int64> get mcpServerIds => $_getList(9);
+  $core.bool get fileRagEnabled => $_getBF(9);
+  @$pb.TagNumber(10)
+  set fileRagEnabled($core.bool value) => $_setBool(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasFileRagEnabled() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearFileRagEnabled() => $_clearField(10);
 
   @$pb.TagNumber(11)
-  $core.bool get integrationsEnabled => $_getBF(10);
+  $core.int get fileRagTopK => $_getIZ(10);
   @$pb.TagNumber(11)
-  set integrationsEnabled($core.bool value) => $_setBool(10, value);
+  set fileRagTopK($core.int value) => $_setSignedInt32(10, value);
   @$pb.TagNumber(11)
-  $core.bool hasIntegrationsEnabled() => $_has(10);
+  $core.bool hasFileRagTopK() => $_has(10);
   @$pb.TagNumber(11)
-  void clearIntegrationsEnabled() => $_clearField(11);
+  void clearFileRagTopK() => $_clearField(11);
 
   @$pb.TagNumber(12)
-  $core.bool get fileRagEnabled => $_getBF(11);
+  $core.String get fileRagEmbedModel => $_getSZ(11);
   @$pb.TagNumber(12)
-  set fileRagEnabled($core.bool value) => $_setBool(11, value);
+  set fileRagEmbedModel($core.String value) => $_setString(11, value);
   @$pb.TagNumber(12)
-  $core.bool hasFileRagEnabled() => $_has(11);
+  $core.bool hasFileRagEmbedModel() => $_has(11);
   @$pb.TagNumber(12)
-  void clearFileRagEnabled() => $_clearField(12);
+  void clearFileRagEmbedModel() => $_clearField(12);
 
   @$pb.TagNumber(13)
-  $core.int get fileRagTopK => $_getIZ(12);
+  $core.bool get fileRagForceVector => $_getBF(12);
   @$pb.TagNumber(13)
-  set fileRagTopK($core.int value) => $_setSignedInt32(12, value);
+  set fileRagForceVector($core.bool value) => $_setBool(12, value);
   @$pb.TagNumber(13)
-  $core.bool hasFileRagTopK() => $_has(12);
+  $core.bool hasFileRagForceVector() => $_has(12);
   @$pb.TagNumber(13)
-  void clearFileRagTopK() => $_clearField(13);
+  void clearFileRagForceVector() => $_clearField(13);
 
   @$pb.TagNumber(14)
-  $core.String get fileRagEmbedModel => $_getSZ(13);
+  $core.int get mapSelectionMaxItems => $_getIZ(13);
   @$pb.TagNumber(14)
-  set fileRagEmbedModel($core.String value) => $_setString(13, value);
+  set mapSelectionMaxItems($core.int value) => $_setSignedInt32(13, value);
   @$pb.TagNumber(14)
-  $core.bool hasFileRagEmbedModel() => $_has(13);
+  $core.bool hasMapSelectionMaxItems() => $_has(13);
   @$pb.TagNumber(14)
-  void clearFileRagEmbedModel() => $_clearField(14);
-
-  @$pb.TagNumber(15)
-  $core.bool get fileRagForceVector => $_getBF(14);
-  @$pb.TagNumber(15)
-  set fileRagForceVector($core.bool value) => $_setBool(14, value);
-  @$pb.TagNumber(15)
-  $core.bool hasFileRagForceVector() => $_has(14);
-  @$pb.TagNumber(15)
-  void clearFileRagForceVector() => $_clearField(15);
-
-  @$pb.TagNumber(16)
-  $core.int get mapSelectionMaxItems => $_getIZ(15);
-  @$pb.TagNumber(16)
-  set mapSelectionMaxItems($core.int value) => $_setSignedInt32(15, value);
-  @$pb.TagNumber(16)
-  $core.bool hasMapSelectionMaxItems() => $_has(15);
-  @$pb.TagNumber(16)
-  void clearMapSelectionMaxItems() => $_clearField(16);
+  void clearMapSelectionMaxItems() => $_clearField(14);
 }
 
 class AiChatProactiveChip extends $pb.GeneratedMessage {
@@ -1768,7 +1720,7 @@ class AiChatProactiveChip extends $pb.GeneratedMessage {
     $core.String? label,
     $core.String? prompt,
   }) {
-    final result = create();
+    final result = AiChatProactiveChip._();
     if (id != null) result.id = id;
     if (label != null) result.label = label;
     if (prompt != null) result.prompt = prompt;
@@ -1779,15 +1731,15 @@ class AiChatProactiveChip extends $pb.GeneratedMessage {
 
   factory AiChatProactiveChip.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatProactiveChip()..mergeFromBuffer(data, registry);
   factory AiChatProactiveChip.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatProactiveChip()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatProactiveChip',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatProactiveChip.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'label')
     ..aOS(3, _omitFieldNames ? '' : 'prompt')
@@ -1804,12 +1756,16 @@ class AiChatProactiveChip extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use AiChatProactiveChip() / AiChatProactiveChip.new instead')
   static AiChatProactiveChip create() => AiChatProactiveChip._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatProactiveChip._();
   @$core.override
-  AiChatProactiveChip createEmptyInstance() => create();
+  AiChatProactiveChip createEmptyInstance() => AiChatProactiveChip._();
   @$core.pragma('dart2js:noInline')
   static AiChatProactiveChip getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatProactiveChip>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatProactiveChip>(
+          AiChatProactiveChip.$_createMessage);
   static AiChatProactiveChip? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1847,35 +1803,23 @@ class AiChatStatusResponse extends $pb.GeneratedMessage {
     $core.bool? mcpAvailable,
     $core.bool? attachmentsAvailable,
     $core.bool? hideAskAiButton,
-    $core.bool? webSearchAvailable,
-    $core.Iterable<$core.String>? webSearchProviders,
-    $core.String? defaultWebSearchProvider,
     AiChatRuntimeDefaults? defaults,
     $core.bool? integrationsAvailable,
-    $core.Iterable<AiChatSessionTemplate>? sessionTemplates,
     $core.Iterable<AiChatQuickPrompt>? customQuickPrompts,
     $core.Iterable<AiChatProactiveChip>? proactiveChips,
     $core.bool? imageUploadAvailable,
     $core.bool? nodeEditIntegrityPromptEnabled,
   }) {
-    final result = create();
+    final result = AiChatStatusResponse._();
     if (enabled != null) result.enabled = enabled;
     if (llmConnected != null) result.llmConnected = llmConnected;
     if (mcpAvailable != null) result.mcpAvailable = mcpAvailable;
     if (attachmentsAvailable != null)
       result.attachmentsAvailable = attachmentsAvailable;
     if (hideAskAiButton != null) result.hideAskAiButton = hideAskAiButton;
-    if (webSearchAvailable != null)
-      result.webSearchAvailable = webSearchAvailable;
-    if (webSearchProviders != null)
-      result.webSearchProviders.addAll(webSearchProviders);
-    if (defaultWebSearchProvider != null)
-      result.defaultWebSearchProvider = defaultWebSearchProvider;
     if (defaults != null) result.defaults = defaults;
     if (integrationsAvailable != null)
       result.integrationsAvailable = integrationsAvailable;
-    if (sessionTemplates != null)
-      result.sessionTemplates.addAll(sessionTemplates);
     if (customQuickPrompts != null)
       result.customQuickPrompts.addAll(customQuickPrompts);
     if (proactiveChips != null) result.proactiveChips.addAll(proactiveChips);
@@ -1890,34 +1834,29 @@ class AiChatStatusResponse extends $pb.GeneratedMessage {
 
   factory AiChatStatusResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatStatusResponse()..mergeFromBuffer(data, registry);
   factory AiChatStatusResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatStatusResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatStatusResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatStatusResponse.$_createMessage)
     ..aOB(1, _omitFieldNames ? '' : 'enabled')
     ..aOB(2, _omitFieldNames ? '' : 'llmConnected')
     ..aOB(3, _omitFieldNames ? '' : 'mcpAvailable')
     ..aOB(4, _omitFieldNames ? '' : 'attachmentsAvailable')
     ..aOB(5, _omitFieldNames ? '' : 'hideAskAiButton')
-    ..aOB(6, _omitFieldNames ? '' : 'webSearchAvailable')
-    ..pPS(7, _omitFieldNames ? '' : 'webSearchProviders')
-    ..aOS(8, _omitFieldNames ? '' : 'defaultWebSearchProvider')
-    ..aOM<AiChatRuntimeDefaults>(9, _omitFieldNames ? '' : 'defaults',
-        subBuilder: AiChatRuntimeDefaults.create)
-    ..aOB(10, _omitFieldNames ? '' : 'integrationsAvailable')
-    ..pPM<AiChatSessionTemplate>(11, _omitFieldNames ? '' : 'sessionTemplates',
-        subBuilder: AiChatSessionTemplate.create)
-    ..pPM<AiChatQuickPrompt>(12, _omitFieldNames ? '' : 'customQuickPrompts',
-        subBuilder: AiChatQuickPrompt.create)
-    ..pPM<AiChatProactiveChip>(13, _omitFieldNames ? '' : 'proactiveChips',
-        subBuilder: AiChatProactiveChip.create)
-    ..aOB(14, _omitFieldNames ? '' : 'imageUploadAvailable')
-    ..aOB(15, _omitFieldNames ? '' : 'nodeEditIntegrityPromptEnabled')
+    ..aOM<AiChatRuntimeDefaults>(6, _omitFieldNames ? '' : 'defaults',
+        subBuilder: AiChatRuntimeDefaults.$_createMessage)
+    ..aOB(7, _omitFieldNames ? '' : 'integrationsAvailable')
+    ..pPM<AiChatQuickPrompt>(8, _omitFieldNames ? '' : 'customQuickPrompts',
+        subBuilder: AiChatQuickPrompt.$_createMessage)
+    ..pPM<AiChatProactiveChip>(9, _omitFieldNames ? '' : 'proactiveChips',
+        subBuilder: AiChatProactiveChip.$_createMessage)
+    ..aOB(10, _omitFieldNames ? '' : 'imageUploadAvailable')
+    ..aOB(11, _omitFieldNames ? '' : 'nodeEditIntegrityPromptEnabled')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1931,12 +1870,16 @@ class AiChatStatusResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatStatusResponse() / AiChatStatusResponse.new instead')
   static AiChatStatusResponse create() => AiChatStatusResponse._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatStatusResponse._();
   @$core.override
-  AiChatStatusResponse createEmptyInstance() => create();
+  AiChatStatusResponse createEmptyInstance() => AiChatStatusResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatStatusResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatStatusResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatStatusResponse>(
+          AiChatStatusResponse.$_createMessage);
   static AiChatStatusResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1985,90 +1928,66 @@ class AiChatStatusResponse extends $pb.GeneratedMessage {
   void clearHideAskAiButton() => $_clearField(5);
 
   @$pb.TagNumber(6)
-  $core.bool get webSearchAvailable => $_getBF(5);
+  AiChatRuntimeDefaults get defaults => $_getN(5);
   @$pb.TagNumber(6)
-  set webSearchAvailable($core.bool value) => $_setBool(5, value);
+  set defaults(AiChatRuntimeDefaults value) => $_setField(6, value);
   @$pb.TagNumber(6)
-  $core.bool hasWebSearchAvailable() => $_has(5);
+  $core.bool hasDefaults() => $_has(5);
   @$pb.TagNumber(6)
-  void clearWebSearchAvailable() => $_clearField(6);
+  void clearDefaults() => $_clearField(6);
+  @$pb.TagNumber(6)
+  AiChatRuntimeDefaults ensureDefaults() => $_ensure(5);
 
   @$pb.TagNumber(7)
-  $pb.PbList<$core.String> get webSearchProviders => $_getList(6);
+  $core.bool get integrationsAvailable => $_getBF(6);
+  @$pb.TagNumber(7)
+  set integrationsAvailable($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasIntegrationsAvailable() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearIntegrationsAvailable() => $_clearField(7);
 
   @$pb.TagNumber(8)
-  $core.String get defaultWebSearchProvider => $_getSZ(7);
-  @$pb.TagNumber(8)
-  set defaultWebSearchProvider($core.String value) => $_setString(7, value);
-  @$pb.TagNumber(8)
-  $core.bool hasDefaultWebSearchProvider() => $_has(7);
-  @$pb.TagNumber(8)
-  void clearDefaultWebSearchProvider() => $_clearField(8);
+  $pb.PbList<AiChatQuickPrompt> get customQuickPrompts => $_getList(7);
 
   @$pb.TagNumber(9)
-  AiChatRuntimeDefaults get defaults => $_getN(8);
-  @$pb.TagNumber(9)
-  set defaults(AiChatRuntimeDefaults value) => $_setField(9, value);
-  @$pb.TagNumber(9)
-  $core.bool hasDefaults() => $_has(8);
-  @$pb.TagNumber(9)
-  void clearDefaults() => $_clearField(9);
-  @$pb.TagNumber(9)
-  AiChatRuntimeDefaults ensureDefaults() => $_ensure(8);
+  $pb.PbList<AiChatProactiveChip> get proactiveChips => $_getList(8);
 
   @$pb.TagNumber(10)
-  $core.bool get integrationsAvailable => $_getBF(9);
+  $core.bool get imageUploadAvailable => $_getBF(9);
   @$pb.TagNumber(10)
-  set integrationsAvailable($core.bool value) => $_setBool(9, value);
+  set imageUploadAvailable($core.bool value) => $_setBool(9, value);
   @$pb.TagNumber(10)
-  $core.bool hasIntegrationsAvailable() => $_has(9);
+  $core.bool hasImageUploadAvailable() => $_has(9);
   @$pb.TagNumber(10)
-  void clearIntegrationsAvailable() => $_clearField(10);
+  void clearImageUploadAvailable() => $_clearField(10);
 
   @$pb.TagNumber(11)
-  $pb.PbList<AiChatSessionTemplate> get sessionTemplates => $_getList(10);
-
-  @$pb.TagNumber(12)
-  $pb.PbList<AiChatQuickPrompt> get customQuickPrompts => $_getList(11);
-
-  @$pb.TagNumber(13)
-  $pb.PbList<AiChatProactiveChip> get proactiveChips => $_getList(12);
-
-  @$pb.TagNumber(14)
-  $core.bool get imageUploadAvailable => $_getBF(13);
-  @$pb.TagNumber(14)
-  set imageUploadAvailable($core.bool value) => $_setBool(13, value);
-  @$pb.TagNumber(14)
-  $core.bool hasImageUploadAvailable() => $_has(13);
-  @$pb.TagNumber(14)
-  void clearImageUploadAvailable() => $_clearField(14);
-
-  @$pb.TagNumber(15)
-  $core.bool get nodeEditIntegrityPromptEnabled => $_getBF(14);
-  @$pb.TagNumber(15)
-  set nodeEditIntegrityPromptEnabled($core.bool value) => $_setBool(14, value);
-  @$pb.TagNumber(15)
-  $core.bool hasNodeEditIntegrityPromptEnabled() => $_has(14);
-  @$pb.TagNumber(15)
-  void clearNodeEditIntegrityPromptEnabled() => $_clearField(15);
+  $core.bool get nodeEditIntegrityPromptEnabled => $_getBF(10);
+  @$pb.TagNumber(11)
+  set nodeEditIntegrityPromptEnabled($core.bool value) => $_setBool(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasNodeEditIntegrityPromptEnabled() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearNodeEditIntegrityPromptEnabled() => $_clearField(11);
 }
 
 class AiChatGetSessionsRequest extends $pb.GeneratedMessage {
-  factory AiChatGetSessionsRequest() => create();
+  factory AiChatGetSessionsRequest() => AiChatGetSessionsRequest._();
 
   AiChatGetSessionsRequest._();
 
   factory AiChatGetSessionsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatGetSessionsRequest()..mergeFromBuffer(data, registry);
   factory AiChatGetSessionsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatGetSessionsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatGetSessionsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatGetSessionsRequest.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2083,12 +2002,17 @@ class AiChatGetSessionsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatGetSessionsRequest() / AiChatGetSessionsRequest.new instead')
   static AiChatGetSessionsRequest create() => AiChatGetSessionsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatGetSessionsRequest._();
   @$core.override
-  AiChatGetSessionsRequest createEmptyInstance() => create();
+  AiChatGetSessionsRequest createEmptyInstance() =>
+      AiChatGetSessionsRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatGetSessionsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatGetSessionsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatGetSessionsRequest>(
+          AiChatGetSessionsRequest.$_createMessage);
   static AiChatGetSessionsRequest? _defaultInstance;
 }
 
@@ -2096,7 +2020,7 @@ class AiChatGetSessionsResponse extends $pb.GeneratedMessage {
   factory AiChatGetSessionsResponse({
     $core.Iterable<AiChatSession>? sessions,
   }) {
-    final result = create();
+    final result = AiChatGetSessionsResponse._();
     if (sessions != null) result.sessions.addAll(sessions);
     return result;
   }
@@ -2105,17 +2029,17 @@ class AiChatGetSessionsResponse extends $pb.GeneratedMessage {
 
   factory AiChatGetSessionsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatGetSessionsResponse()..mergeFromBuffer(data, registry);
   factory AiChatGetSessionsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatGetSessionsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatGetSessionsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatGetSessionsResponse.$_createMessage)
     ..pPM<AiChatSession>(1, _omitFieldNames ? '' : 'sessions',
-        subBuilder: AiChatSession.create)
+        subBuilder: AiChatSession.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2130,12 +2054,18 @@ class AiChatGetSessionsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatGetSessionsResponse() / AiChatGetSessionsResponse.new instead')
   static AiChatGetSessionsResponse create() => AiChatGetSessionsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatGetSessionsResponse._();
   @$core.override
-  AiChatGetSessionsResponse createEmptyInstance() => create();
+  AiChatGetSessionsResponse createEmptyInstance() =>
+      AiChatGetSessionsResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatGetSessionsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatGetSessionsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatGetSessionsResponse>(
+          AiChatGetSessionsResponse.$_createMessage);
   static AiChatGetSessionsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2147,13 +2077,11 @@ class AiChatCreateSessionRequest extends $pb.GeneratedMessage {
     $core.String? title,
     $core.String? systemPrompt,
     AiChatMapContext? mapContext,
-    $core.String? templateId,
   }) {
-    final result = create();
+    final result = AiChatCreateSessionRequest._();
     if (title != null) result.title = title;
     if (systemPrompt != null) result.systemPrompt = systemPrompt;
     if (mapContext != null) result.mapContext = mapContext;
-    if (templateId != null) result.templateId = templateId;
     return result;
   }
 
@@ -2161,20 +2089,19 @@ class AiChatCreateSessionRequest extends $pb.GeneratedMessage {
 
   factory AiChatCreateSessionRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatCreateSessionRequest()..mergeFromBuffer(data, registry);
   factory AiChatCreateSessionRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatCreateSessionRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatCreateSessionRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatCreateSessionRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'title')
     ..aOS(2, _omitFieldNames ? '' : 'systemPrompt')
     ..aOM<AiChatMapContext>(3, _omitFieldNames ? '' : 'mapContext',
-        subBuilder: AiChatMapContext.create)
-    ..aOS(4, _omitFieldNames ? '' : 'templateId')
+        subBuilder: AiChatMapContext.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2190,12 +2117,18 @@ class AiChatCreateSessionRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatCreateSessionRequest() / AiChatCreateSessionRequest.new instead')
   static AiChatCreateSessionRequest create() => AiChatCreateSessionRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatCreateSessionRequest._();
   @$core.override
-  AiChatCreateSessionRequest createEmptyInstance() => create();
+  AiChatCreateSessionRequest createEmptyInstance() =>
+      AiChatCreateSessionRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatCreateSessionRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatCreateSessionRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatCreateSessionRequest>(
+          AiChatCreateSessionRequest.$_createMessage);
   static AiChatCreateSessionRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2226,22 +2159,13 @@ class AiChatCreateSessionRequest extends $pb.GeneratedMessage {
   void clearMapContext() => $_clearField(3);
   @$pb.TagNumber(3)
   AiChatMapContext ensureMapContext() => $_ensure(2);
-
-  @$pb.TagNumber(4)
-  $core.String get templateId => $_getSZ(3);
-  @$pb.TagNumber(4)
-  set templateId($core.String value) => $_setString(3, value);
-  @$pb.TagNumber(4)
-  $core.bool hasTemplateId() => $_has(3);
-  @$pb.TagNumber(4)
-  void clearTemplateId() => $_clearField(4);
 }
 
 class AiChatDeleteSessionRequest extends $pb.GeneratedMessage {
   factory AiChatDeleteSessionRequest({
     $fixnum.Int64? sessionId,
   }) {
-    final result = create();
+    final result = AiChatDeleteSessionRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     return result;
   }
@@ -2250,15 +2174,15 @@ class AiChatDeleteSessionRequest extends $pb.GeneratedMessage {
 
   factory AiChatDeleteSessionRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatDeleteSessionRequest()..mergeFromBuffer(data, registry);
   factory AiChatDeleteSessionRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatDeleteSessionRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatDeleteSessionRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatDeleteSessionRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..hasRequiredFields = false;
 
@@ -2275,12 +2199,18 @@ class AiChatDeleteSessionRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatDeleteSessionRequest() / AiChatDeleteSessionRequest.new instead')
   static AiChatDeleteSessionRequest create() => AiChatDeleteSessionRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatDeleteSessionRequest._();
   @$core.override
-  AiChatDeleteSessionRequest createEmptyInstance() => create();
+  AiChatDeleteSessionRequest createEmptyInstance() =>
+      AiChatDeleteSessionRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatDeleteSessionRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatDeleteSessionRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatDeleteSessionRequest>(
+          AiChatDeleteSessionRequest.$_createMessage);
   static AiChatDeleteSessionRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2298,7 +2228,7 @@ class AiChatUpdateSessionTitleRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? sessionId,
     $core.String? title,
   }) {
-    final result = create();
+    final result = AiChatUpdateSessionTitleRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (title != null) result.title = title;
     return result;
@@ -2308,15 +2238,15 @@ class AiChatUpdateSessionTitleRequest extends $pb.GeneratedMessage {
 
   factory AiChatUpdateSessionTitleRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatUpdateSessionTitleRequest()..mergeFromBuffer(data, registry);
   factory AiChatUpdateSessionTitleRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatUpdateSessionTitleRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatUpdateSessionTitleRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatUpdateSessionTitleRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..hasRequiredFields = false;
@@ -2334,14 +2264,19 @@ class AiChatUpdateSessionTitleRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatUpdateSessionTitleRequest() / AiChatUpdateSessionTitleRequest.new instead')
   static AiChatUpdateSessionTitleRequest create() =>
       AiChatUpdateSessionTitleRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatUpdateSessionTitleRequest._();
   @$core.override
-  AiChatUpdateSessionTitleRequest createEmptyInstance() => create();
+  AiChatUpdateSessionTitleRequest createEmptyInstance() =>
+      AiChatUpdateSessionTitleRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatUpdateSessionTitleRequest getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<AiChatUpdateSessionTitleRequest>(
-          create);
+          AiChatUpdateSessionTitleRequest.$_createMessage);
   static AiChatUpdateSessionTitleRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2368,7 +2303,7 @@ class AiChatUpdateSessionSystemPromptRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? sessionId,
     $core.String? systemPrompt,
   }) {
-    final result = create();
+    final result = AiChatUpdateSessionSystemPromptRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (systemPrompt != null) result.systemPrompt = systemPrompt;
     return result;
@@ -2379,15 +2314,16 @@ class AiChatUpdateSessionSystemPromptRequest extends $pb.GeneratedMessage {
   factory AiChatUpdateSessionSystemPromptRequest.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatUpdateSessionSystemPromptRequest()..mergeFromBuffer(data, registry);
   factory AiChatUpdateSessionSystemPromptRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatUpdateSessionSystemPromptRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatUpdateSessionSystemPromptRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance:
+          AiChatUpdateSessionSystemPromptRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..aOS(2, _omitFieldNames ? '' : 'systemPrompt')
     ..hasRequiredFields = false;
@@ -2405,14 +2341,20 @@ class AiChatUpdateSessionSystemPromptRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatUpdateSessionSystemPromptRequest() / AiChatUpdateSessionSystemPromptRequest.new instead')
   static AiChatUpdateSessionSystemPromptRequest create() =>
       AiChatUpdateSessionSystemPromptRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatUpdateSessionSystemPromptRequest._();
   @$core.override
-  AiChatUpdateSessionSystemPromptRequest createEmptyInstance() => create();
+  AiChatUpdateSessionSystemPromptRequest createEmptyInstance() =>
+      AiChatUpdateSessionSystemPromptRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatUpdateSessionSystemPromptRequest getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AiChatUpdateSessionSystemPromptRequest>(create);
+              AiChatUpdateSessionSystemPromptRequest>(
+          AiChatUpdateSessionSystemPromptRequest.$_createMessage);
   static AiChatUpdateSessionSystemPromptRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2441,7 +2383,7 @@ class AiChatMCPServer extends $pb.GeneratedMessage {
     $core.bool? enabled,
     $core.String? transport,
   }) {
-    final result = create();
+    final result = AiChatMCPServer._();
     if (id != null) result.id = id;
     if (name != null) result.name = name;
     if (enabled != null) result.enabled = enabled;
@@ -2453,15 +2395,15 @@ class AiChatMCPServer extends $pb.GeneratedMessage {
 
   factory AiChatMCPServer.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatMCPServer()..mergeFromBuffer(data, registry);
   factory AiChatMCPServer.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatMCPServer()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatMCPServer',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatMCPServer.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'name')
     ..aOB(3, _omitFieldNames ? '' : 'enabled')
@@ -2479,12 +2421,15 @@ class AiChatMCPServer extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AiChatMCPServer() / AiChatMCPServer.new instead')
   static AiChatMCPServer create() => AiChatMCPServer._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatMCPServer._();
   @$core.override
-  AiChatMCPServer createEmptyInstance() => create();
+  AiChatMCPServer createEmptyInstance() => AiChatMCPServer._();
   @$core.pragma('dart2js:noInline')
-  static AiChatMCPServer getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatMCPServer>(create);
+  static AiChatMCPServer getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AiChatMCPServer>(
+          AiChatMCPServer.$_createMessage);
   static AiChatMCPServer? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2525,21 +2470,21 @@ class AiChatMCPServer extends $pb.GeneratedMessage {
 }
 
 class AiChatListMCPServersRequest extends $pb.GeneratedMessage {
-  factory AiChatListMCPServersRequest() => create();
+  factory AiChatListMCPServersRequest() => AiChatListMCPServersRequest._();
 
   AiChatListMCPServersRequest._();
 
   factory AiChatListMCPServersRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatListMCPServersRequest()..mergeFromBuffer(data, registry);
   factory AiChatListMCPServersRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatListMCPServersRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatListMCPServersRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatListMCPServersRequest.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2555,13 +2500,19 @@ class AiChatListMCPServersRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatListMCPServersRequest() / AiChatListMCPServersRequest.new instead')
   static AiChatListMCPServersRequest create() =>
       AiChatListMCPServersRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatListMCPServersRequest._();
   @$core.override
-  AiChatListMCPServersRequest createEmptyInstance() => create();
+  AiChatListMCPServersRequest createEmptyInstance() =>
+      AiChatListMCPServersRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatListMCPServersRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatListMCPServersRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatListMCPServersRequest>(
+          AiChatListMCPServersRequest.$_createMessage);
   static AiChatListMCPServersRequest? _defaultInstance;
 }
 
@@ -2569,7 +2520,7 @@ class AiChatListMCPServersResponse extends $pb.GeneratedMessage {
   factory AiChatListMCPServersResponse({
     $core.Iterable<AiChatMCPServer>? servers,
   }) {
-    final result = create();
+    final result = AiChatListMCPServersResponse._();
     if (servers != null) result.servers.addAll(servers);
     return result;
   }
@@ -2578,17 +2529,17 @@ class AiChatListMCPServersResponse extends $pb.GeneratedMessage {
 
   factory AiChatListMCPServersResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatListMCPServersResponse()..mergeFromBuffer(data, registry);
   factory AiChatListMCPServersResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatListMCPServersResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatListMCPServersResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatListMCPServersResponse.$_createMessage)
     ..pPM<AiChatMCPServer>(1, _omitFieldNames ? '' : 'servers',
-        subBuilder: AiChatMCPServer.create)
+        subBuilder: AiChatMCPServer.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2604,13 +2555,19 @@ class AiChatListMCPServersResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatListMCPServersResponse() / AiChatListMCPServersResponse.new instead')
   static AiChatListMCPServersResponse create() =>
       AiChatListMCPServersResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatListMCPServersResponse._();
   @$core.override
-  AiChatListMCPServersResponse createEmptyInstance() => create();
+  AiChatListMCPServersResponse createEmptyInstance() =>
+      AiChatListMCPServersResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatListMCPServersResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatListMCPServersResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatListMCPServersResponse>(
+          AiChatListMCPServersResponse.$_createMessage);
   static AiChatListMCPServersResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2621,7 +2578,7 @@ class AiChatGetMessagesRequest extends $pb.GeneratedMessage {
   factory AiChatGetMessagesRequest({
     $fixnum.Int64? sessionId,
   }) {
-    final result = create();
+    final result = AiChatGetMessagesRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     return result;
   }
@@ -2630,15 +2587,15 @@ class AiChatGetMessagesRequest extends $pb.GeneratedMessage {
 
   factory AiChatGetMessagesRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatGetMessagesRequest()..mergeFromBuffer(data, registry);
   factory AiChatGetMessagesRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatGetMessagesRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatGetMessagesRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatGetMessagesRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..hasRequiredFields = false;
 
@@ -2654,12 +2611,17 @@ class AiChatGetMessagesRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatGetMessagesRequest() / AiChatGetMessagesRequest.new instead')
   static AiChatGetMessagesRequest create() => AiChatGetMessagesRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatGetMessagesRequest._();
   @$core.override
-  AiChatGetMessagesRequest createEmptyInstance() => create();
+  AiChatGetMessagesRequest createEmptyInstance() =>
+      AiChatGetMessagesRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatGetMessagesRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatGetMessagesRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatGetMessagesRequest>(
+          AiChatGetMessagesRequest.$_createMessage);
   static AiChatGetMessagesRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2676,7 +2638,7 @@ class AiChatGetMessagesResponse extends $pb.GeneratedMessage {
   factory AiChatGetMessagesResponse({
     $core.Iterable<AiChatMessage>? messages,
   }) {
-    final result = create();
+    final result = AiChatGetMessagesResponse._();
     if (messages != null) result.messages.addAll(messages);
     return result;
   }
@@ -2685,17 +2647,17 @@ class AiChatGetMessagesResponse extends $pb.GeneratedMessage {
 
   factory AiChatGetMessagesResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatGetMessagesResponse()..mergeFromBuffer(data, registry);
   factory AiChatGetMessagesResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatGetMessagesResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatGetMessagesResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatGetMessagesResponse.$_createMessage)
     ..pPM<AiChatMessage>(1, _omitFieldNames ? '' : 'messages',
-        subBuilder: AiChatMessage.create)
+        subBuilder: AiChatMessage.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2710,12 +2672,18 @@ class AiChatGetMessagesResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatGetMessagesResponse() / AiChatGetMessagesResponse.new instead')
   static AiChatGetMessagesResponse create() => AiChatGetMessagesResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatGetMessagesResponse._();
   @$core.override
-  AiChatGetMessagesResponse createEmptyInstance() => create();
+  AiChatGetMessagesResponse createEmptyInstance() =>
+      AiChatGetMessagesResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatGetMessagesResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatGetMessagesResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatGetMessagesResponse>(
+          AiChatGetMessagesResponse.$_createMessage);
   static AiChatGetMessagesResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2727,7 +2695,7 @@ class AiChatRegenerateRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? sessionId,
     $fixnum.Int64? assistantMessageId,
   }) {
-    final result = create();
+    final result = AiChatRegenerateRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (assistantMessageId != null)
       result.assistantMessageId = assistantMessageId;
@@ -2738,15 +2706,15 @@ class AiChatRegenerateRequest extends $pb.GeneratedMessage {
 
   factory AiChatRegenerateRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatRegenerateRequest()..mergeFromBuffer(data, registry);
   factory AiChatRegenerateRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatRegenerateRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatRegenerateRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatRegenerateRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..aInt64(2, _omitFieldNames ? '' : 'assistantMessageId')
     ..hasRequiredFields = false;
@@ -2763,12 +2731,16 @@ class AiChatRegenerateRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatRegenerateRequest() / AiChatRegenerateRequest.new instead')
   static AiChatRegenerateRequest create() => AiChatRegenerateRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatRegenerateRequest._();
   @$core.override
-  AiChatRegenerateRequest createEmptyInstance() => create();
+  AiChatRegenerateRequest createEmptyInstance() => AiChatRegenerateRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatRegenerateRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatRegenerateRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatRegenerateRequest>(
+          AiChatRegenerateRequest.$_createMessage);
   static AiChatRegenerateRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2795,7 +2767,7 @@ class AiChatContinueRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? sessionId,
     $fixnum.Int64? assistantMessageId,
   }) {
-    final result = create();
+    final result = AiChatContinueRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (assistantMessageId != null)
       result.assistantMessageId = assistantMessageId;
@@ -2806,15 +2778,15 @@ class AiChatContinueRequest extends $pb.GeneratedMessage {
 
   factory AiChatContinueRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatContinueRequest()..mergeFromBuffer(data, registry);
   factory AiChatContinueRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatContinueRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatContinueRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatContinueRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..aInt64(2, _omitFieldNames ? '' : 'assistantMessageId')
     ..hasRequiredFields = false;
@@ -2831,12 +2803,16 @@ class AiChatContinueRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatContinueRequest() / AiChatContinueRequest.new instead')
   static AiChatContinueRequest create() => AiChatContinueRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatContinueRequest._();
   @$core.override
-  AiChatContinueRequest createEmptyInstance() => create();
+  AiChatContinueRequest createEmptyInstance() => AiChatContinueRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatContinueRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatContinueRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatContinueRequest>(
+          AiChatContinueRequest.$_createMessage);
   static AiChatContinueRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2864,7 +2840,7 @@ class AiChatEditUserMessageRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? userMessageId,
     $core.String? newContent,
   }) {
-    final result = create();
+    final result = AiChatEditUserMessageRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (userMessageId != null) result.userMessageId = userMessageId;
     if (newContent != null) result.newContent = newContent;
@@ -2875,15 +2851,15 @@ class AiChatEditUserMessageRequest extends $pb.GeneratedMessage {
 
   factory AiChatEditUserMessageRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatEditUserMessageRequest()..mergeFromBuffer(data, registry);
   factory AiChatEditUserMessageRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatEditUserMessageRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatEditUserMessageRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatEditUserMessageRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..aInt64(2, _omitFieldNames ? '' : 'userMessageId')
     ..aOS(3, _omitFieldNames ? '' : 'newContent')
@@ -2902,13 +2878,19 @@ class AiChatEditUserMessageRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatEditUserMessageRequest() / AiChatEditUserMessageRequest.new instead')
   static AiChatEditUserMessageRequest create() =>
       AiChatEditUserMessageRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatEditUserMessageRequest._();
   @$core.override
-  AiChatEditUserMessageRequest createEmptyInstance() => create();
+  AiChatEditUserMessageRequest createEmptyInstance() =>
+      AiChatEditUserMessageRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatEditUserMessageRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatEditUserMessageRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatEditUserMessageRequest>(
+          AiChatEditUserMessageRequest.$_createMessage);
   static AiChatEditUserMessageRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2946,17 +2928,13 @@ class AiChatAssistantRegeneration extends $pb.GeneratedMessage {
     $fixnum.Int64? createdAt,
     $core.String? oldContent,
     $core.String? newContent,
-    $core.String? oldReasoning,
-    $core.String? newReasoning,
   }) {
-    final result = create();
+    final result = AiChatAssistantRegeneration._();
     if (id != null) result.id = id;
     if (messageId != null) result.messageId = messageId;
     if (createdAt != null) result.createdAt = createdAt;
     if (oldContent != null) result.oldContent = oldContent;
     if (newContent != null) result.newContent = newContent;
-    if (oldReasoning != null) result.oldReasoning = oldReasoning;
-    if (newReasoning != null) result.newReasoning = newReasoning;
     return result;
   }
 
@@ -2964,22 +2942,20 @@ class AiChatAssistantRegeneration extends $pb.GeneratedMessage {
 
   factory AiChatAssistantRegeneration.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatAssistantRegeneration()..mergeFromBuffer(data, registry);
   factory AiChatAssistantRegeneration.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatAssistantRegeneration()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatAssistantRegeneration',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatAssistantRegeneration.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aInt64(2, _omitFieldNames ? '' : 'messageId')
     ..aInt64(3, _omitFieldNames ? '' : 'createdAt')
     ..aOS(4, _omitFieldNames ? '' : 'oldContent')
     ..aOS(5, _omitFieldNames ? '' : 'newContent')
-    ..aOS(6, _omitFieldNames ? '' : 'oldReasoning')
-    ..aOS(7, _omitFieldNames ? '' : 'newReasoning')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2995,13 +2971,19 @@ class AiChatAssistantRegeneration extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatAssistantRegeneration() / AiChatAssistantRegeneration.new instead')
   static AiChatAssistantRegeneration create() =>
       AiChatAssistantRegeneration._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatAssistantRegeneration._();
   @$core.override
-  AiChatAssistantRegeneration createEmptyInstance() => create();
+  AiChatAssistantRegeneration createEmptyInstance() =>
+      AiChatAssistantRegeneration._();
   @$core.pragma('dart2js:noInline')
   static AiChatAssistantRegeneration getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatAssistantRegeneration>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatAssistantRegeneration>(
+          AiChatAssistantRegeneration.$_createMessage);
   static AiChatAssistantRegeneration? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -3048,24 +3030,6 @@ class AiChatAssistantRegeneration extends $pb.GeneratedMessage {
   $core.bool hasNewContent() => $_has(4);
   @$pb.TagNumber(5)
   void clearNewContent() => $_clearField(5);
-
-  @$pb.TagNumber(6)
-  $core.String get oldReasoning => $_getSZ(5);
-  @$pb.TagNumber(6)
-  set oldReasoning($core.String value) => $_setString(5, value);
-  @$pb.TagNumber(6)
-  $core.bool hasOldReasoning() => $_has(5);
-  @$pb.TagNumber(6)
-  void clearOldReasoning() => $_clearField(6);
-
-  @$pb.TagNumber(7)
-  $core.String get newReasoning => $_getSZ(6);
-  @$pb.TagNumber(7)
-  set newReasoning($core.String value) => $_setString(6, value);
-  @$pb.TagNumber(7)
-  $core.bool hasNewReasoning() => $_has(6);
-  @$pb.TagNumber(7)
-  void clearNewReasoning() => $_clearField(7);
 }
 
 class AiChatListAssistantRegenerationsRequest extends $pb.GeneratedMessage {
@@ -3073,7 +3037,7 @@ class AiChatListAssistantRegenerationsRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? sessionId,
     $fixnum.Int64? assistantMessageId,
   }) {
-    final result = create();
+    final result = AiChatListAssistantRegenerationsRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (assistantMessageId != null)
       result.assistantMessageId = assistantMessageId;
@@ -3085,15 +3049,17 @@ class AiChatListAssistantRegenerationsRequest extends $pb.GeneratedMessage {
   factory AiChatListAssistantRegenerationsRequest.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatListAssistantRegenerationsRequest()
+        ..mergeFromBuffer(data, registry);
   factory AiChatListAssistantRegenerationsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatListAssistantRegenerationsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatListAssistantRegenerationsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance:
+          AiChatListAssistantRegenerationsRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..aInt64(2, _omitFieldNames ? '' : 'assistantMessageId')
     ..hasRequiredFields = false;
@@ -3111,14 +3077,20 @@ class AiChatListAssistantRegenerationsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatListAssistantRegenerationsRequest() / AiChatListAssistantRegenerationsRequest.new instead')
   static AiChatListAssistantRegenerationsRequest create() =>
       AiChatListAssistantRegenerationsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatListAssistantRegenerationsRequest._();
   @$core.override
-  AiChatListAssistantRegenerationsRequest createEmptyInstance() => create();
+  AiChatListAssistantRegenerationsRequest createEmptyInstance() =>
+      AiChatListAssistantRegenerationsRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatListAssistantRegenerationsRequest getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AiChatListAssistantRegenerationsRequest>(create);
+              AiChatListAssistantRegenerationsRequest>(
+          AiChatListAssistantRegenerationsRequest.$_createMessage);
   static AiChatListAssistantRegenerationsRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -3144,7 +3116,7 @@ class AiChatListAssistantRegenerationsResponse extends $pb.GeneratedMessage {
   factory AiChatListAssistantRegenerationsResponse({
     $core.Iterable<AiChatAssistantRegeneration>? regenerations,
   }) {
-    final result = create();
+    final result = AiChatListAssistantRegenerationsResponse._();
     if (regenerations != null) result.regenerations.addAll(regenerations);
     return result;
   }
@@ -3154,18 +3126,20 @@ class AiChatListAssistantRegenerationsResponse extends $pb.GeneratedMessage {
   factory AiChatListAssistantRegenerationsResponse.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatListAssistantRegenerationsResponse()
+        ..mergeFromBuffer(data, registry);
   factory AiChatListAssistantRegenerationsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatListAssistantRegenerationsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatListAssistantRegenerationsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance:
+          AiChatListAssistantRegenerationsResponse.$_createMessage)
     ..pPM<AiChatAssistantRegeneration>(
         1, _omitFieldNames ? '' : 'regenerations',
-        subBuilder: AiChatAssistantRegeneration.create)
+        subBuilder: AiChatAssistantRegeneration.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3181,14 +3155,20 @@ class AiChatListAssistantRegenerationsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatListAssistantRegenerationsResponse() / AiChatListAssistantRegenerationsResponse.new instead')
   static AiChatListAssistantRegenerationsResponse create() =>
       AiChatListAssistantRegenerationsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatListAssistantRegenerationsResponse._();
   @$core.override
-  AiChatListAssistantRegenerationsResponse createEmptyInstance() => create();
+  AiChatListAssistantRegenerationsResponse createEmptyInstance() =>
+      AiChatListAssistantRegenerationsResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatListAssistantRegenerationsResponse getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AiChatListAssistantRegenerationsResponse>(create);
+              AiChatListAssistantRegenerationsResponse>(
+          AiChatListAssistantRegenerationsResponse.$_createMessage);
   static AiChatListAssistantRegenerationsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -3201,7 +3181,7 @@ class AiChatGetMessagesAtAssistantVersionRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? assistantMessageId,
     $core.int? versionIndex,
   }) {
-    final result = create();
+    final result = AiChatGetMessagesAtAssistantVersionRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (assistantMessageId != null)
       result.assistantMessageId = assistantMessageId;
@@ -3214,15 +3194,18 @@ class AiChatGetMessagesAtAssistantVersionRequest extends $pb.GeneratedMessage {
   factory AiChatGetMessagesAtAssistantVersionRequest.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatGetMessagesAtAssistantVersionRequest()
+        ..mergeFromBuffer(data, registry);
   factory AiChatGetMessagesAtAssistantVersionRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatGetMessagesAtAssistantVersionRequest()
+        ..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatGetMessagesAtAssistantVersionRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance:
+          AiChatGetMessagesAtAssistantVersionRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..aInt64(2, _omitFieldNames ? '' : 'assistantMessageId')
     ..aI(3, _omitFieldNames ? '' : 'versionIndex')
@@ -3241,14 +3224,20 @@ class AiChatGetMessagesAtAssistantVersionRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatGetMessagesAtAssistantVersionRequest() / AiChatGetMessagesAtAssistantVersionRequest.new instead')
   static AiChatGetMessagesAtAssistantVersionRequest create() =>
       AiChatGetMessagesAtAssistantVersionRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatGetMessagesAtAssistantVersionRequest._();
   @$core.override
-  AiChatGetMessagesAtAssistantVersionRequest createEmptyInstance() => create();
+  AiChatGetMessagesAtAssistantVersionRequest createEmptyInstance() =>
+      AiChatGetMessagesAtAssistantVersionRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatGetMessagesAtAssistantVersionRequest getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AiChatGetMessagesAtAssistantVersionRequest>(create);
+              AiChatGetMessagesAtAssistantVersionRequest>(
+          AiChatGetMessagesAtAssistantVersionRequest.$_createMessage);
   static AiChatGetMessagesAtAssistantVersionRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -3279,1300 +3268,11 @@ class AiChatGetMessagesAtAssistantVersionRequest extends $pb.GeneratedMessage {
   void clearVersionIndex() => $_clearField(3);
 }
 
-class AiChatMcpServerAdmin extends $pb.GeneratedMessage {
-  factory AiChatMcpServerAdmin({
-    $fixnum.Int64? id,
-    $core.Iterable<$fixnum.Int64>? userIds,
-    $core.String? name,
-    $core.bool? enabled,
-    $core.String? transport,
-    $core.String? url,
-    $core.String? headers,
-    $core.int? timeoutSeconds,
-  }) {
-    final result = create();
-    if (id != null) result.id = id;
-    if (userIds != null) result.userIds.addAll(userIds);
-    if (name != null) result.name = name;
-    if (enabled != null) result.enabled = enabled;
-    if (transport != null) result.transport = transport;
-    if (url != null) result.url = url;
-    if (headers != null) result.headers = headers;
-    if (timeoutSeconds != null) result.timeoutSeconds = timeoutSeconds;
-    return result;
-  }
-
-  AiChatMcpServerAdmin._();
-
-  factory AiChatMcpServerAdmin.fromBuffer($core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatMcpServerAdmin.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatMcpServerAdmin',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..aInt64(1, _omitFieldNames ? '' : 'id')
-    ..p<$fixnum.Int64>(2, _omitFieldNames ? '' : 'userIds', $pb.PbFieldType.K6)
-    ..aOS(3, _omitFieldNames ? '' : 'name')
-    ..aOB(4, _omitFieldNames ? '' : 'enabled')
-    ..aOS(5, _omitFieldNames ? '' : 'transport')
-    ..aOS(6, _omitFieldNames ? '' : 'url')
-    ..aOS(7, _omitFieldNames ? '' : 'headers')
-    ..aI(8, _omitFieldNames ? '' : 'timeoutSeconds')
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatMcpServerAdmin clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatMcpServerAdmin copyWith(void Function(AiChatMcpServerAdmin) updates) =>
-      super.copyWith((message) => updates(message as AiChatMcpServerAdmin))
-          as AiChatMcpServerAdmin;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatMcpServerAdmin create() => AiChatMcpServerAdmin._();
-  @$core.override
-  AiChatMcpServerAdmin createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatMcpServerAdmin getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatMcpServerAdmin>(create);
-  static AiChatMcpServerAdmin? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $fixnum.Int64 get id => $_getI64(0);
-  @$pb.TagNumber(1)
-  set id($fixnum.Int64 value) => $_setInt64(0, value);
-  @$pb.TagNumber(1)
-  $core.bool hasId() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearId() => $_clearField(1);
-
-  @$pb.TagNumber(2)
-  $pb.PbList<$fixnum.Int64> get userIds => $_getList(1);
-
-  @$pb.TagNumber(3)
-  $core.String get name => $_getSZ(2);
-  @$pb.TagNumber(3)
-  set name($core.String value) => $_setString(2, value);
-  @$pb.TagNumber(3)
-  $core.bool hasName() => $_has(2);
-  @$pb.TagNumber(3)
-  void clearName() => $_clearField(3);
-
-  @$pb.TagNumber(4)
-  $core.bool get enabled => $_getBF(3);
-  @$pb.TagNumber(4)
-  set enabled($core.bool value) => $_setBool(3, value);
-  @$pb.TagNumber(4)
-  $core.bool hasEnabled() => $_has(3);
-  @$pb.TagNumber(4)
-  void clearEnabled() => $_clearField(4);
-
-  @$pb.TagNumber(5)
-  $core.String get transport => $_getSZ(4);
-  @$pb.TagNumber(5)
-  set transport($core.String value) => $_setString(4, value);
-  @$pb.TagNumber(5)
-  $core.bool hasTransport() => $_has(4);
-  @$pb.TagNumber(5)
-  void clearTransport() => $_clearField(5);
-
-  @$pb.TagNumber(6)
-  $core.String get url => $_getSZ(5);
-  @$pb.TagNumber(6)
-  set url($core.String value) => $_setString(5, value);
-  @$pb.TagNumber(6)
-  $core.bool hasUrl() => $_has(5);
-  @$pb.TagNumber(6)
-  void clearUrl() => $_clearField(6);
-
-  @$pb.TagNumber(7)
-  $core.String get headers => $_getSZ(6);
-  @$pb.TagNumber(7)
-  set headers($core.String value) => $_setString(6, value);
-  @$pb.TagNumber(7)
-  $core.bool hasHeaders() => $_has(6);
-  @$pb.TagNumber(7)
-  void clearHeaders() => $_clearField(7);
-
-  @$pb.TagNumber(8)
-  $core.int get timeoutSeconds => $_getIZ(7);
-  @$pb.TagNumber(8)
-  set timeoutSeconds($core.int value) => $_setSignedInt32(7, value);
-  @$pb.TagNumber(8)
-  $core.bool hasTimeoutSeconds() => $_has(7);
-  @$pb.TagNumber(8)
-  void clearTimeoutSeconds() => $_clearField(8);
-}
-
-class AiChatListMcpServersAdminRequest extends $pb.GeneratedMessage {
-  factory AiChatListMcpServersAdminRequest() => create();
-
-  AiChatListMcpServersAdminRequest._();
-
-  factory AiChatListMcpServersAdminRequest.fromBuffer(
-          $core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatListMcpServersAdminRequest.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatListMcpServersAdminRequest',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatListMcpServersAdminRequest clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatListMcpServersAdminRequest copyWith(
-          void Function(AiChatListMcpServersAdminRequest) updates) =>
-      super.copyWith(
-              (message) => updates(message as AiChatListMcpServersAdminRequest))
-          as AiChatListMcpServersAdminRequest;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatListMcpServersAdminRequest create() =>
-      AiChatListMcpServersAdminRequest._();
-  @$core.override
-  AiChatListMcpServersAdminRequest createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatListMcpServersAdminRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatListMcpServersAdminRequest>(
-          create);
-  static AiChatListMcpServersAdminRequest? _defaultInstance;
-}
-
-class AiChatListMcpServersAdminResponse extends $pb.GeneratedMessage {
-  factory AiChatListMcpServersAdminResponse({
-    $core.Iterable<AiChatMcpServerAdmin>? servers,
-  }) {
-    final result = create();
-    if (servers != null) result.servers.addAll(servers);
-    return result;
-  }
-
-  AiChatListMcpServersAdminResponse._();
-
-  factory AiChatListMcpServersAdminResponse.fromBuffer(
-          $core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatListMcpServersAdminResponse.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatListMcpServersAdminResponse',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..pPM<AiChatMcpServerAdmin>(1, _omitFieldNames ? '' : 'servers',
-        subBuilder: AiChatMcpServerAdmin.create)
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatListMcpServersAdminResponse clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatListMcpServersAdminResponse copyWith(
-          void Function(AiChatListMcpServersAdminResponse) updates) =>
-      super.copyWith((message) =>
-              updates(message as AiChatListMcpServersAdminResponse))
-          as AiChatListMcpServersAdminResponse;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatListMcpServersAdminResponse create() =>
-      AiChatListMcpServersAdminResponse._();
-  @$core.override
-  AiChatListMcpServersAdminResponse createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatListMcpServersAdminResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatListMcpServersAdminResponse>(
-          create);
-  static AiChatListMcpServersAdminResponse? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $pb.PbList<AiChatMcpServerAdmin> get servers => $_getList(0);
-}
-
-class AiChatGetMcpServerAdminRequest extends $pb.GeneratedMessage {
-  factory AiChatGetMcpServerAdminRequest({
-    $fixnum.Int64? id,
-  }) {
-    final result = create();
-    if (id != null) result.id = id;
-    return result;
-  }
-
-  AiChatGetMcpServerAdminRequest._();
-
-  factory AiChatGetMcpServerAdminRequest.fromBuffer($core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatGetMcpServerAdminRequest.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatGetMcpServerAdminRequest',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..aInt64(1, _omitFieldNames ? '' : 'id')
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatGetMcpServerAdminRequest clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatGetMcpServerAdminRequest copyWith(
-          void Function(AiChatGetMcpServerAdminRequest) updates) =>
-      super.copyWith(
-              (message) => updates(message as AiChatGetMcpServerAdminRequest))
-          as AiChatGetMcpServerAdminRequest;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatGetMcpServerAdminRequest create() =>
-      AiChatGetMcpServerAdminRequest._();
-  @$core.override
-  AiChatGetMcpServerAdminRequest createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatGetMcpServerAdminRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatGetMcpServerAdminRequest>(create);
-  static AiChatGetMcpServerAdminRequest? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $fixnum.Int64 get id => $_getI64(0);
-  @$pb.TagNumber(1)
-  set id($fixnum.Int64 value) => $_setInt64(0, value);
-  @$pb.TagNumber(1)
-  $core.bool hasId() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearId() => $_clearField(1);
-}
-
-class AiChatGetMcpServerAdminResponse extends $pb.GeneratedMessage {
-  factory AiChatGetMcpServerAdminResponse({
-    AiChatMcpServerAdmin? server,
-  }) {
-    final result = create();
-    if (server != null) result.server = server;
-    return result;
-  }
-
-  AiChatGetMcpServerAdminResponse._();
-
-  factory AiChatGetMcpServerAdminResponse.fromBuffer($core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatGetMcpServerAdminResponse.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatGetMcpServerAdminResponse',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..aOM<AiChatMcpServerAdmin>(1, _omitFieldNames ? '' : 'server',
-        subBuilder: AiChatMcpServerAdmin.create)
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatGetMcpServerAdminResponse clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatGetMcpServerAdminResponse copyWith(
-          void Function(AiChatGetMcpServerAdminResponse) updates) =>
-      super.copyWith(
-              (message) => updates(message as AiChatGetMcpServerAdminResponse))
-          as AiChatGetMcpServerAdminResponse;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatGetMcpServerAdminResponse create() =>
-      AiChatGetMcpServerAdminResponse._();
-  @$core.override
-  AiChatGetMcpServerAdminResponse createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatGetMcpServerAdminResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatGetMcpServerAdminResponse>(
-          create);
-  static AiChatGetMcpServerAdminResponse? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  AiChatMcpServerAdmin get server => $_getN(0);
-  @$pb.TagNumber(1)
-  set server(AiChatMcpServerAdmin value) => $_setField(1, value);
-  @$pb.TagNumber(1)
-  $core.bool hasServer() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearServer() => $_clearField(1);
-  @$pb.TagNumber(1)
-  AiChatMcpServerAdmin ensureServer() => $_ensure(0);
-}
-
-class AiChatCreateMcpServerAdminRequest extends $pb.GeneratedMessage {
-  factory AiChatCreateMcpServerAdminRequest({
-    $core.Iterable<$fixnum.Int64>? userIds,
-    $core.String? name,
-    $core.bool? enabled,
-    $core.String? transport,
-    $core.String? url,
-    $core.String? headers,
-    $core.int? timeoutSeconds,
-  }) {
-    final result = create();
-    if (userIds != null) result.userIds.addAll(userIds);
-    if (name != null) result.name = name;
-    if (enabled != null) result.enabled = enabled;
-    if (transport != null) result.transport = transport;
-    if (url != null) result.url = url;
-    if (headers != null) result.headers = headers;
-    if (timeoutSeconds != null) result.timeoutSeconds = timeoutSeconds;
-    return result;
-  }
-
-  AiChatCreateMcpServerAdminRequest._();
-
-  factory AiChatCreateMcpServerAdminRequest.fromBuffer(
-          $core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatCreateMcpServerAdminRequest.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatCreateMcpServerAdminRequest',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..p<$fixnum.Int64>(1, _omitFieldNames ? '' : 'userIds', $pb.PbFieldType.K6)
-    ..aOS(2, _omitFieldNames ? '' : 'name')
-    ..aOB(3, _omitFieldNames ? '' : 'enabled')
-    ..aOS(4, _omitFieldNames ? '' : 'transport')
-    ..aOS(5, _omitFieldNames ? '' : 'url')
-    ..aOS(6, _omitFieldNames ? '' : 'headers')
-    ..aI(7, _omitFieldNames ? '' : 'timeoutSeconds')
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatCreateMcpServerAdminRequest clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatCreateMcpServerAdminRequest copyWith(
-          void Function(AiChatCreateMcpServerAdminRequest) updates) =>
-      super.copyWith((message) =>
-              updates(message as AiChatCreateMcpServerAdminRequest))
-          as AiChatCreateMcpServerAdminRequest;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatCreateMcpServerAdminRequest create() =>
-      AiChatCreateMcpServerAdminRequest._();
-  @$core.override
-  AiChatCreateMcpServerAdminRequest createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatCreateMcpServerAdminRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatCreateMcpServerAdminRequest>(
-          create);
-  static AiChatCreateMcpServerAdminRequest? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $pb.PbList<$fixnum.Int64> get userIds => $_getList(0);
-
-  @$pb.TagNumber(2)
-  $core.String get name => $_getSZ(1);
-  @$pb.TagNumber(2)
-  set name($core.String value) => $_setString(1, value);
-  @$pb.TagNumber(2)
-  $core.bool hasName() => $_has(1);
-  @$pb.TagNumber(2)
-  void clearName() => $_clearField(2);
-
-  @$pb.TagNumber(3)
-  $core.bool get enabled => $_getBF(2);
-  @$pb.TagNumber(3)
-  set enabled($core.bool value) => $_setBool(2, value);
-  @$pb.TagNumber(3)
-  $core.bool hasEnabled() => $_has(2);
-  @$pb.TagNumber(3)
-  void clearEnabled() => $_clearField(3);
-
-  @$pb.TagNumber(4)
-  $core.String get transport => $_getSZ(3);
-  @$pb.TagNumber(4)
-  set transport($core.String value) => $_setString(3, value);
-  @$pb.TagNumber(4)
-  $core.bool hasTransport() => $_has(3);
-  @$pb.TagNumber(4)
-  void clearTransport() => $_clearField(4);
-
-  @$pb.TagNumber(5)
-  $core.String get url => $_getSZ(4);
-  @$pb.TagNumber(5)
-  set url($core.String value) => $_setString(4, value);
-  @$pb.TagNumber(5)
-  $core.bool hasUrl() => $_has(4);
-  @$pb.TagNumber(5)
-  void clearUrl() => $_clearField(5);
-
-  @$pb.TagNumber(6)
-  $core.String get headers => $_getSZ(5);
-  @$pb.TagNumber(6)
-  set headers($core.String value) => $_setString(5, value);
-  @$pb.TagNumber(6)
-  $core.bool hasHeaders() => $_has(5);
-  @$pb.TagNumber(6)
-  void clearHeaders() => $_clearField(6);
-
-  @$pb.TagNumber(7)
-  $core.int get timeoutSeconds => $_getIZ(6);
-  @$pb.TagNumber(7)
-  set timeoutSeconds($core.int value) => $_setSignedInt32(6, value);
-  @$pb.TagNumber(7)
-  $core.bool hasTimeoutSeconds() => $_has(6);
-  @$pb.TagNumber(7)
-  void clearTimeoutSeconds() => $_clearField(7);
-}
-
-class AiChatUpdateMcpServerAdminRequest extends $pb.GeneratedMessage {
-  factory AiChatUpdateMcpServerAdminRequest({
-    AiChatMcpServerAdmin? server,
-  }) {
-    final result = create();
-    if (server != null) result.server = server;
-    return result;
-  }
-
-  AiChatUpdateMcpServerAdminRequest._();
-
-  factory AiChatUpdateMcpServerAdminRequest.fromBuffer(
-          $core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatUpdateMcpServerAdminRequest.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatUpdateMcpServerAdminRequest',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..aOM<AiChatMcpServerAdmin>(1, _omitFieldNames ? '' : 'server',
-        subBuilder: AiChatMcpServerAdmin.create)
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatUpdateMcpServerAdminRequest clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatUpdateMcpServerAdminRequest copyWith(
-          void Function(AiChatUpdateMcpServerAdminRequest) updates) =>
-      super.copyWith((message) =>
-              updates(message as AiChatUpdateMcpServerAdminRequest))
-          as AiChatUpdateMcpServerAdminRequest;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatUpdateMcpServerAdminRequest create() =>
-      AiChatUpdateMcpServerAdminRequest._();
-  @$core.override
-  AiChatUpdateMcpServerAdminRequest createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatUpdateMcpServerAdminRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatUpdateMcpServerAdminRequest>(
-          create);
-  static AiChatUpdateMcpServerAdminRequest? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  AiChatMcpServerAdmin get server => $_getN(0);
-  @$pb.TagNumber(1)
-  set server(AiChatMcpServerAdmin value) => $_setField(1, value);
-  @$pb.TagNumber(1)
-  $core.bool hasServer() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearServer() => $_clearField(1);
-  @$pb.TagNumber(1)
-  AiChatMcpServerAdmin ensureServer() => $_ensure(0);
-}
-
-class AiChatDeleteMcpServerAdminRequest extends $pb.GeneratedMessage {
-  factory AiChatDeleteMcpServerAdminRequest({
-    $fixnum.Int64? id,
-  }) {
-    final result = create();
-    if (id != null) result.id = id;
-    return result;
-  }
-
-  AiChatDeleteMcpServerAdminRequest._();
-
-  factory AiChatDeleteMcpServerAdminRequest.fromBuffer(
-          $core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatDeleteMcpServerAdminRequest.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatDeleteMcpServerAdminRequest',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..aInt64(1, _omitFieldNames ? '' : 'id')
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatDeleteMcpServerAdminRequest clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatDeleteMcpServerAdminRequest copyWith(
-          void Function(AiChatDeleteMcpServerAdminRequest) updates) =>
-      super.copyWith((message) =>
-              updates(message as AiChatDeleteMcpServerAdminRequest))
-          as AiChatDeleteMcpServerAdminRequest;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatDeleteMcpServerAdminRequest create() =>
-      AiChatDeleteMcpServerAdminRequest._();
-  @$core.override
-  AiChatDeleteMcpServerAdminRequest createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatDeleteMcpServerAdminRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatDeleteMcpServerAdminRequest>(
-          create);
-  static AiChatDeleteMcpServerAdminRequest? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $fixnum.Int64 get id => $_getI64(0);
-  @$pb.TagNumber(1)
-  set id($fixnum.Int64 value) => $_setInt64(0, value);
-  @$pb.TagNumber(1)
-  $core.bool hasId() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearId() => $_clearField(1);
-}
-
-class AiChatLLMProviderAdmin extends $pb.GeneratedMessage {
-  factory AiChatLLMProviderAdmin({
-    $fixnum.Int64? id,
-    $core.String? name,
-    $core.String? kind,
-    $core.String? category,
-    $core.bool? active,
-    $core.String? baseUrl,
-    $core.String? apiKey,
-    $core.String? authUrl,
-    $core.String? scope,
-    $core.String? folderId,
-    $core.bool? insecureSkipVerify,
-    $core.bool? probeOnConnect,
-    $core.int? timeoutSeconds,
-    $core.int? maxContextTokens,
-  }) {
-    final result = create();
-    if (id != null) result.id = id;
-    if (name != null) result.name = name;
-    if (kind != null) result.kind = kind;
-    if (category != null) result.category = category;
-    if (active != null) result.active = active;
-    if (baseUrl != null) result.baseUrl = baseUrl;
-    if (apiKey != null) result.apiKey = apiKey;
-    if (authUrl != null) result.authUrl = authUrl;
-    if (scope != null) result.scope = scope;
-    if (folderId != null) result.folderId = folderId;
-    if (insecureSkipVerify != null)
-      result.insecureSkipVerify = insecureSkipVerify;
-    if (probeOnConnect != null) result.probeOnConnect = probeOnConnect;
-    if (timeoutSeconds != null) result.timeoutSeconds = timeoutSeconds;
-    if (maxContextTokens != null) result.maxContextTokens = maxContextTokens;
-    return result;
-  }
-
-  AiChatLLMProviderAdmin._();
-
-  factory AiChatLLMProviderAdmin.fromBuffer($core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatLLMProviderAdmin.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatLLMProviderAdmin',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..aInt64(1, _omitFieldNames ? '' : 'id')
-    ..aOS(2, _omitFieldNames ? '' : 'name')
-    ..aOS(3, _omitFieldNames ? '' : 'kind')
-    ..aOS(4, _omitFieldNames ? '' : 'category')
-    ..aOB(5, _omitFieldNames ? '' : 'active')
-    ..aOS(6, _omitFieldNames ? '' : 'baseUrl')
-    ..aOS(7, _omitFieldNames ? '' : 'apiKey')
-    ..aOS(8, _omitFieldNames ? '' : 'authUrl')
-    ..aOS(9, _omitFieldNames ? '' : 'scope')
-    ..aOS(10, _omitFieldNames ? '' : 'folderId')
-    ..aOB(11, _omitFieldNames ? '' : 'insecureSkipVerify')
-    ..aOB(12, _omitFieldNames ? '' : 'probeOnConnect')
-    ..aI(13, _omitFieldNames ? '' : 'timeoutSeconds')
-    ..aI(14, _omitFieldNames ? '' : 'maxContextTokens')
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatLLMProviderAdmin clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatLLMProviderAdmin copyWith(
-          void Function(AiChatLLMProviderAdmin) updates) =>
-      super.copyWith((message) => updates(message as AiChatLLMProviderAdmin))
-          as AiChatLLMProviderAdmin;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatLLMProviderAdmin create() => AiChatLLMProviderAdmin._();
-  @$core.override
-  AiChatLLMProviderAdmin createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatLLMProviderAdmin getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatLLMProviderAdmin>(create);
-  static AiChatLLMProviderAdmin? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $fixnum.Int64 get id => $_getI64(0);
-  @$pb.TagNumber(1)
-  set id($fixnum.Int64 value) => $_setInt64(0, value);
-  @$pb.TagNumber(1)
-  $core.bool hasId() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearId() => $_clearField(1);
-
-  @$pb.TagNumber(2)
-  $core.String get name => $_getSZ(1);
-  @$pb.TagNumber(2)
-  set name($core.String value) => $_setString(1, value);
-  @$pb.TagNumber(2)
-  $core.bool hasName() => $_has(1);
-  @$pb.TagNumber(2)
-  void clearName() => $_clearField(2);
-
-  @$pb.TagNumber(3)
-  $core.String get kind => $_getSZ(2);
-  @$pb.TagNumber(3)
-  set kind($core.String value) => $_setString(2, value);
-  @$pb.TagNumber(3)
-  $core.bool hasKind() => $_has(2);
-  @$pb.TagNumber(3)
-  void clearKind() => $_clearField(3);
-
-  @$pb.TagNumber(4)
-  $core.String get category => $_getSZ(3);
-  @$pb.TagNumber(4)
-  set category($core.String value) => $_setString(3, value);
-  @$pb.TagNumber(4)
-  $core.bool hasCategory() => $_has(3);
-  @$pb.TagNumber(4)
-  void clearCategory() => $_clearField(4);
-
-  @$pb.TagNumber(5)
-  $core.bool get active => $_getBF(4);
-  @$pb.TagNumber(5)
-  set active($core.bool value) => $_setBool(4, value);
-  @$pb.TagNumber(5)
-  $core.bool hasActive() => $_has(4);
-  @$pb.TagNumber(5)
-  void clearActive() => $_clearField(5);
-
-  @$pb.TagNumber(6)
-  $core.String get baseUrl => $_getSZ(5);
-  @$pb.TagNumber(6)
-  set baseUrl($core.String value) => $_setString(5, value);
-  @$pb.TagNumber(6)
-  $core.bool hasBaseUrl() => $_has(5);
-  @$pb.TagNumber(6)
-  void clearBaseUrl() => $_clearField(6);
-
-  @$pb.TagNumber(7)
-  $core.String get apiKey => $_getSZ(6);
-  @$pb.TagNumber(7)
-  set apiKey($core.String value) => $_setString(6, value);
-  @$pb.TagNumber(7)
-  $core.bool hasApiKey() => $_has(6);
-  @$pb.TagNumber(7)
-  void clearApiKey() => $_clearField(7);
-
-  @$pb.TagNumber(8)
-  $core.String get authUrl => $_getSZ(7);
-  @$pb.TagNumber(8)
-  set authUrl($core.String value) => $_setString(7, value);
-  @$pb.TagNumber(8)
-  $core.bool hasAuthUrl() => $_has(7);
-  @$pb.TagNumber(8)
-  void clearAuthUrl() => $_clearField(8);
-
-  @$pb.TagNumber(9)
-  $core.String get scope => $_getSZ(8);
-  @$pb.TagNumber(9)
-  set scope($core.String value) => $_setString(8, value);
-  @$pb.TagNumber(9)
-  $core.bool hasScope() => $_has(8);
-  @$pb.TagNumber(9)
-  void clearScope() => $_clearField(9);
-
-  @$pb.TagNumber(10)
-  $core.String get folderId => $_getSZ(9);
-  @$pb.TagNumber(10)
-  set folderId($core.String value) => $_setString(9, value);
-  @$pb.TagNumber(10)
-  $core.bool hasFolderId() => $_has(9);
-  @$pb.TagNumber(10)
-  void clearFolderId() => $_clearField(10);
-
-  @$pb.TagNumber(11)
-  $core.bool get insecureSkipVerify => $_getBF(10);
-  @$pb.TagNumber(11)
-  set insecureSkipVerify($core.bool value) => $_setBool(10, value);
-  @$pb.TagNumber(11)
-  $core.bool hasInsecureSkipVerify() => $_has(10);
-  @$pb.TagNumber(11)
-  void clearInsecureSkipVerify() => $_clearField(11);
-
-  @$pb.TagNumber(12)
-  $core.bool get probeOnConnect => $_getBF(11);
-  @$pb.TagNumber(12)
-  set probeOnConnect($core.bool value) => $_setBool(11, value);
-  @$pb.TagNumber(12)
-  $core.bool hasProbeOnConnect() => $_has(11);
-  @$pb.TagNumber(12)
-  void clearProbeOnConnect() => $_clearField(12);
-
-  @$pb.TagNumber(13)
-  $core.int get timeoutSeconds => $_getIZ(12);
-  @$pb.TagNumber(13)
-  set timeoutSeconds($core.int value) => $_setSignedInt32(12, value);
-  @$pb.TagNumber(13)
-  $core.bool hasTimeoutSeconds() => $_has(12);
-  @$pb.TagNumber(13)
-  void clearTimeoutSeconds() => $_clearField(13);
-
-  @$pb.TagNumber(14)
-  $core.int get maxContextTokens => $_getIZ(13);
-  @$pb.TagNumber(14)
-  set maxContextTokens($core.int value) => $_setSignedInt32(13, value);
-  @$pb.TagNumber(14)
-  $core.bool hasMaxContextTokens() => $_has(13);
-  @$pb.TagNumber(14)
-  void clearMaxContextTokens() => $_clearField(14);
-}
-
-class AiChatListLLMProvidersAdminRequest extends $pb.GeneratedMessage {
-  factory AiChatListLLMProvidersAdminRequest() => create();
-
-  AiChatListLLMProvidersAdminRequest._();
-
-  factory AiChatListLLMProvidersAdminRequest.fromBuffer(
-          $core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatListLLMProvidersAdminRequest.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatListLLMProvidersAdminRequest',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatListLLMProvidersAdminRequest clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatListLLMProvidersAdminRequest copyWith(
-          void Function(AiChatListLLMProvidersAdminRequest) updates) =>
-      super.copyWith((message) =>
-              updates(message as AiChatListLLMProvidersAdminRequest))
-          as AiChatListLLMProvidersAdminRequest;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatListLLMProvidersAdminRequest create() =>
-      AiChatListLLMProvidersAdminRequest._();
-  @$core.override
-  AiChatListLLMProvidersAdminRequest createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatListLLMProvidersAdminRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatListLLMProvidersAdminRequest>(
-          create);
-  static AiChatListLLMProvidersAdminRequest? _defaultInstance;
-}
-
-class AiChatListLLMProvidersAdminResponse extends $pb.GeneratedMessage {
-  factory AiChatListLLMProvidersAdminResponse({
-    $core.Iterable<AiChatLLMProviderAdmin>? providers,
-  }) {
-    final result = create();
-    if (providers != null) result.providers.addAll(providers);
-    return result;
-  }
-
-  AiChatListLLMProvidersAdminResponse._();
-
-  factory AiChatListLLMProvidersAdminResponse.fromBuffer(
-          $core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatListLLMProvidersAdminResponse.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatListLLMProvidersAdminResponse',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..pPM<AiChatLLMProviderAdmin>(1, _omitFieldNames ? '' : 'providers',
-        subBuilder: AiChatLLMProviderAdmin.create)
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatListLLMProvidersAdminResponse clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatListLLMProvidersAdminResponse copyWith(
-          void Function(AiChatListLLMProvidersAdminResponse) updates) =>
-      super.copyWith((message) =>
-              updates(message as AiChatListLLMProvidersAdminResponse))
-          as AiChatListLLMProvidersAdminResponse;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatListLLMProvidersAdminResponse create() =>
-      AiChatListLLMProvidersAdminResponse._();
-  @$core.override
-  AiChatListLLMProvidersAdminResponse createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatListLLMProvidersAdminResponse getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AiChatListLLMProvidersAdminResponse>(create);
-  static AiChatListLLMProvidersAdminResponse? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $pb.PbList<AiChatLLMProviderAdmin> get providers => $_getList(0);
-}
-
-class AiChatGetLLMProviderAdminResponse extends $pb.GeneratedMessage {
-  factory AiChatGetLLMProviderAdminResponse({
-    AiChatLLMProviderAdmin? provider,
-  }) {
-    final result = create();
-    if (provider != null) result.provider = provider;
-    return result;
-  }
-
-  AiChatGetLLMProviderAdminResponse._();
-
-  factory AiChatGetLLMProviderAdminResponse.fromBuffer(
-          $core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatGetLLMProviderAdminResponse.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatGetLLMProviderAdminResponse',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..aOM<AiChatLLMProviderAdmin>(1, _omitFieldNames ? '' : 'provider',
-        subBuilder: AiChatLLMProviderAdmin.create)
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatGetLLMProviderAdminResponse clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatGetLLMProviderAdminResponse copyWith(
-          void Function(AiChatGetLLMProviderAdminResponse) updates) =>
-      super.copyWith((message) =>
-              updates(message as AiChatGetLLMProviderAdminResponse))
-          as AiChatGetLLMProviderAdminResponse;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatGetLLMProviderAdminResponse create() =>
-      AiChatGetLLMProviderAdminResponse._();
-  @$core.override
-  AiChatGetLLMProviderAdminResponse createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatGetLLMProviderAdminResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatGetLLMProviderAdminResponse>(
-          create);
-  static AiChatGetLLMProviderAdminResponse? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  AiChatLLMProviderAdmin get provider => $_getN(0);
-  @$pb.TagNumber(1)
-  set provider(AiChatLLMProviderAdmin value) => $_setField(1, value);
-  @$pb.TagNumber(1)
-  $core.bool hasProvider() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearProvider() => $_clearField(1);
-  @$pb.TagNumber(1)
-  AiChatLLMProviderAdmin ensureProvider() => $_ensure(0);
-}
-
-class AiChatUpdateLLMProviderAdminRequest extends $pb.GeneratedMessage {
-  factory AiChatUpdateLLMProviderAdminRequest({
-    AiChatLLMProviderAdmin? provider,
-  }) {
-    final result = create();
-    if (provider != null) result.provider = provider;
-    return result;
-  }
-
-  AiChatUpdateLLMProviderAdminRequest._();
-
-  factory AiChatUpdateLLMProviderAdminRequest.fromBuffer(
-          $core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatUpdateLLMProviderAdminRequest.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatUpdateLLMProviderAdminRequest',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..aOM<AiChatLLMProviderAdmin>(1, _omitFieldNames ? '' : 'provider',
-        subBuilder: AiChatLLMProviderAdmin.create)
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatUpdateLLMProviderAdminRequest clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatUpdateLLMProviderAdminRequest copyWith(
-          void Function(AiChatUpdateLLMProviderAdminRequest) updates) =>
-      super.copyWith((message) =>
-              updates(message as AiChatUpdateLLMProviderAdminRequest))
-          as AiChatUpdateLLMProviderAdminRequest;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatUpdateLLMProviderAdminRequest create() =>
-      AiChatUpdateLLMProviderAdminRequest._();
-  @$core.override
-  AiChatUpdateLLMProviderAdminRequest createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatUpdateLLMProviderAdminRequest getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AiChatUpdateLLMProviderAdminRequest>(create);
-  static AiChatUpdateLLMProviderAdminRequest? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  AiChatLLMProviderAdmin get provider => $_getN(0);
-  @$pb.TagNumber(1)
-  set provider(AiChatLLMProviderAdmin value) => $_setField(1, value);
-  @$pb.TagNumber(1)
-  $core.bool hasProvider() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearProvider() => $_clearField(1);
-  @$pb.TagNumber(1)
-  AiChatLLMProviderAdmin ensureProvider() => $_ensure(0);
-}
-
-class AiChatProbeLLMProviderAdminRequest extends $pb.GeneratedMessage {
-  factory AiChatProbeLLMProviderAdminRequest({
-    $core.String? name,
-    $core.String? kind,
-    $core.bool? active,
-    $core.String? baseUrl,
-    $core.String? apiKey,
-    $core.String? authUrl,
-    $core.String? scope,
-    $core.String? folderId,
-    $core.bool? insecureSkipVerify,
-    $core.bool? probeOnConnect,
-    $core.int? timeoutSeconds,
-    $core.int? maxContextTokens,
-  }) {
-    final result = create();
-    if (name != null) result.name = name;
-    if (kind != null) result.kind = kind;
-    if (active != null) result.active = active;
-    if (baseUrl != null) result.baseUrl = baseUrl;
-    if (apiKey != null) result.apiKey = apiKey;
-    if (authUrl != null) result.authUrl = authUrl;
-    if (scope != null) result.scope = scope;
-    if (folderId != null) result.folderId = folderId;
-    if (insecureSkipVerify != null)
-      result.insecureSkipVerify = insecureSkipVerify;
-    if (probeOnConnect != null) result.probeOnConnect = probeOnConnect;
-    if (timeoutSeconds != null) result.timeoutSeconds = timeoutSeconds;
-    if (maxContextTokens != null) result.maxContextTokens = maxContextTokens;
-    return result;
-  }
-
-  AiChatProbeLLMProviderAdminRequest._();
-
-  factory AiChatProbeLLMProviderAdminRequest.fromBuffer(
-          $core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatProbeLLMProviderAdminRequest.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatProbeLLMProviderAdminRequest',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..aOS(1, _omitFieldNames ? '' : 'name')
-    ..aOS(2, _omitFieldNames ? '' : 'kind')
-    ..aOB(3, _omitFieldNames ? '' : 'active')
-    ..aOS(4, _omitFieldNames ? '' : 'baseUrl')
-    ..aOS(5, _omitFieldNames ? '' : 'apiKey')
-    ..aOS(6, _omitFieldNames ? '' : 'authUrl')
-    ..aOS(7, _omitFieldNames ? '' : 'scope')
-    ..aOS(8, _omitFieldNames ? '' : 'folderId')
-    ..aOB(9, _omitFieldNames ? '' : 'insecureSkipVerify')
-    ..aOB(10, _omitFieldNames ? '' : 'probeOnConnect')
-    ..aI(11, _omitFieldNames ? '' : 'timeoutSeconds')
-    ..aI(12, _omitFieldNames ? '' : 'maxContextTokens')
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatProbeLLMProviderAdminRequest clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatProbeLLMProviderAdminRequest copyWith(
-          void Function(AiChatProbeLLMProviderAdminRequest) updates) =>
-      super.copyWith((message) =>
-              updates(message as AiChatProbeLLMProviderAdminRequest))
-          as AiChatProbeLLMProviderAdminRequest;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatProbeLLMProviderAdminRequest create() =>
-      AiChatProbeLLMProviderAdminRequest._();
-  @$core.override
-  AiChatProbeLLMProviderAdminRequest createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatProbeLLMProviderAdminRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatProbeLLMProviderAdminRequest>(
-          create);
-  static AiChatProbeLLMProviderAdminRequest? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $core.String get name => $_getSZ(0);
-  @$pb.TagNumber(1)
-  set name($core.String value) => $_setString(0, value);
-  @$pb.TagNumber(1)
-  $core.bool hasName() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearName() => $_clearField(1);
-
-  @$pb.TagNumber(2)
-  $core.String get kind => $_getSZ(1);
-  @$pb.TagNumber(2)
-  set kind($core.String value) => $_setString(1, value);
-  @$pb.TagNumber(2)
-  $core.bool hasKind() => $_has(1);
-  @$pb.TagNumber(2)
-  void clearKind() => $_clearField(2);
-
-  @$pb.TagNumber(3)
-  $core.bool get active => $_getBF(2);
-  @$pb.TagNumber(3)
-  set active($core.bool value) => $_setBool(2, value);
-  @$pb.TagNumber(3)
-  $core.bool hasActive() => $_has(2);
-  @$pb.TagNumber(3)
-  void clearActive() => $_clearField(3);
-
-  @$pb.TagNumber(4)
-  $core.String get baseUrl => $_getSZ(3);
-  @$pb.TagNumber(4)
-  set baseUrl($core.String value) => $_setString(3, value);
-  @$pb.TagNumber(4)
-  $core.bool hasBaseUrl() => $_has(3);
-  @$pb.TagNumber(4)
-  void clearBaseUrl() => $_clearField(4);
-
-  @$pb.TagNumber(5)
-  $core.String get apiKey => $_getSZ(4);
-  @$pb.TagNumber(5)
-  set apiKey($core.String value) => $_setString(4, value);
-  @$pb.TagNumber(5)
-  $core.bool hasApiKey() => $_has(4);
-  @$pb.TagNumber(5)
-  void clearApiKey() => $_clearField(5);
-
-  @$pb.TagNumber(6)
-  $core.String get authUrl => $_getSZ(5);
-  @$pb.TagNumber(6)
-  set authUrl($core.String value) => $_setString(5, value);
-  @$pb.TagNumber(6)
-  $core.bool hasAuthUrl() => $_has(5);
-  @$pb.TagNumber(6)
-  void clearAuthUrl() => $_clearField(6);
-
-  @$pb.TagNumber(7)
-  $core.String get scope => $_getSZ(6);
-  @$pb.TagNumber(7)
-  set scope($core.String value) => $_setString(6, value);
-  @$pb.TagNumber(7)
-  $core.bool hasScope() => $_has(6);
-  @$pb.TagNumber(7)
-  void clearScope() => $_clearField(7);
-
-  @$pb.TagNumber(8)
-  $core.String get folderId => $_getSZ(7);
-  @$pb.TagNumber(8)
-  set folderId($core.String value) => $_setString(7, value);
-  @$pb.TagNumber(8)
-  $core.bool hasFolderId() => $_has(7);
-  @$pb.TagNumber(8)
-  void clearFolderId() => $_clearField(8);
-
-  @$pb.TagNumber(9)
-  $core.bool get insecureSkipVerify => $_getBF(8);
-  @$pb.TagNumber(9)
-  set insecureSkipVerify($core.bool value) => $_setBool(8, value);
-  @$pb.TagNumber(9)
-  $core.bool hasInsecureSkipVerify() => $_has(8);
-  @$pb.TagNumber(9)
-  void clearInsecureSkipVerify() => $_clearField(9);
-
-  @$pb.TagNumber(10)
-  $core.bool get probeOnConnect => $_getBF(9);
-  @$pb.TagNumber(10)
-  set probeOnConnect($core.bool value) => $_setBool(9, value);
-  @$pb.TagNumber(10)
-  $core.bool hasProbeOnConnect() => $_has(9);
-  @$pb.TagNumber(10)
-  void clearProbeOnConnect() => $_clearField(10);
-
-  @$pb.TagNumber(11)
-  $core.int get timeoutSeconds => $_getIZ(10);
-  @$pb.TagNumber(11)
-  set timeoutSeconds($core.int value) => $_setSignedInt32(10, value);
-  @$pb.TagNumber(11)
-  $core.bool hasTimeoutSeconds() => $_has(10);
-  @$pb.TagNumber(11)
-  void clearTimeoutSeconds() => $_clearField(11);
-
-  @$pb.TagNumber(12)
-  $core.int get maxContextTokens => $_getIZ(11);
-  @$pb.TagNumber(12)
-  set maxContextTokens($core.int value) => $_setSignedInt32(11, value);
-  @$pb.TagNumber(12)
-  $core.bool hasMaxContextTokens() => $_has(11);
-  @$pb.TagNumber(12)
-  void clearMaxContextTokens() => $_clearField(12);
-}
-
-class AiChatProbeLLMProviderAdminResponse extends $pb.GeneratedMessage {
-  factory AiChatProbeLLMProviderAdminResponse({
-    $core.bool? connected,
-    $core.String? message,
-  }) {
-    final result = create();
-    if (connected != null) result.connected = connected;
-    if (message != null) result.message = message;
-    return result;
-  }
-
-  AiChatProbeLLMProviderAdminResponse._();
-
-  factory AiChatProbeLLMProviderAdminResponse.fromBuffer(
-          $core.List<$core.int> data,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
-  factory AiChatProbeLLMProviderAdminResponse.fromJson($core.String json,
-          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
-
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'AiChatProbeLLMProviderAdminResponse',
-      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
-    ..aOB(1, _omitFieldNames ? '' : 'connected')
-    ..aOS(2, _omitFieldNames ? '' : 'message')
-    ..hasRequiredFields = false;
-
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatProbeLLMProviderAdminResponse clone() => deepCopy();
-  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  AiChatProbeLLMProviderAdminResponse copyWith(
-          void Function(AiChatProbeLLMProviderAdminResponse) updates) =>
-      super.copyWith((message) =>
-              updates(message as AiChatProbeLLMProviderAdminResponse))
-          as AiChatProbeLLMProviderAdminResponse;
-
-  @$core.override
-  $pb.BuilderInfo get info_ => _i;
-
-  @$core.pragma('dart2js:noInline')
-  static AiChatProbeLLMProviderAdminResponse create() =>
-      AiChatProbeLLMProviderAdminResponse._();
-  @$core.override
-  AiChatProbeLLMProviderAdminResponse createEmptyInstance() => create();
-  @$core.pragma('dart2js:noInline')
-  static AiChatProbeLLMProviderAdminResponse getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AiChatProbeLLMProviderAdminResponse>(create);
-  static AiChatProbeLLMProviderAdminResponse? _defaultInstance;
-
-  @$pb.TagNumber(1)
-  $core.bool get connected => $_getBF(0);
-  @$pb.TagNumber(1)
-  set connected($core.bool value) => $_setBool(0, value);
-  @$pb.TagNumber(1)
-  $core.bool hasConnected() => $_has(0);
-  @$pb.TagNumber(1)
-  void clearConnected() => $_clearField(1);
-
-  @$pb.TagNumber(2)
-  $core.String get message => $_getSZ(1);
-  @$pb.TagNumber(2)
-  set message($core.String value) => $_setString(1, value);
-  @$pb.TagNumber(2)
-  $core.bool hasMessage() => $_has(1);
-  @$pb.TagNumber(2)
-  void clearMessage() => $_clearField(2);
-}
-
 class AiChatForkSessionRequest extends $pb.GeneratedMessage {
   factory AiChatForkSessionRequest({
     $fixnum.Int64? sessionId,
   }) {
-    final result = create();
+    final result = AiChatForkSessionRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     return result;
   }
@@ -4581,15 +3281,15 @@ class AiChatForkSessionRequest extends $pb.GeneratedMessage {
 
   factory AiChatForkSessionRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatForkSessionRequest()..mergeFromBuffer(data, registry);
   factory AiChatForkSessionRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatForkSessionRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatForkSessionRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatForkSessionRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..hasRequiredFields = false;
 
@@ -4605,12 +3305,17 @@ class AiChatForkSessionRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatForkSessionRequest() / AiChatForkSessionRequest.new instead')
   static AiChatForkSessionRequest create() => AiChatForkSessionRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatForkSessionRequest._();
   @$core.override
-  AiChatForkSessionRequest createEmptyInstance() => create();
+  AiChatForkSessionRequest createEmptyInstance() =>
+      AiChatForkSessionRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatForkSessionRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatForkSessionRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatForkSessionRequest>(
+          AiChatForkSessionRequest.$_createMessage);
   static AiChatForkSessionRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -4631,7 +3336,7 @@ class AiChatObjectReportRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? sessionId,
     $core.bool? includeIntegrations,
   }) {
-    final result = create();
+    final result = AiChatObjectReportRequest._();
     if (kind != null) result.kind = kind;
     if (objectId != null) result.objectId = objectId;
     if (format != null) result.format = format;
@@ -4645,15 +3350,15 @@ class AiChatObjectReportRequest extends $pb.GeneratedMessage {
 
   factory AiChatObjectReportRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatObjectReportRequest()..mergeFromBuffer(data, registry);
   factory AiChatObjectReportRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatObjectReportRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatObjectReportRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatObjectReportRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'kind')
     ..aInt64(2, _omitFieldNames ? '' : 'objectId')
     ..aOS(3, _omitFieldNames ? '' : 'format')
@@ -4673,12 +3378,18 @@ class AiChatObjectReportRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatObjectReportRequest() / AiChatObjectReportRequest.new instead')
   static AiChatObjectReportRequest create() => AiChatObjectReportRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatObjectReportRequest._();
   @$core.override
-  AiChatObjectReportRequest createEmptyInstance() => create();
+  AiChatObjectReportRequest createEmptyInstance() =>
+      AiChatObjectReportRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatObjectReportRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatObjectReportRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatObjectReportRequest>(
+          AiChatObjectReportRequest.$_createMessage);
   static AiChatObjectReportRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -4734,7 +3445,7 @@ class AiChatObjectReportResponse extends $pb.GeneratedMessage {
     $core.String? filename,
     $fixnum.Int64? fileId,
   }) {
-    final result = create();
+    final result = AiChatObjectReportResponse._();
     if (markdown != null) result.markdown = markdown;
     if (docx != null) result.docx = docx;
     if (filename != null) result.filename = filename;
@@ -4746,15 +3457,15 @@ class AiChatObjectReportResponse extends $pb.GeneratedMessage {
 
   factory AiChatObjectReportResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatObjectReportResponse()..mergeFromBuffer(data, registry);
   factory AiChatObjectReportResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatObjectReportResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatObjectReportResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatObjectReportResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'markdown')
     ..a<$core.List<$core.int>>(
         2, _omitFieldNames ? '' : 'docx', $pb.PbFieldType.OY)
@@ -4775,12 +3486,18 @@ class AiChatObjectReportResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatObjectReportResponse() / AiChatObjectReportResponse.new instead')
   static AiChatObjectReportResponse create() => AiChatObjectReportResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatObjectReportResponse._();
   @$core.override
-  AiChatObjectReportResponse createEmptyInstance() => create();
+  AiChatObjectReportResponse createEmptyInstance() =>
+      AiChatObjectReportResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatObjectReportResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatObjectReportResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatObjectReportResponse>(
+          AiChatObjectReportResponse.$_createMessage);
   static AiChatObjectReportResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -4825,15 +3542,13 @@ class AiChatAskSyncRequest extends $pb.GeneratedMessage {
     $core.String? userMessage,
     AiChatMapContext? mapContext,
     $fixnum.Int64? sessionId,
-    $core.String? templateId,
     $core.String? title,
     $core.int? timeoutSeconds,
   }) {
-    final result = create();
+    final result = AiChatAskSyncRequest._();
     if (userMessage != null) result.userMessage = userMessage;
     if (mapContext != null) result.mapContext = mapContext;
     if (sessionId != null) result.sessionId = sessionId;
-    if (templateId != null) result.templateId = templateId;
     if (title != null) result.title = title;
     if (timeoutSeconds != null) result.timeoutSeconds = timeoutSeconds;
     return result;
@@ -4843,22 +3558,21 @@ class AiChatAskSyncRequest extends $pb.GeneratedMessage {
 
   factory AiChatAskSyncRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatAskSyncRequest()..mergeFromBuffer(data, registry);
   factory AiChatAskSyncRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatAskSyncRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatAskSyncRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatAskSyncRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'userMessage')
     ..aOM<AiChatMapContext>(2, _omitFieldNames ? '' : 'mapContext',
-        subBuilder: AiChatMapContext.create)
+        subBuilder: AiChatMapContext.$_createMessage)
     ..aInt64(3, _omitFieldNames ? '' : 'sessionId')
-    ..aOS(4, _omitFieldNames ? '' : 'templateId')
-    ..aOS(5, _omitFieldNames ? '' : 'title')
-    ..aI(6, _omitFieldNames ? '' : 'timeoutSeconds')
+    ..aOS(4, _omitFieldNames ? '' : 'title')
+    ..aI(5, _omitFieldNames ? '' : 'timeoutSeconds')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4872,12 +3586,16 @@ class AiChatAskSyncRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatAskSyncRequest() / AiChatAskSyncRequest.new instead')
   static AiChatAskSyncRequest create() => AiChatAskSyncRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatAskSyncRequest._();
   @$core.override
-  AiChatAskSyncRequest createEmptyInstance() => create();
+  AiChatAskSyncRequest createEmptyInstance() => AiChatAskSyncRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatAskSyncRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatAskSyncRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatAskSyncRequest>(
+          AiChatAskSyncRequest.$_createMessage);
   static AiChatAskSyncRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -4910,31 +3628,22 @@ class AiChatAskSyncRequest extends $pb.GeneratedMessage {
   void clearSessionId() => $_clearField(3);
 
   @$pb.TagNumber(4)
-  $core.String get templateId => $_getSZ(3);
+  $core.String get title => $_getSZ(3);
   @$pb.TagNumber(4)
-  set templateId($core.String value) => $_setString(3, value);
+  set title($core.String value) => $_setString(3, value);
   @$pb.TagNumber(4)
-  $core.bool hasTemplateId() => $_has(3);
+  $core.bool hasTitle() => $_has(3);
   @$pb.TagNumber(4)
-  void clearTemplateId() => $_clearField(4);
+  void clearTitle() => $_clearField(4);
 
   @$pb.TagNumber(5)
-  $core.String get title => $_getSZ(4);
+  $core.int get timeoutSeconds => $_getIZ(4);
   @$pb.TagNumber(5)
-  set title($core.String value) => $_setString(4, value);
+  set timeoutSeconds($core.int value) => $_setSignedInt32(4, value);
   @$pb.TagNumber(5)
-  $core.bool hasTitle() => $_has(4);
+  $core.bool hasTimeoutSeconds() => $_has(4);
   @$pb.TagNumber(5)
-  void clearTitle() => $_clearField(5);
-
-  @$pb.TagNumber(6)
-  $core.int get timeoutSeconds => $_getIZ(5);
-  @$pb.TagNumber(6)
-  set timeoutSeconds($core.int value) => $_setSignedInt32(5, value);
-  @$pb.TagNumber(6)
-  $core.bool hasTimeoutSeconds() => $_has(5);
-  @$pb.TagNumber(6)
-  void clearTimeoutSeconds() => $_clearField(6);
+  void clearTimeoutSeconds() => $_clearField(5);
 }
 
 class AiChatAskSyncResponse extends $pb.GeneratedMessage {
@@ -4944,7 +3653,7 @@ class AiChatAskSyncResponse extends $pb.GeneratedMessage {
     $fixnum.Int64? assistantMessageId,
     $core.String? assistantText,
   }) {
-    final result = create();
+    final result = AiChatAskSyncResponse._();
     if (sessionId != null) result.sessionId = sessionId;
     if (sessionTitle != null) result.sessionTitle = sessionTitle;
     if (assistantMessageId != null)
@@ -4957,15 +3666,15 @@ class AiChatAskSyncResponse extends $pb.GeneratedMessage {
 
   factory AiChatAskSyncResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatAskSyncResponse()..mergeFromBuffer(data, registry);
   factory AiChatAskSyncResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatAskSyncResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatAskSyncResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatAskSyncResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'sessionId')
     ..aOS(2, _omitFieldNames ? '' : 'sessionTitle')
     ..aInt64(3, _omitFieldNames ? '' : 'assistantMessageId')
@@ -4984,12 +3693,16 @@ class AiChatAskSyncResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatAskSyncResponse() / AiChatAskSyncResponse.new instead')
   static AiChatAskSyncResponse create() => AiChatAskSyncResponse._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatAskSyncResponse._();
   @$core.override
-  AiChatAskSyncResponse createEmptyInstance() => create();
+  AiChatAskSyncResponse createEmptyInstance() => AiChatAskSyncResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatAskSyncResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatAskSyncResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatAskSyncResponse>(
+          AiChatAskSyncResponse.$_createMessage);
   static AiChatAskSyncResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -5034,15 +3747,13 @@ class AiChatEnqueueAskRequest extends $pb.GeneratedMessage {
     $core.String? userMessage,
     AiChatMapContext? mapContext,
     $fixnum.Int64? sessionId,
-    $core.String? templateId,
     $core.String? title,
     $core.int? timeoutSeconds,
   }) {
-    final result = create();
+    final result = AiChatEnqueueAskRequest._();
     if (userMessage != null) result.userMessage = userMessage;
     if (mapContext != null) result.mapContext = mapContext;
     if (sessionId != null) result.sessionId = sessionId;
-    if (templateId != null) result.templateId = templateId;
     if (title != null) result.title = title;
     if (timeoutSeconds != null) result.timeoutSeconds = timeoutSeconds;
     return result;
@@ -5052,22 +3763,21 @@ class AiChatEnqueueAskRequest extends $pb.GeneratedMessage {
 
   factory AiChatEnqueueAskRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatEnqueueAskRequest()..mergeFromBuffer(data, registry);
   factory AiChatEnqueueAskRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatEnqueueAskRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatEnqueueAskRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatEnqueueAskRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'userMessage')
     ..aOM<AiChatMapContext>(2, _omitFieldNames ? '' : 'mapContext',
-        subBuilder: AiChatMapContext.create)
+        subBuilder: AiChatMapContext.$_createMessage)
     ..aInt64(3, _omitFieldNames ? '' : 'sessionId')
-    ..aOS(4, _omitFieldNames ? '' : 'templateId')
-    ..aOS(5, _omitFieldNames ? '' : 'title')
-    ..aI(6, _omitFieldNames ? '' : 'timeoutSeconds')
+    ..aOS(4, _omitFieldNames ? '' : 'title')
+    ..aI(5, _omitFieldNames ? '' : 'timeoutSeconds')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5082,12 +3792,16 @@ class AiChatEnqueueAskRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatEnqueueAskRequest() / AiChatEnqueueAskRequest.new instead')
   static AiChatEnqueueAskRequest create() => AiChatEnqueueAskRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatEnqueueAskRequest._();
   @$core.override
-  AiChatEnqueueAskRequest createEmptyInstance() => create();
+  AiChatEnqueueAskRequest createEmptyInstance() => AiChatEnqueueAskRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatEnqueueAskRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatEnqueueAskRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatEnqueueAskRequest>(
+          AiChatEnqueueAskRequest.$_createMessage);
   static AiChatEnqueueAskRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -5120,38 +3834,29 @@ class AiChatEnqueueAskRequest extends $pb.GeneratedMessage {
   void clearSessionId() => $_clearField(3);
 
   @$pb.TagNumber(4)
-  $core.String get templateId => $_getSZ(3);
+  $core.String get title => $_getSZ(3);
   @$pb.TagNumber(4)
-  set templateId($core.String value) => $_setString(3, value);
+  set title($core.String value) => $_setString(3, value);
   @$pb.TagNumber(4)
-  $core.bool hasTemplateId() => $_has(3);
+  $core.bool hasTitle() => $_has(3);
   @$pb.TagNumber(4)
-  void clearTemplateId() => $_clearField(4);
+  void clearTitle() => $_clearField(4);
 
   @$pb.TagNumber(5)
-  $core.String get title => $_getSZ(4);
+  $core.int get timeoutSeconds => $_getIZ(4);
   @$pb.TagNumber(5)
-  set title($core.String value) => $_setString(4, value);
+  set timeoutSeconds($core.int value) => $_setSignedInt32(4, value);
   @$pb.TagNumber(5)
-  $core.bool hasTitle() => $_has(4);
+  $core.bool hasTimeoutSeconds() => $_has(4);
   @$pb.TagNumber(5)
-  void clearTitle() => $_clearField(5);
-
-  @$pb.TagNumber(6)
-  $core.int get timeoutSeconds => $_getIZ(5);
-  @$pb.TagNumber(6)
-  set timeoutSeconds($core.int value) => $_setSignedInt32(5, value);
-  @$pb.TagNumber(6)
-  $core.bool hasTimeoutSeconds() => $_has(5);
-  @$pb.TagNumber(6)
-  void clearTimeoutSeconds() => $_clearField(6);
+  void clearTimeoutSeconds() => $_clearField(5);
 }
 
 class AiChatEnqueueAskResponse extends $pb.GeneratedMessage {
   factory AiChatEnqueueAskResponse({
     $fixnum.Int64? jobId,
   }) {
-    final result = create();
+    final result = AiChatEnqueueAskResponse._();
     if (jobId != null) result.jobId = jobId;
     return result;
   }
@@ -5160,15 +3865,15 @@ class AiChatEnqueueAskResponse extends $pb.GeneratedMessage {
 
   factory AiChatEnqueueAskResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatEnqueueAskResponse()..mergeFromBuffer(data, registry);
   factory AiChatEnqueueAskResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatEnqueueAskResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatEnqueueAskResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatEnqueueAskResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'jobId')
     ..hasRequiredFields = false;
 
@@ -5184,12 +3889,17 @@ class AiChatEnqueueAskResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatEnqueueAskResponse() / AiChatEnqueueAskResponse.new instead')
   static AiChatEnqueueAskResponse create() => AiChatEnqueueAskResponse._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatEnqueueAskResponse._();
   @$core.override
-  AiChatEnqueueAskResponse createEmptyInstance() => create();
+  AiChatEnqueueAskResponse createEmptyInstance() =>
+      AiChatEnqueueAskResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatEnqueueAskResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatEnqueueAskResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatEnqueueAskResponse>(
+          AiChatEnqueueAskResponse.$_createMessage);
   static AiChatEnqueueAskResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -5206,7 +3916,7 @@ class AiChatGetBackgroundAskStatusRequest extends $pb.GeneratedMessage {
   factory AiChatGetBackgroundAskStatusRequest({
     $fixnum.Int64? jobId,
   }) {
-    final result = create();
+    final result = AiChatGetBackgroundAskStatusRequest._();
     if (jobId != null) result.jobId = jobId;
     return result;
   }
@@ -5216,15 +3926,15 @@ class AiChatGetBackgroundAskStatusRequest extends $pb.GeneratedMessage {
   factory AiChatGetBackgroundAskStatusRequest.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatGetBackgroundAskStatusRequest()..mergeFromBuffer(data, registry);
   factory AiChatGetBackgroundAskStatusRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatGetBackgroundAskStatusRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatGetBackgroundAskStatusRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatGetBackgroundAskStatusRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'jobId')
     ..hasRequiredFields = false;
 
@@ -5241,14 +3951,20 @@ class AiChatGetBackgroundAskStatusRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatGetBackgroundAskStatusRequest() / AiChatGetBackgroundAskStatusRequest.new instead')
   static AiChatGetBackgroundAskStatusRequest create() =>
       AiChatGetBackgroundAskStatusRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatGetBackgroundAskStatusRequest._();
   @$core.override
-  AiChatGetBackgroundAskStatusRequest createEmptyInstance() => create();
+  AiChatGetBackgroundAskStatusRequest createEmptyInstance() =>
+      AiChatGetBackgroundAskStatusRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatGetBackgroundAskStatusRequest getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AiChatGetBackgroundAskStatusRequest>(create);
+              AiChatGetBackgroundAskStatusRequest>(
+          AiChatGetBackgroundAskStatusRequest.$_createMessage);
   static AiChatGetBackgroundAskStatusRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -5273,7 +3989,7 @@ class AiChatGetBackgroundAskStatusResponse extends $pb.GeneratedMessage {
     $fixnum.Int64? finishedAt,
     $core.String? title,
   }) {
-    final result = create();
+    final result = AiChatGetBackgroundAskStatusResponse._();
     if (jobId != null) result.jobId = jobId;
     if (status != null) result.status = status;
     if (sessionId != null) result.sessionId = sessionId;
@@ -5292,15 +4008,15 @@ class AiChatGetBackgroundAskStatusResponse extends $pb.GeneratedMessage {
   factory AiChatGetBackgroundAskStatusResponse.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatGetBackgroundAskStatusResponse()..mergeFromBuffer(data, registry);
   factory AiChatGetBackgroundAskStatusResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatGetBackgroundAskStatusResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatGetBackgroundAskStatusResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatGetBackgroundAskStatusResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'jobId')
     ..aOS(2, _omitFieldNames ? '' : 'status')
     ..aInt64(3, _omitFieldNames ? '' : 'sessionId')
@@ -5325,14 +4041,20 @@ class AiChatGetBackgroundAskStatusResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatGetBackgroundAskStatusResponse() / AiChatGetBackgroundAskStatusResponse.new instead')
   static AiChatGetBackgroundAskStatusResponse create() =>
       AiChatGetBackgroundAskStatusResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatGetBackgroundAskStatusResponse._();
   @$core.override
-  AiChatGetBackgroundAskStatusResponse createEmptyInstance() => create();
+  AiChatGetBackgroundAskStatusResponse createEmptyInstance() =>
+      AiChatGetBackgroundAskStatusResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatGetBackgroundAskStatusResponse getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AiChatGetBackgroundAskStatusResponse>(create);
+              AiChatGetBackgroundAskStatusResponse>(
+          AiChatGetBackgroundAskStatusResponse.$_createMessage);
   static AiChatGetBackgroundAskStatusResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -5422,7 +4144,7 @@ class AiChatListBackgroundJobsRequest extends $pb.GeneratedMessage {
     $core.String? status,
     $core.int? limit,
   }) {
-    final result = create();
+    final result = AiChatListBackgroundJobsRequest._();
     if (status != null) result.status = status;
     if (limit != null) result.limit = limit;
     return result;
@@ -5432,15 +4154,15 @@ class AiChatListBackgroundJobsRequest extends $pb.GeneratedMessage {
 
   factory AiChatListBackgroundJobsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatListBackgroundJobsRequest()..mergeFromBuffer(data, registry);
   factory AiChatListBackgroundJobsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatListBackgroundJobsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatListBackgroundJobsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatListBackgroundJobsRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'status')
     ..aI(2, _omitFieldNames ? '' : 'limit')
     ..hasRequiredFields = false;
@@ -5458,14 +4180,19 @@ class AiChatListBackgroundJobsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatListBackgroundJobsRequest() / AiChatListBackgroundJobsRequest.new instead')
   static AiChatListBackgroundJobsRequest create() =>
       AiChatListBackgroundJobsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatListBackgroundJobsRequest._();
   @$core.override
-  AiChatListBackgroundJobsRequest createEmptyInstance() => create();
+  AiChatListBackgroundJobsRequest createEmptyInstance() =>
+      AiChatListBackgroundJobsRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatListBackgroundJobsRequest getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<AiChatListBackgroundJobsRequest>(
-          create);
+          AiChatListBackgroundJobsRequest.$_createMessage);
   static AiChatListBackgroundJobsRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -5498,7 +4225,7 @@ class AiChatBackgroundJobItem extends $pb.GeneratedMessage {
     $fixnum.Int64? createdAt,
     $fixnum.Int64? finishedAt,
   }) {
-    final result = create();
+    final result = AiChatBackgroundJobItem._();
     if (jobId != null) result.jobId = jobId;
     if (status != null) result.status = status;
     if (title != null) result.title = title;
@@ -5515,15 +4242,15 @@ class AiChatBackgroundJobItem extends $pb.GeneratedMessage {
 
   factory AiChatBackgroundJobItem.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatBackgroundJobItem()..mergeFromBuffer(data, registry);
   factory AiChatBackgroundJobItem.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatBackgroundJobItem()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatBackgroundJobItem',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatBackgroundJobItem.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'jobId')
     ..aOS(2, _omitFieldNames ? '' : 'status')
     ..aOS(3, _omitFieldNames ? '' : 'title')
@@ -5546,12 +4273,16 @@ class AiChatBackgroundJobItem extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatBackgroundJobItem() / AiChatBackgroundJobItem.new instead')
   static AiChatBackgroundJobItem create() => AiChatBackgroundJobItem._();
+  static $pb.GeneratedMessage $_createMessage() => AiChatBackgroundJobItem._();
   @$core.override
-  AiChatBackgroundJobItem createEmptyInstance() => create();
+  AiChatBackgroundJobItem createEmptyInstance() => AiChatBackgroundJobItem._();
   @$core.pragma('dart2js:noInline')
   static AiChatBackgroundJobItem getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AiChatBackgroundJobItem>(create);
+      $pb.GeneratedMessage.$_defaultFor<AiChatBackgroundJobItem>(
+          AiChatBackgroundJobItem.$_createMessage);
   static AiChatBackgroundJobItem? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -5631,7 +4362,7 @@ class AiChatListBackgroundJobsResponse extends $pb.GeneratedMessage {
   factory AiChatListBackgroundJobsResponse({
     $core.Iterable<AiChatBackgroundJobItem>? items,
   }) {
-    final result = create();
+    final result = AiChatListBackgroundJobsResponse._();
     if (items != null) result.items.addAll(items);
     return result;
   }
@@ -5641,17 +4372,17 @@ class AiChatListBackgroundJobsResponse extends $pb.GeneratedMessage {
   factory AiChatListBackgroundJobsResponse.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatListBackgroundJobsResponse()..mergeFromBuffer(data, registry);
   factory AiChatListBackgroundJobsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatListBackgroundJobsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatListBackgroundJobsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AiChatListBackgroundJobsResponse.$_createMessage)
     ..pPM<AiChatBackgroundJobItem>(1, _omitFieldNames ? '' : 'items',
-        subBuilder: AiChatBackgroundJobItem.create)
+        subBuilder: AiChatBackgroundJobItem.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5667,14 +4398,19 @@ class AiChatListBackgroundJobsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatListBackgroundJobsResponse() / AiChatListBackgroundJobsResponse.new instead')
   static AiChatListBackgroundJobsResponse create() =>
       AiChatListBackgroundJobsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatListBackgroundJobsResponse._();
   @$core.override
-  AiChatListBackgroundJobsResponse createEmptyInstance() => create();
+  AiChatListBackgroundJobsResponse createEmptyInstance() =>
+      AiChatListBackgroundJobsResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatListBackgroundJobsResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<AiChatListBackgroundJobsResponse>(
-          create);
+          AiChatListBackgroundJobsResponse.$_createMessage);
   static AiChatListBackgroundJobsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -5685,7 +4421,7 @@ class AiChatGetTaskChecklistSuggestionsRequest extends $pb.GeneratedMessage {
   factory AiChatGetTaskChecklistSuggestionsRequest({
     $core.String? taskType,
   }) {
-    final result = create();
+    final result = AiChatGetTaskChecklistSuggestionsRequest._();
     if (taskType != null) result.taskType = taskType;
     return result;
   }
@@ -5695,15 +4431,17 @@ class AiChatGetTaskChecklistSuggestionsRequest extends $pb.GeneratedMessage {
   factory AiChatGetTaskChecklistSuggestionsRequest.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatGetTaskChecklistSuggestionsRequest()
+        ..mergeFromBuffer(data, registry);
   factory AiChatGetTaskChecklistSuggestionsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatGetTaskChecklistSuggestionsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatGetTaskChecklistSuggestionsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance:
+          AiChatGetTaskChecklistSuggestionsRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'taskType')
     ..hasRequiredFields = false;
 
@@ -5720,14 +4458,20 @@ class AiChatGetTaskChecklistSuggestionsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatGetTaskChecklistSuggestionsRequest() / AiChatGetTaskChecklistSuggestionsRequest.new instead')
   static AiChatGetTaskChecklistSuggestionsRequest create() =>
       AiChatGetTaskChecklistSuggestionsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatGetTaskChecklistSuggestionsRequest._();
   @$core.override
-  AiChatGetTaskChecklistSuggestionsRequest createEmptyInstance() => create();
+  AiChatGetTaskChecklistSuggestionsRequest createEmptyInstance() =>
+      AiChatGetTaskChecklistSuggestionsRequest._();
   @$core.pragma('dart2js:noInline')
   static AiChatGetTaskChecklistSuggestionsRequest getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AiChatGetTaskChecklistSuggestionsRequest>(create);
+              AiChatGetTaskChecklistSuggestionsRequest>(
+          AiChatGetTaskChecklistSuggestionsRequest.$_createMessage);
   static AiChatGetTaskChecklistSuggestionsRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -5745,7 +4489,7 @@ class AiChatGetTaskChecklistSuggestionsResponse extends $pb.GeneratedMessage {
     $core.String? taskType,
     $core.Iterable<$core.String>? items,
   }) {
-    final result = create();
+    final result = AiChatGetTaskChecklistSuggestionsResponse._();
     if (taskType != null) result.taskType = taskType;
     if (items != null) result.items.addAll(items);
     return result;
@@ -5756,15 +4500,18 @@ class AiChatGetTaskChecklistSuggestionsResponse extends $pb.GeneratedMessage {
   factory AiChatGetTaskChecklistSuggestionsResponse.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AiChatGetTaskChecklistSuggestionsResponse()
+        ..mergeFromBuffer(data, registry);
   factory AiChatGetTaskChecklistSuggestionsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AiChatGetTaskChecklistSuggestionsResponse()
+        ..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AiChatGetTaskChecklistSuggestionsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance:
+          AiChatGetTaskChecklistSuggestionsResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'taskType')
     ..pPS(2, _omitFieldNames ? '' : 'items')
     ..hasRequiredFields = false;
@@ -5782,14 +4529,20 @@ class AiChatGetTaskChecklistSuggestionsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AiChatGetTaskChecklistSuggestionsResponse() / AiChatGetTaskChecklistSuggestionsResponse.new instead')
   static AiChatGetTaskChecklistSuggestionsResponse create() =>
       AiChatGetTaskChecklistSuggestionsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AiChatGetTaskChecklistSuggestionsResponse._();
   @$core.override
-  AiChatGetTaskChecklistSuggestionsResponse createEmptyInstance() => create();
+  AiChatGetTaskChecklistSuggestionsResponse createEmptyInstance() =>
+      AiChatGetTaskChecklistSuggestionsResponse._();
   @$core.pragma('dart2js:noInline')
   static AiChatGetTaskChecklistSuggestionsResponse getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
-          AiChatGetTaskChecklistSuggestionsResponse>(create);
+              AiChatGetTaskChecklistSuggestionsResponse>(
+          AiChatGetTaskChecklistSuggestionsResponse.$_createMessage);
   static AiChatGetTaskChecklistSuggestionsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)

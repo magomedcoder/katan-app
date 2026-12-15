@@ -6,5 +6,6 @@ class GetTaskLabelsUseCase {
 
   final TaskRepository _repository;
 
-  Future<List<TaskLabel>> call({int projectId = 0}) => _repository.getTaskLabels(projectId: projectId);
+  Future<List<TaskLabel>> call({int projectId = 0}) =>
+      _repository.getTaskLabels(projectId: projectId);
 }

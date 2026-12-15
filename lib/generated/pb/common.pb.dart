@@ -21,7 +21,7 @@ class KatanMethodConf extends $pb.GeneratedMessage {
   factory KatanMethodConf({
     $core.Iterable<$core.String>? permissions,
   }) {
-    final result = create();
+    final result = KatanMethodConf._();
     if (permissions != null) result.permissions.addAll(permissions);
     return result;
   }
@@ -30,15 +30,15 @@ class KatanMethodConf extends $pb.GeneratedMessage {
 
   factory KatanMethodConf.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      KatanMethodConf()..mergeFromBuffer(data, registry);
   factory KatanMethodConf.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      KatanMethodConf()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'KatanMethodConf',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: KatanMethodConf.$_createMessage)
     ..pPS(1, _omitFieldNames ? '' : 'permissions')
     ..hasRequiredFields = false;
 
@@ -53,12 +53,15 @@ class KatanMethodConf extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use KatanMethodConf() / KatanMethodConf.new instead')
   static KatanMethodConf create() => KatanMethodConf._();
+  static $pb.GeneratedMessage $_createMessage() => KatanMethodConf._();
   @$core.override
-  KatanMethodConf createEmptyInstance() => create();
+  KatanMethodConf createEmptyInstance() => KatanMethodConf._();
   @$core.pragma('dart2js:noInline')
-  static KatanMethodConf getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<KatanMethodConf>(create);
+  static KatanMethodConf getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<KatanMethodConf>(
+          KatanMethodConf.$_createMessage);
   static KatanMethodConf? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -76,7 +79,7 @@ class User extends $pb.GeneratedMessage {
     $core.int? status,
     $core.String? authType,
   }) {
-    final result = create();
+    final result = User._();
     if (id != null) result.id = id;
     if (username != null) result.username = username;
     if (name != null) result.name = name;
@@ -92,15 +95,15 @@ class User extends $pb.GeneratedMessage {
 
   factory User.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      User()..mergeFromBuffer(data, registry);
   factory User.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      User()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'User',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: User.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'username')
     ..aOS(3, _omitFieldNames ? '' : 'name')
@@ -121,12 +124,14 @@ class User extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use User() / User.new instead')
   static User create() => User._();
+  static $pb.GeneratedMessage $_createMessage() => User._();
   @$core.override
-  User createEmptyInstance() => create();
+  User createEmptyInstance() => User._();
   @$core.pragma('dart2js:noInline')
-  static User getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<User>(create);
+  static User getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<User>(User.$_createMessage);
   static User? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -207,7 +212,7 @@ class Point extends $pb.GeneratedMessage {
     $core.double? lat,
     $core.double? lng,
   }) {
-    final result = create();
+    final result = Point._();
     if (lat != null) result.lat = lat;
     if (lng != null) result.lng = lng;
     return result;
@@ -217,15 +222,15 @@ class Point extends $pb.GeneratedMessage {
 
   factory Point.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Point()..mergeFromBuffer(data, registry);
   factory Point.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Point()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Point',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: Point.$_createMessage)
     ..aD(1, _omitFieldNames ? '' : 'lat')
     ..aD(2, _omitFieldNames ? '' : 'lng')
     ..hasRequiredFields = false;
@@ -240,12 +245,14 @@ class Point extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Point() / Point.new instead')
   static Point create() => Point._();
+  static $pb.GeneratedMessage $_createMessage() => Point._();
   @$core.override
-  Point createEmptyInstance() => create();
+  Point createEmptyInstance() => Point._();
   @$core.pragma('dart2js:noInline')
-  static Point getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Point>(create);
+  static Point getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Point>(Point.$_createMessage);
   static Point? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -272,7 +279,7 @@ class PointBounds extends $pb.GeneratedMessage {
     Point? southWest,
     Point? northEast,
   }) {
-    final result = create();
+    final result = PointBounds._();
     if (southWest != null) result.southWest = southWest;
     if (northEast != null) result.northEast = northEast;
     return result;
@@ -282,19 +289,19 @@ class PointBounds extends $pb.GeneratedMessage {
 
   factory PointBounds.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      PointBounds()..mergeFromBuffer(data, registry);
   factory PointBounds.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      PointBounds()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'PointBounds',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: PointBounds.$_createMessage)
     ..aOM<Point>(1, _omitFieldNames ? '' : 'southWest',
-        subBuilder: Point.create)
+        subBuilder: Point.$_createMessage)
     ..aOM<Point>(2, _omitFieldNames ? '' : 'northEast',
-        subBuilder: Point.create)
+        subBuilder: Point.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -308,12 +315,15 @@ class PointBounds extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PointBounds() / PointBounds.new instead')
   static PointBounds create() => PointBounds._();
+  static $pb.GeneratedMessage $_createMessage() => PointBounds._();
   @$core.override
-  PointBounds createEmptyInstance() => create();
+  PointBounds createEmptyInstance() => PointBounds._();
   @$core.pragma('dart2js:noInline')
-  static PointBounds getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<PointBounds>(create);
+  static PointBounds getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PointBounds>(
+          PointBounds.$_createMessage);
   static PointBounds? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -350,7 +360,7 @@ class SettingField extends $pb.GeneratedMessage {
     $core.bool? isAdd,
     $core.bool? isEdit,
   }) {
-    final result = create();
+    final result = SettingField._();
     if (id != null) result.id = id;
     if (name != null) result.name = name;
     if (enabled != null) result.enabled = enabled;
@@ -366,15 +376,15 @@ class SettingField extends $pb.GeneratedMessage {
 
   factory SettingField.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SettingField()..mergeFromBuffer(data, registry);
   factory SettingField.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SettingField()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SettingField',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: SettingField.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'name')
     ..aOB(3, _omitFieldNames ? '' : 'enabled')
@@ -396,12 +406,15 @@ class SettingField extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SettingField() / SettingField.new instead')
   static SettingField create() => SettingField._();
+  static $pb.GeneratedMessage $_createMessage() => SettingField._();
   @$core.override
-  SettingField createEmptyInstance() => create();
+  SettingField createEmptyInstance() => SettingField._();
   @$core.pragma('dart2js:noInline')
-  static SettingField getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SettingField>(create);
+  static SettingField getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SettingField>(
+          SettingField.$_createMessage);
   static SettingField? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -483,7 +496,7 @@ class EditSettingField extends $pb.GeneratedMessage {
     $core.bool? enabled,
     $core.bool? required,
   }) {
-    final result = create();
+    final result = EditSettingField._();
     if (id != null) result.id = id;
     if (enabled != null) result.enabled = enabled;
     if (required != null) result.required = required;
@@ -494,15 +507,15 @@ class EditSettingField extends $pb.GeneratedMessage {
 
   factory EditSettingField.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      EditSettingField()..mergeFromBuffer(data, registry);
   factory EditSettingField.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      EditSettingField()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'EditSettingField',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: EditSettingField.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOB(2, _omitFieldNames ? '' : 'enabled')
     ..aOB(3, _omitFieldNames ? '' : 'required')
@@ -519,12 +532,15 @@ class EditSettingField extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use EditSettingField() / EditSettingField.new instead')
   static EditSettingField create() => EditSettingField._();
+  static $pb.GeneratedMessage $_createMessage() => EditSettingField._();
   @$core.override
-  EditSettingField createEmptyInstance() => create();
+  EditSettingField createEmptyInstance() => EditSettingField._();
   @$core.pragma('dart2js:noInline')
-  static EditSettingField getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<EditSettingField>(create);
+  static EditSettingField getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<EditSettingField>(
+          EditSettingField.$_createMessage);
   static EditSettingField? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -560,7 +576,7 @@ class Owner extends $pb.GeneratedMessage {
     $fixnum.Int64? id,
     $core.String? name,
   }) {
-    final result = create();
+    final result = Owner._();
     if (id != null) result.id = id;
     if (name != null) result.name = name;
     return result;
@@ -570,15 +586,15 @@ class Owner extends $pb.GeneratedMessage {
 
   factory Owner.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Owner()..mergeFromBuffer(data, registry);
   factory Owner.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Owner()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Owner',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: Owner.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'name')
     ..hasRequiredFields = false;
@@ -593,12 +609,14 @@ class Owner extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Owner() / Owner.new instead')
   static Owner create() => Owner._();
+  static $pb.GeneratedMessage $_createMessage() => Owner._();
   @$core.override
-  Owner createEmptyInstance() => create();
+  Owner createEmptyInstance() => Owner._();
   @$core.pragma('dart2js:noInline')
-  static Owner getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Owner>(create);
+  static Owner getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Owner>(Owner.$_createMessage);
   static Owner? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -628,7 +646,7 @@ class BaseUser extends $pb.GeneratedMessage {
     $core.String? surname,
     $core.String? patronymic,
   }) {
-    final result = create();
+    final result = BaseUser._();
     if (id != null) result.id = id;
     if (username != null) result.username = username;
     if (name != null) result.name = name;
@@ -641,15 +659,15 @@ class BaseUser extends $pb.GeneratedMessage {
 
   factory BaseUser.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BaseUser()..mergeFromBuffer(data, registry);
   factory BaseUser.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BaseUser()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BaseUser',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: BaseUser.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'username')
     ..aOS(3, _omitFieldNames ? '' : 'name')
@@ -667,12 +685,14 @@ class BaseUser extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BaseUser() / BaseUser.new instead')
   static BaseUser create() => BaseUser._();
+  static $pb.GeneratedMessage $_createMessage() => BaseUser._();
   @$core.override
-  BaseUser createEmptyInstance() => create();
+  BaseUser createEmptyInstance() => BaseUser._();
   @$core.pragma('dart2js:noInline')
-  static BaseUser getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<BaseUser>(create);
+  static BaseUser getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<BaseUser>(BaseUser.$_createMessage);
   static BaseUser? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -726,7 +746,7 @@ class Pagination extends $pb.GeneratedMessage {
     $fixnum.Int64? limit,
     $fixnum.Int64? page,
   }) {
-    final result = create();
+    final result = Pagination._();
     if (limit != null) result.limit = limit;
     if (page != null) result.page = page;
     return result;
@@ -736,15 +756,15 @@ class Pagination extends $pb.GeneratedMessage {
 
   factory Pagination.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Pagination()..mergeFromBuffer(data, registry);
   factory Pagination.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Pagination()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Pagination',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: Pagination.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'limit')
     ..aInt64(2, _omitFieldNames ? '' : 'page')
     ..hasRequiredFields = false;
@@ -759,12 +779,14 @@ class Pagination extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Pagination() / Pagination.new instead')
   static Pagination create() => Pagination._();
+  static $pb.GeneratedMessage $_createMessage() => Pagination._();
   @$core.override
-  Pagination createEmptyInstance() => create();
+  Pagination createEmptyInstance() => Pagination._();
   @$core.pragma('dart2js:noInline')
   static Pagination getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<Pagination>(create);
+      $pb.GeneratedMessage.$_defaultFor<Pagination>(Pagination.$_createMessage);
   static Pagination? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -786,12 +808,81 @@ class Pagination extends $pb.GeneratedMessage {
   void clearPage() => $_clearField(2);
 }
 
+class ExportColumn extends $pb.GeneratedMessage {
+  factory ExportColumn({
+    $core.String? id,
+    $core.String? label,
+  }) {
+    final result = ExportColumn._();
+    if (id != null) result.id = id;
+    if (label != null) result.label = label;
+    return result;
+  }
+
+  ExportColumn._();
+
+  factory ExportColumn.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ExportColumn()..mergeFromBuffer(data, registry);
+  factory ExportColumn.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ExportColumn()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ExportColumn',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
+      createEmptyInstance: ExportColumn.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOS(2, _omitFieldNames ? '' : 'label')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ExportColumn clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ExportColumn copyWith(void Function(ExportColumn) updates) =>
+      super.copyWith((message) => updates(message as ExportColumn))
+          as ExportColumn;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ExportColumn() / ExportColumn.new instead')
+  static ExportColumn create() => ExportColumn._();
+  static $pb.GeneratedMessage $_createMessage() => ExportColumn._();
+  @$core.override
+  ExportColumn createEmptyInstance() => ExportColumn._();
+  @$core.pragma('dart2js:noInline')
+  static ExportColumn getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ExportColumn>(
+          ExportColumn.$_createMessage);
+  static ExportColumn? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get label => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set label($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLabel() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLabel() => $_clearField(2);
+}
+
 class BreadcrumbItem extends $pb.GeneratedMessage {
   factory BreadcrumbItem({
     $core.String? id,
     $core.String? label,
   }) {
-    final result = create();
+    final result = BreadcrumbItem._();
     if (id != null) result.id = id;
     if (label != null) result.label = label;
     return result;
@@ -801,15 +892,15 @@ class BreadcrumbItem extends $pb.GeneratedMessage {
 
   factory BreadcrumbItem.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BreadcrumbItem()..mergeFromBuffer(data, registry);
   factory BreadcrumbItem.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BreadcrumbItem()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BreadcrumbItem',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: BreadcrumbItem.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'label')
     ..hasRequiredFields = false;
@@ -825,12 +916,15 @@ class BreadcrumbItem extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BreadcrumbItem() / BreadcrumbItem.new instead')
   static BreadcrumbItem create() => BreadcrumbItem._();
+  static $pb.GeneratedMessage $_createMessage() => BreadcrumbItem._();
   @$core.override
-  BreadcrumbItem createEmptyInstance() => create();
+  BreadcrumbItem createEmptyInstance() => BreadcrumbItem._();
   @$core.pragma('dart2js:noInline')
-  static BreadcrumbItem getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BreadcrumbItem>(create);
+  static BreadcrumbItem getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<BreadcrumbItem>(
+          BreadcrumbItem.$_createMessage);
   static BreadcrumbItem? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -860,7 +954,7 @@ class CoverageAreaItem extends $pb.GeneratedMessage {
     $core.int? radius,
     $core.int? state,
   }) {
-    final result = create();
+    final result = CoverageAreaItem._();
     if (id != null) result.id = id;
     if (title != null) result.title = title;
     if (color != null) result.color = color;
@@ -873,15 +967,15 @@ class CoverageAreaItem extends $pb.GeneratedMessage {
 
   factory CoverageAreaItem.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CoverageAreaItem()..mergeFromBuffer(data, registry);
   factory CoverageAreaItem.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CoverageAreaItem()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CoverageAreaItem',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: CoverageAreaItem.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..aOS(3, _omitFieldNames ? '' : 'color')
@@ -900,12 +994,15 @@ class CoverageAreaItem extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use CoverageAreaItem() / CoverageAreaItem.new instead')
   static CoverageAreaItem create() => CoverageAreaItem._();
+  static $pb.GeneratedMessage $_createMessage() => CoverageAreaItem._();
   @$core.override
-  CoverageAreaItem createEmptyInstance() => create();
+  CoverageAreaItem createEmptyInstance() => CoverageAreaItem._();
   @$core.pragma('dart2js:noInline')
-  static CoverageAreaItem getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CoverageAreaItem>(create);
+  static CoverageAreaItem getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<CoverageAreaItem>(
+          CoverageAreaItem.$_createMessage);
   static CoverageAreaItem? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -959,7 +1056,7 @@ class SelectedAdditionalFieldItem extends $pb.GeneratedMessage {
     $fixnum.Int64? id,
     $core.String? value,
   }) {
-    final result = create();
+    final result = SelectedAdditionalFieldItem._();
     if (id != null) result.id = id;
     if (value != null) result.value = value;
     return result;
@@ -969,15 +1066,15 @@ class SelectedAdditionalFieldItem extends $pb.GeneratedMessage {
 
   factory SelectedAdditionalFieldItem.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SelectedAdditionalFieldItem()..mergeFromBuffer(data, registry);
   factory SelectedAdditionalFieldItem.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SelectedAdditionalFieldItem()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SelectedAdditionalFieldItem',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: SelectedAdditionalFieldItem.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'value')
     ..hasRequiredFields = false;
@@ -995,13 +1092,19 @@ class SelectedAdditionalFieldItem extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SelectedAdditionalFieldItem() / SelectedAdditionalFieldItem.new instead')
   static SelectedAdditionalFieldItem create() =>
       SelectedAdditionalFieldItem._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SelectedAdditionalFieldItem._();
   @$core.override
-  SelectedAdditionalFieldItem createEmptyInstance() => create();
+  SelectedAdditionalFieldItem createEmptyInstance() =>
+      SelectedAdditionalFieldItem._();
   @$core.pragma('dart2js:noInline')
   static SelectedAdditionalFieldItem getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SelectedAdditionalFieldItem>(create);
+      $pb.GeneratedMessage.$_defaultFor<SelectedAdditionalFieldItem>(
+          SelectedAdditionalFieldItem.$_createMessage);
   static SelectedAdditionalFieldItem? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1030,7 +1133,7 @@ class TypesCheckNodeResult extends $pb.GeneratedMessage {
     $fixnum.Int64? id,
     $core.String? title,
   }) {
-    final result = create();
+    final result = TypesCheckNodeResult._();
     if (type != null) result.type = type;
     if (typeName != null) result.typeName = typeName;
     if (id != null) result.id = id;
@@ -1042,15 +1145,15 @@ class TypesCheckNodeResult extends $pb.GeneratedMessage {
 
   factory TypesCheckNodeResult.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TypesCheckNodeResult()..mergeFromBuffer(data, registry);
   factory TypesCheckNodeResult.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TypesCheckNodeResult()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TypesCheckNodeResult',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: TypesCheckNodeResult.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'type')
     ..aOS(2, _omitFieldNames ? '' : 'typeName')
     ..aInt64(3, _omitFieldNames ? '' : 'id')
@@ -1068,12 +1171,16 @@ class TypesCheckNodeResult extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use TypesCheckNodeResult() / TypesCheckNodeResult.new instead')
   static TypesCheckNodeResult create() => TypesCheckNodeResult._();
+  static $pb.GeneratedMessage $_createMessage() => TypesCheckNodeResult._();
   @$core.override
-  TypesCheckNodeResult createEmptyInstance() => create();
+  TypesCheckNodeResult createEmptyInstance() => TypesCheckNodeResult._();
   @$core.pragma('dart2js:noInline')
   static TypesCheckNodeResult getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<TypesCheckNodeResult>(create);
+      $pb.GeneratedMessage.$_defaultFor<TypesCheckNodeResult>(
+          TypesCheckNodeResult.$_createMessage);
   static TypesCheckNodeResult? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1119,7 +1226,7 @@ class RulesAdditionalFieldItem extends $pb.GeneratedMessage {
     $fixnum.Int64? size,
     $fixnum.Int64? maxSize,
   }) {
-    final result = create();
+    final result = RulesAdditionalFieldItem._();
     if (type != null) result.type = type;
     if (size != null) result.size = size;
     if (maxSize != null) result.maxSize = maxSize;
@@ -1130,15 +1237,15 @@ class RulesAdditionalFieldItem extends $pb.GeneratedMessage {
 
   factory RulesAdditionalFieldItem.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      RulesAdditionalFieldItem()..mergeFromBuffer(data, registry);
   factory RulesAdditionalFieldItem.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      RulesAdditionalFieldItem()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'RulesAdditionalFieldItem',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: RulesAdditionalFieldItem.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'type')
     ..aInt64(2, _omitFieldNames ? '' : 'size')
     ..aInt64(3, _omitFieldNames ? '' : 'maxSize')
@@ -1156,12 +1263,17 @@ class RulesAdditionalFieldItem extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RulesAdditionalFieldItem() / RulesAdditionalFieldItem.new instead')
   static RulesAdditionalFieldItem create() => RulesAdditionalFieldItem._();
+  static $pb.GeneratedMessage $_createMessage() => RulesAdditionalFieldItem._();
   @$core.override
-  RulesAdditionalFieldItem createEmptyInstance() => create();
+  RulesAdditionalFieldItem createEmptyInstance() =>
+      RulesAdditionalFieldItem._();
   @$core.pragma('dart2js:noInline')
   static RulesAdditionalFieldItem getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<RulesAdditionalFieldItem>(create);
+      $pb.GeneratedMessage.$_defaultFor<RulesAdditionalFieldItem>(
+          RulesAdditionalFieldItem.$_createMessage);
   static RulesAdditionalFieldItem? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1199,7 +1311,7 @@ class AdditionalFieldItem extends $pb.GeneratedMessage {
     RulesAdditionalFieldItem? rules,
     $core.String? value,
   }) {
-    final result = create();
+    final result = AdditionalFieldItem._();
     if (id != null) result.id = id;
     if (label != null) result.label = label;
     if (rules != null) result.rules = rules;
@@ -1211,19 +1323,19 @@ class AdditionalFieldItem extends $pb.GeneratedMessage {
 
   factory AdditionalFieldItem.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AdditionalFieldItem()..mergeFromBuffer(data, registry);
   factory AdditionalFieldItem.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AdditionalFieldItem()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AdditionalFieldItem',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AdditionalFieldItem.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'label')
     ..aOM<RulesAdditionalFieldItem>(3, _omitFieldNames ? '' : 'rules',
-        subBuilder: RulesAdditionalFieldItem.create)
+        subBuilder: RulesAdditionalFieldItem.$_createMessage)
     ..aOS(4, _omitFieldNames ? '' : 'value')
     ..hasRequiredFields = false;
 
@@ -1238,12 +1350,16 @@ class AdditionalFieldItem extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use AdditionalFieldItem() / AdditionalFieldItem.new instead')
   static AdditionalFieldItem create() => AdditionalFieldItem._();
+  static $pb.GeneratedMessage $_createMessage() => AdditionalFieldItem._();
   @$core.override
-  AdditionalFieldItem createEmptyInstance() => create();
+  AdditionalFieldItem createEmptyInstance() => AdditionalFieldItem._();
   @$core.pragma('dart2js:noInline')
   static AdditionalFieldItem getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AdditionalFieldItem>(create);
+      $pb.GeneratedMessage.$_defaultFor<AdditionalFieldItem>(
+          AdditionalFieldItem.$_createMessage);
   static AdditionalFieldItem? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1290,7 +1406,7 @@ class NodeIcon extends $pb.GeneratedMessage {
     $fixnum.Int64? id,
     $core.String? name,
   }) {
-    final result = create();
+    final result = NodeIcon._();
     if (id != null) result.id = id;
     if (name != null) result.name = name;
     return result;
@@ -1300,15 +1416,15 @@ class NodeIcon extends $pb.GeneratedMessage {
 
   factory NodeIcon.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      NodeIcon()..mergeFromBuffer(data, registry);
   factory NodeIcon.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      NodeIcon()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'NodeIcon',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: NodeIcon.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'name')
     ..hasRequiredFields = false;
@@ -1323,12 +1439,14 @@ class NodeIcon extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use NodeIcon() / NodeIcon.new instead')
   static NodeIcon create() => NodeIcon._();
+  static $pb.GeneratedMessage $_createMessage() => NodeIcon._();
   @$core.override
-  NodeIcon createEmptyInstance() => create();
+  NodeIcon createEmptyInstance() => NodeIcon._();
   @$core.pragma('dart2js:noInline')
-  static NodeIcon getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<NodeIcon>(create);
+  static NodeIcon getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<NodeIcon>(NodeIcon.$_createMessage);
   static NodeIcon? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1357,7 +1475,7 @@ class UserStatus extends $pb.GeneratedMessage {
     $core.bool? block,
     $core.bool? fired,
   }) {
-    final result = create();
+    final result = UserStatus._();
     if (block != null) result.block = block;
     if (fired != null) result.fired = fired;
     return result;
@@ -1367,10 +1485,10 @@ class UserStatus extends $pb.GeneratedMessage {
 
   factory UserStatus.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UserStatus()..mergeFromBuffer(data, registry);
   factory UserStatus.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UserStatus()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, UserStatus_UserStatus>
       _UserStatus_UserStatusByTag = {
@@ -1381,7 +1499,7 @@ class UserStatus extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UserStatus',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: UserStatus.$_createMessage)
     ..oo(0, [1, 2])
     ..aOB(1, _omitFieldNames ? '' : 'block')
     ..aOB(2, _omitFieldNames ? '' : 'fired')
@@ -1397,12 +1515,14 @@ class UserStatus extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use UserStatus() / UserStatus.new instead')
   static UserStatus create() => UserStatus._();
+  static $pb.GeneratedMessage $_createMessage() => UserStatus._();
   @$core.override
-  UserStatus createEmptyInstance() => create();
+  UserStatus createEmptyInstance() => UserStatus._();
   @$core.pragma('dart2js:noInline')
   static UserStatus getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UserStatus>(create);
+      $pb.GeneratedMessage.$_defaultFor<UserStatus>(UserStatus.$_createMessage);
   static UserStatus? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1437,7 +1557,7 @@ class Tag extends $pb.GeneratedMessage {
     $fixnum.Int64? id,
     $core.String? name,
   }) {
-    final result = create();
+    final result = Tag._();
     if (id != null) result.id = id;
     if (name != null) result.name = name;
     return result;
@@ -1447,15 +1567,15 @@ class Tag extends $pb.GeneratedMessage {
 
   factory Tag.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Tag()..mergeFromBuffer(data, registry);
   factory Tag.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Tag()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Tag',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: Tag.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'name')
     ..hasRequiredFields = false;
@@ -1470,12 +1590,14 @@ class Tag extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Tag() / Tag.new instead')
   static Tag create() => Tag._();
+  static $pb.GeneratedMessage $_createMessage() => Tag._();
   @$core.override
-  Tag createEmptyInstance() => create();
+  Tag createEmptyInstance() => Tag._();
   @$core.pragma('dart2js:noInline')
-  static Tag getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Tag>(create);
+  static Tag getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Tag>(Tag.$_createMessage);
   static Tag? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1498,21 +1620,21 @@ class Tag extends $pb.GeneratedMessage {
 }
 
 class Empty extends $pb.GeneratedMessage {
-  factory Empty() => create();
+  factory Empty() => Empty._();
 
   Empty._();
 
   factory Empty.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Empty()..mergeFromBuffer(data, registry);
   factory Empty.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Empty()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Empty',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: Empty.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1525,12 +1647,14 @@ class Empty extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Empty() / Empty.new instead')
   static Empty create() => Empty._();
+  static $pb.GeneratedMessage $_createMessage() => Empty._();
   @$core.override
-  Empty createEmptyInstance() => create();
+  Empty createEmptyInstance() => Empty._();
   @$core.pragma('dart2js:noInline')
-  static Empty getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Empty>(create);
+  static Empty getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Empty>(Empty.$_createMessage);
   static Empty? _defaultInstance;
 }
 
@@ -1540,7 +1664,7 @@ class FileData extends $pb.GeneratedMessage {
     $core.String? mimeType,
     $core.List<$core.int>? content,
   }) {
-    final result = create();
+    final result = FileData._();
     if (name != null) result.name = name;
     if (mimeType != null) result.mimeType = mimeType;
     if (content != null) result.content = content;
@@ -1551,15 +1675,15 @@ class FileData extends $pb.GeneratedMessage {
 
   factory FileData.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      FileData()..mergeFromBuffer(data, registry);
   factory FileData.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      FileData()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'FileData',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: FileData.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..aOS(2, _omitFieldNames ? '' : 'mimeType')
     ..a<$core.List<$core.int>>(
@@ -1576,12 +1700,14 @@ class FileData extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use FileData() / FileData.new instead')
   static FileData create() => FileData._();
+  static $pb.GeneratedMessage $_createMessage() => FileData._();
   @$core.override
-  FileData createEmptyInstance() => create();
+  FileData createEmptyInstance() => FileData._();
   @$core.pragma('dart2js:noInline')
-  static FileData getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FileData>(create);
+  static FileData getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<FileData>(FileData.$_createMessage);
   static FileData? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1622,7 +1748,7 @@ class Feature extends $pb.GeneratedMessage {
     CableGeomProperties? cable,
     PolygonGeomProperties? polygon,
   }) {
-    final result = create();
+    final result = Feature._();
     if (geometry != null) result.geometry = geometry;
     if (scheme != null) result.scheme = scheme;
     if (node != null) result.node = node;
@@ -1635,10 +1761,10 @@ class Feature extends $pb.GeneratedMessage {
 
   factory Feature.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Feature()..mergeFromBuffer(data, registry);
   factory Feature.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Feature()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, Feature_Properties>
       _Feature_PropertiesByTag = {
@@ -1651,18 +1777,18 @@ class Feature extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Feature',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: Feature.$_createMessage)
     ..oo(0, [2, 3, 4, 5])
     ..aOM<Geometry>(1, _omitFieldNames ? '' : 'geometry',
-        subBuilder: Geometry.create)
+        subBuilder: Geometry.$_createMessage)
     ..aOM<SchemeGeomProperties>(2, _omitFieldNames ? '' : 'scheme',
-        subBuilder: SchemeGeomProperties.create)
+        subBuilder: SchemeGeomProperties.$_createMessage)
     ..aOM<NodeGeomProperties>(3, _omitFieldNames ? '' : 'node',
-        subBuilder: NodeGeomProperties.create)
+        subBuilder: NodeGeomProperties.$_createMessage)
     ..aOM<CableGeomProperties>(4, _omitFieldNames ? '' : 'cable',
-        subBuilder: CableGeomProperties.create)
+        subBuilder: CableGeomProperties.$_createMessage)
     ..aOM<PolygonGeomProperties>(5, _omitFieldNames ? '' : 'polygon',
-        subBuilder: PolygonGeomProperties.create)
+        subBuilder: PolygonGeomProperties.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1675,12 +1801,14 @@ class Feature extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Feature() / Feature.new instead')
   static Feature create() => Feature._();
+  static $pb.GeneratedMessage $_createMessage() => Feature._();
   @$core.override
-  Feature createEmptyInstance() => create();
+  Feature createEmptyInstance() => Feature._();
   @$core.pragma('dart2js:noInline')
-  static Feature getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Feature>(create);
+  static Feature getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Feature>(Feature.$_createMessage);
   static Feature? _defaultInstance;
 
   @$pb.TagNumber(2)
@@ -1760,7 +1888,7 @@ class Geometry extends $pb.GeneratedMessage {
     LineStringCoordinates? lineString,
     PolygonCoordinates? polygon,
   }) {
-    final result = create();
+    final result = Geometry._();
     if (type != null) result.type = type;
     if (point != null) result.point = point;
     if (lineString != null) result.lineString = lineString;
@@ -1772,10 +1900,10 @@ class Geometry extends $pb.GeneratedMessage {
 
   factory Geometry.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Geometry()..mergeFromBuffer(data, registry);
   factory Geometry.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Geometry()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, Geometry_Coordinates>
       _Geometry_CoordinatesByTag = {
@@ -1787,15 +1915,15 @@ class Geometry extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Geometry',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: Geometry.$_createMessage)
     ..oo(0, [2, 3, 4])
     ..aOS(1, _omitFieldNames ? '' : 'type')
     ..aOM<PointCoordinates>(2, _omitFieldNames ? '' : 'point',
-        subBuilder: PointCoordinates.create)
+        subBuilder: PointCoordinates.$_createMessage)
     ..aOM<LineStringCoordinates>(3, _omitFieldNames ? '' : 'lineString',
-        subBuilder: LineStringCoordinates.create)
+        subBuilder: LineStringCoordinates.$_createMessage)
     ..aOM<PolygonCoordinates>(4, _omitFieldNames ? '' : 'polygon',
-        subBuilder: PolygonCoordinates.create)
+        subBuilder: PolygonCoordinates.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1808,12 +1936,14 @@ class Geometry extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Geometry() / Geometry.new instead')
   static Geometry create() => Geometry._();
+  static $pb.GeneratedMessage $_createMessage() => Geometry._();
   @$core.override
-  Geometry createEmptyInstance() => create();
+  Geometry createEmptyInstance() => Geometry._();
   @$core.pragma('dart2js:noInline')
-  static Geometry getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Geometry>(create);
+  static Geometry getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Geometry>(Geometry.$_createMessage);
   static Geometry? _defaultInstance;
 
   @$pb.TagNumber(2)
@@ -1873,7 +2003,7 @@ class PointCoordinates extends $pb.GeneratedMessage {
   factory PointCoordinates({
     Point? coordinates,
   }) {
-    final result = create();
+    final result = PointCoordinates._();
     if (coordinates != null) result.coordinates = coordinates;
     return result;
   }
@@ -1882,17 +2012,17 @@ class PointCoordinates extends $pb.GeneratedMessage {
 
   factory PointCoordinates.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      PointCoordinates()..mergeFromBuffer(data, registry);
   factory PointCoordinates.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      PointCoordinates()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'PointCoordinates',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: PointCoordinates.$_createMessage)
     ..aOM<Point>(1, _omitFieldNames ? '' : 'coordinates',
-        subBuilder: Point.create)
+        subBuilder: Point.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1906,12 +2036,15 @@ class PointCoordinates extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PointCoordinates() / PointCoordinates.new instead')
   static PointCoordinates create() => PointCoordinates._();
+  static $pb.GeneratedMessage $_createMessage() => PointCoordinates._();
   @$core.override
-  PointCoordinates createEmptyInstance() => create();
+  PointCoordinates createEmptyInstance() => PointCoordinates._();
   @$core.pragma('dart2js:noInline')
-  static PointCoordinates getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<PointCoordinates>(create);
+  static PointCoordinates getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PointCoordinates>(
+          PointCoordinates.$_createMessage);
   static PointCoordinates? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1930,7 +2063,7 @@ class LineStringCoordinates extends $pb.GeneratedMessage {
   factory LineStringCoordinates({
     $core.Iterable<Point>? coordinates,
   }) {
-    final result = create();
+    final result = LineStringCoordinates._();
     if (coordinates != null) result.coordinates.addAll(coordinates);
     return result;
   }
@@ -1939,17 +2072,17 @@ class LineStringCoordinates extends $pb.GeneratedMessage {
 
   factory LineStringCoordinates.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      LineStringCoordinates()..mergeFromBuffer(data, registry);
   factory LineStringCoordinates.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      LineStringCoordinates()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'LineStringCoordinates',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: LineStringCoordinates.$_createMessage)
     ..pPM<Point>(1, _omitFieldNames ? '' : 'coordinates',
-        subBuilder: Point.create)
+        subBuilder: Point.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1964,12 +2097,16 @@ class LineStringCoordinates extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use LineStringCoordinates() / LineStringCoordinates.new instead')
   static LineStringCoordinates create() => LineStringCoordinates._();
+  static $pb.GeneratedMessage $_createMessage() => LineStringCoordinates._();
   @$core.override
-  LineStringCoordinates createEmptyInstance() => create();
+  LineStringCoordinates createEmptyInstance() => LineStringCoordinates._();
   @$core.pragma('dart2js:noInline')
   static LineStringCoordinates getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<LineStringCoordinates>(create);
+      $pb.GeneratedMessage.$_defaultFor<LineStringCoordinates>(
+          LineStringCoordinates.$_createMessage);
   static LineStringCoordinates? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1980,7 +2117,7 @@ class PolygonCoordinates extends $pb.GeneratedMessage {
   factory PolygonCoordinates({
     $core.Iterable<LineStringCoordinates>? coordinates,
   }) {
-    final result = create();
+    final result = PolygonCoordinates._();
     if (coordinates != null) result.coordinates.addAll(coordinates);
     return result;
   }
@@ -1989,17 +2126,17 @@ class PolygonCoordinates extends $pb.GeneratedMessage {
 
   factory PolygonCoordinates.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      PolygonCoordinates()..mergeFromBuffer(data, registry);
   factory PolygonCoordinates.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      PolygonCoordinates()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'PolygonCoordinates',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: PolygonCoordinates.$_createMessage)
     ..pPM<LineStringCoordinates>(1, _omitFieldNames ? '' : 'coordinates',
-        subBuilder: LineStringCoordinates.create)
+        subBuilder: LineStringCoordinates.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2013,12 +2150,15 @@ class PolygonCoordinates extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PolygonCoordinates() / PolygonCoordinates.new instead')
   static PolygonCoordinates create() => PolygonCoordinates._();
+  static $pb.GeneratedMessage $_createMessage() => PolygonCoordinates._();
   @$core.override
-  PolygonCoordinates createEmptyInstance() => create();
+  PolygonCoordinates createEmptyInstance() => PolygonCoordinates._();
   @$core.pragma('dart2js:noInline')
   static PolygonCoordinates getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<PolygonCoordinates>(create);
+      $pb.GeneratedMessage.$_defaultFor<PolygonCoordinates>(
+          PolygonCoordinates.$_createMessage);
   static PolygonCoordinates? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2046,7 +2186,7 @@ class SchemeGeomProperties extends $pb.GeneratedMessage {
     $core.String? i,
     $core.double? r,
   }) {
-    final result = create();
+    final result = SchemeGeomProperties._();
     if (color != null) result.color = color;
     if (fillColor != null) result.fillColor = fillColor;
     if (fillOpacity != null) result.fillOpacity = fillOpacity;
@@ -2072,15 +2212,15 @@ class SchemeGeomProperties extends $pb.GeneratedMessage {
 
   factory SchemeGeomProperties.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SchemeGeomProperties()..mergeFromBuffer(data, registry);
   factory SchemeGeomProperties.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SchemeGeomProperties()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SchemeGeomProperties',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: SchemeGeomProperties.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'color')
     ..aOS(2, _omitFieldNames ? '' : 'fillColor')
     ..aOS(3, _omitFieldNames ? '' : 'fillOpacity')
@@ -2112,12 +2252,16 @@ class SchemeGeomProperties extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SchemeGeomProperties() / SchemeGeomProperties.new instead')
   static SchemeGeomProperties create() => SchemeGeomProperties._();
+  static $pb.GeneratedMessage $_createMessage() => SchemeGeomProperties._();
   @$core.override
-  SchemeGeomProperties createEmptyInstance() => create();
+  SchemeGeomProperties createEmptyInstance() => SchemeGeomProperties._();
   @$core.pragma('dart2js:noInline')
   static SchemeGeomProperties getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SchemeGeomProperties>(create);
+      $pb.GeneratedMessage.$_defaultFor<SchemeGeomProperties>(
+          SchemeGeomProperties.$_createMessage);
   static SchemeGeomProperties? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2295,7 +2439,7 @@ class NodeGeomProperties extends $pb.GeneratedMessage {
     $core.String? caption,
     $core.String? styleColor,
   }) {
-    final result = create();
+    final result = NodeGeomProperties._();
     if (type != null) result.type = type;
     if (id != null) result.id = id;
     if (typeId != null) result.typeId = typeId;
@@ -2312,15 +2456,15 @@ class NodeGeomProperties extends $pb.GeneratedMessage {
 
   factory NodeGeomProperties.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      NodeGeomProperties()..mergeFromBuffer(data, registry);
   factory NodeGeomProperties.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      NodeGeomProperties()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'NodeGeomProperties',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: NodeGeomProperties.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'type')
     ..aInt64(2, _omitFieldNames ? '' : 'id')
     ..aOS(3, _omitFieldNames ? '' : 'typeId')
@@ -2343,12 +2487,15 @@ class NodeGeomProperties extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use NodeGeomProperties() / NodeGeomProperties.new instead')
   static NodeGeomProperties create() => NodeGeomProperties._();
+  static $pb.GeneratedMessage $_createMessage() => NodeGeomProperties._();
   @$core.override
-  NodeGeomProperties createEmptyInstance() => create();
+  NodeGeomProperties createEmptyInstance() => NodeGeomProperties._();
   @$core.pragma('dart2js:noInline')
   static NodeGeomProperties getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<NodeGeomProperties>(create);
+      $pb.GeneratedMessage.$_defaultFor<NodeGeomProperties>(
+          NodeGeomProperties.$_createMessage);
   static NodeGeomProperties? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2442,7 +2589,7 @@ class PeerCable extends $pb.GeneratedMessage {
     $core.String? name,
     $core.String? marking,
   }) {
-    final result = create();
+    final result = PeerCable._();
     if (nodeId != null) result.nodeId = nodeId;
     if (buildingId != null) result.buildingId = buildingId;
     if (name != null) result.name = name;
@@ -2454,10 +2601,10 @@ class PeerCable extends $pb.GeneratedMessage {
 
   factory PeerCable.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      PeerCable()..mergeFromBuffer(data, registry);
   factory PeerCable.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      PeerCable()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, PeerCable_PeerCable>
       _PeerCable_PeerCableByTag = {
@@ -2468,7 +2615,7 @@ class PeerCable extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'PeerCable',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: PeerCable.$_createMessage)
     ..oo(0, [1, 2])
     ..aInt64(1, _omitFieldNames ? '' : 'nodeId')
     ..aInt64(2, _omitFieldNames ? '' : 'buildingId')
@@ -2486,12 +2633,14 @@ class PeerCable extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PeerCable() / PeerCable.new instead')
   static PeerCable create() => PeerCable._();
+  static $pb.GeneratedMessage $_createMessage() => PeerCable._();
   @$core.override
-  PeerCable createEmptyInstance() => create();
+  PeerCable createEmptyInstance() => PeerCable._();
   @$core.pragma('dart2js:noInline')
-  static PeerCable getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PeerCable>(create);
+  static PeerCable getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PeerCable>(PeerCable.$_createMessage);
   static PeerCable? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2553,7 +2702,7 @@ class CableGeomProperties extends $pb.GeneratedMessage {
     $core.String? sLd,
     $core.String? sLo,
   }) {
-    final result = create();
+    final result = CableGeomProperties._();
     if (type != null) result.type = type;
     if (id != null) result.id = id;
     if (typeId != null) result.typeId = typeId;
@@ -2572,22 +2721,22 @@ class CableGeomProperties extends $pb.GeneratedMessage {
 
   factory CableGeomProperties.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CableGeomProperties()..mergeFromBuffer(data, registry);
   factory CableGeomProperties.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CableGeomProperties()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CableGeomProperties',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: CableGeomProperties.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'type')
     ..aInt64(2, _omitFieldNames ? '' : 'id')
     ..aOS(3, _omitFieldNames ? '' : 'typeId')
     ..aOM<PeerCable>(4, _omitFieldNames ? '' : 'peerStart',
-        subBuilder: PeerCable.create)
+        subBuilder: PeerCable.$_createMessage)
     ..aOM<PeerCable>(5, _omitFieldNames ? '' : 'peerEnd',
-        subBuilder: PeerCable.create)
+        subBuilder: PeerCable.$_createMessage)
     ..aI(6, _omitFieldNames ? '' : 'mZ')
     ..aOS(7, _omitFieldNames ? '' : 'style')
     ..aOS(8, _omitFieldNames ? '' : 'color')
@@ -2607,12 +2756,16 @@ class CableGeomProperties extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use CableGeomProperties() / CableGeomProperties.new instead')
   static CableGeomProperties create() => CableGeomProperties._();
+  static $pb.GeneratedMessage $_createMessage() => CableGeomProperties._();
   @$core.override
-  CableGeomProperties createEmptyInstance() => create();
+  CableGeomProperties createEmptyInstance() => CableGeomProperties._();
   @$core.pragma('dart2js:noInline')
   static CableGeomProperties getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CableGeomProperties>(create);
+      $pb.GeneratedMessage.$_defaultFor<CableGeomProperties>(
+          CableGeomProperties.$_createMessage);
   static CableGeomProperties? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2729,7 +2882,7 @@ class PolygonGeomProperties extends $pb.GeneratedMessage {
     $core.String? color,
     $core.String? caption,
   }) {
-    final result = create();
+    final result = PolygonGeomProperties._();
     if (type != null) result.type = type;
     if (id != null) result.id = id;
     if (typeId != null) result.typeId = typeId;
@@ -2744,15 +2897,15 @@ class PolygonGeomProperties extends $pb.GeneratedMessage {
 
   factory PolygonGeomProperties.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      PolygonGeomProperties()..mergeFromBuffer(data, registry);
   factory PolygonGeomProperties.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      PolygonGeomProperties()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'PolygonGeomProperties',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: PolygonGeomProperties.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'type')
     ..aInt64(2, _omitFieldNames ? '' : 'id')
     ..aOS(3, _omitFieldNames ? '' : 'typeId')
@@ -2774,12 +2927,16 @@ class PolygonGeomProperties extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PolygonGeomProperties() / PolygonGeomProperties.new instead')
   static PolygonGeomProperties create() => PolygonGeomProperties._();
+  static $pb.GeneratedMessage $_createMessage() => PolygonGeomProperties._();
   @$core.override
-  PolygonGeomProperties createEmptyInstance() => create();
+  PolygonGeomProperties createEmptyInstance() => PolygonGeomProperties._();
   @$core.pragma('dart2js:noInline')
   static PolygonGeomProperties getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<PolygonGeomProperties>(create);
+      $pb.GeneratedMessage.$_defaultFor<PolygonGeomProperties>(
+          PolygonGeomProperties.$_createMessage);
   static PolygonGeomProperties? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2853,7 +3010,7 @@ class PeerScheme extends $pb.GeneratedMessage {
     $fixnum.Int64? nodeId,
     $fixnum.Int64? buildingId,
   }) {
-    final result = create();
+    final result = PeerScheme._();
     if (nodeId != null) result.nodeId = nodeId;
     if (buildingId != null) result.buildingId = buildingId;
     return result;
@@ -2863,10 +3020,10 @@ class PeerScheme extends $pb.GeneratedMessage {
 
   factory PeerScheme.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      PeerScheme()..mergeFromBuffer(data, registry);
   factory PeerScheme.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      PeerScheme()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, PeerScheme_PeerScheme>
       _PeerScheme_PeerSchemeByTag = {
@@ -2877,7 +3034,7 @@ class PeerScheme extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'PeerScheme',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: PeerScheme.$_createMessage)
     ..oo(0, [1, 2])
     ..aInt64(1, _omitFieldNames ? '' : 'nodeId')
     ..aInt64(2, _omitFieldNames ? '' : 'buildingId')
@@ -2893,12 +3050,14 @@ class PeerScheme extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PeerScheme() / PeerScheme.new instead')
   static PeerScheme create() => PeerScheme._();
+  static $pb.GeneratedMessage $_createMessage() => PeerScheme._();
   @$core.override
-  PeerScheme createEmptyInstance() => create();
+  PeerScheme createEmptyInstance() => PeerScheme._();
   @$core.pragma('dart2js:noInline')
   static PeerScheme getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<PeerScheme>(create);
+      $pb.GeneratedMessage.$_defaultFor<PeerScheme>(PeerScheme.$_createMessage);
   static PeerScheme? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2928,6 +3087,73 @@ class PeerScheme extends $pb.GeneratedMessage {
   void clearBuildingId() => $_clearField(2);
 }
 
+class AttrFilter extends $pb.GeneratedMessage {
+  factory AttrFilter({
+    $fixnum.Int64? attrCode,
+    $core.String? value,
+  }) {
+    final result = AttrFilter._();
+    if (attrCode != null) result.attrCode = attrCode;
+    if (value != null) result.value = value;
+    return result;
+  }
+
+  AttrFilter._();
+
+  factory AttrFilter.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AttrFilter()..mergeFromBuffer(data, registry);
+  factory AttrFilter.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AttrFilter()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AttrFilter',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
+      createEmptyInstance: AttrFilter.$_createMessage)
+    ..aInt64(1, _omitFieldNames ? '' : 'attrCode')
+    ..aOS(2, _omitFieldNames ? '' : 'value')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AttrFilter clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AttrFilter copyWith(void Function(AttrFilter) updates) =>
+      super.copyWith((message) => updates(message as AttrFilter)) as AttrFilter;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AttrFilter() / AttrFilter.new instead')
+  static AttrFilter create() => AttrFilter._();
+  static $pb.GeneratedMessage $_createMessage() => AttrFilter._();
+  @$core.override
+  AttrFilter createEmptyInstance() => AttrFilter._();
+  @$core.pragma('dart2js:noInline')
+  static AttrFilter getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AttrFilter>(AttrFilter.$_createMessage);
+  static AttrFilter? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get attrCode => $_getI64(0);
+  @$pb.TagNumber(1)
+  set attrCode($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasAttrCode() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearAttrCode() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get value => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set value($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasValue() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearValue() => $_clearField(2);
+}
+
 class Common {
   static final katanMethodConf = $pb.Extension<KatanMethodConf>(
       _omitMessageNames ? '' : 'google.protobuf.MethodOptions',
@@ -2935,7 +3161,7 @@ class Common {
       51001,
       $pb.PbFieldType.OM,
       defaultOrMaker: KatanMethodConf.getDefault,
-      subBuilder: KatanMethodConf.create);
+      subBuilder: KatanMethodConf.$_createMessage);
   static void registerAllExtensions($pb.ExtensionRegistry registry) {
     registry.add(katanMethodConf);
   }

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:katan/app/di.dart';
 import 'package:katan/app/theme.dart';
-import 'package:katan/domain/repositories/account_repository.dart';
+import 'package:katan/domain/usecases/get_cached_account_usecase.dart';
 import 'package:katan/domain/usecases/get_projects_usecase.dart';
 import 'package:katan/presentation/cubit/auth_cubit.dart';
 import 'package:katan/presentation/cubit/projects_cubit.dart';
@@ -82,7 +82,7 @@ class _ProjectsViewState extends State<_ProjectsView> {
     });
   }
 
-  bool get _canCreateProject => getIt<AccountRepository>().cachedAccount?.canWriteTask ?? false;
+  bool get _canCreateProject => getIt<GetCachedAccountUseCase>()()?.canWriteTask ?? false;
 
   Future<void> _createProject() async {
     final cubit = context.read<ProjectsCubit>();

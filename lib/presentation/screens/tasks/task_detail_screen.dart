@@ -16,27 +16,29 @@ import 'package:katan/domain/entities/task.dart';
 import 'package:katan/domain/entities/task_comment.dart';
 import 'package:katan/domain/entities/task_history_entry.dart';
 import 'package:katan/domain/entities/user_ref.dart';
-import 'package:katan/domain/repositories/account_repository.dart';
-import 'package:katan/domain/repositories/file_repository.dart';
 import 'package:katan/domain/usecases/add_task_comment_usecase.dart';
 import 'package:katan/domain/usecases/create_direct_chat_usecase.dart';
 import 'package:katan/domain/usecases/create_task_label_usecase.dart';
+import 'package:katan/domain/usecases/delete_task_usecase.dart';
 import 'package:katan/domain/usecases/delete_task_comment_usecase.dart';
 import 'package:katan/domain/usecases/delete_task_file_usecase.dart';
 import 'package:katan/domain/usecases/delete_task_label_usecase.dart';
-import 'package:katan/domain/usecases/delete_task_usecase.dart';
+import 'package:katan/domain/usecases/file_download_url_usecase.dart';
 import 'package:katan/domain/usecases/get_account_usecase.dart';
 import 'package:katan/domain/usecases/get_ai_chat_status_usecase.dart';
+import 'package:katan/domain/usecases/get_cached_account_usecase.dart';
+import 'package:katan/domain/usecases/get_files_usecase.dart';
+import 'package:katan/domain/usecases/get_task_usecase.dart';
 import 'package:katan/domain/usecases/get_task_comments_usecase.dart';
 import 'package:katan/domain/usecases/get_task_files_usecase.dart';
 import 'package:katan/domain/usecases/get_task_history_usecase.dart';
 import 'package:katan/domain/usecases/get_task_labels_usecase.dart';
-import 'package:katan/domain/usecases/get_task_usecase.dart';
 import 'package:katan/domain/usecases/run_task_workflow_action_usecase.dart';
 import 'package:katan/domain/usecases/set_task_assignee_usecase.dart';
 import 'package:katan/domain/usecases/set_task_observers_usecase.dart';
 import 'package:katan/domain/usecases/set_task_tags_usecase.dart';
 import 'package:katan/domain/usecases/update_task_usecase.dart';
+import 'package:katan/domain/usecases/upload_file_usecase.dart';
 import 'package:katan/domain/usecases/upload_task_file_usecase.dart';
 import 'package:katan/presentation/cubit/auth_cubit.dart';
 import 'package:katan/presentation/cubit/task_detail_cubit.dart';
@@ -65,24 +67,26 @@ class TaskDetailScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => TaskDetailCubit(
         taskId: taskId,
+        addTaskCommentUseCase: getIt<AddTaskCommentUseCase>(),
+        createTaskLabelUseCase: getIt<CreateTaskLabelUseCase>(),
+        deleteTaskUseCase: getIt<DeleteTaskUseCase>(),
+        deleteTaskCommentUseCase: getIt<DeleteTaskCommentUseCase>(),
+        deleteTaskFileUseCase: getIt<DeleteTaskFileUseCase>(),
+        deleteTaskLabelUseCase: getIt<DeleteTaskLabelUseCase>(),
+        fileDownloadUrlUseCase: getIt<FileDownloadUrlUseCase>(),
+        getFilesUseCase: getIt<GetFilesUseCase>(),
         getTaskUseCase: getIt<GetTaskUseCase>(),
         getTaskCommentsUseCase: getIt<GetTaskCommentsUseCase>(),
-        addTaskCommentUseCase: getIt<AddTaskCommentUseCase>(),
-        deleteTaskCommentUseCase: getIt<DeleteTaskCommentUseCase>(),
-        getTaskHistoryUseCase: getIt<GetTaskHistoryUseCase>(),
         getTaskFilesUseCase: getIt<GetTaskFilesUseCase>(),
-        uploadTaskFileUseCase: getIt<UploadTaskFileUseCase>(),
-        deleteTaskFileUseCase: getIt<DeleteTaskFileUseCase>(),
-        updateTaskUseCase: getIt<UpdateTaskUseCase>(),
-        deleteTaskUseCase: getIt<DeleteTaskUseCase>(),
+        getTaskHistoryUseCase: getIt<GetTaskHistoryUseCase>(),
+        getTaskLabelsUseCase: getIt<GetTaskLabelsUseCase>(),
         runTaskWorkflowActionUseCase: getIt<RunTaskWorkflowActionUseCase>(),
         setTaskAssigneeUseCase: getIt<SetTaskAssigneeUseCase>(),
         setTaskObserversUseCase: getIt<SetTaskObserversUseCase>(),
         setTaskTagsUseCase: getIt<SetTaskTagsUseCase>(),
-        getTaskLabelsUseCase: getIt<GetTaskLabelsUseCase>(),
-        createTaskLabelUseCase: getIt<CreateTaskLabelUseCase>(),
-        deleteTaskLabelUseCase: getIt<DeleteTaskLabelUseCase>(),
-        fileRepository: getIt<FileRepository>(),
+        updateTaskUseCase: getIt<UpdateTaskUseCase>(),
+        uploadFileUseCase: getIt<UploadFileUseCase>(),
+        uploadTaskFileUseCase: getIt<UploadTaskFileUseCase>(),
         authCubit: context.read<AuthCubit>(),
       )..load(),
       child: const _TaskDetailView(),
@@ -104,7 +108,7 @@ class _TaskDetailViewState extends State<_TaskDetailView>
 
   late final TabController _tabController = TabController(length: 5, vsync: this);
 
-  Account? get _account => getIt<AccountRepository>().cachedAccount;
+  Account? get _account => getIt<GetCachedAccountUseCase>()();
 
   @override
   void dispose() {
@@ -114,18 +118,16 @@ class _TaskDetailViewState extends State<_TaskDetailView>
   }
 
   Future<void> _pickAndUpload() async {
-    final result = await FilePicker.platform.pickFiles(withData: true);
+    final file = await FilePicker.pickFile();
+    if (!mounted || file == null) {
+      return;
+    }
+
+    final bytes = await file.readAsBytes();
     if (!mounted) {
       return;
     }
-
-    if (result == null || result.files.isEmpty) {
-      return;
-    }
-
-    final file = result.files.first;
-    final bytes = file.bytes;
-    if (bytes == null) {
+    if (bytes.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Не удалось прочитать файл')),
       );
@@ -139,14 +141,16 @@ class _TaskDetailViewState extends State<_TaskDetailView>
   }
 
   Future<void> _pickCommentAttachment() async {
-    final result = await FilePicker.platform.pickFiles(withData: true);
-    if (!mounted || result == null || result.files.isEmpty) {
+    final file = await FilePicker.pickFile();
+    if (!mounted || file == null) {
       return;
     }
 
-    final file = result.files.first;
-    final bytes = file.bytes;
-    if (bytes == null) {
+    final bytes = await file.readAsBytes();
+    if (!mounted) {
+      return;
+    }
+    if (bytes.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Не удалось прочитать файл')),
       );
@@ -315,16 +319,16 @@ class _TaskDetailViewState extends State<_TaskDetailView>
 
     return Scaffold(
       backgroundColor: AppColors.background,
-        appBar: AppBar(
-          title: Text(task.title.isEmpty ? 'Задача' : task.title),
-          actions: [
-            IconButton(
-              tooltip: 'Спросить AI',
-              onPressed: () => _askAi(task),
-              icon: const Icon(Icons.smart_toy_outlined),
-            ),
+              appBar: AppBar(
+                title: Text(task.title.isEmpty ? 'Задача' : task.title),
+                actions: [
+                  IconButton(
+                    tooltip: 'Спросить AI',
+                    onPressed: () => _askAi(task),
+                    icon: const Icon(Icons.smart_toy_outlined),
+                  ),
             if (canEdit)
-              IconButton(
+                  IconButton(
                 tooltip: 'Изменить',
                 onPressed: () => showEditTaskSheet(
                   context,
@@ -370,11 +374,11 @@ class _TaskDetailViewState extends State<_TaskDetailView>
                     child: Text('Удалить', style: TextStyle(color: AppColors.danger)),
                   ),
               ],
-            ),
-          ],
-        ),
-        body: Column(
-          children: [
+                  ),
+                ],
+              ),
+              body: Column(
+                children: [
           _TaskHeader(
             task: task,
             tick: state.tick,
@@ -398,10 +402,10 @@ class _TaskDetailViewState extends State<_TaskDetailView>
               Tab(text: 'Документация'),
             ],
           ),
-          Expanded(
+                  Expanded(
             child: TabBarView(
               controller: _tabController,
-              children: [
+                        children: [
                 _OverviewTab(
                   state: state,
                   canEdit: canEdit,
@@ -449,7 +453,7 @@ class _TaskDetailViewState extends State<_TaskDetailView>
                       if (!context.mounted) {
                         return;
                       }
-                      
+
                       await Navigator.of(context).push(
                         MaterialPageRoute<void>(
                           builder: (_) => ArSessionScreen(
@@ -508,39 +512,39 @@ class _TaskDetailViewState extends State<_TaskDetailView>
                 _FilesTab(
                   state: state,
                   canEdit: canEdit,
-                    onAttach: _pickAndUpload,
-                    onOpen: (file) {
-                      final cubit = context.read<TaskDetailCubit>();
-                      _openUrl(cubit.downloadUrl(file.url));
-                    },
-                    onDelete: (file) async {
-                      final confirmed = await showDialog<bool>(
-                        context: context,
-                        builder: (context) => AlertDialog(
-                          title: const Text('Удалить файл?'),
-                          content: Text(file.name),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context, false),
-                              child: const Text('Отмена'),
-                            ),
-                            FilledButton(
-                              onPressed: () => Navigator.pop(context, true),
-                              child: const Text('Удалить'),
-                            ),
-                          ],
-                        ),
-                      );
-                      if (confirmed == true && context.mounted) {
-                        await context.read<TaskDetailCubit>().deleteFile(file.id);
-                      }
-                    },
-                  ),
+                            onAttach: _pickAndUpload,
+                            onOpen: (file) {
+                              final cubit = context.read<TaskDetailCubit>();
+                              _openUrl(cubit.downloadUrl(file.url));
+                            },
+                            onDelete: (file) async {
+                              final confirmed = await showDialog<bool>(
+                                context: context,
+                                builder: (context) => AlertDialog(
+                                  title: const Text('Удалить файл?'),
+                                  content: Text(file.name),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(context, false),
+                                      child: const Text('Отмена'),
+                                    ),
+                                    FilledButton(
+                                      onPressed: () => Navigator.pop(context, true),
+                                      child: const Text('Удалить'),
+                                    ),
+                                  ],
+                                ),
+                              );
+                              if (confirmed == true && context.mounted) {
+                                await context.read<TaskDetailCubit>().deleteFile(file.id);
+                              }
+                            },
+                          ),
                 _HistoryTab(state: state),
                 const _DocsTab(),
-              ],
-            ),
-          ),
+                        ],
+                      ),
+                    ),
         ],
       ),
     );
@@ -578,7 +582,7 @@ class _TaskHeader extends StatelessWidget {
       color: AppColors.background,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+                        children: [
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -673,12 +677,12 @@ class _OverviewTab extends StatelessWidget {
       onRefresh: () => context.read<TaskDetailCubit>().load(),
       child: ListView(
         padding: const EdgeInsets.all(16),
-        children: [
+      children: [
         if (task.parentId > 0 || task.projectId > 0 || objectLabel.isNotEmpty)
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
               if (task.parentId > 0)
                 ActionChip(
                   avatar: const Icon(Icons.subdirectory_arrow_right, size: 16),
@@ -690,7 +694,7 @@ class _OverviewTab extends StatelessWidget {
                   onPressed: () => onOpenTask(task.parentId),
                 ),
               if (task.projectId > 0)
-                Chip(
+              Chip(
                   avatar: const Icon(Icons.folder_open, size: 16),
                   label: Text(
                     task.projectTitle.isEmpty
@@ -706,10 +710,10 @@ class _OverviewTab extends StatelessWidget {
                   onPressed: TaskObjectTypes.arKindForTaskObject(task.objectType) != null
                     ? onOpenAr
                     : null,
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
           Text('Описание', style: theme.textTheme.labelMedium?.copyWith(
             color: AppColors.textSecondary,
           )),
@@ -741,7 +745,7 @@ class _OverviewTab extends StatelessWidget {
           const SizedBox(height: 12),
           _SectionHeader(title: 'Постановщик'),
           if (task.creator == null)
-            Text(
+          Text(
               'Неизвестен',
               style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
             )
@@ -880,7 +884,7 @@ class _SubtasksSection extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
+            child: Text(
                     total > 0 ? 'Подзадачи $completed / $total' : 'Подзадачи',
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: AppColors.textSecondary,
@@ -1310,7 +1314,7 @@ class _HistoryTile extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text(
+          Text(
               taskHistoryActionLabel(entry.action),
               style: theme.textTheme.labelSmall?.copyWith(
                 color: AppColors.primary,
@@ -1330,7 +1334,7 @@ class _HistoryTile extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             entry.message,
-          style: theme.textTheme.bodyMedium?.copyWith(
+            style: theme.textTheme.bodyMedium?.copyWith(
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -1387,12 +1391,12 @@ class _DocsTab extends StatelessWidget {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
-        child: Column(
+              child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
+                children: [
             Icon(Icons.menu_book_outlined, size: 40, color: theme.colorScheme.outline),
             const SizedBox(height: 12),
-            Text(
+                  Text(
               'Документация задачи скоро появится',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
@@ -1427,7 +1431,7 @@ class _SectionHeader extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: theme.textTheme.labelMedium?.copyWith(
+                    style: theme.textTheme.labelMedium?.copyWith(
                 color: AppColors.textSecondary,
               ),
             ),
@@ -1470,7 +1474,7 @@ class _UserTile extends StatelessWidget {
 }
 
 Future<void> _openDirectChat(BuildContext context, int userId) async {
-  final account = getIt<AccountRepository>().cachedAccount;
+  final account = getIt<GetCachedAccountUseCase>()();
   if (account == null || !account.canWriteChat) {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Нет права писать в чат')),

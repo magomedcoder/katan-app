@@ -3,8 +3,6 @@ import 'dart:typed_data';
 import 'package:katan/domain/entities/file_attachment.dart';
 import 'package:katan/domain/entities/paged_result.dart';
 
-enum FileObjectType { task, taskComment }
-
 abstract class FileRepository {
   Future<PagedResult<FileAttachment>> getFiles({
     required FileObjectType objectType,
@@ -26,6 +24,4 @@ abstract class FileRepository {
   });
 
   String downloadUrl(String fileUrl);
-
-  String viewUrl(String fileUrl);
 }

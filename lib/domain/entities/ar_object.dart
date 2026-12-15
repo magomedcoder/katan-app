@@ -267,3 +267,39 @@ class ArNearbyItem extends Equatable {
     worldLocked,
   ];
 }
+
+class ArCoverParams {
+  const ArCoverParams({
+    required this.lat,
+    required this.lng,
+    required this.headingDeg,
+    this.peerType = 0,
+    this.peerId = 0,
+    this.hasLocal = false,
+    this.localX = 0,
+    this.localY = 0,
+    this.localZ = 0,
+    this.altitudeM = 0,
+  });
+
+  final double lat;
+  final double lng;
+  final double headingDeg;
+  final int peerType;
+  final int peerId;
+  final bool hasLocal;
+  final double localX;
+  final double localY;
+  final double localZ;
+  final double altitudeM;
+}
+
+class ArIndoorQuery {
+  const ArIndoorQuery({
+    required this.peerType,
+    required this.peerId,
+  });
+
+  final int peerType;
+  final int peerId;
+}

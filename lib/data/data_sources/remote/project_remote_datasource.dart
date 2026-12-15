@@ -47,23 +47,6 @@ class ProjectRemoteDataSource {
     }
   }
 
-  Future<domain.ProjectSummary> getProject(int id) async {
-    try {
-      final client = await _client();
-      final response = await client.getProject(
-        GetProjectRequest(id: Int64(id)),
-        options: await _authOptions(),
-      );
-      return mapProjectSummary(response.project);
-    } on Failure {
-      rethrow;
-    } on GrpcError catch (e) {
-      throw _mapGrpc(e, 'Не удалось загрузить проект');
-    } catch (e) {
-      throw NetworkFailure(e.toString());
-    }
-  }
-
   Future<ProjectKanban> getProjectKanban(int projectId) async {
     try {
       final client = await _client();

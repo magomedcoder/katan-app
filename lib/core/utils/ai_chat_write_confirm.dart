@@ -1,45 +1,60 @@
 import 'package:katan/domain/entities/ai_chat.dart';
 
-const writeConfirmApplyPrompt =
-    'Да, применить изменения. '
-    'Сначала вызови katan_confirm_group_step с user_confirmed=true (step из плана, если был). '
-    'Затем выполни нужный write-tool (katan_execute_bulk_tasks / katan_execute_bulk_labels / katan_create_task / katan_update_task) '
-    'с теми же параметрами, user_confirmed=true, dry_run=false и уникальным idempotency_key. '
-    'Покажи итог: что создано/изменено и что пропущено.';
+const writeConfirmApplyPromptId = 'write-confirm-apply';
 
-const writeConfirmDryRunPrompt =
-    'Сначала dry-run. '
-    'Вызови соответствующий write-tool (katan_execute_bulk_tasks / katan_execute_bulk_labels / katan_create_task) '
-    'с dry_run=true и теми же параметрами из preview. '
-    'Покажи таблицу планируемых изменений без записи в Katan.';
+const internalQuickPromptIds = {
+  writeConfirmApplyPromptId,
+};
 
-const _previewHints = [
-  'preview массовых задач',
-  'preview массовых подписей',
-  'план групповых',
-  'создание задачи',
-  'массовое создание',
-  'массовые подписи',
-];
+bool isInternalQuickPromptId(String id) =>
+    internalQuickPromptIds.contains(id.trim());
 
-const _executeHints = [
-  'массовое создание задач',
-  'массовые подписи',
-  'создание задачи',
-];
+String writeConfirmPromptText({
+  required AiChatStatus status,
+  required String id,
+}) {
+  for (final prompt in status.quickPrompts) {
+    if (prompt.id == id) {
+      return prompt.text.trim();
+    }
+  }
+  return '';
+}
 
-bool messageNeedsWriteConfirm(AiChatMessage? msg) {
+const writeConfirmPreviewTools = {
+  'katan_preview_bulk_tasks',
+  'katan_preview_bulk_labels',
+  'katan_propose_group_plan',
+};
+
+const writeConfirmExecuteTools = {
+  'katan_execute_bulk_tasks',
+  'katan_execute_bulk_labels',
+  'katan_confirm_group_step',
+  'katan_map_draft_commit',
+};
+
+const mapDraftCommitPrompt =
+    'Да, принять черновик карты в базу. '
+    'Сначала покажи план commit в режиме пробного запуска, '
+    'затем выполни katan_map_draft_commit с подтверждением пользователя и новым ключом идемпотентности. '
+    'Покажи итог: что создано в инвентаре, а что осталось только в плане.';
+
+bool _messageNeedsWriteConfirm(AiChatMessage? msg) {
   if (msg == null || !msg.isAssistant || msg.isStreaming) {
     return false;
   }
 
-  final names = msg.toolSteps.map((step) => step.displayName.trim().toLowerCase()).where((name) => name.isNotEmpty).toList();
+  final names = msg.processSteps
+      .map((step) => step.toolName.trim().toLowerCase())
+      .where((name) => name.isNotEmpty)
+      .toList();
   if (names.isEmpty) {
     return false;
   }
 
-  final hasPreview = names.any((name) => _previewHints.any(name.contains));
-  final hasExecuteDone = names.any((name) => _executeHints.any(name.contains) && !name.contains('preview'));
+  final hasPreview = names.any(writeConfirmPreviewTools.contains);
+  final hasExecuteDone = names.any(writeConfirmExecuteTools.contains);
 
   return hasPreview && !hasExecuteDone;
 }
@@ -47,8 +62,17 @@ bool messageNeedsWriteConfirm(AiChatMessage? msg) {
 bool shouldShowWriteConfirmBar({
   required List<AiChatMessage> messages,
   required bool streaming,
+  required AiChatStatus status,
 }) {
   if (streaming) {
+    return false;
+  }
+
+  final apply = writeConfirmPromptText(
+    status: status,
+    id: writeConfirmApplyPromptId,
+  );
+  if (apply.isEmpty) {
     return false;
   }
 
@@ -58,7 +82,7 @@ bool shouldShowWriteConfirmBar({
       continue;
     }
 
-    return messageNeedsWriteConfirm(msg);
+    return _messageNeedsWriteConfirm(msg);
   }
 
   return false;

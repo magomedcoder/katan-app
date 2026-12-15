@@ -5,11 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:katan/app/di.dart';
 import 'package:katan/app/theme.dart';
-import 'package:katan/core/ar_launch_bus.dart';
 import 'package:katan/core/error/failures.dart';
 import 'package:katan/domain/entities/account.dart';
 import 'package:katan/domain/entities/ar_object.dart';
-import 'package:katan/domain/repositories/ar_objects_repository.dart';
+import 'package:katan/domain/usecases/add_cable_reserve_usecase.dart';
+import 'package:katan/domain/usecases/clear_device_cover_usecase.dart';
+import 'package:katan/domain/usecases/get_ar_by_ref_usecase.dart';
+import 'package:katan/domain/usecases/get_ar_scheme_hint_usecase.dart';
+import 'package:katan/domain/usecases/load_ar_around_usecase.dart';
+import 'package:katan/domain/usecases/set_device_cover_usecase.dart';
+import 'package:katan/domain/usecases/set_node_here_usecase.dart';
 import 'package:katan/presentation/cubit/ar_session_cubit.dart';
 import 'package:katan/presentation/screens/ar/ar_qr_scan_screen.dart';
 import 'package:katan/presentation/screens/ar/widgets/ar_camera_overlay.dart';
@@ -43,13 +48,19 @@ class _ArSessionScreenState extends State<ArSessionScreen> {
   void initState() {
     super.initState();
     _cubit = ArSessionCubit(
-      objectsRepository: getIt<ArObjectsRepository>(),
+      loadArAroundUseCase: getIt<LoadArAroundUseCase>(),
+      getArByRefUseCase: getIt<GetArByRefUseCase>(),
+      setDeviceCoverUseCase: getIt<SetDeviceCoverUseCase>(),
+      clearDeviceCoverUseCase: getIt<ClearDeviceCoverUseCase>(),
+      setNodeHereUseCase: getIt<SetNodeHereUseCase>(),
+      addCableReserveUseCase: getIt<AddCableReserveUseCase>(),
+      getArSchemeHintUseCase: getIt<GetArSchemeHintUseCase>(),
       allowedKinds: widget.account.arAllowedKinds,
       canWriteNode: widget.account.hasPermission('node|write'),
       canWriteCable: widget.account.hasPermission('cable|write'),
     );
     unawaited(_cubit.start().then((_) {
-      final ref = widget.initialRef ?? getIt<ArLaunchBus>().take();
+      final ref = widget.initialRef;
       if (ref != null) {
         unawaited(_cubit.resolveRef(ref));
       }

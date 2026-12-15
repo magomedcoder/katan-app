@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:katan/domain/entities/user_ref.dart';
 
+enum FileObjectType { task, taskComment }
+
 class FileAttachment extends Equatable {
   const FileAttachment({
     required this.id,

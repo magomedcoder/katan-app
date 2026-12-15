@@ -178,7 +178,7 @@ class TaskRemoteDataSource {
         ),
         options: await _authOptions(),
       );
-      return getTask(response.id.toInt());
+      return await getTask(response.id.toInt());
     } on Failure {
       rethrow;
     } on GrpcError catch (e) {

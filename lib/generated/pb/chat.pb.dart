@@ -27,7 +27,7 @@ class ChatRoomPreview extends $pb.GeneratedMessage {
     $core.String? userName,
     $fixnum.Int64? createdAt,
   }) {
-    final result = create();
+    final result = ChatRoomPreview._();
     if (id != null) result.id = id;
     if (body != null) result.body = body;
     if (userId != null) result.userId = userId;
@@ -40,15 +40,15 @@ class ChatRoomPreview extends $pb.GeneratedMessage {
 
   factory ChatRoomPreview.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatRoomPreview()..mergeFromBuffer(data, registry);
   factory ChatRoomPreview.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatRoomPreview()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatRoomPreview',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatRoomPreview.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'body')
     ..aInt64(3, _omitFieldNames ? '' : 'userId')
@@ -67,12 +67,15 @@ class ChatRoomPreview extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatRoomPreview() / ChatRoomPreview.new instead')
   static ChatRoomPreview create() => ChatRoomPreview._();
+  static $pb.GeneratedMessage $_createMessage() => ChatRoomPreview._();
   @$core.override
-  ChatRoomPreview createEmptyInstance() => create();
+  ChatRoomPreview createEmptyInstance() => ChatRoomPreview._();
   @$core.pragma('dart2js:noInline')
-  static ChatRoomPreview getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatRoomPreview>(create);
+  static ChatRoomPreview getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatRoomPreview>(
+          ChatRoomPreview.$_createMessage);
   static ChatRoomPreview? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -133,7 +136,7 @@ class ChatRoom extends $pb.GeneratedMessage {
     $fixnum.Int64? othersLastReadMessageId,
     $fixnum.Int64? othersLastReadAt,
   }) {
-    final result = create();
+    final result = ChatRoom._();
     if (id != null) result.id = id;
     if (type != null) result.type = type;
     if (title != null) result.title = title;
@@ -151,24 +154,24 @@ class ChatRoom extends $pb.GeneratedMessage {
 
   factory ChatRoom.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatRoom()..mergeFromBuffer(data, registry);
   factory ChatRoom.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatRoom()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatRoom',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatRoom.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'type')
     ..aOS(3, _omitFieldNames ? '' : 'title')
     ..aI(4, _omitFieldNames ? '' : 'memberCount')
     ..aI(5, _omitFieldNames ? '' : 'unreadCount')
     ..aOM<ChatRoomPreview>(6, _omitFieldNames ? '' : 'lastMessage',
-        subBuilder: ChatRoomPreview.create)
+        subBuilder: ChatRoomPreview.$_createMessage)
     ..pPM<ChatMember>(7, _omitFieldNames ? '' : 'members',
-        subBuilder: ChatMember.create)
+        subBuilder: ChatMember.$_createMessage)
     ..aInt64(8, _omitFieldNames ? '' : 'othersLastReadMessageId')
     ..aInt64(9, _omitFieldNames ? '' : 'othersLastReadAt')
     ..hasRequiredFields = false;
@@ -183,12 +186,14 @@ class ChatRoom extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatRoom() / ChatRoom.new instead')
   static ChatRoom create() => ChatRoom._();
+  static $pb.GeneratedMessage $_createMessage() => ChatRoom._();
   @$core.override
-  ChatRoom createEmptyInstance() => create();
+  ChatRoom createEmptyInstance() => ChatRoom._();
   @$core.pragma('dart2js:noInline')
-  static ChatRoom getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatRoom>(create);
+  static ChatRoom getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ChatRoom>(ChatRoom.$_createMessage);
   static ChatRoom? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -279,7 +284,7 @@ class ChatMember extends $pb.GeneratedMessage {
     $fixnum.Int64? lastReadMessageId,
     $fixnum.Int64? lastReadAt,
   }) {
-    final result = create();
+    final result = ChatMember._();
     if (user != null) result.user = user;
     if (role != null) result.role = role;
     if (joinedAt != null) result.joinedAt = joinedAt;
@@ -294,17 +299,17 @@ class ChatMember extends $pb.GeneratedMessage {
 
   factory ChatMember.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatMember()..mergeFromBuffer(data, registry);
   factory ChatMember.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatMember()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatMember',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatMember.$_createMessage)
     ..aOM<$1.BaseUser>(1, _omitFieldNames ? '' : 'user',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..aOS(2, _omitFieldNames ? '' : 'role')
     ..aInt64(3, _omitFieldNames ? '' : 'joinedAt')
     ..aOB(4, _omitFieldNames ? '' : 'isOnline')
@@ -323,12 +328,14 @@ class ChatMember extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatMember() / ChatMember.new instead')
   static ChatMember create() => ChatMember._();
+  static $pb.GeneratedMessage $_createMessage() => ChatMember._();
   @$core.override
-  ChatMember createEmptyInstance() => create();
+  ChatMember createEmptyInstance() => ChatMember._();
   @$core.pragma('dart2js:noInline')
   static ChatMember getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatMember>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatMember>(ChatMember.$_createMessage);
   static ChatMember? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -404,7 +411,7 @@ class ChatAttachment extends $pb.GeneratedMessage {
     $core.String? mimeType,
     $fixnum.Int64? size,
   }) {
-    final result = create();
+    final result = ChatAttachment._();
     if (id != null) result.id = id;
     if (name != null) result.name = name;
     if (mimeType != null) result.mimeType = mimeType;
@@ -416,15 +423,15 @@ class ChatAttachment extends $pb.GeneratedMessage {
 
   factory ChatAttachment.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatAttachment()..mergeFromBuffer(data, registry);
   factory ChatAttachment.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatAttachment()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatAttachment',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatAttachment.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'name')
     ..aOS(3, _omitFieldNames ? '' : 'mimeType')
@@ -442,12 +449,15 @@ class ChatAttachment extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatAttachment() / ChatAttachment.new instead')
   static ChatAttachment create() => ChatAttachment._();
+  static $pb.GeneratedMessage $_createMessage() => ChatAttachment._();
   @$core.override
-  ChatAttachment createEmptyInstance() => create();
+  ChatAttachment createEmptyInstance() => ChatAttachment._();
   @$core.pragma('dart2js:noInline')
-  static ChatAttachment getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatAttachment>(create);
+  static ChatAttachment getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatAttachment>(
+          ChatAttachment.$_createMessage);
   static ChatAttachment? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -497,8 +507,11 @@ class ChatMessage extends $pb.GeneratedMessage {
     $fixnum.Int64? createdAt,
     $fixnum.Int64? editedAt,
     $core.Iterable<ChatAttachment>? attachments,
+    $core.String? quoteText,
+    $fixnum.Int64? forwardedFromMessageId,
+    $core.String? forwardedFromAuthor,
   }) {
-    final result = create();
+    final result = ChatMessage._();
     if (id != null) result.id = id;
     if (roomId != null) result.roomId = roomId;
     if (author != null) result.author = author;
@@ -507,6 +520,11 @@ class ChatMessage extends $pb.GeneratedMessage {
     if (createdAt != null) result.createdAt = createdAt;
     if (editedAt != null) result.editedAt = editedAt;
     if (attachments != null) result.attachments.addAll(attachments);
+    if (quoteText != null) result.quoteText = quoteText;
+    if (forwardedFromMessageId != null)
+      result.forwardedFromMessageId = forwardedFromMessageId;
+    if (forwardedFromAuthor != null)
+      result.forwardedFromAuthor = forwardedFromAuthor;
     return result;
   }
 
@@ -514,25 +532,28 @@ class ChatMessage extends $pb.GeneratedMessage {
 
   factory ChatMessage.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatMessage()..mergeFromBuffer(data, registry);
   factory ChatMessage.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatMessage()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatMessage',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatMessage.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aInt64(2, _omitFieldNames ? '' : 'roomId')
     ..aOM<$1.BaseUser>(3, _omitFieldNames ? '' : 'author',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..aOS(4, _omitFieldNames ? '' : 'body')
     ..aInt64(5, _omitFieldNames ? '' : 'replyToId')
     ..aInt64(6, _omitFieldNames ? '' : 'createdAt')
     ..aInt64(7, _omitFieldNames ? '' : 'editedAt')
     ..pPM<ChatAttachment>(8, _omitFieldNames ? '' : 'attachments',
-        subBuilder: ChatAttachment.create)
+        subBuilder: ChatAttachment.$_createMessage)
+    ..aOS(9, _omitFieldNames ? '' : 'quoteText')
+    ..aInt64(10, _omitFieldNames ? '' : 'forwardedFromMessageId')
+    ..aOS(11, _omitFieldNames ? '' : 'forwardedFromAuthor')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -546,12 +567,15 @@ class ChatMessage extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatMessage() / ChatMessage.new instead')
   static ChatMessage create() => ChatMessage._();
+  static $pb.GeneratedMessage $_createMessage() => ChatMessage._();
   @$core.override
-  ChatMessage createEmptyInstance() => create();
+  ChatMessage createEmptyInstance() => ChatMessage._();
   @$core.pragma('dart2js:noInline')
-  static ChatMessage getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatMessage>(create);
+  static ChatMessage getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatMessage>(
+          ChatMessage.$_createMessage);
   static ChatMessage? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -621,24 +645,51 @@ class ChatMessage extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(8)
   $pb.PbList<ChatAttachment> get attachments => $_getList(7);
+
+  @$pb.TagNumber(9)
+  $core.String get quoteText => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set quoteText($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasQuoteText() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearQuoteText() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $fixnum.Int64 get forwardedFromMessageId => $_getI64(9);
+  @$pb.TagNumber(10)
+  set forwardedFromMessageId($fixnum.Int64 value) => $_setInt64(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasForwardedFromMessageId() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearForwardedFromMessageId() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get forwardedFromAuthor => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set forwardedFromAuthor($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasForwardedFromAuthor() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearForwardedFromAuthor() => $_clearField(11);
 }
 
 class ChatListRoomsRequest extends $pb.GeneratedMessage {
-  factory ChatListRoomsRequest() => create();
+  factory ChatListRoomsRequest() => ChatListRoomsRequest._();
 
   ChatListRoomsRequest._();
 
   factory ChatListRoomsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatListRoomsRequest()..mergeFromBuffer(data, registry);
   factory ChatListRoomsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatListRoomsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatListRoomsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatListRoomsRequest.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -652,12 +703,16 @@ class ChatListRoomsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatListRoomsRequest() / ChatListRoomsRequest.new instead')
   static ChatListRoomsRequest create() => ChatListRoomsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatListRoomsRequest._();
   @$core.override
-  ChatListRoomsRequest createEmptyInstance() => create();
+  ChatListRoomsRequest createEmptyInstance() => ChatListRoomsRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatListRoomsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatListRoomsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatListRoomsRequest>(
+          ChatListRoomsRequest.$_createMessage);
   static ChatListRoomsRequest? _defaultInstance;
 }
 
@@ -665,7 +720,7 @@ class ChatListRoomsResponse extends $pb.GeneratedMessage {
   factory ChatListRoomsResponse({
     $core.Iterable<ChatRoom>? rooms,
   }) {
-    final result = create();
+    final result = ChatListRoomsResponse._();
     if (rooms != null) result.rooms.addAll(rooms);
     return result;
   }
@@ -674,17 +729,17 @@ class ChatListRoomsResponse extends $pb.GeneratedMessage {
 
   factory ChatListRoomsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatListRoomsResponse()..mergeFromBuffer(data, registry);
   factory ChatListRoomsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatListRoomsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatListRoomsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatListRoomsResponse.$_createMessage)
     ..pPM<ChatRoom>(1, _omitFieldNames ? '' : 'rooms',
-        subBuilder: ChatRoom.create)
+        subBuilder: ChatRoom.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -699,12 +754,16 @@ class ChatListRoomsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatListRoomsResponse() / ChatListRoomsResponse.new instead')
   static ChatListRoomsResponse create() => ChatListRoomsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ChatListRoomsResponse._();
   @$core.override
-  ChatListRoomsResponse createEmptyInstance() => create();
+  ChatListRoomsResponse createEmptyInstance() => ChatListRoomsResponse._();
   @$core.pragma('dart2js:noInline')
   static ChatListRoomsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatListRoomsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatListRoomsResponse>(
+          ChatListRoomsResponse.$_createMessage);
   static ChatListRoomsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -715,7 +774,7 @@ class ChatGetRoomRequest extends $pb.GeneratedMessage {
   factory ChatGetRoomRequest({
     $fixnum.Int64? roomId,
   }) {
-    final result = create();
+    final result = ChatGetRoomRequest._();
     if (roomId != null) result.roomId = roomId;
     return result;
   }
@@ -724,15 +783,15 @@ class ChatGetRoomRequest extends $pb.GeneratedMessage {
 
   factory ChatGetRoomRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatGetRoomRequest()..mergeFromBuffer(data, registry);
   factory ChatGetRoomRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatGetRoomRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatGetRoomRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatGetRoomRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'roomId')
     ..hasRequiredFields = false;
 
@@ -747,12 +806,15 @@ class ChatGetRoomRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatGetRoomRequest() / ChatGetRoomRequest.new instead')
   static ChatGetRoomRequest create() => ChatGetRoomRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatGetRoomRequest._();
   @$core.override
-  ChatGetRoomRequest createEmptyInstance() => create();
+  ChatGetRoomRequest createEmptyInstance() => ChatGetRoomRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatGetRoomRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatGetRoomRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatGetRoomRequest>(
+          ChatGetRoomRequest.$_createMessage);
   static ChatGetRoomRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -771,7 +833,7 @@ class ChatListMessagesRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? beforeId,
     $core.int? limit,
   }) {
-    final result = create();
+    final result = ChatListMessagesRequest._();
     if (roomId != null) result.roomId = roomId;
     if (beforeId != null) result.beforeId = beforeId;
     if (limit != null) result.limit = limit;
@@ -782,15 +844,15 @@ class ChatListMessagesRequest extends $pb.GeneratedMessage {
 
   factory ChatListMessagesRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatListMessagesRequest()..mergeFromBuffer(data, registry);
   factory ChatListMessagesRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatListMessagesRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatListMessagesRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatListMessagesRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'roomId')
     ..aInt64(2, _omitFieldNames ? '' : 'beforeId')
     ..aI(3, _omitFieldNames ? '' : 'limit')
@@ -808,12 +870,16 @@ class ChatListMessagesRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatListMessagesRequest() / ChatListMessagesRequest.new instead')
   static ChatListMessagesRequest create() => ChatListMessagesRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatListMessagesRequest._();
   @$core.override
-  ChatListMessagesRequest createEmptyInstance() => create();
+  ChatListMessagesRequest createEmptyInstance() => ChatListMessagesRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatListMessagesRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatListMessagesRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatListMessagesRequest>(
+          ChatListMessagesRequest.$_createMessage);
   static ChatListMessagesRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -848,7 +914,7 @@ class ChatListMessagesResponse extends $pb.GeneratedMessage {
   factory ChatListMessagesResponse({
     $core.Iterable<ChatMessage>? messages,
   }) {
-    final result = create();
+    final result = ChatListMessagesResponse._();
     if (messages != null) result.messages.addAll(messages);
     return result;
   }
@@ -857,17 +923,17 @@ class ChatListMessagesResponse extends $pb.GeneratedMessage {
 
   factory ChatListMessagesResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatListMessagesResponse()..mergeFromBuffer(data, registry);
   factory ChatListMessagesResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatListMessagesResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatListMessagesResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatListMessagesResponse.$_createMessage)
     ..pPM<ChatMessage>(1, _omitFieldNames ? '' : 'messages',
-        subBuilder: ChatMessage.create)
+        subBuilder: ChatMessage.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -882,12 +948,17 @@ class ChatListMessagesResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatListMessagesResponse() / ChatListMessagesResponse.new instead')
   static ChatListMessagesResponse create() => ChatListMessagesResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ChatListMessagesResponse._();
   @$core.override
-  ChatListMessagesResponse createEmptyInstance() => create();
+  ChatListMessagesResponse createEmptyInstance() =>
+      ChatListMessagesResponse._();
   @$core.pragma('dart2js:noInline')
   static ChatListMessagesResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatListMessagesResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatListMessagesResponse>(
+          ChatListMessagesResponse.$_createMessage);
   static ChatListMessagesResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -900,12 +971,14 @@ class ChatSendMessageRequest extends $pb.GeneratedMessage {
     $core.String? body,
     $fixnum.Int64? replyToId,
     $core.bool? hasMedia,
+    $core.String? quoteText,
   }) {
-    final result = create();
+    final result = ChatSendMessageRequest._();
     if (roomId != null) result.roomId = roomId;
     if (body != null) result.body = body;
     if (replyToId != null) result.replyToId = replyToId;
     if (hasMedia != null) result.hasMedia = hasMedia;
+    if (quoteText != null) result.quoteText = quoteText;
     return result;
   }
 
@@ -913,19 +986,20 @@ class ChatSendMessageRequest extends $pb.GeneratedMessage {
 
   factory ChatSendMessageRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatSendMessageRequest()..mergeFromBuffer(data, registry);
   factory ChatSendMessageRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatSendMessageRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatSendMessageRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatSendMessageRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'roomId')
     ..aOS(2, _omitFieldNames ? '' : 'body')
     ..aInt64(3, _omitFieldNames ? '' : 'replyToId')
     ..aOB(4, _omitFieldNames ? '' : 'hasMedia')
+    ..aOS(5, _omitFieldNames ? '' : 'quoteText')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -940,12 +1014,16 @@ class ChatSendMessageRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatSendMessageRequest() / ChatSendMessageRequest.new instead')
   static ChatSendMessageRequest create() => ChatSendMessageRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatSendMessageRequest._();
   @$core.override
-  ChatSendMessageRequest createEmptyInstance() => create();
+  ChatSendMessageRequest createEmptyInstance() => ChatSendMessageRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatSendMessageRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatSendMessageRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatSendMessageRequest>(
+          ChatSendMessageRequest.$_createMessage);
   static ChatSendMessageRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -983,13 +1061,95 @@ class ChatSendMessageRequest extends $pb.GeneratedMessage {
   $core.bool hasHasMedia() => $_has(3);
   @$pb.TagNumber(4)
   void clearHasMedia() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get quoteText => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set quoteText($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasQuoteText() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearQuoteText() => $_clearField(5);
+}
+
+class ChatForwardMessageRequest extends $pb.GeneratedMessage {
+  factory ChatForwardMessageRequest({
+    $fixnum.Int64? messageId,
+    $fixnum.Int64? targetRoomId,
+  }) {
+    final result = ChatForwardMessageRequest._();
+    if (messageId != null) result.messageId = messageId;
+    if (targetRoomId != null) result.targetRoomId = targetRoomId;
+    return result;
+  }
+
+  ChatForwardMessageRequest._();
+
+  factory ChatForwardMessageRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ChatForwardMessageRequest()..mergeFromBuffer(data, registry);
+  factory ChatForwardMessageRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ChatForwardMessageRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ChatForwardMessageRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
+      createEmptyInstance: ChatForwardMessageRequest.$_createMessage)
+    ..aInt64(1, _omitFieldNames ? '' : 'messageId')
+    ..aInt64(2, _omitFieldNames ? '' : 'targetRoomId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ChatForwardMessageRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ChatForwardMessageRequest copyWith(
+          void Function(ChatForwardMessageRequest) updates) =>
+      super.copyWith((message) => updates(message as ChatForwardMessageRequest))
+          as ChatForwardMessageRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatForwardMessageRequest() / ChatForwardMessageRequest.new instead')
+  static ChatForwardMessageRequest create() => ChatForwardMessageRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ChatForwardMessageRequest._();
+  @$core.override
+  ChatForwardMessageRequest createEmptyInstance() =>
+      ChatForwardMessageRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ChatForwardMessageRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ChatForwardMessageRequest>(
+          ChatForwardMessageRequest.$_createMessage);
+  static ChatForwardMessageRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get messageId => $_getI64(0);
+  @$pb.TagNumber(1)
+  set messageId($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMessageId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMessageId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get targetRoomId => $_getI64(1);
+  @$pb.TagNumber(2)
+  set targetRoomId($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTargetRoomId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTargetRoomId() => $_clearField(2);
 }
 
 class ChatRefreshMessageRequest extends $pb.GeneratedMessage {
   factory ChatRefreshMessageRequest({
     $fixnum.Int64? messageId,
   }) {
-    final result = create();
+    final result = ChatRefreshMessageRequest._();
     if (messageId != null) result.messageId = messageId;
     return result;
   }
@@ -998,15 +1158,15 @@ class ChatRefreshMessageRequest extends $pb.GeneratedMessage {
 
   factory ChatRefreshMessageRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatRefreshMessageRequest()..mergeFromBuffer(data, registry);
   factory ChatRefreshMessageRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatRefreshMessageRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatRefreshMessageRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatRefreshMessageRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'messageId')
     ..hasRequiredFields = false;
 
@@ -1022,12 +1182,18 @@ class ChatRefreshMessageRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatRefreshMessageRequest() / ChatRefreshMessageRequest.new instead')
   static ChatRefreshMessageRequest create() => ChatRefreshMessageRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ChatRefreshMessageRequest._();
   @$core.override
-  ChatRefreshMessageRequest createEmptyInstance() => create();
+  ChatRefreshMessageRequest createEmptyInstance() =>
+      ChatRefreshMessageRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatRefreshMessageRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatRefreshMessageRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatRefreshMessageRequest>(
+          ChatRefreshMessageRequest.$_createMessage);
   static ChatRefreshMessageRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1047,7 +1213,7 @@ class ChatUploadAttachmentMeta extends $pb.GeneratedMessage {
     $core.String? mimeType,
     $fixnum.Int64? totalSize,
   }) {
-    final result = create();
+    final result = ChatUploadAttachmentMeta._();
     if (messageId != null) result.messageId = messageId;
     if (filename != null) result.filename = filename;
     if (mimeType != null) result.mimeType = mimeType;
@@ -1059,15 +1225,15 @@ class ChatUploadAttachmentMeta extends $pb.GeneratedMessage {
 
   factory ChatUploadAttachmentMeta.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatUploadAttachmentMeta()..mergeFromBuffer(data, registry);
   factory ChatUploadAttachmentMeta.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatUploadAttachmentMeta()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatUploadAttachmentMeta',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatUploadAttachmentMeta.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'messageId')
     ..aOS(2, _omitFieldNames ? '' : 'filename')
     ..aOS(3, _omitFieldNames ? '' : 'mimeType')
@@ -1086,12 +1252,17 @@ class ChatUploadAttachmentMeta extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatUploadAttachmentMeta() / ChatUploadAttachmentMeta.new instead')
   static ChatUploadAttachmentMeta create() => ChatUploadAttachmentMeta._();
+  static $pb.GeneratedMessage $_createMessage() => ChatUploadAttachmentMeta._();
   @$core.override
-  ChatUploadAttachmentMeta createEmptyInstance() => create();
+  ChatUploadAttachmentMeta createEmptyInstance() =>
+      ChatUploadAttachmentMeta._();
   @$core.pragma('dart2js:noInline')
   static ChatUploadAttachmentMeta getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatUploadAttachmentMeta>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatUploadAttachmentMeta>(
+          ChatUploadAttachmentMeta.$_createMessage);
   static ChatUploadAttachmentMeta? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1138,7 +1309,7 @@ class ChatUploadAttachmentChunk extends $pb.GeneratedMessage {
     ChatUploadAttachmentMeta? meta,
     $core.List<$core.int>? chunk,
   }) {
-    final result = create();
+    final result = ChatUploadAttachmentChunk._();
     if (meta != null) result.meta = meta;
     if (chunk != null) result.chunk = chunk;
     return result;
@@ -1148,10 +1319,10 @@ class ChatUploadAttachmentChunk extends $pb.GeneratedMessage {
 
   factory ChatUploadAttachmentChunk.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatUploadAttachmentChunk()..mergeFromBuffer(data, registry);
   factory ChatUploadAttachmentChunk.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatUploadAttachmentChunk()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, ChatUploadAttachmentChunk_Data>
       _ChatUploadAttachmentChunk_DataByTag = {
@@ -1162,10 +1333,10 @@ class ChatUploadAttachmentChunk extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatUploadAttachmentChunk',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatUploadAttachmentChunk.$_createMessage)
     ..oo(0, [1, 2])
     ..aOM<ChatUploadAttachmentMeta>(1, _omitFieldNames ? '' : 'meta',
-        subBuilder: ChatUploadAttachmentMeta.create)
+        subBuilder: ChatUploadAttachmentMeta.$_createMessage)
     ..a<$core.List<$core.int>>(
         2, _omitFieldNames ? '' : 'chunk', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
@@ -1182,12 +1353,18 @@ class ChatUploadAttachmentChunk extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatUploadAttachmentChunk() / ChatUploadAttachmentChunk.new instead')
   static ChatUploadAttachmentChunk create() => ChatUploadAttachmentChunk._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ChatUploadAttachmentChunk._();
   @$core.override
-  ChatUploadAttachmentChunk createEmptyInstance() => create();
+  ChatUploadAttachmentChunk createEmptyInstance() =>
+      ChatUploadAttachmentChunk._();
   @$core.pragma('dart2js:noInline')
   static ChatUploadAttachmentChunk getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatUploadAttachmentChunk>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatUploadAttachmentChunk>(
+          ChatUploadAttachmentChunk.$_createMessage);
   static ChatUploadAttachmentChunk? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1223,7 +1400,7 @@ class ChatUploadAttachmentResponse extends $pb.GeneratedMessage {
   factory ChatUploadAttachmentResponse({
     ChatAttachment? attachment,
   }) {
-    final result = create();
+    final result = ChatUploadAttachmentResponse._();
     if (attachment != null) result.attachment = attachment;
     return result;
   }
@@ -1232,17 +1409,17 @@ class ChatUploadAttachmentResponse extends $pb.GeneratedMessage {
 
   factory ChatUploadAttachmentResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatUploadAttachmentResponse()..mergeFromBuffer(data, registry);
   factory ChatUploadAttachmentResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatUploadAttachmentResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatUploadAttachmentResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatUploadAttachmentResponse.$_createMessage)
     ..aOM<ChatAttachment>(1, _omitFieldNames ? '' : 'attachment',
-        subBuilder: ChatAttachment.create)
+        subBuilder: ChatAttachment.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1258,13 +1435,19 @@ class ChatUploadAttachmentResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatUploadAttachmentResponse() / ChatUploadAttachmentResponse.new instead')
   static ChatUploadAttachmentResponse create() =>
       ChatUploadAttachmentResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ChatUploadAttachmentResponse._();
   @$core.override
-  ChatUploadAttachmentResponse createEmptyInstance() => create();
+  ChatUploadAttachmentResponse createEmptyInstance() =>
+      ChatUploadAttachmentResponse._();
   @$core.pragma('dart2js:noInline')
   static ChatUploadAttachmentResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatUploadAttachmentResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatUploadAttachmentResponse>(
+          ChatUploadAttachmentResponse.$_createMessage);
   static ChatUploadAttachmentResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1284,7 +1467,7 @@ class ChatMarkReadRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? roomId,
     $fixnum.Int64? messageId,
   }) {
-    final result = create();
+    final result = ChatMarkReadRequest._();
     if (roomId != null) result.roomId = roomId;
     if (messageId != null) result.messageId = messageId;
     return result;
@@ -1294,15 +1477,15 @@ class ChatMarkReadRequest extends $pb.GeneratedMessage {
 
   factory ChatMarkReadRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatMarkReadRequest()..mergeFromBuffer(data, registry);
   factory ChatMarkReadRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatMarkReadRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatMarkReadRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatMarkReadRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'roomId')
     ..aInt64(2, _omitFieldNames ? '' : 'messageId')
     ..hasRequiredFields = false;
@@ -1318,12 +1501,16 @@ class ChatMarkReadRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use ChatMarkReadRequest() / ChatMarkReadRequest.new instead')
   static ChatMarkReadRequest create() => ChatMarkReadRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatMarkReadRequest._();
   @$core.override
-  ChatMarkReadRequest createEmptyInstance() => create();
+  ChatMarkReadRequest createEmptyInstance() => ChatMarkReadRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatMarkReadRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatMarkReadRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatMarkReadRequest>(
+          ChatMarkReadRequest.$_createMessage);
   static ChatMarkReadRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1346,21 +1533,21 @@ class ChatMarkReadRequest extends $pb.GeneratedMessage {
 }
 
 class ChatGetUnreadCountsRequest extends $pb.GeneratedMessage {
-  factory ChatGetUnreadCountsRequest() => create();
+  factory ChatGetUnreadCountsRequest() => ChatGetUnreadCountsRequest._();
 
   ChatGetUnreadCountsRequest._();
 
   factory ChatGetUnreadCountsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatGetUnreadCountsRequest()..mergeFromBuffer(data, registry);
   factory ChatGetUnreadCountsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatGetUnreadCountsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatGetUnreadCountsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatGetUnreadCountsRequest.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1376,12 +1563,18 @@ class ChatGetUnreadCountsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatGetUnreadCountsRequest() / ChatGetUnreadCountsRequest.new instead')
   static ChatGetUnreadCountsRequest create() => ChatGetUnreadCountsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ChatGetUnreadCountsRequest._();
   @$core.override
-  ChatGetUnreadCountsRequest createEmptyInstance() => create();
+  ChatGetUnreadCountsRequest createEmptyInstance() =>
+      ChatGetUnreadCountsRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatGetUnreadCountsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatGetUnreadCountsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatGetUnreadCountsRequest>(
+          ChatGetUnreadCountsRequest.$_createMessage);
   static ChatGetUnreadCountsRequest? _defaultInstance;
 }
 
@@ -1390,7 +1583,7 @@ class ChatGetUnreadCountsResponse extends $pb.GeneratedMessage {
     $core.int? total,
     $core.Iterable<$core.MapEntry<$fixnum.Int64, $core.int>>? byRoom,
   }) {
-    final result = create();
+    final result = ChatGetUnreadCountsResponse._();
     if (total != null) result.total = total;
     if (byRoom != null) result.byRoom.addEntries(byRoom);
     return result;
@@ -1400,15 +1593,15 @@ class ChatGetUnreadCountsResponse extends $pb.GeneratedMessage {
 
   factory ChatGetUnreadCountsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatGetUnreadCountsResponse()..mergeFromBuffer(data, registry);
   factory ChatGetUnreadCountsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatGetUnreadCountsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatGetUnreadCountsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatGetUnreadCountsResponse.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'total')
     ..m<$fixnum.Int64, $core.int>(2, _omitFieldNames ? '' : 'byRoom',
         entryClassName: 'ChatGetUnreadCountsResponse.ByRoomEntry',
@@ -1430,13 +1623,19 @@ class ChatGetUnreadCountsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatGetUnreadCountsResponse() / ChatGetUnreadCountsResponse.new instead')
   static ChatGetUnreadCountsResponse create() =>
       ChatGetUnreadCountsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ChatGetUnreadCountsResponse._();
   @$core.override
-  ChatGetUnreadCountsResponse createEmptyInstance() => create();
+  ChatGetUnreadCountsResponse createEmptyInstance() =>
+      ChatGetUnreadCountsResponse._();
   @$core.pragma('dart2js:noInline')
   static ChatGetUnreadCountsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatGetUnreadCountsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatGetUnreadCountsResponse>(
+          ChatGetUnreadCountsResponse.$_createMessage);
   static ChatGetUnreadCountsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1457,7 +1656,7 @@ class ChatCreateGroupRequest extends $pb.GeneratedMessage {
     $core.String? title,
     $core.Iterable<$fixnum.Int64>? userIds,
   }) {
-    final result = create();
+    final result = ChatCreateGroupRequest._();
     if (title != null) result.title = title;
     if (userIds != null) result.userIds.addAll(userIds);
     return result;
@@ -1467,15 +1666,15 @@ class ChatCreateGroupRequest extends $pb.GeneratedMessage {
 
   factory ChatCreateGroupRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatCreateGroupRequest()..mergeFromBuffer(data, registry);
   factory ChatCreateGroupRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatCreateGroupRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatCreateGroupRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatCreateGroupRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'title')
     ..p<$fixnum.Int64>(2, _omitFieldNames ? '' : 'userIds', $pb.PbFieldType.K6)
     ..hasRequiredFields = false;
@@ -1492,12 +1691,16 @@ class ChatCreateGroupRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatCreateGroupRequest() / ChatCreateGroupRequest.new instead')
   static ChatCreateGroupRequest create() => ChatCreateGroupRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatCreateGroupRequest._();
   @$core.override
-  ChatCreateGroupRequest createEmptyInstance() => create();
+  ChatCreateGroupRequest createEmptyInstance() => ChatCreateGroupRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatCreateGroupRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatCreateGroupRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatCreateGroupRequest>(
+          ChatCreateGroupRequest.$_createMessage);
   static ChatCreateGroupRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1518,7 +1721,7 @@ class ChatAddMembersRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? roomId,
     $core.Iterable<$fixnum.Int64>? userIds,
   }) {
-    final result = create();
+    final result = ChatAddMembersRequest._();
     if (roomId != null) result.roomId = roomId;
     if (userIds != null) result.userIds.addAll(userIds);
     return result;
@@ -1528,15 +1731,15 @@ class ChatAddMembersRequest extends $pb.GeneratedMessage {
 
   factory ChatAddMembersRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatAddMembersRequest()..mergeFromBuffer(data, registry);
   factory ChatAddMembersRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatAddMembersRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatAddMembersRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatAddMembersRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'roomId')
     ..p<$fixnum.Int64>(2, _omitFieldNames ? '' : 'userIds', $pb.PbFieldType.K6)
     ..hasRequiredFields = false;
@@ -1553,12 +1756,16 @@ class ChatAddMembersRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatAddMembersRequest() / ChatAddMembersRequest.new instead')
   static ChatAddMembersRequest create() => ChatAddMembersRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatAddMembersRequest._();
   @$core.override
-  ChatAddMembersRequest createEmptyInstance() => create();
+  ChatAddMembersRequest createEmptyInstance() => ChatAddMembersRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatAddMembersRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatAddMembersRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatAddMembersRequest>(
+          ChatAddMembersRequest.$_createMessage);
   static ChatAddMembersRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1579,7 +1786,7 @@ class ChatRemoveMemberRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? roomId,
     $fixnum.Int64? userId,
   }) {
-    final result = create();
+    final result = ChatRemoveMemberRequest._();
     if (roomId != null) result.roomId = roomId;
     if (userId != null) result.userId = userId;
     return result;
@@ -1589,15 +1796,15 @@ class ChatRemoveMemberRequest extends $pb.GeneratedMessage {
 
   factory ChatRemoveMemberRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatRemoveMemberRequest()..mergeFromBuffer(data, registry);
   factory ChatRemoveMemberRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatRemoveMemberRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatRemoveMemberRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatRemoveMemberRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'roomId')
     ..aInt64(2, _omitFieldNames ? '' : 'userId')
     ..hasRequiredFields = false;
@@ -1614,12 +1821,16 @@ class ChatRemoveMemberRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatRemoveMemberRequest() / ChatRemoveMemberRequest.new instead')
   static ChatRemoveMemberRequest create() => ChatRemoveMemberRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatRemoveMemberRequest._();
   @$core.override
-  ChatRemoveMemberRequest createEmptyInstance() => create();
+  ChatRemoveMemberRequest createEmptyInstance() => ChatRemoveMemberRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatRemoveMemberRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatRemoveMemberRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatRemoveMemberRequest>(
+          ChatRemoveMemberRequest.$_createMessage);
   static ChatRemoveMemberRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1645,7 +1856,7 @@ class ChatLeaveRoomRequest extends $pb.GeneratedMessage {
   factory ChatLeaveRoomRequest({
     $fixnum.Int64? roomId,
   }) {
-    final result = create();
+    final result = ChatLeaveRoomRequest._();
     if (roomId != null) result.roomId = roomId;
     return result;
   }
@@ -1654,15 +1865,15 @@ class ChatLeaveRoomRequest extends $pb.GeneratedMessage {
 
   factory ChatLeaveRoomRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatLeaveRoomRequest()..mergeFromBuffer(data, registry);
   factory ChatLeaveRoomRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatLeaveRoomRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatLeaveRoomRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatLeaveRoomRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'roomId')
     ..hasRequiredFields = false;
 
@@ -1677,13 +1888,76 @@ class ChatLeaveRoomRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatLeaveRoomRequest() / ChatLeaveRoomRequest.new instead')
   static ChatLeaveRoomRequest create() => ChatLeaveRoomRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatLeaveRoomRequest._();
   @$core.override
-  ChatLeaveRoomRequest createEmptyInstance() => create();
+  ChatLeaveRoomRequest createEmptyInstance() => ChatLeaveRoomRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatLeaveRoomRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatLeaveRoomRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatLeaveRoomRequest>(
+          ChatLeaveRoomRequest.$_createMessage);
   static ChatLeaveRoomRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get roomId => $_getI64(0);
+  @$pb.TagNumber(1)
+  set roomId($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRoomId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRoomId() => $_clearField(1);
+}
+
+class ChatClearHistoryRequest extends $pb.GeneratedMessage {
+  factory ChatClearHistoryRequest({
+    $fixnum.Int64? roomId,
+  }) {
+    final result = ChatClearHistoryRequest._();
+    if (roomId != null) result.roomId = roomId;
+    return result;
+  }
+
+  ChatClearHistoryRequest._();
+
+  factory ChatClearHistoryRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ChatClearHistoryRequest()..mergeFromBuffer(data, registry);
+  factory ChatClearHistoryRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ChatClearHistoryRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ChatClearHistoryRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
+      createEmptyInstance: ChatClearHistoryRequest.$_createMessage)
+    ..aInt64(1, _omitFieldNames ? '' : 'roomId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ChatClearHistoryRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ChatClearHistoryRequest copyWith(
+          void Function(ChatClearHistoryRequest) updates) =>
+      super.copyWith((message) => updates(message as ChatClearHistoryRequest))
+          as ChatClearHistoryRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatClearHistoryRequest() / ChatClearHistoryRequest.new instead')
+  static ChatClearHistoryRequest create() => ChatClearHistoryRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatClearHistoryRequest._();
+  @$core.override
+  ChatClearHistoryRequest createEmptyInstance() => ChatClearHistoryRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ChatClearHistoryRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ChatClearHistoryRequest>(
+          ChatClearHistoryRequest.$_createMessage);
+  static ChatClearHistoryRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
   $fixnum.Int64 get roomId => $_getI64(0);
@@ -1699,7 +1973,7 @@ class ChatCreateDirectRequest extends $pb.GeneratedMessage {
   factory ChatCreateDirectRequest({
     $fixnum.Int64? userId,
   }) {
-    final result = create();
+    final result = ChatCreateDirectRequest._();
     if (userId != null) result.userId = userId;
     return result;
   }
@@ -1708,15 +1982,15 @@ class ChatCreateDirectRequest extends $pb.GeneratedMessage {
 
   factory ChatCreateDirectRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatCreateDirectRequest()..mergeFromBuffer(data, registry);
   factory ChatCreateDirectRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatCreateDirectRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatCreateDirectRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatCreateDirectRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'userId')
     ..hasRequiredFields = false;
 
@@ -1732,12 +2006,16 @@ class ChatCreateDirectRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatCreateDirectRequest() / ChatCreateDirectRequest.new instead')
   static ChatCreateDirectRequest create() => ChatCreateDirectRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatCreateDirectRequest._();
   @$core.override
-  ChatCreateDirectRequest createEmptyInstance() => create();
+  ChatCreateDirectRequest createEmptyInstance() => ChatCreateDirectRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatCreateDirectRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatCreateDirectRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatCreateDirectRequest>(
+          ChatCreateDirectRequest.$_createMessage);
   static ChatCreateDirectRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1755,7 +2033,7 @@ class ChatUpdateGroupRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? roomId,
     $core.String? title,
   }) {
-    final result = create();
+    final result = ChatUpdateGroupRequest._();
     if (roomId != null) result.roomId = roomId;
     if (title != null) result.title = title;
     return result;
@@ -1765,15 +2043,15 @@ class ChatUpdateGroupRequest extends $pb.GeneratedMessage {
 
   factory ChatUpdateGroupRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatUpdateGroupRequest()..mergeFromBuffer(data, registry);
   factory ChatUpdateGroupRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatUpdateGroupRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatUpdateGroupRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatUpdateGroupRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'roomId')
     ..aOS(2, _omitFieldNames ? '' : 'title')
     ..hasRequiredFields = false;
@@ -1790,12 +2068,16 @@ class ChatUpdateGroupRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatUpdateGroupRequest() / ChatUpdateGroupRequest.new instead')
   static ChatUpdateGroupRequest create() => ChatUpdateGroupRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatUpdateGroupRequest._();
   @$core.override
-  ChatUpdateGroupRequest createEmptyInstance() => create();
+  ChatUpdateGroupRequest createEmptyInstance() => ChatUpdateGroupRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatUpdateGroupRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatUpdateGroupRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatUpdateGroupRequest>(
+          ChatUpdateGroupRequest.$_createMessage);
   static ChatUpdateGroupRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1822,7 +2104,7 @@ class ChatEditMessageRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? messageId,
     $core.String? body,
   }) {
-    final result = create();
+    final result = ChatEditMessageRequest._();
     if (messageId != null) result.messageId = messageId;
     if (body != null) result.body = body;
     return result;
@@ -1832,15 +2114,15 @@ class ChatEditMessageRequest extends $pb.GeneratedMessage {
 
   factory ChatEditMessageRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatEditMessageRequest()..mergeFromBuffer(data, registry);
   factory ChatEditMessageRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatEditMessageRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatEditMessageRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatEditMessageRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'messageId')
     ..aOS(2, _omitFieldNames ? '' : 'body')
     ..hasRequiredFields = false;
@@ -1857,12 +2139,16 @@ class ChatEditMessageRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatEditMessageRequest() / ChatEditMessageRequest.new instead')
   static ChatEditMessageRequest create() => ChatEditMessageRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatEditMessageRequest._();
   @$core.override
-  ChatEditMessageRequest createEmptyInstance() => create();
+  ChatEditMessageRequest createEmptyInstance() => ChatEditMessageRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatEditMessageRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatEditMessageRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatEditMessageRequest>(
+          ChatEditMessageRequest.$_createMessage);
   static ChatEditMessageRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1888,7 +2174,7 @@ class ChatDeleteMessageRequest extends $pb.GeneratedMessage {
   factory ChatDeleteMessageRequest({
     $fixnum.Int64? messageId,
   }) {
-    final result = create();
+    final result = ChatDeleteMessageRequest._();
     if (messageId != null) result.messageId = messageId;
     return result;
   }
@@ -1897,15 +2183,15 @@ class ChatDeleteMessageRequest extends $pb.GeneratedMessage {
 
   factory ChatDeleteMessageRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatDeleteMessageRequest()..mergeFromBuffer(data, registry);
   factory ChatDeleteMessageRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatDeleteMessageRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatDeleteMessageRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatDeleteMessageRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'messageId')
     ..hasRequiredFields = false;
 
@@ -1921,12 +2207,17 @@ class ChatDeleteMessageRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChatDeleteMessageRequest() / ChatDeleteMessageRequest.new instead')
   static ChatDeleteMessageRequest create() => ChatDeleteMessageRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatDeleteMessageRequest._();
   @$core.override
-  ChatDeleteMessageRequest createEmptyInstance() => create();
+  ChatDeleteMessageRequest createEmptyInstance() =>
+      ChatDeleteMessageRequest._();
   @$core.pragma('dart2js:noInline')
   static ChatDeleteMessageRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatDeleteMessageRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatDeleteMessageRequest>(
+          ChatDeleteMessageRequest.$_createMessage);
   static ChatDeleteMessageRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1944,7 +2235,7 @@ class ChatSearchRequest extends $pb.GeneratedMessage {
     $core.String? query,
     $core.int? limit,
   }) {
-    final result = create();
+    final result = ChatSearchRequest._();
     if (query != null) result.query = query;
     if (limit != null) result.limit = limit;
     return result;
@@ -1954,15 +2245,15 @@ class ChatSearchRequest extends $pb.GeneratedMessage {
 
   factory ChatSearchRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatSearchRequest()..mergeFromBuffer(data, registry);
   factory ChatSearchRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatSearchRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatSearchRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatSearchRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'query')
     ..aI(2, _omitFieldNames ? '' : 'limit')
     ..hasRequiredFields = false;
@@ -1978,12 +2269,15 @@ class ChatSearchRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatSearchRequest() / ChatSearchRequest.new instead')
   static ChatSearchRequest create() => ChatSearchRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChatSearchRequest._();
   @$core.override
-  ChatSearchRequest createEmptyInstance() => create();
+  ChatSearchRequest createEmptyInstance() => ChatSearchRequest._();
   @$core.pragma('dart2js:noInline')
-  static ChatSearchRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatSearchRequest>(create);
+  static ChatSearchRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatSearchRequest>(
+          ChatSearchRequest.$_createMessage);
   static ChatSearchRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2010,7 +2304,7 @@ class ChatSearchResponse extends $pb.GeneratedMessage {
     $core.Iterable<ChatRoom>? rooms,
     $core.Iterable<$1.BaseUser>? users,
   }) {
-    final result = create();
+    final result = ChatSearchResponse._();
     if (rooms != null) result.rooms.addAll(rooms);
     if (users != null) result.users.addAll(users);
     return result;
@@ -2020,19 +2314,19 @@ class ChatSearchResponse extends $pb.GeneratedMessage {
 
   factory ChatSearchResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatSearchResponse()..mergeFromBuffer(data, registry);
   factory ChatSearchResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatSearchResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatSearchResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatSearchResponse.$_createMessage)
     ..pPM<ChatRoom>(1, _omitFieldNames ? '' : 'rooms',
-        subBuilder: ChatRoom.create)
+        subBuilder: ChatRoom.$_createMessage)
     ..pPM<$1.BaseUser>(2, _omitFieldNames ? '' : 'users',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2046,12 +2340,15 @@ class ChatSearchResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatSearchResponse() / ChatSearchResponse.new instead')
   static ChatSearchResponse create() => ChatSearchResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ChatSearchResponse._();
   @$core.override
-  ChatSearchResponse createEmptyInstance() => create();
+  ChatSearchResponse createEmptyInstance() => ChatSearchResponse._();
   @$core.pragma('dart2js:noInline')
   static ChatSearchResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatSearchResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatSearchResponse>(
+          ChatSearchResponse.$_createMessage);
   static ChatSearchResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2065,7 +2362,7 @@ class ChatRoomRef extends $pb.GeneratedMessage {
   factory ChatRoomRef({
     $fixnum.Int64? roomId,
   }) {
-    final result = create();
+    final result = ChatRoomRef._();
     if (roomId != null) result.roomId = roomId;
     return result;
   }
@@ -2074,15 +2371,15 @@ class ChatRoomRef extends $pb.GeneratedMessage {
 
   factory ChatRoomRef.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatRoomRef()..mergeFromBuffer(data, registry);
   factory ChatRoomRef.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatRoomRef()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatRoomRef',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatRoomRef.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'roomId')
     ..hasRequiredFields = false;
 
@@ -2097,12 +2394,15 @@ class ChatRoomRef extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatRoomRef() / ChatRoomRef.new instead')
   static ChatRoomRef create() => ChatRoomRef._();
+  static $pb.GeneratedMessage $_createMessage() => ChatRoomRef._();
   @$core.override
-  ChatRoomRef createEmptyInstance() => create();
+  ChatRoomRef createEmptyInstance() => ChatRoomRef._();
   @$core.pragma('dart2js:noInline')
-  static ChatRoomRef getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatRoomRef>(create);
+  static ChatRoomRef getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatRoomRef>(
+          ChatRoomRef.$_createMessage);
   static ChatRoomRef? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2123,7 +2423,7 @@ class ChatClientEvent extends $pb.GeneratedMessage {
     ChatRoomRef? unsubscribeRoom,
     ChatRoomRef? typing,
   }) {
-    final result = create();
+    final result = ChatClientEvent._();
     if (subscribeRoom != null) result.subscribeRoom = subscribeRoom;
     if (unsubscribeRoom != null) result.unsubscribeRoom = unsubscribeRoom;
     if (typing != null) result.typing = typing;
@@ -2134,10 +2434,10 @@ class ChatClientEvent extends $pb.GeneratedMessage {
 
   factory ChatClientEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatClientEvent()..mergeFromBuffer(data, registry);
   factory ChatClientEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatClientEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, ChatClientEvent_Payload>
       _ChatClientEvent_PayloadByTag = {
@@ -2149,14 +2449,14 @@ class ChatClientEvent extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatClientEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatClientEvent.$_createMessage)
     ..oo(0, [1, 2, 3])
     ..aOM<ChatRoomRef>(1, _omitFieldNames ? '' : 'subscribeRoom',
-        subBuilder: ChatRoomRef.create)
+        subBuilder: ChatRoomRef.$_createMessage)
     ..aOM<ChatRoomRef>(2, _omitFieldNames ? '' : 'unsubscribeRoom',
-        subBuilder: ChatRoomRef.create)
+        subBuilder: ChatRoomRef.$_createMessage)
     ..aOM<ChatRoomRef>(3, _omitFieldNames ? '' : 'typing',
-        subBuilder: ChatRoomRef.create)
+        subBuilder: ChatRoomRef.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2170,12 +2470,15 @@ class ChatClientEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatClientEvent() / ChatClientEvent.new instead')
   static ChatClientEvent create() => ChatClientEvent._();
+  static $pb.GeneratedMessage $_createMessage() => ChatClientEvent._();
   @$core.override
-  ChatClientEvent createEmptyInstance() => create();
+  ChatClientEvent createEmptyInstance() => ChatClientEvent._();
   @$core.pragma('dart2js:noInline')
-  static ChatClientEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatClientEvent>(create);
+  static ChatClientEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatClientEvent>(
+          ChatClientEvent.$_createMessage);
   static ChatClientEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2227,7 +2530,7 @@ class ChatMessageDeleted extends $pb.GeneratedMessage {
     $fixnum.Int64? id,
     $fixnum.Int64? roomId,
   }) {
-    final result = create();
+    final result = ChatMessageDeleted._();
     if (id != null) result.id = id;
     if (roomId != null) result.roomId = roomId;
     return result;
@@ -2237,15 +2540,15 @@ class ChatMessageDeleted extends $pb.GeneratedMessage {
 
   factory ChatMessageDeleted.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatMessageDeleted()..mergeFromBuffer(data, registry);
   factory ChatMessageDeleted.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatMessageDeleted()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatMessageDeleted',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatMessageDeleted.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aInt64(2, _omitFieldNames ? '' : 'roomId')
     ..hasRequiredFields = false;
@@ -2261,12 +2564,15 @@ class ChatMessageDeleted extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatMessageDeleted() / ChatMessageDeleted.new instead')
   static ChatMessageDeleted create() => ChatMessageDeleted._();
+  static $pb.GeneratedMessage $_createMessage() => ChatMessageDeleted._();
   @$core.override
-  ChatMessageDeleted createEmptyInstance() => create();
+  ChatMessageDeleted createEmptyInstance() => ChatMessageDeleted._();
   @$core.pragma('dart2js:noInline')
   static ChatMessageDeleted getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatMessageDeleted>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChatMessageDeleted>(
+          ChatMessageDeleted.$_createMessage);
   static ChatMessageDeleted? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2294,7 +2600,7 @@ class ChatTypingEvent extends $pb.GeneratedMessage {
     $fixnum.Int64? userId,
     $core.String? name,
   }) {
-    final result = create();
+    final result = ChatTypingEvent._();
     if (roomId != null) result.roomId = roomId;
     if (userId != null) result.userId = userId;
     if (name != null) result.name = name;
@@ -2305,15 +2611,15 @@ class ChatTypingEvent extends $pb.GeneratedMessage {
 
   factory ChatTypingEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatTypingEvent()..mergeFromBuffer(data, registry);
   factory ChatTypingEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatTypingEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatTypingEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatTypingEvent.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'roomId')
     ..aInt64(2, _omitFieldNames ? '' : 'userId')
     ..aOS(3, _omitFieldNames ? '' : 'name')
@@ -2330,12 +2636,15 @@ class ChatTypingEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatTypingEvent() / ChatTypingEvent.new instead')
   static ChatTypingEvent create() => ChatTypingEvent._();
+  static $pb.GeneratedMessage $_createMessage() => ChatTypingEvent._();
   @$core.override
-  ChatTypingEvent createEmptyInstance() => create();
+  ChatTypingEvent createEmptyInstance() => ChatTypingEvent._();
   @$core.pragma('dart2js:noInline')
-  static ChatTypingEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatTypingEvent>(create);
+  static ChatTypingEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatTypingEvent>(
+          ChatTypingEvent.$_createMessage);
   static ChatTypingEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2372,7 +2681,7 @@ class ChatPresenceEvent extends $pb.GeneratedMessage {
     $core.bool? isOnline,
     $core.String? lastVisitAt,
   }) {
-    final result = create();
+    final result = ChatPresenceEvent._();
     if (userId != null) result.userId = userId;
     if (isOnline != null) result.isOnline = isOnline;
     if (lastVisitAt != null) result.lastVisitAt = lastVisitAt;
@@ -2383,15 +2692,15 @@ class ChatPresenceEvent extends $pb.GeneratedMessage {
 
   factory ChatPresenceEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatPresenceEvent()..mergeFromBuffer(data, registry);
   factory ChatPresenceEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatPresenceEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatPresenceEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatPresenceEvent.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'userId')
     ..aOB(2, _omitFieldNames ? '' : 'isOnline')
     ..aOS(3, _omitFieldNames ? '' : 'lastVisitAt')
@@ -2408,12 +2717,15 @@ class ChatPresenceEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatPresenceEvent() / ChatPresenceEvent.new instead')
   static ChatPresenceEvent create() => ChatPresenceEvent._();
+  static $pb.GeneratedMessage $_createMessage() => ChatPresenceEvent._();
   @$core.override
-  ChatPresenceEvent createEmptyInstance() => create();
+  ChatPresenceEvent createEmptyInstance() => ChatPresenceEvent._();
   @$core.pragma('dart2js:noInline')
-  static ChatPresenceEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatPresenceEvent>(create);
+  static ChatPresenceEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatPresenceEvent>(
+          ChatPresenceEvent.$_createMessage);
   static ChatPresenceEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2451,7 +2763,7 @@ class ChatReadEvent extends $pb.GeneratedMessage {
     $fixnum.Int64? lastReadMessageId,
     $fixnum.Int64? lastReadAt,
   }) {
-    final result = create();
+    final result = ChatReadEvent._();
     if (roomId != null) result.roomId = roomId;
     if (userId != null) result.userId = userId;
     if (lastReadMessageId != null) result.lastReadMessageId = lastReadMessageId;
@@ -2463,15 +2775,15 @@ class ChatReadEvent extends $pb.GeneratedMessage {
 
   factory ChatReadEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatReadEvent()..mergeFromBuffer(data, registry);
   factory ChatReadEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatReadEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatReadEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatReadEvent.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'roomId')
     ..aInt64(2, _omitFieldNames ? '' : 'userId')
     ..aInt64(3, _omitFieldNames ? '' : 'lastReadMessageId')
@@ -2489,12 +2801,15 @@ class ChatReadEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatReadEvent() / ChatReadEvent.new instead')
   static ChatReadEvent create() => ChatReadEvent._();
+  static $pb.GeneratedMessage $_createMessage() => ChatReadEvent._();
   @$core.override
-  ChatReadEvent createEmptyInstance() => create();
+  ChatReadEvent createEmptyInstance() => ChatReadEvent._();
   @$core.pragma('dart2js:noInline')
-  static ChatReadEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatReadEvent>(create);
+  static ChatReadEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatReadEvent>(
+          ChatReadEvent.$_createMessage);
   static ChatReadEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2553,7 +2868,7 @@ class ChatEvent extends $pb.GeneratedMessage {
     ChatPresenceEvent? presence,
     ChatReadEvent? read,
   }) {
-    final result = create();
+    final result = ChatEvent._();
     if (message != null) result.message = message;
     if (messageUpdated != null) result.messageUpdated = messageUpdated;
     if (messageDeleted != null) result.messageDeleted = messageDeleted;
@@ -2567,10 +2882,10 @@ class ChatEvent extends $pb.GeneratedMessage {
 
   factory ChatEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatEvent()..mergeFromBuffer(data, registry);
   factory ChatEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, ChatEvent_Payload> _ChatEvent_PayloadByTag =
       {
@@ -2585,20 +2900,20 @@ class ChatEvent extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatEvent.$_createMessage)
     ..oo(0, [1, 2, 3, 4, 5, 6])
     ..aOM<ChatMessage>(1, _omitFieldNames ? '' : 'message',
-        subBuilder: ChatMessage.create)
+        subBuilder: ChatMessage.$_createMessage)
     ..aOM<ChatMessage>(2, _omitFieldNames ? '' : 'messageUpdated',
-        subBuilder: ChatMessage.create)
+        subBuilder: ChatMessage.$_createMessage)
     ..aOM<ChatMessageDeleted>(3, _omitFieldNames ? '' : 'messageDeleted',
-        subBuilder: ChatMessageDeleted.create)
+        subBuilder: ChatMessageDeleted.$_createMessage)
     ..aOM<ChatTypingEvent>(4, _omitFieldNames ? '' : 'typing',
-        subBuilder: ChatTypingEvent.create)
+        subBuilder: ChatTypingEvent.$_createMessage)
     ..aOM<ChatPresenceEvent>(5, _omitFieldNames ? '' : 'presence',
-        subBuilder: ChatPresenceEvent.create)
+        subBuilder: ChatPresenceEvent.$_createMessage)
     ..aOM<ChatReadEvent>(6, _omitFieldNames ? '' : 'read',
-        subBuilder: ChatReadEvent.create)
+        subBuilder: ChatReadEvent.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2611,12 +2926,14 @@ class ChatEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatEvent() / ChatEvent.new instead')
   static ChatEvent create() => ChatEvent._();
+  static $pb.GeneratedMessage $_createMessage() => ChatEvent._();
   @$core.override
-  ChatEvent createEmptyInstance() => create();
+  ChatEvent createEmptyInstance() => ChatEvent._();
   @$core.pragma('dart2js:noInline')
-  static ChatEvent getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatEvent>(create);
+  static ChatEvent getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ChatEvent>(ChatEvent.$_createMessage);
   static ChatEvent? _defaultInstance;
 
   @$pb.TagNumber(1)

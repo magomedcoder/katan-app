@@ -23,7 +23,7 @@ class NodeFile extends $pb.GeneratedMessage {
   factory NodeFile({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = NodeFile._();
     if (id != null) result.id = id;
     return result;
   }
@@ -32,15 +32,15 @@ class NodeFile extends $pb.GeneratedMessage {
 
   factory NodeFile.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      NodeFile()..mergeFromBuffer(data, registry);
   factory NodeFile.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      NodeFile()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'NodeFile',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: NodeFile.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -54,12 +54,14 @@ class NodeFile extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use NodeFile() / NodeFile.new instead')
   static NodeFile create() => NodeFile._();
+  static $pb.GeneratedMessage $_createMessage() => NodeFile._();
   @$core.override
-  NodeFile createEmptyInstance() => create();
+  NodeFile createEmptyInstance() => NodeFile._();
   @$core.pragma('dart2js:noInline')
-  static NodeFile getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<NodeFile>(create);
+  static NodeFile getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<NodeFile>(NodeFile.$_createMessage);
   static NodeFile? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -76,7 +78,7 @@ class CableFile extends $pb.GeneratedMessage {
   factory CableFile({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = CableFile._();
     if (id != null) result.id = id;
     return result;
   }
@@ -85,15 +87,15 @@ class CableFile extends $pb.GeneratedMessage {
 
   factory CableFile.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CableFile()..mergeFromBuffer(data, registry);
   factory CableFile.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CableFile()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CableFile',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: CableFile.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -107,12 +109,14 @@ class CableFile extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use CableFile() / CableFile.new instead')
   static CableFile create() => CableFile._();
+  static $pb.GeneratedMessage $_createMessage() => CableFile._();
   @$core.override
-  CableFile createEmptyInstance() => create();
+  CableFile createEmptyInstance() => CableFile._();
   @$core.pragma('dart2js:noInline')
-  static CableFile getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<CableFile>(create);
+  static CableFile getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CableFile>(CableFile.$_createMessage);
   static CableFile? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -129,7 +133,7 @@ class TaskFile extends $pb.GeneratedMessage {
   factory TaskFile({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = TaskFile._();
     if (id != null) result.id = id;
     return result;
   }
@@ -138,15 +142,15 @@ class TaskFile extends $pb.GeneratedMessage {
 
   factory TaskFile.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TaskFile()..mergeFromBuffer(data, registry);
   factory TaskFile.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TaskFile()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TaskFile',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: TaskFile.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -160,12 +164,14 @@ class TaskFile extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TaskFile() / TaskFile.new instead')
   static TaskFile create() => TaskFile._();
+  static $pb.GeneratedMessage $_createMessage() => TaskFile._();
   @$core.override
-  TaskFile createEmptyInstance() => create();
+  TaskFile createEmptyInstance() => TaskFile._();
   @$core.pragma('dart2js:noInline')
-  static TaskFile getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TaskFile>(create);
+  static TaskFile getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TaskFile>(TaskFile.$_createMessage);
   static TaskFile? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -182,7 +188,7 @@ class TaskCommentFile extends $pb.GeneratedMessage {
   factory TaskCommentFile({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = TaskCommentFile._();
     if (id != null) result.id = id;
     return result;
   }
@@ -191,15 +197,15 @@ class TaskCommentFile extends $pb.GeneratedMessage {
 
   factory TaskCommentFile.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TaskCommentFile()..mergeFromBuffer(data, registry);
   factory TaskCommentFile.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TaskCommentFile()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TaskCommentFile',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: TaskCommentFile.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -214,12 +220,15 @@ class TaskCommentFile extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TaskCommentFile() / TaskCommentFile.new instead')
   static TaskCommentFile create() => TaskCommentFile._();
+  static $pb.GeneratedMessage $_createMessage() => TaskCommentFile._();
   @$core.override
-  TaskCommentFile createEmptyInstance() => create();
+  TaskCommentFile createEmptyInstance() => TaskCommentFile._();
   @$core.pragma('dart2js:noInline')
-  static TaskCommentFile getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<TaskCommentFile>(create);
+  static TaskCommentFile getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TaskCommentFile>(
+          TaskCommentFile.$_createMessage);
   static TaskCommentFile? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -236,7 +245,7 @@ class ChatMessageFile extends $pb.GeneratedMessage {
   factory ChatMessageFile({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = ChatMessageFile._();
     if (id != null) result.id = id;
     return result;
   }
@@ -245,15 +254,15 @@ class ChatMessageFile extends $pb.GeneratedMessage {
 
   factory ChatMessageFile.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChatMessageFile()..mergeFromBuffer(data, registry);
   factory ChatMessageFile.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChatMessageFile()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChatMessageFile',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChatMessageFile.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -268,12 +277,15 @@ class ChatMessageFile extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChatMessageFile() / ChatMessageFile.new instead')
   static ChatMessageFile create() => ChatMessageFile._();
+  static $pb.GeneratedMessage $_createMessage() => ChatMessageFile._();
   @$core.override
-  ChatMessageFile createEmptyInstance() => create();
+  ChatMessageFile createEmptyInstance() => ChatMessageFile._();
   @$core.pragma('dart2js:noInline')
-  static ChatMessageFile getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChatMessageFile>(create);
+  static ChatMessageFile getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChatMessageFile>(
+          ChatMessageFile.$_createMessage);
   static ChatMessageFile? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -290,7 +302,7 @@ class WikiFile extends $pb.GeneratedMessage {
   factory WikiFile({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = WikiFile._();
     if (id != null) result.id = id;
     return result;
   }
@@ -299,15 +311,15 @@ class WikiFile extends $pb.GeneratedMessage {
 
   factory WikiFile.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      WikiFile()..mergeFromBuffer(data, registry);
   factory WikiFile.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      WikiFile()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'WikiFile',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: WikiFile.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -321,12 +333,14 @@ class WikiFile extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use WikiFile() / WikiFile.new instead')
   static WikiFile create() => WikiFile._();
+  static $pb.GeneratedMessage $_createMessage() => WikiFile._();
   @$core.override
-  WikiFile createEmptyInstance() => create();
+  WikiFile createEmptyInstance() => WikiFile._();
   @$core.pragma('dart2js:noInline')
-  static WikiFile getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<WikiFile>(create);
+  static WikiFile getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<WikiFile>(WikiFile.$_createMessage);
   static WikiFile? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -347,7 +361,7 @@ class File extends $pb.GeneratedMessage {
     $1.BaseUser? user,
     $fixnum.Int64? createdAt,
   }) {
-    final result = create();
+    final result = File._();
     if (id != null) result.id = id;
     if (name != null) result.name = name;
     if (url != null) result.url = url;
@@ -360,20 +374,20 @@ class File extends $pb.GeneratedMessage {
 
   factory File.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      File()..mergeFromBuffer(data, registry);
   factory File.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      File()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'File',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: File.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'name')
     ..aOS(3, _omitFieldNames ? '' : 'url')
     ..aOM<$1.BaseUser>(4, _omitFieldNames ? '' : 'user',
-        subBuilder: $1.BaseUser.create)
+        subBuilder: $1.BaseUser.$_createMessage)
     ..aInt64(5, _omitFieldNames ? '' : 'createdAt')
     ..hasRequiredFields = false;
 
@@ -387,12 +401,14 @@ class File extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use File() / File.new instead')
   static File create() => File._();
+  static $pb.GeneratedMessage $_createMessage() => File._();
   @$core.override
-  File createEmptyInstance() => create();
+  File createEmptyInstance() => File._();
   @$core.pragma('dart2js:noInline')
-  static File getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<File>(create);
+  static File getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<File>(File.$_createMessage);
   static File? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -463,7 +479,7 @@ class GetFilesRequest extends $pb.GeneratedMessage {
     ChatMessageFile? chatMessage,
     WikiFile? wiki,
   }) {
-    final result = create();
+    final result = GetFilesRequest._();
     if (pagination != null) result.pagination = pagination;
     if (node != null) result.node = node;
     if (cable != null) result.cable = cable;
@@ -478,10 +494,10 @@ class GetFilesRequest extends $pb.GeneratedMessage {
 
   factory GetFilesRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetFilesRequest()..mergeFromBuffer(data, registry);
   factory GetFilesRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetFilesRequest()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, GetFilesRequest_ObjectType>
       _GetFilesRequest_ObjectTypeByTag = {
@@ -496,22 +512,22 @@ class GetFilesRequest extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetFilesRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetFilesRequest.$_createMessage)
     ..oo(0, [2, 3, 4, 5, 6, 7])
     ..aOM<$1.Pagination>(1, _omitFieldNames ? '' : 'pagination',
-        subBuilder: $1.Pagination.create)
+        subBuilder: $1.Pagination.$_createMessage)
     ..aOM<NodeFile>(2, _omitFieldNames ? '' : 'node',
-        subBuilder: NodeFile.create)
+        subBuilder: NodeFile.$_createMessage)
     ..aOM<CableFile>(3, _omitFieldNames ? '' : 'cable',
-        subBuilder: CableFile.create)
+        subBuilder: CableFile.$_createMessage)
     ..aOM<TaskFile>(4, _omitFieldNames ? '' : 'task',
-        subBuilder: TaskFile.create)
+        subBuilder: TaskFile.$_createMessage)
     ..aOM<TaskCommentFile>(5, _omitFieldNames ? '' : 'taskComment',
-        subBuilder: TaskCommentFile.create)
+        subBuilder: TaskCommentFile.$_createMessage)
     ..aOM<ChatMessageFile>(6, _omitFieldNames ? '' : 'chatMessage',
-        subBuilder: ChatMessageFile.create)
+        subBuilder: ChatMessageFile.$_createMessage)
     ..aOM<WikiFile>(7, _omitFieldNames ? '' : 'wiki',
-        subBuilder: WikiFile.create)
+        subBuilder: WikiFile.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -525,12 +541,15 @@ class GetFilesRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetFilesRequest() / GetFilesRequest.new instead')
   static GetFilesRequest create() => GetFilesRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetFilesRequest._();
   @$core.override
-  GetFilesRequest createEmptyInstance() => create();
+  GetFilesRequest createEmptyInstance() => GetFilesRequest._();
   @$core.pragma('dart2js:noInline')
-  static GetFilesRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetFilesRequest>(create);
+  static GetFilesRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GetFilesRequest>(
+          GetFilesRequest.$_createMessage);
   static GetFilesRequest? _defaultInstance;
 
   @$pb.TagNumber(2)
@@ -632,7 +651,7 @@ class GetFilesResponse extends $pb.GeneratedMessage {
     $fixnum.Int64? total,
     $core.Iterable<File>? items,
   }) {
-    final result = create();
+    final result = GetFilesResponse._();
     if (total != null) result.total = total;
     if (items != null) result.items.addAll(items);
     return result;
@@ -642,17 +661,18 @@ class GetFilesResponse extends $pb.GeneratedMessage {
 
   factory GetFilesResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetFilesResponse()..mergeFromBuffer(data, registry);
   factory GetFilesResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetFilesResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetFilesResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetFilesResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'total')
-    ..pPM<File>(2, _omitFieldNames ? '' : 'items', subBuilder: File.create)
+    ..pPM<File>(2, _omitFieldNames ? '' : 'items',
+        subBuilder: File.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -666,12 +686,15 @@ class GetFilesResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetFilesResponse() / GetFilesResponse.new instead')
   static GetFilesResponse create() => GetFilesResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetFilesResponse._();
   @$core.override
-  GetFilesResponse createEmptyInstance() => create();
+  GetFilesResponse createEmptyInstance() => GetFilesResponse._();
   @$core.pragma('dart2js:noInline')
-  static GetFilesResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetFilesResponse>(create);
+  static GetFilesResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GetFilesResponse>(
+          GetFilesResponse.$_createMessage);
   static GetFilesResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -706,7 +729,7 @@ class DeleteFileRequest extends $pb.GeneratedMessage {
     ChatMessageFile? chatMessage,
     WikiFile? wiki,
   }) {
-    final result = create();
+    final result = DeleteFileRequest._();
     if (node != null) result.node = node;
     if (cable != null) result.cable = cable;
     if (task != null) result.task = task;
@@ -720,10 +743,10 @@ class DeleteFileRequest extends $pb.GeneratedMessage {
 
   factory DeleteFileRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteFileRequest()..mergeFromBuffer(data, registry);
   factory DeleteFileRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteFileRequest()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, DeleteFileRequest_ObjectType>
       _DeleteFileRequest_ObjectTypeByTag = {
@@ -738,20 +761,20 @@ class DeleteFileRequest extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteFileRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteFileRequest.$_createMessage)
     ..oo(0, [1, 2, 3, 4, 5, 6])
     ..aOM<NodeFile>(1, _omitFieldNames ? '' : 'node',
-        subBuilder: NodeFile.create)
+        subBuilder: NodeFile.$_createMessage)
     ..aOM<CableFile>(2, _omitFieldNames ? '' : 'cable',
-        subBuilder: CableFile.create)
+        subBuilder: CableFile.$_createMessage)
     ..aOM<TaskFile>(3, _omitFieldNames ? '' : 'task',
-        subBuilder: TaskFile.create)
+        subBuilder: TaskFile.$_createMessage)
     ..aOM<TaskCommentFile>(4, _omitFieldNames ? '' : 'taskComment',
-        subBuilder: TaskCommentFile.create)
+        subBuilder: TaskCommentFile.$_createMessage)
     ..aOM<ChatMessageFile>(5, _omitFieldNames ? '' : 'chatMessage',
-        subBuilder: ChatMessageFile.create)
+        subBuilder: ChatMessageFile.$_createMessage)
     ..aOM<WikiFile>(6, _omitFieldNames ? '' : 'wiki',
-        subBuilder: WikiFile.create)
+        subBuilder: WikiFile.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -765,12 +788,15 @@ class DeleteFileRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DeleteFileRequest() / DeleteFileRequest.new instead')
   static DeleteFileRequest create() => DeleteFileRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteFileRequest._();
   @$core.override
-  DeleteFileRequest createEmptyInstance() => create();
+  DeleteFileRequest createEmptyInstance() => DeleteFileRequest._();
   @$core.pragma('dart2js:noInline')
-  static DeleteFileRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteFileRequest>(create);
+  static DeleteFileRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<DeleteFileRequest>(
+          DeleteFileRequest.$_createMessage);
   static DeleteFileRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -857,21 +883,21 @@ class DeleteFileRequest extends $pb.GeneratedMessage {
 }
 
 class DeleteFileResponse extends $pb.GeneratedMessage {
-  factory DeleteFileResponse() => create();
+  factory DeleteFileResponse() => DeleteFileResponse._();
 
   DeleteFileResponse._();
 
   factory DeleteFileResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteFileResponse()..mergeFromBuffer(data, registry);
   factory DeleteFileResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteFileResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteFileResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteFileResponse.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -885,12 +911,15 @@ class DeleteFileResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DeleteFileResponse() / DeleteFileResponse.new instead')
   static DeleteFileResponse create() => DeleteFileResponse._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteFileResponse._();
   @$core.override
-  DeleteFileResponse createEmptyInstance() => create();
+  DeleteFileResponse createEmptyInstance() => DeleteFileResponse._();
   @$core.pragma('dart2js:noInline')
   static DeleteFileResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteFileResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<DeleteFileResponse>(
+          DeleteFileResponse.$_createMessage);
   static DeleteFileResponse? _defaultInstance;
 }
 
@@ -900,7 +929,7 @@ class UploadIconRequest extends $pb.GeneratedMessage {
     $core.String? mimeType,
     $core.List<$core.int>? content,
   }) {
-    final result = create();
+    final result = UploadIconRequest._();
     if (name != null) result.name = name;
     if (mimeType != null) result.mimeType = mimeType;
     if (content != null) result.content = content;
@@ -911,15 +940,15 @@ class UploadIconRequest extends $pb.GeneratedMessage {
 
   factory UploadIconRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UploadIconRequest()..mergeFromBuffer(data, registry);
   factory UploadIconRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UploadIconRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UploadIconRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: UploadIconRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..aOS(2, _omitFieldNames ? '' : 'mimeType')
     ..a<$core.List<$core.int>>(
@@ -937,12 +966,15 @@ class UploadIconRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use UploadIconRequest() / UploadIconRequest.new instead')
   static UploadIconRequest create() => UploadIconRequest._();
+  static $pb.GeneratedMessage $_createMessage() => UploadIconRequest._();
   @$core.override
-  UploadIconRequest createEmptyInstance() => create();
+  UploadIconRequest createEmptyInstance() => UploadIconRequest._();
   @$core.pragma('dart2js:noInline')
-  static UploadIconRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UploadIconRequest>(create);
+  static UploadIconRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UploadIconRequest>(
+          UploadIconRequest.$_createMessage);
   static UploadIconRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -977,7 +1009,7 @@ class UploadIconResponse extends $pb.GeneratedMessage {
   factory UploadIconResponse({
     $core.String? url,
   }) {
-    final result = create();
+    final result = UploadIconResponse._();
     if (url != null) result.url = url;
     return result;
   }
@@ -986,15 +1018,15 @@ class UploadIconResponse extends $pb.GeneratedMessage {
 
   factory UploadIconResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UploadIconResponse()..mergeFromBuffer(data, registry);
   factory UploadIconResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UploadIconResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UploadIconResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: UploadIconResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'url')
     ..hasRequiredFields = false;
 
@@ -1009,12 +1041,15 @@ class UploadIconResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use UploadIconResponse() / UploadIconResponse.new instead')
   static UploadIconResponse create() => UploadIconResponse._();
+  static $pb.GeneratedMessage $_createMessage() => UploadIconResponse._();
   @$core.override
-  UploadIconResponse createEmptyInstance() => create();
+  UploadIconResponse createEmptyInstance() => UploadIconResponse._();
   @$core.pragma('dart2js:noInline')
   static UploadIconResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UploadIconResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<UploadIconResponse>(
+          UploadIconResponse.$_createMessage);
   static UploadIconResponse? _defaultInstance;
 
   @$pb.TagNumber(1)

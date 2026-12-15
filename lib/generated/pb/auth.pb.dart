@@ -22,7 +22,7 @@ class LoginRequest extends $pb.GeneratedMessage {
     $core.String? username,
     $core.String? password,
   }) {
-    final result = create();
+    final result = LoginRequest._();
     if (username != null) result.username = username;
     if (password != null) result.password = password;
     return result;
@@ -32,15 +32,15 @@ class LoginRequest extends $pb.GeneratedMessage {
 
   factory LoginRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      LoginRequest()..mergeFromBuffer(data, registry);
   factory LoginRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      LoginRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'LoginRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: LoginRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'username')
     ..aOS(2, _omitFieldNames ? '' : 'password')
     ..hasRequiredFields = false;
@@ -56,12 +56,15 @@ class LoginRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use LoginRequest() / LoginRequest.new instead')
   static LoginRequest create() => LoginRequest._();
+  static $pb.GeneratedMessage $_createMessage() => LoginRequest._();
   @$core.override
-  LoginRequest createEmptyInstance() => create();
+  LoginRequest createEmptyInstance() => LoginRequest._();
   @$core.pragma('dart2js:noInline')
-  static LoginRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<LoginRequest>(create);
+  static LoginRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<LoginRequest>(
+          LoginRequest.$_createMessage);
   static LoginRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -89,7 +92,7 @@ class LoginResponse extends $pb.GeneratedMessage {
     $core.String? refreshToken,
     $fixnum.Int64? expiresIn,
   }) {
-    final result = create();
+    final result = LoginResponse._();
     if (accessToken != null) result.accessToken = accessToken;
     if (refreshToken != null) result.refreshToken = refreshToken;
     if (expiresIn != null) result.expiresIn = expiresIn;
@@ -100,15 +103,15 @@ class LoginResponse extends $pb.GeneratedMessage {
 
   factory LoginResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      LoginResponse()..mergeFromBuffer(data, registry);
   factory LoginResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      LoginResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'LoginResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: LoginResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'accessToken')
     ..aOS(2, _omitFieldNames ? '' : 'refreshToken')
     ..aInt64(3, _omitFieldNames ? '' : 'expiresIn')
@@ -125,12 +128,15 @@ class LoginResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use LoginResponse() / LoginResponse.new instead')
   static LoginResponse create() => LoginResponse._();
+  static $pb.GeneratedMessage $_createMessage() => LoginResponse._();
   @$core.override
-  LoginResponse createEmptyInstance() => create();
+  LoginResponse createEmptyInstance() => LoginResponse._();
   @$core.pragma('dart2js:noInline')
-  static LoginResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<LoginResponse>(create);
+  static LoginResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<LoginResponse>(
+          LoginResponse.$_createMessage);
   static LoginResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -165,7 +171,7 @@ class RefreshRequest extends $pb.GeneratedMessage {
   factory RefreshRequest({
     $core.String? refreshToken,
   }) {
-    final result = create();
+    final result = RefreshRequest._();
     if (refreshToken != null) result.refreshToken = refreshToken;
     return result;
   }
@@ -174,15 +180,15 @@ class RefreshRequest extends $pb.GeneratedMessage {
 
   factory RefreshRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      RefreshRequest()..mergeFromBuffer(data, registry);
   factory RefreshRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      RefreshRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'RefreshRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: RefreshRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'refreshToken')
     ..hasRequiredFields = false;
 
@@ -197,12 +203,15 @@ class RefreshRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RefreshRequest() / RefreshRequest.new instead')
   static RefreshRequest create() => RefreshRequest._();
+  static $pb.GeneratedMessage $_createMessage() => RefreshRequest._();
   @$core.override
-  RefreshRequest createEmptyInstance() => create();
+  RefreshRequest createEmptyInstance() => RefreshRequest._();
   @$core.pragma('dart2js:noInline')
-  static RefreshRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<RefreshRequest>(create);
+  static RefreshRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<RefreshRequest>(
+          RefreshRequest.$_createMessage);
   static RefreshRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -220,7 +229,7 @@ class RefreshResponse extends $pb.GeneratedMessage {
     $core.String? accessToken,
     $fixnum.Int64? expiresIn,
   }) {
-    final result = create();
+    final result = RefreshResponse._();
     if (accessToken != null) result.accessToken = accessToken;
     if (expiresIn != null) result.expiresIn = expiresIn;
     return result;
@@ -230,15 +239,15 @@ class RefreshResponse extends $pb.GeneratedMessage {
 
   factory RefreshResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      RefreshResponse()..mergeFromBuffer(data, registry);
   factory RefreshResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      RefreshResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'RefreshResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: RefreshResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'accessToken')
     ..aInt64(2, _omitFieldNames ? '' : 'expiresIn')
     ..hasRequiredFields = false;
@@ -254,12 +263,15 @@ class RefreshResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RefreshResponse() / RefreshResponse.new instead')
   static RefreshResponse create() => RefreshResponse._();
+  static $pb.GeneratedMessage $_createMessage() => RefreshResponse._();
   @$core.override
-  RefreshResponse createEmptyInstance() => create();
+  RefreshResponse createEmptyInstance() => RefreshResponse._();
   @$core.pragma('dart2js:noInline')
-  static RefreshResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<RefreshResponse>(create);
+  static RefreshResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<RefreshResponse>(
+          RefreshResponse.$_createMessage);
   static RefreshResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -282,21 +294,21 @@ class RefreshResponse extends $pb.GeneratedMessage {
 }
 
 class LogoutRequest extends $pb.GeneratedMessage {
-  factory LogoutRequest() => create();
+  factory LogoutRequest() => LogoutRequest._();
 
   LogoutRequest._();
 
   factory LogoutRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      LogoutRequest()..mergeFromBuffer(data, registry);
   factory LogoutRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      LogoutRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'LogoutRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: LogoutRequest.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -310,12 +322,15 @@ class LogoutRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use LogoutRequest() / LogoutRequest.new instead')
   static LogoutRequest create() => LogoutRequest._();
+  static $pb.GeneratedMessage $_createMessage() => LogoutRequest._();
   @$core.override
-  LogoutRequest createEmptyInstance() => create();
+  LogoutRequest createEmptyInstance() => LogoutRequest._();
   @$core.pragma('dart2js:noInline')
-  static LogoutRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<LogoutRequest>(create);
+  static LogoutRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<LogoutRequest>(
+          LogoutRequest.$_createMessage);
   static LogoutRequest? _defaultInstance;
 }
 
@@ -323,7 +338,7 @@ class LogoutResponse extends $pb.GeneratedMessage {
   factory LogoutResponse({
     $core.int? status,
   }) {
-    final result = create();
+    final result = LogoutResponse._();
     if (status != null) result.status = status;
     return result;
   }
@@ -332,15 +347,15 @@ class LogoutResponse extends $pb.GeneratedMessage {
 
   factory LogoutResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      LogoutResponse()..mergeFromBuffer(data, registry);
   factory LogoutResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      LogoutResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'LogoutResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: LogoutResponse.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'status')
     ..hasRequiredFields = false;
 
@@ -355,12 +370,15 @@ class LogoutResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use LogoutResponse() / LogoutResponse.new instead')
   static LogoutResponse create() => LogoutResponse._();
+  static $pb.GeneratedMessage $_createMessage() => LogoutResponse._();
   @$core.override
-  LogoutResponse createEmptyInstance() => create();
+  LogoutResponse createEmptyInstance() => LogoutResponse._();
   @$core.pragma('dart2js:noInline')
-  static LogoutResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<LogoutResponse>(create);
+  static LogoutResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<LogoutResponse>(
+          LogoutResponse.$_createMessage);
   static LogoutResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -377,7 +395,7 @@ class GetOAuth2AuthorizationURLRequest extends $pb.GeneratedMessage {
   factory GetOAuth2AuthorizationURLRequest({
     $core.String? providerId,
   }) {
-    final result = create();
+    final result = GetOAuth2AuthorizationURLRequest._();
     if (providerId != null) result.providerId = providerId;
     return result;
   }
@@ -387,15 +405,15 @@ class GetOAuth2AuthorizationURLRequest extends $pb.GeneratedMessage {
   factory GetOAuth2AuthorizationURLRequest.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetOAuth2AuthorizationURLRequest()..mergeFromBuffer(data, registry);
   factory GetOAuth2AuthorizationURLRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetOAuth2AuthorizationURLRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetOAuth2AuthorizationURLRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetOAuth2AuthorizationURLRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'providerId')
     ..hasRequiredFields = false;
 
@@ -412,14 +430,19 @@ class GetOAuth2AuthorizationURLRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetOAuth2AuthorizationURLRequest() / GetOAuth2AuthorizationURLRequest.new instead')
   static GetOAuth2AuthorizationURLRequest create() =>
       GetOAuth2AuthorizationURLRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetOAuth2AuthorizationURLRequest._();
   @$core.override
-  GetOAuth2AuthorizationURLRequest createEmptyInstance() => create();
+  GetOAuth2AuthorizationURLRequest createEmptyInstance() =>
+      GetOAuth2AuthorizationURLRequest._();
   @$core.pragma('dart2js:noInline')
   static GetOAuth2AuthorizationURLRequest getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<GetOAuth2AuthorizationURLRequest>(
-          create);
+          GetOAuth2AuthorizationURLRequest.$_createMessage);
   static GetOAuth2AuthorizationURLRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -436,7 +459,7 @@ class GetOAuth2AuthorizationURLResponse extends $pb.GeneratedMessage {
   factory GetOAuth2AuthorizationURLResponse({
     $core.String? authorizationUrl,
   }) {
-    final result = create();
+    final result = GetOAuth2AuthorizationURLResponse._();
     if (authorizationUrl != null) result.authorizationUrl = authorizationUrl;
     return result;
   }
@@ -446,15 +469,15 @@ class GetOAuth2AuthorizationURLResponse extends $pb.GeneratedMessage {
   factory GetOAuth2AuthorizationURLResponse.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetOAuth2AuthorizationURLResponse()..mergeFromBuffer(data, registry);
   factory GetOAuth2AuthorizationURLResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetOAuth2AuthorizationURLResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetOAuth2AuthorizationURLResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetOAuth2AuthorizationURLResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'authorizationUrl')
     ..hasRequiredFields = false;
 
@@ -471,14 +494,19 @@ class GetOAuth2AuthorizationURLResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetOAuth2AuthorizationURLResponse() / GetOAuth2AuthorizationURLResponse.new instead')
   static GetOAuth2AuthorizationURLResponse create() =>
       GetOAuth2AuthorizationURLResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetOAuth2AuthorizationURLResponse._();
   @$core.override
-  GetOAuth2AuthorizationURLResponse createEmptyInstance() => create();
+  GetOAuth2AuthorizationURLResponse createEmptyInstance() =>
+      GetOAuth2AuthorizationURLResponse._();
   @$core.pragma('dart2js:noInline')
   static GetOAuth2AuthorizationURLResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<GetOAuth2AuthorizationURLResponse>(
-          create);
+          GetOAuth2AuthorizationURLResponse.$_createMessage);
   static GetOAuth2AuthorizationURLResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -496,7 +524,7 @@ class OAuth2ResourceOwnerPasswordRequest extends $pb.GeneratedMessage {
     $core.String? username,
     $core.String? password,
   }) {
-    final result = create();
+    final result = OAuth2ResourceOwnerPasswordRequest._();
     if (username != null) result.username = username;
     if (password != null) result.password = password;
     return result;
@@ -507,15 +535,15 @@ class OAuth2ResourceOwnerPasswordRequest extends $pb.GeneratedMessage {
   factory OAuth2ResourceOwnerPasswordRequest.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      OAuth2ResourceOwnerPasswordRequest()..mergeFromBuffer(data, registry);
   factory OAuth2ResourceOwnerPasswordRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      OAuth2ResourceOwnerPasswordRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'OAuth2ResourceOwnerPasswordRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: OAuth2ResourceOwnerPasswordRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'username')
     ..aOS(2, _omitFieldNames ? '' : 'password')
     ..hasRequiredFields = false;
@@ -533,14 +561,19 @@ class OAuth2ResourceOwnerPasswordRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use OAuth2ResourceOwnerPasswordRequest() / OAuth2ResourceOwnerPasswordRequest.new instead')
   static OAuth2ResourceOwnerPasswordRequest create() =>
       OAuth2ResourceOwnerPasswordRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      OAuth2ResourceOwnerPasswordRequest._();
   @$core.override
-  OAuth2ResourceOwnerPasswordRequest createEmptyInstance() => create();
+  OAuth2ResourceOwnerPasswordRequest createEmptyInstance() =>
+      OAuth2ResourceOwnerPasswordRequest._();
   @$core.pragma('dart2js:noInline')
   static OAuth2ResourceOwnerPasswordRequest getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<OAuth2ResourceOwnerPasswordRequest>(
-          create);
+          OAuth2ResourceOwnerPasswordRequest.$_createMessage);
   static OAuth2ResourceOwnerPasswordRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -566,7 +599,7 @@ class OAuth2ClientCredentialsRequest extends $pb.GeneratedMessage {
   factory OAuth2ClientCredentialsRequest({
     $core.String? scope,
   }) {
-    final result = create();
+    final result = OAuth2ClientCredentialsRequest._();
     if (scope != null) result.scope = scope;
     return result;
   }
@@ -575,15 +608,15 @@ class OAuth2ClientCredentialsRequest extends $pb.GeneratedMessage {
 
   factory OAuth2ClientCredentialsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      OAuth2ClientCredentialsRequest()..mergeFromBuffer(data, registry);
   factory OAuth2ClientCredentialsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      OAuth2ClientCredentialsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'OAuth2ClientCredentialsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: OAuth2ClientCredentialsRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'scope')
     ..hasRequiredFields = false;
 
@@ -600,13 +633,19 @@ class OAuth2ClientCredentialsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use OAuth2ClientCredentialsRequest() / OAuth2ClientCredentialsRequest.new instead')
   static OAuth2ClientCredentialsRequest create() =>
       OAuth2ClientCredentialsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      OAuth2ClientCredentialsRequest._();
   @$core.override
-  OAuth2ClientCredentialsRequest createEmptyInstance() => create();
+  OAuth2ClientCredentialsRequest createEmptyInstance() =>
+      OAuth2ClientCredentialsRequest._();
   @$core.pragma('dart2js:noInline')
   static OAuth2ClientCredentialsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<OAuth2ClientCredentialsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<OAuth2ClientCredentialsRequest>(
+          OAuth2ClientCredentialsRequest.$_createMessage);
   static OAuth2ClientCredentialsRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -625,7 +664,7 @@ class OAuth2ClientCredentialsResponse extends $pb.GeneratedMessage {
     $core.String? tokenType,
     $fixnum.Int64? expiresIn,
   }) {
-    final result = create();
+    final result = OAuth2ClientCredentialsResponse._();
     if (accessToken != null) result.accessToken = accessToken;
     if (tokenType != null) result.tokenType = tokenType;
     if (expiresIn != null) result.expiresIn = expiresIn;
@@ -636,15 +675,15 @@ class OAuth2ClientCredentialsResponse extends $pb.GeneratedMessage {
 
   factory OAuth2ClientCredentialsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      OAuth2ClientCredentialsResponse()..mergeFromBuffer(data, registry);
   factory OAuth2ClientCredentialsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      OAuth2ClientCredentialsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'OAuth2ClientCredentialsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: OAuth2ClientCredentialsResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'accessToken')
     ..aOS(2, _omitFieldNames ? '' : 'tokenType')
     ..aInt64(3, _omitFieldNames ? '' : 'expiresIn')
@@ -663,14 +702,19 @@ class OAuth2ClientCredentialsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use OAuth2ClientCredentialsResponse() / OAuth2ClientCredentialsResponse.new instead')
   static OAuth2ClientCredentialsResponse create() =>
       OAuth2ClientCredentialsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      OAuth2ClientCredentialsResponse._();
   @$core.override
-  OAuth2ClientCredentialsResponse createEmptyInstance() => create();
+  OAuth2ClientCredentialsResponse createEmptyInstance() =>
+      OAuth2ClientCredentialsResponse._();
   @$core.pragma('dart2js:noInline')
   static OAuth2ClientCredentialsResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<OAuth2ClientCredentialsResponse>(
-          create);
+          OAuth2ClientCredentialsResponse.$_createMessage);
   static OAuth2ClientCredentialsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -705,7 +749,7 @@ class OAuth2ProviderRefreshRequest extends $pb.GeneratedMessage {
   factory OAuth2ProviderRefreshRequest({
     $core.String? refreshToken,
   }) {
-    final result = create();
+    final result = OAuth2ProviderRefreshRequest._();
     if (refreshToken != null) result.refreshToken = refreshToken;
     return result;
   }
@@ -714,15 +758,15 @@ class OAuth2ProviderRefreshRequest extends $pb.GeneratedMessage {
 
   factory OAuth2ProviderRefreshRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      OAuth2ProviderRefreshRequest()..mergeFromBuffer(data, registry);
   factory OAuth2ProviderRefreshRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      OAuth2ProviderRefreshRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'OAuth2ProviderRefreshRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: OAuth2ProviderRefreshRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'refreshToken')
     ..hasRequiredFields = false;
 
@@ -739,13 +783,19 @@ class OAuth2ProviderRefreshRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use OAuth2ProviderRefreshRequest() / OAuth2ProviderRefreshRequest.new instead')
   static OAuth2ProviderRefreshRequest create() =>
       OAuth2ProviderRefreshRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      OAuth2ProviderRefreshRequest._();
   @$core.override
-  OAuth2ProviderRefreshRequest createEmptyInstance() => create();
+  OAuth2ProviderRefreshRequest createEmptyInstance() =>
+      OAuth2ProviderRefreshRequest._();
   @$core.pragma('dart2js:noInline')
   static OAuth2ProviderRefreshRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<OAuth2ProviderRefreshRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<OAuth2ProviderRefreshRequest>(
+          OAuth2ProviderRefreshRequest.$_createMessage);
   static OAuth2ProviderRefreshRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -765,7 +815,7 @@ class OAuth2ProviderRefreshResponse extends $pb.GeneratedMessage {
     $fixnum.Int64? expiresIn,
     $core.String? refreshToken,
   }) {
-    final result = create();
+    final result = OAuth2ProviderRefreshResponse._();
     if (accessToken != null) result.accessToken = accessToken;
     if (tokenType != null) result.tokenType = tokenType;
     if (expiresIn != null) result.expiresIn = expiresIn;
@@ -777,15 +827,15 @@ class OAuth2ProviderRefreshResponse extends $pb.GeneratedMessage {
 
   factory OAuth2ProviderRefreshResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      OAuth2ProviderRefreshResponse()..mergeFromBuffer(data, registry);
   factory OAuth2ProviderRefreshResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      OAuth2ProviderRefreshResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'OAuth2ProviderRefreshResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: OAuth2ProviderRefreshResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'accessToken')
     ..aOS(2, _omitFieldNames ? '' : 'tokenType')
     ..aInt64(3, _omitFieldNames ? '' : 'expiresIn')
@@ -805,13 +855,19 @@ class OAuth2ProviderRefreshResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use OAuth2ProviderRefreshResponse() / OAuth2ProviderRefreshResponse.new instead')
   static OAuth2ProviderRefreshResponse create() =>
       OAuth2ProviderRefreshResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      OAuth2ProviderRefreshResponse._();
   @$core.override
-  OAuth2ProviderRefreshResponse createEmptyInstance() => create();
+  OAuth2ProviderRefreshResponse createEmptyInstance() =>
+      OAuth2ProviderRefreshResponse._();
   @$core.pragma('dart2js:noInline')
   static OAuth2ProviderRefreshResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<OAuth2ProviderRefreshResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<OAuth2ProviderRefreshResponse>(
+          OAuth2ProviderRefreshResponse.$_createMessage);
   static OAuth2ProviderRefreshResponse? _defaultInstance;
 
   @$pb.TagNumber(1)

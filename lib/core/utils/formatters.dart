@@ -49,17 +49,3 @@ String formatChatDateDivider(DateTime? value) {
 
   return DateFormat('d MMMM yyyy').format(value);
 }
-
-String statusLabel(String status) {
-  return switch (status) {
-    'new' => 'Новая',
-    'in_progress' || 'progress' => 'В работе',
-    'complete' || 'done' || 'closed' || 'completed' => 'Завершена',
-    'postpone' => 'Отложена',
-    'no_project' => 'Без проекта',
-    'open' || 'todo' => 'Открыта',
-    'paused' => 'Пауза',
-    '' => 'Без статуса',
-    _ => status,
-  };
-}

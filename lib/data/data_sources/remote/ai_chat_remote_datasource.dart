@@ -5,7 +5,6 @@ import 'package:katan/core/network/grpc_client_factory.dart';
 import 'package:katan/core/storage/session_storage.dart';
 import 'package:katan/data/mappers/ai_chat_mappers.dart';
 import 'package:katan/domain/entities/ai_chat.dart' as domain;
-import 'package:katan/domain/repositories/ai_chat_repository.dart';
 import 'package:katan/generated/pb/ai_chat.pbgrpc.dart';
 
 class AiChatRemoteDataSource {
@@ -50,16 +49,12 @@ class AiChatRemoteDataSource {
 
   Future<domain.AiChatSession> createSession({
     String title = '',
-    String systemPrompt = '',
-    String templateId = '',
     domain.AiChatMapContext? mapContext,
   }) async {
     try {
       final client = await _client();
       final request = AiChatCreateSessionRequest(
         title: title,
-        systemPrompt: systemPrompt,
-        templateId: templateId,
       );
       final pbContext = toPbMapContext(mapContext);
       if (pbContext != null) {
@@ -102,7 +97,7 @@ class AiChatRemoteDataSource {
         AiChatGetMessagesRequest(sessionId: Int64(sessionId)),
         options: await _authOptions(),
       );
-      return response.messages.map(mapAiChatMessage).toList();
+      return mapAiChatMessages(response.messages);
     } on Failure {
       rethrow;
     } on GrpcError catch (e) {
@@ -112,7 +107,7 @@ class AiChatRemoteDataSource {
     }
   }
 
-  Future<AiChatStreamHandle> sendMessage({
+  Future<domain.AiChatStreamHandle> sendMessage({
     required int sessionId,
     required String userMessage,
     List<int> attachmentFileIds = const [],
@@ -163,29 +158,6 @@ class AiChatRemoteDataSource {
       rethrow;
     } on GrpcError catch (e) {
       throw _mapGrpc(e, 'Не удалось переименовать сессию');
-    } catch (e) {
-      throw NetworkFailure(e.toString());
-    }
-  }
-
-  Future<domain.AiChatSession> updateSessionSystemPrompt({
-    required int sessionId,
-    required String systemPrompt,
-  }) async {
-    try {
-      final client = await _client();
-      final response = await client.updateSessionSystemPrompt(
-        AiChatUpdateSessionSystemPromptRequest(
-          sessionId: Int64(sessionId),
-          systemPrompt: systemPrompt,
-        ),
-        options: await _authOptions(),
-      );
-      return mapAiChatSession(response);
-    } on Failure {
-      rethrow;
-    } on GrpcError catch (e) {
-      throw _mapGrpc(e, 'Не удалось сохранить системную инструкцию');
     } catch (e) {
       throw NetworkFailure(e.toString());
     }
@@ -246,7 +218,7 @@ class AiChatRemoteDataSource {
         ),
         options: await _authOptions(),
       );
-      return response.messages.map(mapAiChatMessage).toList();
+      return mapAiChatMessages(response.messages);
     } on Failure {
       rethrow;
     } on GrpcError catch (e) {
@@ -256,7 +228,7 @@ class AiChatRemoteDataSource {
     }
   }
 
-  Future<AiChatStreamHandle> regenerateAssistant({
+  Future<domain.AiChatStreamHandle> regenerateAssistant({
     required int sessionId,
     required int assistantMessageId,
   }) async {
@@ -279,7 +251,7 @@ class AiChatRemoteDataSource {
     }
   }
 
-  Future<AiChatStreamHandle> continueAssistant({
+  Future<domain.AiChatStreamHandle> continueAssistant({
     required int sessionId,
     required int assistantMessageId,
   }) async {
@@ -302,7 +274,7 @@ class AiChatRemoteDataSource {
     }
   }
 
-  Future<AiChatStreamHandle> editUserMessageAndContinue({
+  Future<domain.AiChatStreamHandle> editUserMessageAndContinue({
     required int sessionId,
     required int userMessageId,
     required String newContent,
@@ -383,11 +355,11 @@ class AiChatRemoteDataSource {
     }
   }
 
-  AiChatStreamHandle _wrapChunkStream(
+  domain.AiChatStreamHandle _wrapChunkStream(
     ResponseStream<AiChatChunk> response, {
     required String fallback,
   }) {
-    return AiChatStreamHandle(
+    return domain.AiChatStreamHandle(
       chunks: response.map(mapAiChatChunk).handleError((Object error) {
         if (error is GrpcError) {
           throw _mapGrpc(error, fallback);

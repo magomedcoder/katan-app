@@ -4,9 +4,10 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:katan/app/di.dart';
 import 'package:katan/core/utils/ai_chat_attachments.dart';
+import 'package:katan/core/utils/ai_chat_tool_steps.dart';
 import 'package:katan/core/utils/ai_chat_tool_steps_ui.dart';
 import 'package:katan/core/utils/ai_chat_write_confirm.dart';
 import 'package:katan/core/utils/ai_chat_write_diff.dart';
@@ -17,8 +18,8 @@ import 'package:katan/domain/usecases/create_ai_chat_session_usecase.dart';
 import 'package:katan/domain/usecases/delete_ai_chat_session_usecase.dart';
 import 'package:katan/domain/usecases/edit_ai_chat_user_message_usecase.dart';
 import 'package:katan/domain/usecases/fork_ai_chat_session_usecase.dart';
-import 'package:katan/domain/usecases/get_ai_chat_messages_at_version_usecase.dart';
 import 'package:katan/domain/usecases/get_ai_chat_messages_usecase.dart';
+import 'package:katan/domain/usecases/get_ai_chat_messages_at_version_usecase.dart';
 import 'package:katan/domain/usecases/get_ai_chat_session_file_usecase.dart';
 import 'package:katan/domain/usecases/get_ai_chat_sessions_usecase.dart';
 import 'package:katan/domain/usecases/get_ai_chat_status_usecase.dart';
@@ -26,7 +27,6 @@ import 'package:katan/domain/usecases/list_ai_chat_assistant_regenerations_useca
 import 'package:katan/domain/usecases/put_ai_chat_session_file_usecase.dart';
 import 'package:katan/domain/usecases/regenerate_ai_chat_assistant_usecase.dart';
 import 'package:katan/domain/usecases/send_ai_chat_message_usecase.dart';
-import 'package:katan/domain/usecases/update_ai_chat_session_system_prompt_usecase.dart';
 import 'package:katan/domain/usecases/update_ai_chat_session_title_usecase.dart';
 import 'package:katan/presentation/cubit/ai_chat_cubit.dart';
 import 'package:katan/presentation/cubit/auth_cubit.dart';
@@ -50,22 +50,21 @@ class AiChatScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => AiChatCubit(
-        getStatusUseCase: getIt<GetAiChatStatusUseCase>(),
-        getSessionsUseCase: getIt<GetAiChatSessionsUseCase>(),
-        createSessionUseCase: getIt<CreateAiChatSessionUseCase>(),
-        deleteSessionUseCase: getIt<DeleteAiChatSessionUseCase>(),
-        updateSessionTitleUseCase: getIt<UpdateAiChatSessionTitleUseCase>(),
-        updateSessionSystemPromptUseCase: getIt<UpdateAiChatSessionSystemPromptUseCase>(),
-        forkSessionUseCase: getIt<ForkAiChatSessionUseCase>(),
-        getMessagesUseCase: getIt<GetAiChatMessagesUseCase>(),
-        listAssistantRegenerationsUseCase: getIt<ListAiChatAssistantRegenerationsUseCase>(),
-        getMessagesAtVersionUseCase: getIt<GetAiChatMessagesAtVersionUseCase>(),
-        sendMessageUseCase: getIt<SendAiChatMessageUseCase>(),
-        regenerateAssistantUseCase: getIt<RegenerateAiChatAssistantUseCase>(),
-        continueAssistantUseCase: getIt<ContinueAiChatAssistantUseCase>(),
-        editUserMessageUseCase: getIt<EditAiChatUserMessageUseCase>(),
-        putSessionFileUseCase: getIt<PutAiChatSessionFileUseCase>(),
-        getSessionFileUseCase: getIt<GetAiChatSessionFileUseCase>(),
+        getAiChatStatusUseCase: getIt<GetAiChatStatusUseCase>(),
+        getAiChatSessionsUseCase: getIt<GetAiChatSessionsUseCase>(),
+        createAiChatSessionUseCase: getIt<CreateAiChatSessionUseCase>(),
+        deleteAiChatSessionUseCase: getIt<DeleteAiChatSessionUseCase>(),
+        updateAiChatSessionTitleUseCase: getIt<UpdateAiChatSessionTitleUseCase>(),
+        forkAiChatSessionUseCase: getIt<ForkAiChatSessionUseCase>(),
+        putAiChatSessionFileUseCase: getIt<PutAiChatSessionFileUseCase>(),
+        getAiChatSessionFileUseCase: getIt<GetAiChatSessionFileUseCase>(),
+        sendAiChatMessageUseCase: getIt<SendAiChatMessageUseCase>(),
+        regenerateAiChatAssistantUseCase: getIt<RegenerateAiChatAssistantUseCase>(),
+        continueAiChatAssistantUseCase: getIt<ContinueAiChatAssistantUseCase>(),
+        editAiChatUserMessageUseCase: getIt<EditAiChatUserMessageUseCase>(),
+        getAiChatMessagesAtVersionUseCase: getIt<GetAiChatMessagesAtVersionUseCase>(),
+        getAiChatMessagesUseCase: getIt<GetAiChatMessagesUseCase>(),
+        listAiChatAssistantRegenerationsUseCase: getIt<ListAiChatAssistantRegenerationsUseCase>(),
         authCubit: context.read<AuthCubit>(),
         initialMapContext: initialMapContext,
       )..bootstrap(),
@@ -116,20 +115,28 @@ class _AiChatViewState extends State<_AiChatView> {
     final allowed = status.imageUploadAvailable ? aiChatAttachmentExtensions : aiChatDocumentExtensions;
     final extensions = allowed.map((ext) => ext.startsWith('.') ? ext.substring(1) : ext).toList();
 
-    final result = await FilePicker.platform.pickFiles(
-      allowMultiple: true,
-      withData: true,
+    final files = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: extensions,
     );
-    if (!mounted || result == null || result.files.isEmpty) {
+    if (!mounted || files.isEmpty) {
       return;
     }
 
     final cubit = context.read<AiChatCubit>();
-    for (final file in result.files) {
-      final bytes = file.bytes;
-      if (bytes == null) {
+    for (final file in files) {
+      final Uint8List bytes;
+      try {
+        bytes = await file.readAsBytes();
+      } catch (_) {
+        if (!mounted) {
+          return;
+        }
+
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Не удалось прочитать ${file.name}')));
+        continue;
+      }
+      if (bytes.isEmpty) {
         if (!mounted) {
           return;
         }
@@ -242,64 +249,6 @@ class _AiChatViewState extends State<_AiChatView> {
     );
   }
 
-  Future<void> _openSettings(AiChatSession session) async {
-    final cubit = context.read<AiChatCubit>();
-    final controller = TextEditingController(text: session.systemPrompt);
-    await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) {
-        var saving = false;
-        return StatefulBuilder(
-          builder: (dialogContext, setDialogState) {
-            return AlertDialog(
-              title: const Text('Настройки чата'),
-              content: SizedBox(
-                width: 400,
-                child: TextField(
-                  controller: controller,
-                  enabled: !saving,
-                  minLines: 6,
-                  maxLines: 12,
-                  decoration: const InputDecoration(
-                    border: OutlineInputBorder(),
-                    labelText: 'Системная инструкция',
-                    hintText: 'Стиль и правила ответов для этого чата...',
-                    alignLabelWithHint: true,
-                  ),
-                ),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: saving ? null : () => Navigator.pop(dialogContext, false),
-                  child: const Text('Отмена'),
-                ),
-                FilledButton(
-                  onPressed: saving
-                    ? null
-                    : () async {
-                      setDialogState(() => saving = true);
-                      await cubit.updateSystemPrompt(controller.text);
-                      if (dialogContext.mounted) {
-                        Navigator.pop(dialogContext, true);
-                      }
-                    },
-                  child: saving
-                    ? const SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                    : const Text('Сохранить'),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
-    controller.dispose();
-  }
-
   Future<void> _editUserMessage(AiChatMessage message) async {
     final controller = TextEditingController(text: message.content);
     final next = await showDialog<String>(
@@ -379,10 +328,12 @@ class _AiChatViewState extends State<_AiChatView> {
           label: chip.label,
           text: chip.prompt,
       )),
-      ...status.quickPrompts.map((prompt) => _ComposerChip(
-          label: prompt.label,
-          text: prompt.text,
-      )),
+      ...status.quickPrompts
+          .where((prompt) => !isInternalQuickPromptId(prompt.id))
+          .map((prompt) => _ComposerChip(
+              label: prompt.label,
+              text: prompt.text,
+          )),
     ];
   }
 
@@ -398,7 +349,7 @@ class _AiChatViewState extends State<_AiChatView> {
           return true;
         }
 
-        if (next is AiChatReady && prev is AiChatReady && next.streaming && next.messages.isNotEmpty && (next.messages.last.content != prev.messages.last.content || next.messages.last.reasoning != prev.messages.last.reasoning)) {
+        if (next is AiChatReady && prev is AiChatReady && next.streaming && next.messages.isNotEmpty && next.messages.last.content != prev.messages.last.content) {
           return true;
         }
 
@@ -475,13 +426,6 @@ class _AiChatViewState extends State<_AiChatView> {
               ),
               actions: [
                 IconButton(
-                  tooltip: 'Настройки сессии',
-                  onPressed: streaming || selectedSession == null
-                    ? null
-                    : () => _openSettings(selectedSession),
-                  icon: const Icon(Icons.tune),
-                ),
-                IconButton(
                   tooltip: 'Сессии',
                   onPressed: streaming ? null : _openSessionsSheet,
                   icon: const Icon(Icons.forum_outlined),
@@ -504,19 +448,13 @@ class _AiChatViewState extends State<_AiChatView> {
             ),
             body: Column(
               children: [
-                if (status.mcpAvailable || status.webSearchAvailable || status.integrationsAvailable)
+                if (status.mcpAvailable || status.integrationsAvailable)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
                     child: Wrap(
                       spacing: 6,
                       runSpacing: 4,
                       children: [
-                        if (status.webSearchAvailable)
-                          const Chip(
-                            visualDensity: VisualDensity.compact,
-                            label: Text('Web search'),
-                            avatar: Icon(Icons.travel_explore, size: 16),
-                          ),
                         if (status.mcpAvailable)
                           const Chip(
                             visualDensity: VisualDensity.compact,
@@ -611,13 +549,21 @@ class _AiChatViewState extends State<_AiChatView> {
                       },
                     ),
                   ),
-                if (shouldShowWriteConfirmBar(messages: messages, streaming: streaming))
+                if (shouldShowWriteConfirmBar(
+                  messages: messages,
+                  streaming: streaming,
+                  status: status,
+                ))
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
                     child: _WriteConfirmBar(
                       enabled: !streaming && !uploadingAttachment,
-                      onApply: () => context.read<AiChatCubit>().sendMessage(writeConfirmApplyPrompt),
-                      onDryRun: () => context.read<AiChatCubit>().sendMessage(writeConfirmDryRunPrompt),
+                      onApply: () => context.read<AiChatCubit>().sendMessage(
+                        writeConfirmPromptText(
+                          status: status,
+                          id: writeConfirmApplyPromptId,
+                        ),
+                      ),
                     ),
                   ),
                 if (pendingAttachments.isNotEmpty || uploadingAttachment)
@@ -714,7 +660,10 @@ class _AiChatViewState extends State<_AiChatView> {
 }
 
 class _ComposerChip {
-  const _ComposerChip({required this.label, required this.text});
+  const _ComposerChip({
+    required this.label,
+    required this.text,
+  });
 
   final String label;
   final String text;
@@ -837,7 +786,6 @@ class _SessionsPage extends StatelessWidget {
         final ready = state is AiChatReady ? state : null;
         final sessions = ready?.sessions ?? const <AiChatSession>[];
         final selectedSessionId = ready?.selectedSessionId;
-        final templates = ready?.status.sessionTemplates ?? const <AiChatSessionTemplate>[];
         final streaming = ready?.streaming ?? false;
 
         if (ready == null) {
@@ -847,32 +795,6 @@ class _SessionsPage extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (templates.isNotEmpty)
-              SizedBox(
-                height: 48,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                  itemCount: templates.length,
-                  separatorBuilder: (_, index) => const SizedBox(width: 8),
-                  itemBuilder: (context, index) {
-                    final template = templates[index];
-                    return Tooltip(
-                      message: template.description.isEmpty ? template.title : template.description,
-                      child: ActionChip(
-                        label: Text(template.title),
-                        onPressed: streaming
-                          ? null
-                          : () {
-                            context.read<AiChatCubit>().createSession(templateId: template.id);
-                            Navigator.pop(context);
-                          },
-                      ),
-                    );
-                  },
-                ),
-              ),
-            const Divider(height: 1),
             Expanded(
               child: sessions.isEmpty
                 ? const EmptyState(
@@ -953,6 +875,7 @@ class _MessageBubble extends StatelessWidget {
       showVersions ||
       message.content.isNotEmpty
     );
+    final displayToolSteps = toolStepsForDisplay(message);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
@@ -1008,18 +931,13 @@ class _MessageBubble extends StatelessWidget {
                       ),
                     ),
                   ),
-                if (message.toolSteps.isNotEmpty)
+                if (displayToolSteps.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: _ToolStepsPanel(
-                      steps: message.toolSteps,
-                      streaming: message.isStreaming,
+                      steps: displayToolSteps,
+                      streaming: message.isStreaming || message.toolsPhase,
                     ),
-                  ),
-                if (message.reasoning.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: _ReasoningBlock(reasoning: message.reasoning),
                   ),
                 if (isUser)
                   if (message.content.isNotEmpty)
@@ -1132,85 +1050,61 @@ class _MessageBubble extends StatelessWidget {
   }
 }
 
-class _ReasoningBlock extends StatefulWidget {
-  const _ReasoningBlock({required this.reasoning});
-
-  final String reasoning;
-
-  @override
-  State<_ReasoningBlock> createState() => _ReasoningBlockState();
-}
-
-class _ReasoningBlockState extends State<_ReasoningBlock> {
-  var _expanded = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Material(
-      color: theme.colorScheme.surfaceContainerHigh.withValues(alpha: 0.55),
-      borderRadius: BorderRadius.circular(10),
-      child: InkWell(
-        onTap: () => setState(() => _expanded = !_expanded),
-        borderRadius: BorderRadius.circular(10),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(
-                    _expanded ? Icons.expand_less : Icons.expand_more,
-                    size: 18,
-                    color: theme.colorScheme.outline,
-                  ),
-                  const SizedBox(width: 4),
-                  Text('Рассуждение', style: theme.textTheme.labelMedium),
-                  const Spacer(),
-                  Text(
-                    '${widget.reasoning.trim().length} симв.',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.outline,
-                    ),
-                  ),
-                ],
-              ),
-              if (_expanded) ...[
-                const SizedBox(height: 6),
-                Text(widget.reasoning, style: theme.textTheme.bodySmall),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ToolStepsPanel extends StatelessWidget {
+class _ToolStepsPanel extends StatefulWidget {
   const _ToolStepsPanel({
     required this.steps,
     required this.streaming,
   });
 
-  final List<AiChatToolStep> steps;
+  final List<AiChatProcessStep> steps;
   final bool streaming;
+
+  @override
+  State<_ToolStepsPanel> createState() => _ToolStepsPanelState();
+}
+
+class _ToolStepsPanelState extends State<_ToolStepsPanel> {
+  bool _panelOpen = true;
+  final Set<String> _openStepKeys = <String>{};
+
+  @override
+  void didUpdateWidget(covariant _ToolStepsPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final activeCount = _activeCount(widget.steps, widget.streaming);
+    if (activeCount > 0 && !_panelOpen) {
+      _panelOpen = true;
+    }
+  }
+
+  int _activeCount(List<AiChatProcessStep> steps, bool streaming) {
+    return steps.where((step) {
+      final raw = step.status.trim();
+      final status = normalizeAiChatToolStepStatus(raw);
+      return status == AiChatToolStepStatus.running || (streaming && raw.isEmpty);
+    }).length;
+  }
+
+  String _stepKey(AiChatProcessStep step, int index) {
+    final name = step.toolName.trim();
+    if (name.isNotEmpty) {
+      return name;
+    }
+    return '${step.displayName}-$index';
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final visible = steps.where((step) => step.displayName.trim().isNotEmpty)
-        .where((step) => !isAiChatPrepToolStepName(step.displayName))
-        .toList();
+    final visible = widget.steps;
     if (visible.isEmpty) {
       return const SizedBox.shrink();
     }
 
-    final activeCount = visible.where((step) {
-      final status = normalizeAiChatToolStepStatus(step.status);
-      return status == AiChatToolStepStatus.running || (streaming && step.status.trim().isEmpty);
-    }).length;
+    final activeCount = _activeCount(visible, widget.streaming);
+    final headerLabel = activeCount > 0
+        ? 'Выполняется $activeCount ${pluralAiChatTools(activeCount)}'
+        : 'Инструменты ${visible.length}';
+    final toggleLabel = _panelOpen ? 'Свернуть' : 'Развернуть ${visible.length}';
 
     return Container(
       width: double.infinity,
@@ -1222,120 +1116,205 @@ class _ToolStepsPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (activeCount > 0)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 4),
-              child: Text(
-                'Выполняется $activeCount ${pluralAiChatTools(activeCount)}',
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          ...visible.map((step) {
-            final status = normalizeAiChatToolStepStatus(
-              step.status.isEmpty && streaming ? 'running' : step.status,
-            );
-            final category = normalizeAiChatToolCategory(step.category);
-            final statusColor = switch (status) {
-              AiChatToolStepStatus.running => Colors.amber.shade700,
-              AiChatToolStepStatus.ok => Colors.green.shade700,
-              AiChatToolStepStatus.error => theme.colorScheme.error,
-            };
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          InkWell(
+            onTap: () => setState(() => _panelOpen = !_panelOpen),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(top: 5),
-                    child: Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: _categoryDotColor(category, theme),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          aiChatToolCategoryLabel(category).toUpperCase(),
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            letterSpacing: 0.4,
-                            color: theme.colorScheme.outline,
-                          ),
-                        ),
-                        Text(
-                          aiChatToolStepShortTitle(step.displayName),
-                          style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
-                        ),
-                      ],
+                    child: Text(
+                      headerLabel,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        aiChatToolStatusLabel(status),
-                        style: theme.textTheme.labelSmall?.copyWith(color: statusColor),
-                      ),
-                      const SizedBox(width: 4),
-                      if (status == AiChatToolStepStatus.running)
-                        SizedBox(
-                          width: 12,
-                          height: 12,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 1.5,
-                            color: statusColor,
-                          ),
-                        )
-                      else
-                        Icon(
-                          status == AiChatToolStepStatus.error ? Icons.cancel_outlined : Icons.check_circle_outline,
-                          size: 14,
-                          color: statusColor,
-                        ),
-                    ],
+                  Text(
+                    toggleLabel,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.outline,
+                    ),
                   ),
                 ],
               ),
-            );
-          }),
-          const SizedBox(height: 4),
+            ),
+          ),
+          if (_panelOpen) ...[
+            for (var index = 0; index < visible.length; index++)
+              _buildStepRow(theme, visible[index], index),
+            const SizedBox(height: 4),
+          ],
         ],
       ),
     );
   }
 
-  Color _categoryDotColor(AiChatToolCategory category, ThemeData theme) {
-    return switch (category) {
-      AiChatToolCategory.katan => theme.colorScheme.primary,
-      AiChatToolCategory.billing => const Color(0xFF0284C7),
-      AiChatToolCategory.bitrix => Colors.amber.shade700,
-      AiChatToolCategory.glaber => Colors.deepPurple.shade400,
-      AiChatToolCategory.mcp => const Color(0xFF0D9488),
-      AiChatToolCategory.builtin || AiChatToolCategory.unknown =>
-        theme.colorScheme.outline,
+  Widget _buildStepRow(ThemeData theme, AiChatProcessStep step, int index) {
+    final rawStatus = step.status.trim();
+    final status = normalizeAiChatToolStepStatus(
+      rawStatus.isEmpty && widget.streaming ? 'running' : rawStatus,
+    );
+    final statusColor = switch (status) {
+      AiChatToolStepStatus.running => Colors.amber.shade700,
+      AiChatToolStepStatus.ok => Colors.green.shade700,
+      AiChatToolStepStatus.error => theme.colorScheme.error,
     };
+    final key = _stepKey(step, index);
+    final hasDetails = step.summary.trim().isNotEmpty || step.fields.isNotEmpty;
+    final open = _openStepKeys.contains(key);
+    final categoryLabel = aiChatToolCategoryLabel(step.category);
+
+    return InkWell(
+      onTap: hasDetails
+          ? () => setState(() {
+                if (open) {
+                  _openStepKeys.remove(key);
+                } else {
+                  _openStepKeys.add(key);
+                }
+              })
+          : null,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 5),
+              child: Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: aiChatToolCategoryDotColor(step.category, theme),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    categoryLabel.toUpperCase(),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      letterSpacing: 0.4,
+                      color: theme.colorScheme.outline,
+                    ),
+                  ),
+                  Text(
+                    aiChatToolStepTitle(step.displayName),
+                    style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                  if (open && hasDetails) ...[
+                    if (step.summary.trim().isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text(
+                          step.summary.trim(),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                            height: 1.3,
+                          ),
+                        ),
+                      ),
+                    if (step.fields.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: theme.colorScheme.outlineVariant),
+                            color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              for (final field in step.fields)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 2),
+                                  child: Text.rich(
+                                    TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: '${field.label}: ',
+                                          style: theme.textTheme.labelSmall?.copyWith(
+                                            color: theme.colorScheme.outline,
+                                          ),
+                                        ),
+                                        TextSpan(
+                                          text: field.value,
+                                          style: theme.textTheme.labelSmall?.copyWith(
+                                            color: theme.colorScheme.onSurface,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (hasDetails)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: Text(
+                      open ? 'Скрыть' : 'Детали',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.outline,
+                      ),
+                    ),
+                  ),
+                Text(
+                  aiChatToolStatusLabel(status),
+                  style: theme.textTheme.labelSmall?.copyWith(color: statusColor),
+                ),
+                const SizedBox(width: 4),
+                if (status == AiChatToolStepStatus.running)
+                  SizedBox(
+                    width: 12,
+                    height: 12,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 1.5,
+                      color: statusColor,
+                    ),
+                  )
+                else
+                  Icon(
+                    status == AiChatToolStepStatus.error ? Icons.cancel_outlined : Icons.check_circle_outline,
+                    size: 14,
+                    color: statusColor,
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
+
 }
 
 class _WriteConfirmBar extends StatelessWidget {
   const _WriteConfirmBar({
     required this.enabled,
     required this.onApply,
-    required this.onDryRun,
   });
 
   final bool enabled;
   final VoidCallback onApply;
-  final VoidCallback onDryRun;
 
   @override
   Widget build(BuildContext context) {
@@ -1352,25 +1331,15 @@ class _WriteConfirmBar extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Preview готов. Подтвердите запись в Katan или сначала проверьте dry-run.',
+            'Preview готов. Подтвердите запись в Katan.',
             style: theme.textTheme.bodySmall?.copyWith(
               color: Colors.amber.shade900,
             ),
           ),
           const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              FilledButton(
-                onPressed: enabled ? onApply : null,
-                child: const Text('Да, применить'),
-              ),
-              OutlinedButton(
-                onPressed: enabled ? onDryRun : null,
-                child: const Text('Сначала пробный запуск'),
-              ),
-            ],
+          FilledButton(
+            onPressed: enabled ? onApply : null,
+            child: const Text('Да, применить'),
           ),
         ],
       ),

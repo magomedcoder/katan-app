@@ -20,55 +20,14 @@ const AiChatChunkKind$json = {
   '1': 'AiChatChunkKind',
   '2': [
     {'1': 'AI_CHAT_CHUNK_TEXT', '2': 0},
-    {'1': 'AI_CHAT_CHUNK_REASONING', '2': 1},
-    {'1': 'AI_CHAT_CHUNK_NOTICE', '2': 2},
-    {'1': 'AI_CHAT_CHUNK_TOOL_STATUS', '2': 3},
+    {'1': 'AI_CHAT_CHUNK_TOOL_STATUS', '2': 1},
   ],
 };
 
 /// Descriptor for `AiChatChunkKind`. Decode as a `google.protobuf.EnumDescriptorProto`.
 final $typed_data.Uint8List aiChatChunkKindDescriptor = $convert.base64Decode(
-    'Cg9BaUNoYXRDaHVua0tpbmQSFgoSQUlfQ0hBVF9DSFVOS19URVhUEAASGwoXQUlfQ0hBVF9DSF'
-    'VOS19SRUFTT05JTkcQARIYChRBSV9DSEFUX0NIVU5LX05PVElDRRACEh0KGUFJX0NIQVRfQ0hV'
-    'TktfVE9PTF9TVEFUVVMQAw==');
-
-@$core.Deprecated('Use aiChatSessionTemplateDescriptor instead')
-const AiChatSessionTemplate$json = {
-  '1': 'AiChatSessionTemplate',
-  '2': [
-    {'1': 'id', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'id'},
-    {'1': 'title', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'title'},
-    {'1': 'description', '3': 3, '4': 1, '5': 9, '8': {}, '10': 'description'},
-    {
-      '1': 'system_prompt',
-      '3': 4,
-      '4': 1,
-      '5': 9,
-      '8': {},
-      '10': 'systemPrompt'
-    },
-    {
-      '1': 'integrations_enabled',
-      '3': 5,
-      '4': 1,
-      '5': 8,
-      '8': {},
-      '10': 'integrationsEnabled'
-    },
-    {'1': 'mcp_enabled', '3': 6, '4': 1, '5': 8, '8': {}, '10': 'mcpEnabled'},
-  ],
-};
-
-/// Descriptor for `AiChatSessionTemplate`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatSessionTemplateDescriptor = $convert.base64Decode(
-    'ChVBaUNoYXRTZXNzaW9uVGVtcGxhdGUSMAoCaWQYASABKAlCIJJBHTIb0YHQutC+0YDQviDQvt'
-    'C/0LjRgdCw0L3QuNC1UgJpZBI2CgV0aXRsZRgCIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/Q'
-    'uNGB0LDQvdC40LVSBXRpdGxlEkIKC2Rlc2NyaXB0aW9uGAMgASgJQiCSQR0yG9GB0LrQvtGA0L'
-    '4g0L7Qv9C40YHQsNC90LjQtVILZGVzY3JpcHRpb24SRQoNc3lzdGVtX3Byb21wdBgEIAEoCUIg'
-    'kkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSDHN5c3RlbVByb21wdBJTChRpbnRlZ3'
-    'JhdGlvbnNfZW5hYmxlZBgFIAEoCEIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVS'
-    'E2ludGVncmF0aW9uc0VuYWJsZWQSQQoLbWNwX2VuYWJsZWQYBiABKAhCIJJBHTIb0YHQutC+0Y'
-    'DQviDQvtC/0LjRgdCw0L3QuNC1UgptY3BFbmFibGVk');
+    'Cg9BaUNoYXRDaHVua0tpbmQSFgoSQUlfQ0hBVF9DSFVOS19URVhUEAASHQoZQUlfQ0hBVF9DSF'
+    'VOS19UT09MX1NUQVRVUxAB');
 
 @$core.Deprecated('Use aiChatQuickPromptDescriptor instead')
 const AiChatQuickPrompt$json = {
@@ -188,34 +147,10 @@ const AiChatSession$json = {
       '8': {},
       '10': 'modelReasoningEnabled'
     },
-    {
-      '1': 'tools_enabled',
-      '3': 11,
-      '4': 1,
-      '5': 8,
-      '8': {},
-      '10': 'toolsEnabled'
-    },
-    {
-      '1': 'web_search_enabled',
-      '3': 12,
-      '4': 1,
-      '5': 8,
-      '8': {},
-      '10': 'webSearchEnabled'
-    },
-    {
-      '1': 'web_search_provider',
-      '3': 13,
-      '4': 1,
-      '5': 9,
-      '8': {},
-      '10': 'webSearchProvider'
-    },
-    {'1': 'mcp_enabled', '3': 14, '4': 1, '5': 8, '8': {}, '10': 'mcpEnabled'},
+    {'1': 'mcp_enabled', '3': 11, '4': 1, '5': 8, '8': {}, '10': 'mcpEnabled'},
     {
       '1': 'mcp_server_ids',
-      '3': 15,
+      '3': 12,
       '4': 3,
       '5': 3,
       '8': {},
@@ -223,7 +158,7 @@ const AiChatSession$json = {
     },
     {
       '1': 'map_context',
-      '3': 16,
+      '3': 13,
       '4': 1,
       '5': 11,
       '6': '.katan.AiChatMapContext',
@@ -234,7 +169,7 @@ const AiChatSession$json = {
     },
     {
       '1': 'integrations_enabled',
-      '3': 17,
+      '3': 14,
       '4': 1,
       '5': 8,
       '8': {},
@@ -264,18 +199,29 @@ final $typed_data.Uint8List aiChatSessionDescriptor = $convert.base64Decode(
     'GB0LDQvdC40LVIA1IOdGltZW91dFNlY29uZHOIAQESRwoOc3RvcF9zZXF1ZW5jZXMYCSADKAlC'
     'IJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ug1zdG9wU2VxdWVuY2VzElgKF21vZG'
     'VsX3JlYXNvbmluZ19lbmFibGVkGAogASgIQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC9'
-    '0LjQtVIVbW9kZWxSZWFzb25pbmdFbmFibGVkEkUKDXRvb2xzX2VuYWJsZWQYCyABKAhCIJJBHT'
-    'Ib0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ugx0b29sc0VuYWJsZWQSTgoSd2ViX3NlYXJj'
-    'aF9lbmFibGVkGAwgASgIQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIQd2ViU2'
-    'VhcmNoRW5hYmxlZBJQChN3ZWJfc2VhcmNoX3Byb3ZpZGVyGA0gASgJQiCSQR0yG9GB0LrQvtGA'
-    '0L4g0L7Qv9C40YHQsNC90LjQtVIRd2ViU2VhcmNoUHJvdmlkZXISQQoLbWNwX2VuYWJsZWQYDi'
-    'ABKAhCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgptY3BFbmFibGVkEkYKDm1j'
-    'cF9zZXJ2ZXJfaWRzGA8gAygDQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIMbW'
-    'NwU2VydmVySWRzEl8KC21hcF9jb250ZXh0GBAgASgLMhcua2F0YW4uQWlDaGF0TWFwQ29udGV4'
-    'dEIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVIBFIKbWFwQ29udGV4dIgBARJTCh'
-    'RpbnRlZ3JhdGlvbnNfZW5hYmxlZBgRIAEoCEIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQ'
-    'vdC40LVSE2ludGVncmF0aW9uc0VuYWJsZWRCDgoMX3RlbXBlcmF0dXJlQggKBl90b3BfcEIICg'
-    'ZfdG9wX2tCEgoQX3RpbWVvdXRfc2Vjb25kc0IOCgxfbWFwX2NvbnRleHQ=');
+    '0LjQtVIVbW9kZWxSZWFzb25pbmdFbmFibGVkEkEKC21jcF9lbmFibGVkGAsgASgIQiCSQR0yG9'
+    'GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIKbWNwRW5hYmxlZBJGCg5tY3Bfc2VydmVyX2lk'
+    'cxgMIAMoA0IgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSDG1jcFNlcnZlcklkcx'
+    'JfCgttYXBfY29udGV4dBgNIAEoCzIXLmthdGFuLkFpQ2hhdE1hcENvbnRleHRCIJJBHTIb0YHQ'
+    'utC+0YDQviDQvtC/0LjRgdCw0L3QuNC1SARSCm1hcENvbnRleHSIAQESUwoUaW50ZWdyYXRpb2'
+    '5zX2VuYWJsZWQYDiABKAhCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UhNpbnRl'
+    'Z3JhdGlvbnNFbmFibGVkQg4KDF90ZW1wZXJhdHVyZUIICgZfdG9wX3BCCAoGX3RvcF9rQhIKEF'
+    '90aW1lb3V0X3NlY29uZHNCDgoMX21hcF9jb250ZXh0');
+
+@$core.Deprecated('Use aiChatToolFieldDescriptor instead')
+const AiChatToolField$json = {
+  '1': 'AiChatToolField',
+  '2': [
+    {'1': 'label', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'label'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'value'},
+  ],
+};
+
+/// Descriptor for `AiChatToolField`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List aiChatToolFieldDescriptor = $convert.base64Decode(
+    'Cg9BaUNoYXRUb29sRmllbGQSNgoFbGFiZWwYASABKAlCIJJBHTIb0YHQutC+0YDQviDQvtC/0L'
+    'jRgdCw0L3QuNC1UgVsYWJlbBI2CgV2YWx1ZRgCIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/Q'
+    'uNGB0LDQvdC40LVSBXZhbHVl');
 
 @$core.Deprecated('Use aiChatToolStepDescriptor instead')
 const AiChatToolStep$json = {
@@ -284,6 +230,17 @@ const AiChatToolStep$json = {
     {'1': 'display_name', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'displayName'},
     {'1': 'status', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'status'},
     {'1': 'category', '3': 3, '4': 1, '5': 9, '8': {}, '10': 'category'},
+    {'1': 'tool_name', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'toolName'},
+    {'1': 'summary', '3': 5, '4': 1, '5': 9, '8': {}, '10': 'summary'},
+    {
+      '1': 'fields',
+      '3': 6,
+      '4': 3,
+      '5': 11,
+      '6': '.katan.AiChatToolField',
+      '8': {},
+      '10': 'fields'
+    },
   ],
 };
 
@@ -292,7 +249,11 @@ final $typed_data.Uint8List aiChatToolStepDescriptor = $convert.base64Decode(
     'Cg5BaUNoYXRUb29sU3RlcBJDCgxkaXNwbGF5X25hbWUYASABKAlCIJJBHTIb0YHQutC+0YDQvi'
     'DQvtC/0LjRgdCw0L3QuNC1UgtkaXNwbGF5TmFtZRI4CgZzdGF0dXMYAiABKAlCIJJBHTIb0YHQ'
     'utC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgZzdGF0dXMSPAoIY2F0ZWdvcnkYAyABKAlCIJJBHT'
-    'Ib0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UghjYXRlZ29yeQ==');
+    'Ib0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UghjYXRlZ29yeRI9Cgl0b29sX25hbWUYBCAB'
+    'KAlCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ugh0b29sTmFtZRI6CgdzdW1tYX'
+    'J5GAUgASgJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIHc3VtbWFyeRJQCgZm'
+    'aWVsZHMYBiADKAsyFi5rYXRhbi5BaUNoYXRUb29sRmllbGRCIJJBHTIb0YHQutC+0YDQviDQvt'
+    'C/0LjRgdCw0L3QuNC1UgZmaWVsZHM=');
 
 @$core.Deprecated('Use aiChatMessageDescriptor instead')
 const AiChatMessage$json = {
@@ -301,7 +262,6 @@ const AiChatMessage$json = {
     {'1': 'id', '3': 1, '4': 1, '5': 3, '8': {}, '10': 'id'},
     {'1': 'role', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'role'},
     {'1': 'content', '3': 3, '4': 1, '5': 9, '8': {}, '10': 'content'},
-    {'1': 'reasoning', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'reasoning'},
     {'1': 'created_at', '3': 5, '4': 1, '5': 3, '8': {}, '10': 'createdAt'},
     {
       '1': 'attachment_file_id',
@@ -336,13 +296,12 @@ final $typed_data.Uint8List aiChatMessageDescriptor = $convert.base64Decode(
     'Cg1BaUNoYXRNZXNzYWdlEjAKAmlkGAEgASgDQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsN'
     'C90LjQtVICaWQSNAoEcm9sZRgCIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC4'
     '0LVSBHJvbGUSOgoHY29udGVudBgDIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvd'
-    'C40LVSB2NvbnRlbnQSPgoJcmVhc29uaW5nGAQgASgJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C4'
-    '0YHQsNC90LjQtVIJcmVhc29uaW5nEj8KCmNyZWF0ZWRfYXQYBSABKANCIJJBHTIb0YHQutC+0Y'
-    'DQviDQvtC/0LjRgdCw0L3QuNC1UgljcmVhdGVkQXQSTgoSYXR0YWNobWVudF9maWxlX2lkGAYg'
-    'ASgDQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIQYXR0YWNobWVudEZpbGVJZB'
-    'JJCg9hdHRhY2htZW50X25hbWUYByABKAlCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3Q'
-    'uNC1Ug5hdHRhY2htZW50TmFtZRJWCgp0b29sX3N0ZXBzGAggAygLMhUua2F0YW4uQWlDaGF0VG'
-    '9vbFN0ZXBCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ugl0b29sU3RlcHM=');
+    'C40LVSB2NvbnRlbnQSPwoKY3JlYXRlZF9hdBgFIAEoA0IgkkEdMhvRgdC60L7RgNC+INC+0L/Q'
+    'uNGB0LDQvdC40LVSCWNyZWF0ZWRBdBJOChJhdHRhY2htZW50X2ZpbGVfaWQYBiABKANCIJJBHT'
+    'Ib0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UhBhdHRhY2htZW50RmlsZUlkEkkKD2F0dGFj'
+    'aG1lbnRfbmFtZRgHIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSDmF0dG'
+    'FjaG1lbnROYW1lElYKCnRvb2xfc3RlcHMYCCADKAsyFS5rYXRhbi5BaUNoYXRUb29sU3RlcEIg'
+    'kkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSCXRvb2xTdGVwcw==');
 
 @$core.Deprecated('Use aiChatSendRequestDescriptor instead')
 const AiChatSendRequest$json = {
@@ -497,10 +456,9 @@ const AiChatAssistantFinal$json = {
       '10': 'assistantMessageId'
     },
     {'1': 'text', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'text'},
-    {'1': 'reasoning', '3': 3, '4': 1, '5': 9, '8': {}, '10': 'reasoning'},
     {
       '1': 'tool_steps',
-      '3': 4,
+      '3': 3,
       '4': 3,
       '5': 11,
       '6': '.katan.AiChatToolStep',
@@ -514,22 +472,20 @@ const AiChatAssistantFinal$json = {
 final $typed_data.Uint8List aiChatAssistantFinalDescriptor = $convert.base64Decode(
     'ChRBaUNoYXRBc3Npc3RhbnRGaW5hbBJSChRhc3Npc3RhbnRfbWVzc2FnZV9pZBgBIAEoA0Igkk'
     'EdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSEmFzc2lzdGFudE1lc3NhZ2VJZBI0CgR0'
-    'ZXh0GAIgASgJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIEdGV4dBI+CglyZW'
-    'Fzb25pbmcYAyABKAlCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UglyZWFzb25p'
-    'bmcSVgoKdG9vbF9zdGVwcxgEIAMoCzIVLmthdGFuLkFpQ2hhdFRvb2xTdGVwQiCSQR0yG9GB0L'
-    'rQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIJdG9vbFN0ZXBz');
+    'ZXh0GAIgASgJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIEdGV4dBJWCgp0b2'
+    '9sX3N0ZXBzGAMgAygLMhUua2F0YW4uQWlDaGF0VG9vbFN0ZXBCIJJBHTIb0YHQutC+0YDQviDQ'
+    'vtC/0LjRgdCw0L3QuNC1Ugl0b29sU3RlcHM=');
 
 @$core.Deprecated('Use aiChatChunkDescriptor instead')
 const AiChatChunk$json = {
   '1': 'AiChatChunk',
   '2': [
     {'1': 'content', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'content'},
-    {'1': 'reasoning', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'reasoning'},
-    {'1': 'done', '3': 3, '4': 1, '5': 8, '8': {}, '10': 'done'},
-    {'1': 'session_id', '3': 4, '4': 1, '5': 3, '8': {}, '10': 'sessionId'},
+    {'1': 'done', '3': 2, '4': 1, '5': 8, '8': {}, '10': 'done'},
+    {'1': 'session_id', '3': 3, '4': 1, '5': 3, '8': {}, '10': 'sessionId'},
     {
       '1': 'session_title',
-      '3': 5,
+      '3': 4,
       '4': 1,
       '5': 9,
       '8': {},
@@ -537,7 +493,7 @@ const AiChatChunk$json = {
     },
     {
       '1': 'kind',
-      '3': 6,
+      '3': 5,
       '4': 1,
       '5': 14,
       '6': '.katan.AiChatChunkKind',
@@ -546,7 +502,7 @@ const AiChatChunk$json = {
     },
     {
       '1': 'assistant_final',
-      '3': 7,
+      '3': 6,
       '4': 1,
       '5': 11,
       '6': '.katan.AiChatAssistantFinal',
@@ -555,23 +511,32 @@ const AiChatChunk$json = {
       '10': 'assistantFinal',
       '17': true
     },
-    {'1': 'tool_name', '3': 8, '4': 1, '5': 9, '8': {}, '10': 'toolName'},
+    {'1': 'tool_name', '3': 7, '4': 1, '5': 9, '8': {}, '10': 'toolName'},
     {
       '1': 'tool_display_name',
-      '3': 9,
+      '3': 8,
       '4': 1,
       '5': 9,
       '8': {},
       '10': 'toolDisplayName'
     },
-    {'1': 'tool_status', '3': 10, '4': 1, '5': 9, '8': {}, '10': 'toolStatus'},
+    {'1': 'tool_status', '3': 9, '4': 1, '5': 9, '8': {}, '10': 'toolStatus'},
     {
       '1': 'tool_category',
-      '3': 11,
+      '3': 10,
       '4': 1,
       '5': 9,
       '8': {},
       '10': 'toolCategory'
+    },
+    {
+      '1': 'tool_fields',
+      '3': 11,
+      '4': 3,
+      '5': 11,
+      '6': '.katan.AiChatToolField',
+      '8': {},
+      '10': 'toolFields'
     },
   ],
   '8': [
@@ -582,20 +547,21 @@ const AiChatChunk$json = {
 /// Descriptor for `AiChatChunk`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List aiChatChunkDescriptor = $convert.base64Decode(
     'CgtBaUNoYXRDaHVuaxI6Cgdjb250ZW50GAEgASgJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40Y'
-    'HQsNC90LjQtVIHY29udGVudBI+CglyZWFzb25pbmcYAiABKAlCIJJBHTIb0YHQutC+0YDQviDQ'
-    'vtC/0LjRgdCw0L3QuNC1UglyZWFzb25pbmcSNAoEZG9uZRgDIAEoCEIgkkEdMhvRgdC60L7RgN'
-    'C+INC+0L/QuNGB0LDQvdC40LVSBGRvbmUSPwoKc2Vzc2lvbl9pZBgEIAEoA0IgkkEdMhvRgdC6'
-    '0L7RgNC+INC+0L/QuNGB0LDQvdC40LVSCXNlc3Npb25JZBJFCg1zZXNzaW9uX3RpdGxlGAUgAS'
-    'gJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIMc2Vzc2lvblRpdGxlEkwKBGtp'
-    'bmQYBiABKA4yFi5rYXRhbi5BaUNoYXRDaHVua0tpbmRCIJJBHTIb0YHQutC+0YDQviDQvtC/0L'
-    'jRgdCw0L3QuNC1UgRraW5kEmsKD2Fzc2lzdGFudF9maW5hbBgHIAEoCzIbLmthdGFuLkFpQ2hh'
-    'dEFzc2lzdGFudEZpbmFsQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtUgAUg5hc3'
-    'Npc3RhbnRGaW5hbIgBARI9Cgl0b29sX25hbWUYCCABKAlCIJJBHTIb0YHQutC+0YDQviDQvtC/'
-    '0LjRgdCw0L3QuNC1Ugh0b29sTmFtZRJMChF0b29sX2Rpc3BsYXlfbmFtZRgJIAEoCUIgkkEdMh'
-    'vRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSD3Rvb2xEaXNwbGF5TmFtZRJBCgt0b29sX3N0'
-    'YXR1cxgKIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSCnRvb2xTdGF0dX'
-    'MSRQoNdG9vbF9jYXRlZ29yeRgLIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC4'
-    '0LVSDHRvb2xDYXRlZ29yeUISChBfYXNzaXN0YW50X2ZpbmFs');
+    'HQsNC90LjQtVIHY29udGVudBI0CgRkb25lGAIgASgIQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C4'
+    '0YHQsNC90LjQtVIEZG9uZRI/CgpzZXNzaW9uX2lkGAMgASgDQiCSQR0yG9GB0LrQvtGA0L4g0L'
+    '7Qv9C40YHQsNC90LjQtVIJc2Vzc2lvbklkEkUKDXNlc3Npb25fdGl0bGUYBCABKAlCIJJBHTIb'
+    '0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgxzZXNzaW9uVGl0bGUSTAoEa2luZBgFIAEoDj'
+    'IWLmthdGFuLkFpQ2hhdENodW5rS2luZEIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC4'
+    '0LVSBGtpbmQSawoPYXNzaXN0YW50X2ZpbmFsGAYgASgLMhsua2F0YW4uQWlDaGF0QXNzaXN0YW'
+    '50RmluYWxCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1SABSDmFzc2lzdGFudEZp'
+    'bmFsiAEBEj0KCXRvb2xfbmFtZRgHIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvd'
+    'C40LVSCHRvb2xOYW1lEkwKEXRvb2xfZGlzcGxheV9uYW1lGAggASgJQiCSQR0yG9GB0LrQvtGA'
+    '0L4g0L7Qv9C40YHQsNC90LjQtVIPdG9vbERpc3BsYXlOYW1lEkEKC3Rvb2xfc3RhdHVzGAkgAS'
+    'gJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIKdG9vbFN0YXR1cxJFCg10b29s'
+    'X2NhdGVnb3J5GAogASgJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIMdG9vbE'
+    'NhdGVnb3J5ElkKC3Rvb2xfZmllbGRzGAsgAygLMhYua2F0YW4uQWlDaGF0VG9vbEZpZWxkQiCS'
+    'QR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIKdG9vbEZpZWxkc0ISChBfYXNzaXN0YW'
+    '50X2ZpbmFs');
 
 @$core.Deprecated('Use aiChatStatusRequestDescriptor instead')
 const AiChatStatusRequest$json = {
@@ -664,26 +630,10 @@ const AiChatRuntimeDefaults$json = {
       '8': {},
       '10': 'modelReasoningEnabled'
     },
-    {
-      '1': 'web_search_enabled',
-      '3': 7,
-      '4': 1,
-      '5': 8,
-      '8': {},
-      '10': 'webSearchEnabled'
-    },
-    {
-      '1': 'web_search_provider',
-      '3': 8,
-      '4': 1,
-      '5': 9,
-      '8': {},
-      '10': 'webSearchProvider'
-    },
-    {'1': 'mcp_enabled', '3': 9, '4': 1, '5': 8, '8': {}, '10': 'mcpEnabled'},
+    {'1': 'mcp_enabled', '3': 7, '4': 1, '5': 8, '8': {}, '10': 'mcpEnabled'},
     {
       '1': 'mcp_server_ids',
-      '3': 10,
+      '3': 8,
       '4': 3,
       '5': 3,
       '8': {},
@@ -691,7 +641,7 @@ const AiChatRuntimeDefaults$json = {
     },
     {
       '1': 'integrations_enabled',
-      '3': 11,
+      '3': 9,
       '4': 1,
       '5': 8,
       '8': {},
@@ -699,7 +649,7 @@ const AiChatRuntimeDefaults$json = {
     },
     {
       '1': 'file_rag_enabled',
-      '3': 12,
+      '3': 10,
       '4': 1,
       '5': 8,
       '8': {},
@@ -707,7 +657,7 @@ const AiChatRuntimeDefaults$json = {
     },
     {
       '1': 'file_rag_top_k',
-      '3': 13,
+      '3': 11,
       '4': 1,
       '5': 5,
       '8': {},
@@ -715,7 +665,7 @@ const AiChatRuntimeDefaults$json = {
     },
     {
       '1': 'file_rag_embed_model',
-      '3': 14,
+      '3': 12,
       '4': 1,
       '5': 9,
       '8': {},
@@ -723,7 +673,7 @@ const AiChatRuntimeDefaults$json = {
     },
     {
       '1': 'file_rag_force_vector',
-      '3': 15,
+      '3': 13,
       '4': 1,
       '5': 8,
       '8': {},
@@ -731,7 +681,7 @@ const AiChatRuntimeDefaults$json = {
     },
     {
       '1': 'map_selection_max_items',
-      '3': 16,
+      '3': 14,
       '4': 1,
       '5': 5,
       '8': {},
@@ -755,22 +705,19 @@ final $typed_data.Uint8List aiChatRuntimeDefaultsDescriptor = $convert.base64Dec
     'RpbWVvdXRTZWNvbmRzEkcKDnN0b3Bfc2VxdWVuY2VzGAUgAygJQiCSQR0yG9GB0LrQvtGA0L4g'
     '0L7Qv9C40YHQsNC90LjQtVINc3RvcFNlcXVlbmNlcxJYChdtb2RlbF9yZWFzb25pbmdfZW5hYm'
     'xlZBgGIAEoCEIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSFW1vZGVsUmVhc29u'
-    'aW5nRW5hYmxlZBJOChJ3ZWJfc2VhcmNoX2VuYWJsZWQYByABKAhCIJJBHTIb0YHQutC+0YDQvi'
-    'DQvtC/0LjRgdCw0L3QuNC1UhB3ZWJTZWFyY2hFbmFibGVkElAKE3dlYl9zZWFyY2hfcHJvdmlk'
-    'ZXIYCCABKAlCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UhF3ZWJTZWFyY2hQcm'
-    '92aWRlchJBCgttY3BfZW5hYmxlZBgJIAEoCEIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQ'
-    'vdC40LVSCm1jcEVuYWJsZWQSRgoObWNwX3NlcnZlcl9pZHMYCiADKANCIJJBHTIb0YHQutC+0Y'
-    'DQviDQvtC/0LjRgdCw0L3QuNC1UgxtY3BTZXJ2ZXJJZHMSUwoUaW50ZWdyYXRpb25zX2VuYWJs'
-    'ZWQYCyABKAhCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UhNpbnRlZ3JhdGlvbn'
-    'NFbmFibGVkEkoKEGZpbGVfcmFnX2VuYWJsZWQYDCABKAhCIJJBHTIb0YHQutC+0YDQviDQvtC/'
-    '0LjRgdCw0L3QuNC1Ug5maWxlUmFnRW5hYmxlZBJFCg5maWxlX3JhZ190b3BfaxgNIAEoBUIgkk'
-    'EdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSC2ZpbGVSYWdUb3BLElEKFGZpbGVfcmFn'
-    'X2VtYmVkX21vZGVsGA4gASgJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIRZm'
-    'lsZVJhZ0VtYmVkTW9kZWwSUwoVZmlsZV9yYWdfZm9yY2VfdmVjdG9yGA8gASgIQiCSQR0yG9GB'
-    '0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVISZmlsZVJhZ0ZvcmNlVmVjdG9yElcKF21hcF9zZW'
-    'xlY3Rpb25fbWF4X2l0ZW1zGBAgASgFQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQ'
-    'tVIUbWFwU2VsZWN0aW9uTWF4SXRlbXNCDgoMX3RlbXBlcmF0dXJlQggKBl90b3BfcEIICgZfdG'
-    '9wX2s=');
+    'aW5nRW5hYmxlZBJBCgttY3BfZW5hYmxlZBgHIAEoCEIgkkEdMhvRgdC60L7RgNC+INC+0L/QuN'
+    'GB0LDQvdC40LVSCm1jcEVuYWJsZWQSRgoObWNwX3NlcnZlcl9pZHMYCCADKANCIJJBHTIb0YHQ'
+    'utC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgxtY3BTZXJ2ZXJJZHMSUwoUaW50ZWdyYXRpb25zX2'
+    'VuYWJsZWQYCSABKAhCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UhNpbnRlZ3Jh'
+    'dGlvbnNFbmFibGVkEkoKEGZpbGVfcmFnX2VuYWJsZWQYCiABKAhCIJJBHTIb0YHQutC+0YDQvi'
+    'DQvtC/0LjRgdCw0L3QuNC1Ug5maWxlUmFnRW5hYmxlZBJFCg5maWxlX3JhZ190b3BfaxgLIAEo'
+    'BUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSC2ZpbGVSYWdUb3BLElEKFGZpbG'
+    'VfcmFnX2VtYmVkX21vZGVsGAwgASgJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQ'
+    'tVIRZmlsZVJhZ0VtYmVkTW9kZWwSUwoVZmlsZV9yYWdfZm9yY2VfdmVjdG9yGA0gASgIQiCSQR'
+    '0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVISZmlsZVJhZ0ZvcmNlVmVjdG9yElcKF21h'
+    'cF9zZWxlY3Rpb25fbWF4X2l0ZW1zGA4gASgFQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsN'
+    'C90LjQtVIUbWFwU2VsZWN0aW9uTWF4SXRlbXNCDgoMX3RlbXBlcmF0dXJlQggKBl90b3BfcEII'
+    'CgZfdG9wX2s=');
 
 @$core.Deprecated('Use aiChatProactiveChipDescriptor instead')
 const AiChatProactiveChip$json = {
@@ -827,32 +774,8 @@ const AiChatStatusResponse$json = {
       '10': 'hideAskAiButton'
     },
     {
-      '1': 'web_search_available',
-      '3': 6,
-      '4': 1,
-      '5': 8,
-      '8': {},
-      '10': 'webSearchAvailable'
-    },
-    {
-      '1': 'web_search_providers',
-      '3': 7,
-      '4': 3,
-      '5': 9,
-      '8': {},
-      '10': 'webSearchProviders'
-    },
-    {
-      '1': 'default_web_search_provider',
-      '3': 8,
-      '4': 1,
-      '5': 9,
-      '8': {},
-      '10': 'defaultWebSearchProvider'
-    },
-    {
       '1': 'defaults',
-      '3': 9,
+      '3': 6,
       '4': 1,
       '5': 11,
       '6': '.katan.AiChatRuntimeDefaults',
@@ -861,24 +784,15 @@ const AiChatStatusResponse$json = {
     },
     {
       '1': 'integrations_available',
-      '3': 10,
+      '3': 7,
       '4': 1,
       '5': 8,
       '8': {},
       '10': 'integrationsAvailable'
     },
     {
-      '1': 'session_templates',
-      '3': 11,
-      '4': 3,
-      '5': 11,
-      '6': '.katan.AiChatSessionTemplate',
-      '8': {},
-      '10': 'sessionTemplates'
-    },
-    {
       '1': 'custom_quick_prompts',
-      '3': 12,
+      '3': 8,
       '4': 3,
       '5': 11,
       '6': '.katan.AiChatQuickPrompt',
@@ -887,7 +801,7 @@ const AiChatStatusResponse$json = {
     },
     {
       '1': 'proactive_chips',
-      '3': 13,
+      '3': 9,
       '4': 3,
       '5': 11,
       '6': '.katan.AiChatProactiveChip',
@@ -896,7 +810,7 @@ const AiChatStatusResponse$json = {
     },
     {
       '1': 'image_upload_available',
-      '3': 14,
+      '3': 10,
       '4': 1,
       '5': 8,
       '8': {},
@@ -904,7 +818,7 @@ const AiChatStatusResponse$json = {
     },
     {
       '1': 'node_edit_integrity_prompt_enabled',
-      '3': 15,
+      '3': 11,
       '4': 1,
       '5': 8,
       '8': {},
@@ -922,25 +836,19 @@ final $typed_data.Uint8List aiChatStatusResponseDescriptor = $convert.base64Deco
     'bGUSVQoVYXR0YWNobWVudHNfYXZhaWxhYmxlGAQgASgIQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9'
     'C40YHQsNC90LjQtVIUYXR0YWNobWVudHNBdmFpbGFibGUSTQoSaGlkZV9hc2tfYWlfYnV0dG9u'
     'GAUgASgIQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIPaGlkZUFza0FpQnV0dG'
-    '9uElIKFHdlYl9zZWFyY2hfYXZhaWxhYmxlGAYgASgIQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C4'
-    '0YHQsNC90LjQtVISd2ViU2VhcmNoQXZhaWxhYmxlElIKFHdlYl9zZWFyY2hfcHJvdmlkZXJzGA'
-    'cgAygJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVISd2ViU2VhcmNoUHJvdmlk'
-    'ZXJzEl8KG2RlZmF1bHRfd2ViX3NlYXJjaF9wcm92aWRlchgIIAEoCUIgkkEdMhvRgdC60L7RgN'
-    'C+INC+0L/QuNGB0LDQvdC40LVSGGRlZmF1bHRXZWJTZWFyY2hQcm92aWRlchJaCghkZWZhdWx0'
-    'cxgJIAEoCzIcLmthdGFuLkFpQ2hhdFJ1bnRpbWVEZWZhdWx0c0IgkkEdMhvRgdC60L7RgNC+IN'
-    'C+0L/QuNGB0LDQvdC40LVSCGRlZmF1bHRzElcKFmludGVncmF0aW9uc19hdmFpbGFibGUYCiAB'
-    'KAhCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UhVpbnRlZ3JhdGlvbnNBdmFpbG'
-    'FibGUSawoRc2Vzc2lvbl90ZW1wbGF0ZXMYCyADKAsyHC5rYXRhbi5BaUNoYXRTZXNzaW9uVGVt'
-    'cGxhdGVCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UhBzZXNzaW9uVGVtcGxhdG'
-    'VzEmwKFGN1c3RvbV9xdWlja19wcm9tcHRzGAwgAygLMhgua2F0YW4uQWlDaGF0UXVpY2tQcm9t'
-    'cHRCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UhJjdXN0b21RdWlja1Byb21wdH'
-    'MSZQoPcHJvYWN0aXZlX2NoaXBzGA0gAygLMhoua2F0YW4uQWlDaGF0UHJvYWN0aXZlQ2hpcEIg'
-    'kkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSDnByb2FjdGl2ZUNoaXBzElYKFmltYW'
-    'dlX3VwbG9hZF9hdmFpbGFibGUYDiABKAhCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3Q'
-    'uNC1UhRpbWFnZVVwbG9hZEF2YWlsYWJsZRK6AQoibm9kZV9lZGl0X2ludGVncml0eV9wcm9tcH'
-    'RfZW5hYmxlZBgPIAEoCEJukkFrMmnQv9GA0LXQtNC70LDQs9Cw0YLRjCDQv9GA0L7QstC10YDQ'
-    'utGDINGB0LLRj9C30LXQuSDRg9C30LvQsCDRh9C10YDQtdC3IEFJINC/0L7RgdC70LUg0YHQvt'
-    'GF0YDQsNC90LXQvdC40Y9SHm5vZGVFZGl0SW50ZWdyaXR5UHJvbXB0RW5hYmxlZA==');
+    '9uEloKCGRlZmF1bHRzGAYgASgLMhwua2F0YW4uQWlDaGF0UnVudGltZURlZmF1bHRzQiCSQR0y'
+    'G9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIIZGVmYXVsdHMSVwoWaW50ZWdyYXRpb25zX2'
+    'F2YWlsYWJsZRgHIAEoCEIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSFWludGVn'
+    'cmF0aW9uc0F2YWlsYWJsZRJsChRjdXN0b21fcXVpY2tfcHJvbXB0cxgIIAMoCzIYLmthdGFuLk'
+    'FpQ2hhdFF1aWNrUHJvbXB0QiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVISY3Vz'
+    'dG9tUXVpY2tQcm9tcHRzEmUKD3Byb2FjdGl2ZV9jaGlwcxgJIAMoCzIaLmthdGFuLkFpQ2hhdF'
+    'Byb2FjdGl2ZUNoaXBCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ug5wcm9hY3Rp'
+    'dmVDaGlwcxJWChZpbWFnZV91cGxvYWRfYXZhaWxhYmxlGAogASgIQiCSQR0yG9GB0LrQvtGA0L'
+    '4g0L7Qv9C40YHQsNC90LjQtVIUaW1hZ2VVcGxvYWRBdmFpbGFibGUSugEKIm5vZGVfZWRpdF9p'
+    'bnRlZ3JpdHlfcHJvbXB0X2VuYWJsZWQYCyABKAhCbpJBazJp0L/RgNC10LTQu9Cw0LPQsNGC0Y'
+    'wg0L/RgNC+0LLQtdGA0LrRgyDRgdCy0Y/Qt9C10Lkg0YPQt9C70LAg0YfQtdGA0LXQtyBBSSDQ'
+    'v9C+0YHQu9C1INGB0L7RhdGA0LDQvdC10L3QuNGPUh5ub2RlRWRpdEludGVncml0eVByb21wdE'
+    'VuYWJsZWQ=');
 
 @$core.Deprecated('Use aiChatGetSessionsRequestDescriptor instead')
 const AiChatGetSessionsRequest$json = {
@@ -996,7 +904,6 @@ const AiChatCreateSessionRequest$json = {
       '10': 'mapContext',
       '17': true
     },
-    {'1': 'template_id', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'templateId'},
   ],
   '8': [
     {'1': '_map_context'},
@@ -1009,9 +916,7 @@ final $typed_data.Uint8List aiChatCreateSessionRequestDescriptor = $convert.base
     '7RgNC+INC+0L/QuNGB0LDQvdC40LVSBXRpdGxlEkUKDXN5c3RlbV9wcm9tcHQYAiABKAlCIJJB'
     'HTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgxzeXN0ZW1Qcm9tcHQSXwoLbWFwX2Nvbn'
     'RleHQYAyABKAsyFy5rYXRhbi5BaUNoYXRNYXBDb250ZXh0QiCSQR0yG9GB0LrQvtGA0L4g0L7Q'
-    'v9C40YHQsNC90LjQtUgAUgptYXBDb250ZXh0iAEBEkEKC3RlbXBsYXRlX2lkGAQgASgJQiCSQR'
-    '0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIKdGVtcGxhdGVJZEIOCgxfbWFwX2NvbnRl'
-    'eHQ=');
+    'v9C40YHQsNC90LjQtUgAUgptYXBDb250ZXh0iAEBQg4KDF9tYXBfY29udGV4dA==');
 
 @$core.Deprecated('Use aiChatDeleteSessionRequestDescriptor instead')
 const AiChatDeleteSessionRequest$json = {
@@ -1234,22 +1139,6 @@ const AiChatAssistantRegeneration$json = {
     {'1': 'created_at', '3': 3, '4': 1, '5': 3, '8': {}, '10': 'createdAt'},
     {'1': 'old_content', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'oldContent'},
     {'1': 'new_content', '3': 5, '4': 1, '5': 9, '8': {}, '10': 'newContent'},
-    {
-      '1': 'old_reasoning',
-      '3': 6,
-      '4': 1,
-      '5': 9,
-      '8': {},
-      '10': 'oldReasoning'
-    },
-    {
-      '1': 'new_reasoning',
-      '3': 7,
-      '4': 1,
-      '5': 9,
-      '8': {},
-      '10': 'newReasoning'
-    },
   ],
 };
 
@@ -1261,9 +1150,7 @@ final $typed_data.Uint8List aiChatAssistantRegenerationDescriptor = $convert.bas
     'JBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgljcmVhdGVkQXQSQQoLb2xkX2NvbnRl'
     'bnQYBCABKAlCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgpvbGRDb250ZW50Ek'
     'EKC25ld19jb250ZW50GAUgASgJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIK'
-    'bmV3Q29udGVudBJFCg1vbGRfcmVhc29uaW5nGAYgASgJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9'
-    'C40YHQsNC90LjQtVIMb2xkUmVhc29uaW5nEkUKDW5ld19yZWFzb25pbmcYByABKAlCIJJBHTIb'
-    '0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgxuZXdSZWFzb25pbmc=');
+    'bmV3Q29udGVudA==');
 
 @$core
     .Deprecated('Use aiChatListAssistantRegenerationsRequestDescriptor instead')
@@ -1349,407 +1236,6 @@ final $typed_data.Uint8List
         'DQvdC40LVSEmFzc2lzdGFudE1lc3NhZ2VJZBJFCg12ZXJzaW9uX2luZGV4GAMgASgFQiCSQR0y'
         'G9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIMdmVyc2lvbkluZGV4');
 
-@$core.Deprecated('Use aiChatMcpServerAdminDescriptor instead')
-const AiChatMcpServerAdmin$json = {
-  '1': 'AiChatMcpServerAdmin',
-  '2': [
-    {'1': 'id', '3': 1, '4': 1, '5': 3, '8': {}, '10': 'id'},
-    {'1': 'user_ids', '3': 2, '4': 3, '5': 3, '8': {}, '10': 'userIds'},
-    {'1': 'name', '3': 3, '4': 1, '5': 9, '8': {}, '10': 'name'},
-    {'1': 'enabled', '3': 4, '4': 1, '5': 8, '8': {}, '10': 'enabled'},
-    {'1': 'transport', '3': 5, '4': 1, '5': 9, '8': {}, '10': 'transport'},
-    {'1': 'url', '3': 6, '4': 1, '5': 9, '8': {}, '10': 'url'},
-    {'1': 'headers', '3': 7, '4': 1, '5': 9, '8': {}, '10': 'headers'},
-    {
-      '1': 'timeout_seconds',
-      '3': 8,
-      '4': 1,
-      '5': 5,
-      '8': {},
-      '10': 'timeoutSeconds'
-    },
-  ],
-};
-
-/// Descriptor for `AiChatMcpServerAdmin`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatMcpServerAdminDescriptor = $convert.base64Decode(
-    'ChRBaUNoYXRNY3BTZXJ2ZXJBZG1pbhIwCgJpZBgBIAEoA0IgkkEdMhvRgdC60L7RgNC+INC+0L'
-    '/QuNGB0LDQvdC40LVSAmlkEjsKCHVzZXJfaWRzGAIgAygDQiCSQR0yG9GB0LrQvtGA0L4g0L7Q'
-    'v9C40YHQsNC90LjQtVIHdXNlcklkcxI0CgRuYW1lGAMgASgJQiCSQR0yG9GB0LrQvtGA0L4g0L'
-    '7Qv9C40YHQsNC90LjQtVIEbmFtZRI6CgdlbmFibGVkGAQgASgIQiCSQR0yG9GB0LrQvtGA0L4g'
-    '0L7Qv9C40YHQsNC90LjQtVIHZW5hYmxlZBI+Cgl0cmFuc3BvcnQYBSABKAlCIJJBHTIb0YHQut'
-    'C+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ugl0cmFuc3BvcnQSMgoDdXJsGAYgASgJQiCSQR0yG9GB'
-    '0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIDdXJsEjoKB2hlYWRlcnMYByABKAlCIJJBHTIb0Y'
-    'HQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgdoZWFkZXJzEkkKD3RpbWVvdXRfc2Vjb25kcxgI'
-    'IAEoBUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSDnRpbWVvdXRTZWNvbmRz');
-
-@$core.Deprecated('Use aiChatListMcpServersAdminRequestDescriptor instead')
-const AiChatListMcpServersAdminRequest$json = {
-  '1': 'AiChatListMcpServersAdminRequest',
-};
-
-/// Descriptor for `AiChatListMcpServersAdminRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatListMcpServersAdminRequestDescriptor =
-    $convert.base64Decode('CiBBaUNoYXRMaXN0TWNwU2VydmVyc0FkbWluUmVxdWVzdA==');
-
-@$core.Deprecated('Use aiChatListMcpServersAdminResponseDescriptor instead')
-const AiChatListMcpServersAdminResponse$json = {
-  '1': 'AiChatListMcpServersAdminResponse',
-  '2': [
-    {
-      '1': 'servers',
-      '3': 1,
-      '4': 3,
-      '5': 11,
-      '6': '.katan.AiChatMcpServerAdmin',
-      '8': {},
-      '10': 'servers'
-    },
-  ],
-};
-
-/// Descriptor for `AiChatListMcpServersAdminResponse`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatListMcpServersAdminResponseDescriptor =
-    $convert.base64Decode(
-        'CiFBaUNoYXRMaXN0TWNwU2VydmVyc0FkbWluUmVzcG9uc2USVwoHc2VydmVycxgBIAMoCzIbLm'
-        'thdGFuLkFpQ2hhdE1jcFNlcnZlckFkbWluQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC9'
-        '0LjQtVIHc2VydmVycw==');
-
-@$core.Deprecated('Use aiChatGetMcpServerAdminRequestDescriptor instead')
-const AiChatGetMcpServerAdminRequest$json = {
-  '1': 'AiChatGetMcpServerAdminRequest',
-  '2': [
-    {'1': 'id', '3': 1, '4': 1, '5': 3, '8': {}, '10': 'id'},
-  ],
-};
-
-/// Descriptor for `AiChatGetMcpServerAdminRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatGetMcpServerAdminRequestDescriptor =
-    $convert.base64Decode(
-        'Ch5BaUNoYXRHZXRNY3BTZXJ2ZXJBZG1pblJlcXVlc3QSMAoCaWQYASABKANCIJJBHTIb0YHQut'
-        'C+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgJpZA==');
-
-@$core.Deprecated('Use aiChatGetMcpServerAdminResponseDescriptor instead')
-const AiChatGetMcpServerAdminResponse$json = {
-  '1': 'AiChatGetMcpServerAdminResponse',
-  '2': [
-    {
-      '1': 'server',
-      '3': 1,
-      '4': 1,
-      '5': 11,
-      '6': '.katan.AiChatMcpServerAdmin',
-      '8': {},
-      '10': 'server'
-    },
-  ],
-};
-
-/// Descriptor for `AiChatGetMcpServerAdminResponse`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatGetMcpServerAdminResponseDescriptor =
-    $convert.base64Decode(
-        'Ch9BaUNoYXRHZXRNY3BTZXJ2ZXJBZG1pblJlc3BvbnNlElUKBnNlcnZlchgBIAEoCzIbLmthdG'
-        'FuLkFpQ2hhdE1jcFNlcnZlckFkbWluQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQ'
-        'tVIGc2VydmVy');
-
-@$core.Deprecated('Use aiChatCreateMcpServerAdminRequestDescriptor instead')
-const AiChatCreateMcpServerAdminRequest$json = {
-  '1': 'AiChatCreateMcpServerAdminRequest',
-  '2': [
-    {'1': 'user_ids', '3': 1, '4': 3, '5': 3, '8': {}, '10': 'userIds'},
-    {'1': 'name', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'name'},
-    {'1': 'enabled', '3': 3, '4': 1, '5': 8, '8': {}, '10': 'enabled'},
-    {'1': 'transport', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'transport'},
-    {'1': 'url', '3': 5, '4': 1, '5': 9, '8': {}, '10': 'url'},
-    {'1': 'headers', '3': 6, '4': 1, '5': 9, '8': {}, '10': 'headers'},
-    {
-      '1': 'timeout_seconds',
-      '3': 7,
-      '4': 1,
-      '5': 5,
-      '8': {},
-      '10': 'timeoutSeconds'
-    },
-  ],
-};
-
-/// Descriptor for `AiChatCreateMcpServerAdminRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatCreateMcpServerAdminRequestDescriptor = $convert.base64Decode(
-    'CiFBaUNoYXRDcmVhdGVNY3BTZXJ2ZXJBZG1pblJlcXVlc3QSOwoIdXNlcl9pZHMYASADKANCIJ'
-    'JBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ugd1c2VySWRzEjQKBG5hbWUYAiABKAlC'
-    'IJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgRuYW1lEjoKB2VuYWJsZWQYAyABKA'
-    'hCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgdlbmFibGVkEj4KCXRyYW5zcG9y'
-    'dBgEIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSCXRyYW5zcG9ydBIyCg'
-    'N1cmwYBSABKAlCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgN1cmwSOgoHaGVh'
-    'ZGVycxgGIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSB2hlYWRlcnMSSQ'
-    'oPdGltZW91dF9zZWNvbmRzGAcgASgFQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQ'
-    'tVIOdGltZW91dFNlY29uZHM=');
-
-@$core.Deprecated('Use aiChatUpdateMcpServerAdminRequestDescriptor instead')
-const AiChatUpdateMcpServerAdminRequest$json = {
-  '1': 'AiChatUpdateMcpServerAdminRequest',
-  '2': [
-    {
-      '1': 'server',
-      '3': 1,
-      '4': 1,
-      '5': 11,
-      '6': '.katan.AiChatMcpServerAdmin',
-      '8': {},
-      '10': 'server'
-    },
-  ],
-};
-
-/// Descriptor for `AiChatUpdateMcpServerAdminRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatUpdateMcpServerAdminRequestDescriptor =
-    $convert.base64Decode(
-        'CiFBaUNoYXRVcGRhdGVNY3BTZXJ2ZXJBZG1pblJlcXVlc3QSVQoGc2VydmVyGAEgASgLMhsua2'
-        'F0YW4uQWlDaGF0TWNwU2VydmVyQWRtaW5CIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3Q'
-        'uNC1UgZzZXJ2ZXI=');
-
-@$core.Deprecated('Use aiChatDeleteMcpServerAdminRequestDescriptor instead')
-const AiChatDeleteMcpServerAdminRequest$json = {
-  '1': 'AiChatDeleteMcpServerAdminRequest',
-  '2': [
-    {'1': 'id', '3': 1, '4': 1, '5': 3, '8': {}, '10': 'id'},
-  ],
-};
-
-/// Descriptor for `AiChatDeleteMcpServerAdminRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatDeleteMcpServerAdminRequestDescriptor =
-    $convert.base64Decode(
-        'CiFBaUNoYXREZWxldGVNY3BTZXJ2ZXJBZG1pblJlcXVlc3QSMAoCaWQYASABKANCIJJBHTIb0Y'
-        'HQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgJpZA==');
-
-@$core.Deprecated('Use aiChatLLMProviderAdminDescriptor instead')
-const AiChatLLMProviderAdmin$json = {
-  '1': 'AiChatLLMProviderAdmin',
-  '2': [
-    {'1': 'id', '3': 1, '4': 1, '5': 3, '8': {}, '10': 'id'},
-    {'1': 'name', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'name'},
-    {'1': 'kind', '3': 3, '4': 1, '5': 9, '8': {}, '10': 'kind'},
-    {'1': 'category', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'category'},
-    {'1': 'active', '3': 5, '4': 1, '5': 8, '8': {}, '10': 'active'},
-    {'1': 'base_url', '3': 6, '4': 1, '5': 9, '8': {}, '10': 'baseUrl'},
-    {'1': 'api_key', '3': 7, '4': 1, '5': 9, '8': {}, '10': 'apiKey'},
-    {'1': 'auth_url', '3': 8, '4': 1, '5': 9, '8': {}, '10': 'authUrl'},
-    {'1': 'scope', '3': 9, '4': 1, '5': 9, '8': {}, '10': 'scope'},
-    {'1': 'folder_id', '3': 10, '4': 1, '5': 9, '8': {}, '10': 'folderId'},
-    {
-      '1': 'insecure_skip_verify',
-      '3': 11,
-      '4': 1,
-      '5': 8,
-      '8': {},
-      '10': 'insecureSkipVerify'
-    },
-    {
-      '1': 'probe_on_connect',
-      '3': 12,
-      '4': 1,
-      '5': 8,
-      '8': {},
-      '10': 'probeOnConnect'
-    },
-    {
-      '1': 'timeout_seconds',
-      '3': 13,
-      '4': 1,
-      '5': 5,
-      '8': {},
-      '10': 'timeoutSeconds'
-    },
-    {
-      '1': 'max_context_tokens',
-      '3': 14,
-      '4': 1,
-      '5': 5,
-      '8': {},
-      '10': 'maxContextTokens'
-    },
-  ],
-};
-
-/// Descriptor for `AiChatLLMProviderAdmin`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatLLMProviderAdminDescriptor = $convert.base64Decode(
-    'ChZBaUNoYXRMTE1Qcm92aWRlckFkbWluEjAKAmlkGAEgASgDQiCSQR0yG9GB0LrQvtGA0L4g0L'
-    '7Qv9C40YHQsNC90LjQtVICaWQSNAoEbmFtZRgCIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/Q'
-    'uNGB0LDQvdC40LVSBG5hbWUSNAoEa2luZBgDIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuN'
-    'GB0LDQvdC40LVSBGtpbmQSPAoIY2F0ZWdvcnkYBCABKAlCIJJBHTIb0YHQutC+0YDQviDQvtC/'
-    '0LjRgdCw0L3QuNC1UghjYXRlZ29yeRI4CgZhY3RpdmUYBSABKAhCIJJBHTIb0YHQutC+0YDQvi'
-    'DQvtC/0LjRgdCw0L3QuNC1UgZhY3RpdmUSOwoIYmFzZV91cmwYBiABKAlCIJJBHTIb0YHQutC+'
-    '0YDQviDQvtC/0LjRgdCw0L3QuNC1UgdiYXNlVXJsEjkKB2FwaV9rZXkYByABKAlCIJJBHTIb0Y'
-    'HQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgZhcGlLZXkSOwoIYXV0aF91cmwYCCABKAlCIJJB'
-    'HTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgdhdXRoVXJsEjYKBXNjb3BlGAkgASgJQi'
-    'CSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIFc2NvcGUSPQoJZm9sZGVyX2lkGAog'
-    'ASgJQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIIZm9sZGVySWQSUgoUaW5zZW'
-    'N1cmVfc2tpcF92ZXJpZnkYCyABKAhCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1'
-    'UhJpbnNlY3VyZVNraXBWZXJpZnkSSgoQcHJvYmVfb25fY29ubmVjdBgMIAEoCEIgkkEdMhvRgd'
-    'C60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSDnByb2JlT25Db25uZWN0EkkKD3RpbWVvdXRfc2Vj'
-    'b25kcxgNIAEoBUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSDnRpbWVvdXRTZW'
-    'NvbmRzEk4KEm1heF9jb250ZXh0X3Rva2VucxgOIAEoBUIgkkEdMhvRgdC60L7RgNC+INC+0L/Q'
-    'uNGB0LDQvdC40LVSEG1heENvbnRleHRUb2tlbnM=');
-
-@$core.Deprecated('Use aiChatListLLMProvidersAdminRequestDescriptor instead')
-const AiChatListLLMProvidersAdminRequest$json = {
-  '1': 'AiChatListLLMProvidersAdminRequest',
-};
-
-/// Descriptor for `AiChatListLLMProvidersAdminRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatListLLMProvidersAdminRequestDescriptor =
-    $convert.base64Decode('CiJBaUNoYXRMaXN0TExNUHJvdmlkZXJzQWRtaW5SZXF1ZXN0');
-
-@$core.Deprecated('Use aiChatListLLMProvidersAdminResponseDescriptor instead')
-const AiChatListLLMProvidersAdminResponse$json = {
-  '1': 'AiChatListLLMProvidersAdminResponse',
-  '2': [
-    {
-      '1': 'providers',
-      '3': 1,
-      '4': 3,
-      '5': 11,
-      '6': '.katan.AiChatLLMProviderAdmin',
-      '8': {},
-      '10': 'providers'
-    },
-  ],
-};
-
-/// Descriptor for `AiChatListLLMProvidersAdminResponse`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatListLLMProvidersAdminResponseDescriptor =
-    $convert.base64Decode(
-        'CiNBaUNoYXRMaXN0TExNUHJvdmlkZXJzQWRtaW5SZXNwb25zZRJdCglwcm92aWRlcnMYASADKA'
-        'syHS5rYXRhbi5BaUNoYXRMTE1Qcm92aWRlckFkbWluQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C4'
-        '0YHQsNC90LjQtVIJcHJvdmlkZXJz');
-
-@$core.Deprecated('Use aiChatGetLLMProviderAdminResponseDescriptor instead')
-const AiChatGetLLMProviderAdminResponse$json = {
-  '1': 'AiChatGetLLMProviderAdminResponse',
-  '2': [
-    {
-      '1': 'provider',
-      '3': 1,
-      '4': 1,
-      '5': 11,
-      '6': '.katan.AiChatLLMProviderAdmin',
-      '8': {},
-      '10': 'provider'
-    },
-  ],
-};
-
-/// Descriptor for `AiChatGetLLMProviderAdminResponse`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatGetLLMProviderAdminResponseDescriptor =
-    $convert.base64Decode(
-        'CiFBaUNoYXRHZXRMTE1Qcm92aWRlckFkbWluUmVzcG9uc2USWwoIcHJvdmlkZXIYASABKAsyHS'
-        '5rYXRhbi5BaUNoYXRMTE1Qcm92aWRlckFkbWluQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQ'
-        'sNC90LjQtVIIcHJvdmlkZXI=');
-
-@$core.Deprecated('Use aiChatUpdateLLMProviderAdminRequestDescriptor instead')
-const AiChatUpdateLLMProviderAdminRequest$json = {
-  '1': 'AiChatUpdateLLMProviderAdminRequest',
-  '2': [
-    {
-      '1': 'provider',
-      '3': 1,
-      '4': 1,
-      '5': 11,
-      '6': '.katan.AiChatLLMProviderAdmin',
-      '8': {},
-      '10': 'provider'
-    },
-  ],
-};
-
-/// Descriptor for `AiChatUpdateLLMProviderAdminRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatUpdateLLMProviderAdminRequestDescriptor =
-    $convert.base64Decode(
-        'CiNBaUNoYXRVcGRhdGVMTE1Qcm92aWRlckFkbWluUmVxdWVzdBJbCghwcm92aWRlchgBIAEoCz'
-        'IdLmthdGFuLkFpQ2hhdExMTVByb3ZpZGVyQWRtaW5CIJJBHTIb0YHQutC+0YDQviDQvtC/0LjR'
-        'gdCw0L3QuNC1Ughwcm92aWRlcg==');
-
-@$core.Deprecated('Use aiChatProbeLLMProviderAdminRequestDescriptor instead')
-const AiChatProbeLLMProviderAdminRequest$json = {
-  '1': 'AiChatProbeLLMProviderAdminRequest',
-  '2': [
-    {'1': 'name', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'name'},
-    {'1': 'kind', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'kind'},
-    {'1': 'active', '3': 3, '4': 1, '5': 8, '8': {}, '10': 'active'},
-    {'1': 'base_url', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'baseUrl'},
-    {'1': 'api_key', '3': 5, '4': 1, '5': 9, '8': {}, '10': 'apiKey'},
-    {'1': 'auth_url', '3': 6, '4': 1, '5': 9, '8': {}, '10': 'authUrl'},
-    {'1': 'scope', '3': 7, '4': 1, '5': 9, '8': {}, '10': 'scope'},
-    {'1': 'folder_id', '3': 8, '4': 1, '5': 9, '8': {}, '10': 'folderId'},
-    {
-      '1': 'insecure_skip_verify',
-      '3': 9,
-      '4': 1,
-      '5': 8,
-      '8': {},
-      '10': 'insecureSkipVerify'
-    },
-    {
-      '1': 'probe_on_connect',
-      '3': 10,
-      '4': 1,
-      '5': 8,
-      '8': {},
-      '10': 'probeOnConnect'
-    },
-    {
-      '1': 'timeout_seconds',
-      '3': 11,
-      '4': 1,
-      '5': 5,
-      '8': {},
-      '10': 'timeoutSeconds'
-    },
-    {
-      '1': 'max_context_tokens',
-      '3': 12,
-      '4': 1,
-      '5': 5,
-      '8': {},
-      '10': 'maxContextTokens'
-    },
-  ],
-};
-
-/// Descriptor for `AiChatProbeLLMProviderAdminRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatProbeLLMProviderAdminRequestDescriptor = $convert.base64Decode(
-    'CiJBaUNoYXRQcm9iZUxMTVByb3ZpZGVyQWRtaW5SZXF1ZXN0EjQKBG5hbWUYASABKAlCIJJBHT'
-    'Ib0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgRuYW1lEjQKBGtpbmQYAiABKAlCIJJBHTIb'
-    '0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgRraW5kEjgKBmFjdGl2ZRgDIAEoCEIgkkEdMh'
-    'vRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSBmFjdGl2ZRI7CghiYXNlX3VybBgEIAEoCUIg'
-    'kkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSB2Jhc2VVcmwSOQoHYXBpX2tleRgFIA'
-    'EoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSBmFwaUtleRI7CghhdXRoX3Vy'
-    'bBgGIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSB2F1dGhVcmwSNgoFc2'
-    'NvcGUYByABKAlCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgVzY29wZRI9Cglm'
-    'b2xkZXJfaWQYCCABKAlCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ughmb2xkZX'
-    'JJZBJSChRpbnNlY3VyZV9za2lwX3ZlcmlmeRgJIAEoCEIgkkEdMhvRgdC60L7RgNC+INC+0L/Q'
-    'uNGB0LDQvdC40LVSEmluc2VjdXJlU2tpcFZlcmlmeRJKChBwcm9iZV9vbl9jb25uZWN0GAogAS'
-    'gIQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtVIOcHJvYmVPbkNvbm5lY3QSSQoP'
-    'dGltZW91dF9zZWNvbmRzGAsgASgFQiCSQR0yG9GB0LrQvtGA0L4g0L7Qv9C40YHQsNC90LjQtV'
-    'IOdGltZW91dFNlY29uZHMSTgoSbWF4X2NvbnRleHRfdG9rZW5zGAwgASgFQiCSQR0yG9GB0LrQ'
-    'vtGA0L4g0L7Qv9C40YHQsNC90LjQtVIQbWF4Q29udGV4dFRva2Vucw==');
-
-@$core.Deprecated('Use aiChatProbeLLMProviderAdminResponseDescriptor instead')
-const AiChatProbeLLMProviderAdminResponse$json = {
-  '1': 'AiChatProbeLLMProviderAdminResponse',
-  '2': [
-    {'1': 'connected', '3': 1, '4': 1, '5': 8, '8': {}, '10': 'connected'},
-    {'1': 'message', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'message'},
-  ],
-};
-
-/// Descriptor for `AiChatProbeLLMProviderAdminResponse`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List aiChatProbeLLMProviderAdminResponseDescriptor =
-    $convert.base64Decode(
-        'CiNBaUNoYXRQcm9iZUxMTVByb3ZpZGVyQWRtaW5SZXNwb25zZRI+Cgljb25uZWN0ZWQYASABKA'
-        'hCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ugljb25uZWN0ZWQSOgoHbWVzc2Fn'
-        'ZRgCIAEoCUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSB21lc3NhZ2U=');
-
 @$core.Deprecated('Use aiChatForkSessionRequestDescriptor instead')
 const AiChatForkSessionRequest$json = {
   '1': 'AiChatForkSessionRequest',
@@ -1829,11 +1315,10 @@ const AiChatAskSyncRequest$json = {
       '17': true
     },
     {'1': 'session_id', '3': 3, '4': 1, '5': 3, '8': {}, '10': 'sessionId'},
-    {'1': 'template_id', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'templateId'},
-    {'1': 'title', '3': 5, '4': 1, '5': 9, '8': {}, '10': 'title'},
+    {'1': 'title', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'title'},
     {
       '1': 'timeout_seconds',
-      '3': 6,
+      '3': 5,
       '4': 1,
       '5': 5,
       '8': {},
@@ -1851,11 +1336,10 @@ final $typed_data.Uint8List aiChatAskSyncRequestDescriptor = $convert.base64Deco
     'C+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ugt1c2VyTWVzc2FnZRJfCgttYXBfY29udGV4dBgCIAEo'
     'CzIXLmthdGFuLkFpQ2hhdE1hcENvbnRleHRCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L'
     '3QuNC1SABSCm1hcENvbnRleHSIAQESPwoKc2Vzc2lvbl9pZBgDIAEoA0IgkkEdMhvRgdC60L7R'
-    'gNC+INC+0L/QuNGB0LDQvdC40LVSCXNlc3Npb25JZBJBCgt0ZW1wbGF0ZV9pZBgEIAEoCUIgkk'
-    'EdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSCnRlbXBsYXRlSWQSNgoFdGl0bGUYBSAB'
-    'KAlCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgV0aXRsZRJJCg90aW1lb3V0X3'
-    'NlY29uZHMYBiABKAVCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ug50aW1lb3V0'
-    'U2Vjb25kc0IOCgxfbWFwX2NvbnRleHQ=');
+    'gNC+INC+0L/QuNGB0LDQvdC40LVSCXNlc3Npb25JZBI2CgV0aXRsZRgEIAEoCUIgkkEdMhvRgd'
+    'C60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSBXRpdGxlEkkKD3RpbWVvdXRfc2Vjb25kcxgFIAEo'
+    'BUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSDnRpbWVvdXRTZWNvbmRzQg4KDF'
+    '9tYXBfY29udGV4dA==');
 
 @$core.Deprecated('Use aiChatAskSyncResponseDescriptor instead')
 const AiChatAskSyncResponse$json = {
@@ -1915,11 +1399,10 @@ const AiChatEnqueueAskRequest$json = {
       '17': true
     },
     {'1': 'session_id', '3': 3, '4': 1, '5': 3, '8': {}, '10': 'sessionId'},
-    {'1': 'template_id', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'templateId'},
-    {'1': 'title', '3': 5, '4': 1, '5': 9, '8': {}, '10': 'title'},
+    {'1': 'title', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'title'},
     {
       '1': 'timeout_seconds',
-      '3': 6,
+      '3': 5,
       '4': 1,
       '5': 5,
       '8': {},
@@ -1937,11 +1420,10 @@ final $typed_data.Uint8List aiChatEnqueueAskRequestDescriptor = $convert.base64D
     'HQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ugt1c2VyTWVzc2FnZRJfCgttYXBfY29udGV4dBgC'
     'IAEoCzIXLmthdGFuLkFpQ2hhdE1hcENvbnRleHRCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgd'
     'Cw0L3QuNC1SABSCm1hcENvbnRleHSIAQESPwoKc2Vzc2lvbl9pZBgDIAEoA0IgkkEdMhvRgdC6'
-    '0L7RgNC+INC+0L/QuNGB0LDQvdC40LVSCXNlc3Npb25JZBJBCgt0ZW1wbGF0ZV9pZBgEIAEoCU'
-    'IgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSCnRlbXBsYXRlSWQSNgoFdGl0bGUY'
-    'BSABKAlCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1UgV0aXRsZRJJCg90aW1lb3'
-    'V0X3NlY29uZHMYBiABKAVCIJJBHTIb0YHQutC+0YDQviDQvtC/0LjRgdCw0L3QuNC1Ug50aW1l'
-    'b3V0U2Vjb25kc0IOCgxfbWFwX2NvbnRleHQ=');
+    '0L7RgNC+INC+0L/QuNGB0LDQvdC40LVSCXNlc3Npb25JZBI2CgV0aXRsZRgEIAEoCUIgkkEdMh'
+    'vRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSBXRpdGxlEkkKD3RpbWVvdXRfc2Vjb25kcxgF'
+    'IAEoBUIgkkEdMhvRgdC60L7RgNC+INC+0L/QuNGB0LDQvdC40LVSDnRpbWVvdXRTZWNvbmRzQg'
+    '4KDF9tYXBfY29udGV4dA==');
 
 @$core.Deprecated('Use aiChatEnqueueAskResponseDescriptor instead')
 const AiChatEnqueueAskResponse$json = {

@@ -25,7 +25,7 @@ class AccountAddress extends $pb.GeneratedMessage {
     $fixnum.Int64? id,
     $core.String? label,
   }) {
-    final result = create();
+    final result = AccountAddress._();
     if (id != null) result.id = id;
     if (label != null) result.label = label;
     return result;
@@ -35,15 +35,15 @@ class AccountAddress extends $pb.GeneratedMessage {
 
   factory AccountAddress.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountAddress()..mergeFromBuffer(data, registry);
   factory AccountAddress.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountAddress()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountAddress',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountAddress.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'label')
     ..hasRequiredFields = false;
@@ -59,12 +59,15 @@ class AccountAddress extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AccountAddress() / AccountAddress.new instead')
   static AccountAddress create() => AccountAddress._();
+  static $pb.GeneratedMessage $_createMessage() => AccountAddress._();
   @$core.override
-  AccountAddress createEmptyInstance() => create();
+  AccountAddress createEmptyInstance() => AccountAddress._();
   @$core.pragma('dart2js:noInline')
-  static AccountAddress getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountAddress>(create);
+  static AccountAddress getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountAddress>(
+          AccountAddress.$_createMessage);
   static AccountAddress? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -92,7 +95,7 @@ class AccountExport extends $pb.GeneratedMessage {
     $core.bool? progress,
     $core.String? fileName,
   }) {
-    final result = create();
+    final result = AccountExport._();
     if (id != null) result.id = id;
     if (progress != null) result.progress = progress;
     if (fileName != null) result.fileName = fileName;
@@ -103,15 +106,15 @@ class AccountExport extends $pb.GeneratedMessage {
 
   factory AccountExport.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountExport()..mergeFromBuffer(data, registry);
   factory AccountExport.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountExport()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountExport',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountExport.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'id')
     ..aOB(2, _omitFieldNames ? '' : 'progress')
     ..aOS(3, _omitFieldNames ? '' : 'fileName')
@@ -128,12 +131,15 @@ class AccountExport extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AccountExport() / AccountExport.new instead')
   static AccountExport create() => AccountExport._();
+  static $pb.GeneratedMessage $_createMessage() => AccountExport._();
   @$core.override
-  AccountExport createEmptyInstance() => create();
+  AccountExport createEmptyInstance() => AccountExport._();
   @$core.pragma('dart2js:noInline')
-  static AccountExport getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountExport>(create);
+  static AccountExport getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountExport>(
+          AccountExport.$_createMessage);
   static AccountExport? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -174,7 +180,7 @@ class Notification extends $pb.GeneratedMessage {
     $fixnum.Int64? createdAt,
     $core.bool? read,
   }) {
-    final result = create();
+    final result = Notification._();
     if (id != null) result.id = id;
     if (name != null) result.name = name;
     if (description != null) result.description = description;
@@ -189,15 +195,15 @@ class Notification extends $pb.GeneratedMessage {
 
   factory Notification.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Notification()..mergeFromBuffer(data, registry);
   factory Notification.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Notification()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Notification',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: Notification.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'name')
     ..aOS(3, _omitFieldNames ? '' : 'description')
@@ -218,12 +224,15 @@ class Notification extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Notification() / Notification.new instead')
   static Notification create() => Notification._();
+  static $pb.GeneratedMessage $_createMessage() => Notification._();
   @$core.override
-  Notification createEmptyInstance() => create();
+  Notification createEmptyInstance() => Notification._();
   @$core.pragma('dart2js:noInline')
-  static Notification getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<Notification>(create);
+  static Notification getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Notification>(
+          Notification.$_createMessage);
   static Notification? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -294,7 +303,7 @@ class GetAccountRequest extends $pb.GeneratedMessage {
   factory GetAccountRequest({
     $core.String? agent,
   }) {
-    final result = create();
+    final result = GetAccountRequest._();
     if (agent != null) result.agent = agent;
     return result;
   }
@@ -303,15 +312,15 @@ class GetAccountRequest extends $pb.GeneratedMessage {
 
   factory GetAccountRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetAccountRequest()..mergeFromBuffer(data, registry);
   factory GetAccountRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetAccountRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetAccountRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetAccountRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'agent')
     ..hasRequiredFields = false;
 
@@ -326,12 +335,15 @@ class GetAccountRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetAccountRequest() / GetAccountRequest.new instead')
   static GetAccountRequest create() => GetAccountRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetAccountRequest._();
   @$core.override
-  GetAccountRequest createEmptyInstance() => create();
+  GetAccountRequest createEmptyInstance() => GetAccountRequest._();
   @$core.pragma('dart2js:noInline')
-  static GetAccountRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetAccountRequest>(create);
+  static GetAccountRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GetAccountRequest>(
+          GetAccountRequest.$_createMessage);
   static GetAccountRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -356,7 +368,7 @@ class GetAccountResponse_Active extends $pb.GeneratedMessage {
     $core.int? mode,
     $core.int? objectNode,
   }) {
-    final result = create();
+    final result = GetAccountResponse_Active._();
     if (address != null) result.address = address;
     if (nodes != null) result.nodes.addAll(nodes);
     if (cables != null) result.cables.addAll(cables);
@@ -373,15 +385,15 @@ class GetAccountResponse_Active extends $pb.GeneratedMessage {
 
   factory GetAccountResponse_Active.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetAccountResponse_Active()..mergeFromBuffer(data, registry);
   factory GetAccountResponse_Active.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetAccountResponse_Active()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetAccountResponse.Active',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetAccountResponse_Active.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'address')
     ..pPS(2, _omitFieldNames ? '' : 'nodes')
     ..pPS(3, _omitFieldNames ? '' : 'cables')
@@ -405,12 +417,18 @@ class GetAccountResponse_Active extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetAccountResponse_Active() / GetAccountResponse_Active.new instead')
   static GetAccountResponse_Active create() => GetAccountResponse_Active._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetAccountResponse_Active._();
   @$core.override
-  GetAccountResponse_Active createEmptyInstance() => create();
+  GetAccountResponse_Active createEmptyInstance() =>
+      GetAccountResponse_Active._();
   @$core.pragma('dart2js:noInline')
   static GetAccountResponse_Active getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetAccountResponse_Active>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetAccountResponse_Active>(
+          GetAccountResponse_Active.$_createMessage);
   static GetAccountResponse_Active? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -463,7 +481,7 @@ class GetAccountResponse_Notification extends $pb.GeneratedMessage {
   factory GetAccountResponse_Notification({
     $core.String? message,
   }) {
-    final result = create();
+    final result = GetAccountResponse_Notification._();
     if (message != null) result.message = message;
     return result;
   }
@@ -472,15 +490,15 @@ class GetAccountResponse_Notification extends $pb.GeneratedMessage {
 
   factory GetAccountResponse_Notification.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetAccountResponse_Notification()..mergeFromBuffer(data, registry);
   factory GetAccountResponse_Notification.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetAccountResponse_Notification()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetAccountResponse.Notification',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetAccountResponse_Notification.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'message')
     ..hasRequiredFields = false;
 
@@ -497,14 +515,19 @@ class GetAccountResponse_Notification extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetAccountResponse_Notification() / GetAccountResponse_Notification.new instead')
   static GetAccountResponse_Notification create() =>
       GetAccountResponse_Notification._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetAccountResponse_Notification._();
   @$core.override
-  GetAccountResponse_Notification createEmptyInstance() => create();
+  GetAccountResponse_Notification createEmptyInstance() =>
+      GetAccountResponse_Notification._();
   @$core.pragma('dart2js:noInline')
   static GetAccountResponse_Notification getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<GetAccountResponse_Notification>(
-          create);
+          GetAccountResponse_Notification.$_createMessage);
   static GetAccountResponse_Notification? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -528,7 +551,7 @@ class GetAccountResponse extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? allowedLoginIps,
     AccountInterfacePrefs? interfacePrefs,
   }) {
-    final result = create();
+    final result = GetAccountResponse._();
     if (fullName != null) result.fullName = fullName;
     if (username != null) result.username = username;
     if (permissions != null) result.permissions.addAll(permissions);
@@ -544,27 +567,28 @@ class GetAccountResponse extends $pb.GeneratedMessage {
 
   factory GetAccountResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetAccountResponse()..mergeFromBuffer(data, registry);
   factory GetAccountResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetAccountResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetAccountResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetAccountResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'fullName')
     ..aOS(2, _omitFieldNames ? '' : 'username')
     ..pPS(3, _omitFieldNames ? '' : 'permissions')
-    ..pPM<$1.Tag>(4, _omitFieldNames ? '' : 'tags', subBuilder: $1.Tag.create)
+    ..pPM<$1.Tag>(4, _omitFieldNames ? '' : 'tags',
+        subBuilder: $1.Tag.$_createMessage)
     ..aOM<GetAccountResponse_Active>(5, _omitFieldNames ? '' : 'active',
-        subBuilder: GetAccountResponse_Active.create)
+        subBuilder: GetAccountResponse_Active.$_createMessage)
     ..aOM<GetAccountResponse_Notification>(
         6, _omitFieldNames ? '' : 'notification',
-        subBuilder: GetAccountResponse_Notification.create)
+        subBuilder: GetAccountResponse_Notification.$_createMessage)
     ..pPS(7, _omitFieldNames ? '' : 'allowedLoginIps')
     ..aOM<AccountInterfacePrefs>(8, _omitFieldNames ? '' : 'interfacePrefs',
-        subBuilder: AccountInterfacePrefs.create)
+        subBuilder: AccountInterfacePrefs.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -578,12 +602,15 @@ class GetAccountResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetAccountResponse() / GetAccountResponse.new instead')
   static GetAccountResponse create() => GetAccountResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetAccountResponse._();
   @$core.override
-  GetAccountResponse createEmptyInstance() => create();
+  GetAccountResponse createEmptyInstance() => GetAccountResponse._();
   @$core.pragma('dart2js:noInline')
   static GetAccountResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetAccountResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetAccountResponse>(
+          GetAccountResponse.$_createMessage);
   static GetAccountResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -657,7 +684,7 @@ class AccountMapDisplayDefaults extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? buildings,
     $core.Iterable<$fixnum.Int64>? tags,
   }) {
-    final result = create();
+    final result = AccountMapDisplayDefaults._();
     if (nodes != null) result.nodes.addAll(nodes);
     if (cables != null) result.cables.addAll(cables);
     if (coverageArea != null) result.coverageArea.addAll(coverageArea);
@@ -671,15 +698,15 @@ class AccountMapDisplayDefaults extends $pb.GeneratedMessage {
 
   factory AccountMapDisplayDefaults.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountMapDisplayDefaults()..mergeFromBuffer(data, registry);
   factory AccountMapDisplayDefaults.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountMapDisplayDefaults()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountMapDisplayDefaults',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountMapDisplayDefaults.$_createMessage)
     ..pPS(1, _omitFieldNames ? '' : 'nodes')
     ..pPS(2, _omitFieldNames ? '' : 'cables')
     ..pPS(3, _omitFieldNames ? '' : 'coverageArea')
@@ -700,12 +727,18 @@ class AccountMapDisplayDefaults extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AccountMapDisplayDefaults() / AccountMapDisplayDefaults.new instead')
   static AccountMapDisplayDefaults create() => AccountMapDisplayDefaults._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AccountMapDisplayDefaults._();
   @$core.override
-  AccountMapDisplayDefaults createEmptyInstance() => create();
+  AccountMapDisplayDefaults createEmptyInstance() =>
+      AccountMapDisplayDefaults._();
   @$core.pragma('dart2js:noInline')
   static AccountMapDisplayDefaults getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountMapDisplayDefaults>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountMapDisplayDefaults>(
+          AccountMapDisplayDefaults.$_createMessage);
   static AccountMapDisplayDefaults? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -727,14 +760,175 @@ class AccountMapDisplayDefaults extends $pb.GeneratedMessage {
   $pb.PbList<$fixnum.Int64> get tags => $_getList(5);
 }
 
+class AccountTableColumnPref extends $pb.GeneratedMessage {
+  factory AccountTableColumnPref({
+    $core.String? id,
+    $core.bool? visible,
+    $core.int? width,
+    $core.int? order,
+  }) {
+    final result = AccountTableColumnPref._();
+    if (id != null) result.id = id;
+    if (visible != null) result.visible = visible;
+    if (width != null) result.width = width;
+    if (order != null) result.order = order;
+    return result;
+  }
+
+  AccountTableColumnPref._();
+
+  factory AccountTableColumnPref.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AccountTableColumnPref()..mergeFromBuffer(data, registry);
+  factory AccountTableColumnPref.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AccountTableColumnPref()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AccountTableColumnPref',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
+      createEmptyInstance: AccountTableColumnPref.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOB(2, _omitFieldNames ? '' : 'visible')
+    ..aI(3, _omitFieldNames ? '' : 'width')
+    ..aI(4, _omitFieldNames ? '' : 'order')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AccountTableColumnPref clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AccountTableColumnPref copyWith(
+          void Function(AccountTableColumnPref) updates) =>
+      super.copyWith((message) => updates(message as AccountTableColumnPref))
+          as AccountTableColumnPref;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AccountTableColumnPref() / AccountTableColumnPref.new instead')
+  static AccountTableColumnPref create() => AccountTableColumnPref._();
+  static $pb.GeneratedMessage $_createMessage() => AccountTableColumnPref._();
+  @$core.override
+  AccountTableColumnPref createEmptyInstance() => AccountTableColumnPref._();
+  @$core.pragma('dart2js:noInline')
+  static AccountTableColumnPref getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AccountTableColumnPref>(
+          AccountTableColumnPref.$_createMessage);
+  static AccountTableColumnPref? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get visible => $_getBF(1);
+  @$pb.TagNumber(2)
+  set visible($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasVisible() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearVisible() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get width => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set width($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasWidth() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearWidth() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get order => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set order($core.int value) => $_setSignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasOrder() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearOrder() => $_clearField(4);
+}
+
+class AccountTablePrefs extends $pb.GeneratedMessage {
+  factory AccountTablePrefs({
+    $core.Iterable<AccountTableColumnPref>? columns,
+    $core.int? pageSize,
+  }) {
+    final result = AccountTablePrefs._();
+    if (columns != null) result.columns.addAll(columns);
+    if (pageSize != null) result.pageSize = pageSize;
+    return result;
+  }
+
+  AccountTablePrefs._();
+
+  factory AccountTablePrefs.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AccountTablePrefs()..mergeFromBuffer(data, registry);
+  factory AccountTablePrefs.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AccountTablePrefs()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AccountTablePrefs',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
+      createEmptyInstance: AccountTablePrefs.$_createMessage)
+    ..pPM<AccountTableColumnPref>(1, _omitFieldNames ? '' : 'columns',
+        subBuilder: AccountTableColumnPref.$_createMessage)
+    ..aI(2, _omitFieldNames ? '' : 'pageSize')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AccountTablePrefs clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AccountTablePrefs copyWith(void Function(AccountTablePrefs) updates) =>
+      super.copyWith((message) => updates(message as AccountTablePrefs))
+          as AccountTablePrefs;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AccountTablePrefs() / AccountTablePrefs.new instead')
+  static AccountTablePrefs create() => AccountTablePrefs._();
+  static $pb.GeneratedMessage $_createMessage() => AccountTablePrefs._();
+  @$core.override
+  AccountTablePrefs createEmptyInstance() => AccountTablePrefs._();
+  @$core.pragma('dart2js:noInline')
+  static AccountTablePrefs getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountTablePrefs>(
+          AccountTablePrefs.$_createMessage);
+  static AccountTablePrefs? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<AccountTableColumnPref> get columns => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $core.int get pageSize => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set pageSize($core.int value) => $_setSignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPageSize() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPageSize() => $_clearField(2);
+}
+
 class AccountInterfacePrefs extends $pb.GeneratedMessage {
   factory AccountInterfacePrefs({
     AccountMapDisplayDefaults? mapDisplay,
     $core.bool? hideMetrika,
+    $core.Iterable<$core.MapEntry<$core.String, AccountTablePrefs>>? tables,
   }) {
-    final result = create();
+    final result = AccountInterfacePrefs._();
     if (mapDisplay != null) result.mapDisplay = mapDisplay;
     if (hideMetrika != null) result.hideMetrika = hideMetrika;
+    if (tables != null) result.tables.addEntries(tables);
     return result;
   }
 
@@ -742,18 +936,25 @@ class AccountInterfacePrefs extends $pb.GeneratedMessage {
 
   factory AccountInterfacePrefs.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountInterfacePrefs()..mergeFromBuffer(data, registry);
   factory AccountInterfacePrefs.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountInterfacePrefs()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountInterfacePrefs',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountInterfacePrefs.$_createMessage)
     ..aOM<AccountMapDisplayDefaults>(1, _omitFieldNames ? '' : 'mapDisplay',
-        subBuilder: AccountMapDisplayDefaults.create)
+        subBuilder: AccountMapDisplayDefaults.$_createMessage)
     ..aOB(2, _omitFieldNames ? '' : 'hideMetrika')
+    ..m<$core.String, AccountTablePrefs>(3, _omitFieldNames ? '' : 'tables',
+        entryClassName: 'AccountInterfacePrefs.TablesEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OM,
+        valueCreator: AccountTablePrefs.$_createMessage,
+        valueDefaultOrMaker: AccountTablePrefs.getDefault,
+        packageName: const $pb.PackageName('katan'))
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -768,12 +969,16 @@ class AccountInterfacePrefs extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AccountInterfacePrefs() / AccountInterfacePrefs.new instead')
   static AccountInterfacePrefs create() => AccountInterfacePrefs._();
+  static $pb.GeneratedMessage $_createMessage() => AccountInterfacePrefs._();
   @$core.override
-  AccountInterfacePrefs createEmptyInstance() => create();
+  AccountInterfacePrefs createEmptyInstance() => AccountInterfacePrefs._();
   @$core.pragma('dart2js:noInline')
   static AccountInterfacePrefs getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountInterfacePrefs>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountInterfacePrefs>(
+          AccountInterfacePrefs.$_createMessage);
   static AccountInterfacePrefs? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -795,13 +1000,16 @@ class AccountInterfacePrefs extends $pb.GeneratedMessage {
   $core.bool hasHideMetrika() => $_has(1);
   @$pb.TagNumber(2)
   void clearHideMetrika() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $pb.PbMap<$core.String, AccountTablePrefs> get tables => $_getMap(2);
 }
 
 class EditInterfacePrefsRequest extends $pb.GeneratedMessage {
   factory EditInterfacePrefsRequest({
     AccountInterfacePrefs? prefs,
   }) {
-    final result = create();
+    final result = EditInterfacePrefsRequest._();
     if (prefs != null) result.prefs = prefs;
     return result;
   }
@@ -810,17 +1018,17 @@ class EditInterfacePrefsRequest extends $pb.GeneratedMessage {
 
   factory EditInterfacePrefsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      EditInterfacePrefsRequest()..mergeFromBuffer(data, registry);
   factory EditInterfacePrefsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      EditInterfacePrefsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'EditInterfacePrefsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: EditInterfacePrefsRequest.$_createMessage)
     ..aOM<AccountInterfacePrefs>(1, _omitFieldNames ? '' : 'prefs',
-        subBuilder: AccountInterfacePrefs.create)
+        subBuilder: AccountInterfacePrefs.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -835,12 +1043,18 @@ class EditInterfacePrefsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use EditInterfacePrefsRequest() / EditInterfacePrefsRequest.new instead')
   static EditInterfacePrefsRequest create() => EditInterfacePrefsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      EditInterfacePrefsRequest._();
   @$core.override
-  EditInterfacePrefsRequest createEmptyInstance() => create();
+  EditInterfacePrefsRequest createEmptyInstance() =>
+      EditInterfacePrefsRequest._();
   @$core.pragma('dart2js:noInline')
   static EditInterfacePrefsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<EditInterfacePrefsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<EditInterfacePrefsRequest>(
+          EditInterfacePrefsRequest.$_createMessage);
   static EditInterfacePrefsRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -856,21 +1070,21 @@ class EditInterfacePrefsRequest extends $pb.GeneratedMessage {
 }
 
 class EditInterfacePrefsResponse extends $pb.GeneratedMessage {
-  factory EditInterfacePrefsResponse() => create();
+  factory EditInterfacePrefsResponse() => EditInterfacePrefsResponse._();
 
   EditInterfacePrefsResponse._();
 
   factory EditInterfacePrefsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      EditInterfacePrefsResponse()..mergeFromBuffer(data, registry);
   factory EditInterfacePrefsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      EditInterfacePrefsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'EditInterfacePrefsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: EditInterfacePrefsResponse.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -886,12 +1100,18 @@ class EditInterfacePrefsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use EditInterfacePrefsResponse() / EditInterfacePrefsResponse.new instead')
   static EditInterfacePrefsResponse create() => EditInterfacePrefsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      EditInterfacePrefsResponse._();
   @$core.override
-  EditInterfacePrefsResponse createEmptyInstance() => create();
+  EditInterfacePrefsResponse createEmptyInstance() =>
+      EditInterfacePrefsResponse._();
   @$core.pragma('dart2js:noInline')
   static EditInterfacePrefsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<EditInterfacePrefsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<EditInterfacePrefsResponse>(
+          EditInterfacePrefsResponse.$_createMessage);
   static EditInterfacePrefsResponse? _defaultInstance;
 }
 
@@ -900,7 +1120,7 @@ class EditAccountRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? addressId,
     $core.int? modeId,
   }) {
-    final result = create();
+    final result = EditAccountRequest._();
     if (addressId != null) result.addressId = addressId;
     if (modeId != null) result.modeId = modeId;
     return result;
@@ -910,15 +1130,15 @@ class EditAccountRequest extends $pb.GeneratedMessage {
 
   factory EditAccountRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      EditAccountRequest()..mergeFromBuffer(data, registry);
   factory EditAccountRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      EditAccountRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'EditAccountRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: EditAccountRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'addressId')
     ..aI(2, _omitFieldNames ? '' : 'modeId')
     ..hasRequiredFields = false;
@@ -934,12 +1154,15 @@ class EditAccountRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use EditAccountRequest() / EditAccountRequest.new instead')
   static EditAccountRequest create() => EditAccountRequest._();
+  static $pb.GeneratedMessage $_createMessage() => EditAccountRequest._();
   @$core.override
-  EditAccountRequest createEmptyInstance() => create();
+  EditAccountRequest createEmptyInstance() => EditAccountRequest._();
   @$core.pragma('dart2js:noInline')
   static EditAccountRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<EditAccountRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<EditAccountRequest>(
+          EditAccountRequest.$_createMessage);
   static EditAccountRequest? _defaultInstance;
 
   /// *
@@ -973,21 +1196,21 @@ class EditAccountRequest extends $pb.GeneratedMessage {
 }
 
 class EditAccountResponse extends $pb.GeneratedMessage {
-  factory EditAccountResponse() => create();
+  factory EditAccountResponse() => EditAccountResponse._();
 
   EditAccountResponse._();
 
   factory EditAccountResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      EditAccountResponse()..mergeFromBuffer(data, registry);
   factory EditAccountResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      EditAccountResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'EditAccountResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: EditAccountResponse.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1001,12 +1224,16 @@ class EditAccountResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use EditAccountResponse() / EditAccountResponse.new instead')
   static EditAccountResponse create() => EditAccountResponse._();
+  static $pb.GeneratedMessage $_createMessage() => EditAccountResponse._();
   @$core.override
-  EditAccountResponse createEmptyInstance() => create();
+  EditAccountResponse createEmptyInstance() => EditAccountResponse._();
   @$core.pragma('dart2js:noInline')
   static EditAccountResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<EditAccountResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<EditAccountResponse>(
+          EditAccountResponse.$_createMessage);
   static EditAccountResponse? _defaultInstance;
 }
 
@@ -1015,7 +1242,7 @@ class ChangePasswordRequest extends $pb.GeneratedMessage {
     $core.String? old,
     $core.String? password,
   }) {
-    final result = create();
+    final result = ChangePasswordRequest._();
     if (old != null) result.old = old;
     if (password != null) result.password = password;
     return result;
@@ -1025,15 +1252,15 @@ class ChangePasswordRequest extends $pb.GeneratedMessage {
 
   factory ChangePasswordRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChangePasswordRequest()..mergeFromBuffer(data, registry);
   factory ChangePasswordRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChangePasswordRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChangePasswordRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChangePasswordRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'old')
     ..aOS(2, _omitFieldNames ? '' : 'password')
     ..hasRequiredFields = false;
@@ -1050,12 +1277,16 @@ class ChangePasswordRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChangePasswordRequest() / ChangePasswordRequest.new instead')
   static ChangePasswordRequest create() => ChangePasswordRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ChangePasswordRequest._();
   @$core.override
-  ChangePasswordRequest createEmptyInstance() => create();
+  ChangePasswordRequest createEmptyInstance() => ChangePasswordRequest._();
   @$core.pragma('dart2js:noInline')
   static ChangePasswordRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChangePasswordRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChangePasswordRequest>(
+          ChangePasswordRequest.$_createMessage);
   static ChangePasswordRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1078,21 +1309,21 @@ class ChangePasswordRequest extends $pb.GeneratedMessage {
 }
 
 class ChangePasswordResponse extends $pb.GeneratedMessage {
-  factory ChangePasswordResponse() => create();
+  factory ChangePasswordResponse() => ChangePasswordResponse._();
 
   ChangePasswordResponse._();
 
   factory ChangePasswordResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChangePasswordResponse()..mergeFromBuffer(data, registry);
   factory ChangePasswordResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChangePasswordResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChangePasswordResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChangePasswordResponse.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1107,31 +1338,35 @@ class ChangePasswordResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ChangePasswordResponse() / ChangePasswordResponse.new instead')
   static ChangePasswordResponse create() => ChangePasswordResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ChangePasswordResponse._();
   @$core.override
-  ChangePasswordResponse createEmptyInstance() => create();
+  ChangePasswordResponse createEmptyInstance() => ChangePasswordResponse._();
   @$core.pragma('dart2js:noInline')
   static ChangePasswordResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChangePasswordResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChangePasswordResponse>(
+          ChangePasswordResponse.$_createMessage);
   static ChangePasswordResponse? _defaultInstance;
 }
 
 class GetAccountAddressRequest extends $pb.GeneratedMessage {
-  factory GetAccountAddressRequest() => create();
+  factory GetAccountAddressRequest() => GetAccountAddressRequest._();
 
   GetAccountAddressRequest._();
 
   factory GetAccountAddressRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetAccountAddressRequest()..mergeFromBuffer(data, registry);
   factory GetAccountAddressRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetAccountAddressRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetAccountAddressRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetAccountAddressRequest.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1146,12 +1381,17 @@ class GetAccountAddressRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetAccountAddressRequest() / GetAccountAddressRequest.new instead')
   static GetAccountAddressRequest create() => GetAccountAddressRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetAccountAddressRequest._();
   @$core.override
-  GetAccountAddressRequest createEmptyInstance() => create();
+  GetAccountAddressRequest createEmptyInstance() =>
+      GetAccountAddressRequest._();
   @$core.pragma('dart2js:noInline')
   static GetAccountAddressRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetAccountAddressRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetAccountAddressRequest>(
+          GetAccountAddressRequest.$_createMessage);
   static GetAccountAddressRequest? _defaultInstance;
 }
 
@@ -1159,7 +1399,7 @@ class GetAccountAddressResponse extends $pb.GeneratedMessage {
   factory GetAccountAddressResponse({
     $core.Iterable<AccountAddress>? items,
   }) {
-    final result = create();
+    final result = GetAccountAddressResponse._();
     if (items != null) result.items.addAll(items);
     return result;
   }
@@ -1168,17 +1408,17 @@ class GetAccountAddressResponse extends $pb.GeneratedMessage {
 
   factory GetAccountAddressResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetAccountAddressResponse()..mergeFromBuffer(data, registry);
   factory GetAccountAddressResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetAccountAddressResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetAccountAddressResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetAccountAddressResponse.$_createMessage)
     ..pPM<AccountAddress>(1, _omitFieldNames ? '' : 'items',
-        subBuilder: AccountAddress.create)
+        subBuilder: AccountAddress.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1193,12 +1433,18 @@ class GetAccountAddressResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetAccountAddressResponse() / GetAccountAddressResponse.new instead')
   static GetAccountAddressResponse create() => GetAccountAddressResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetAccountAddressResponse._();
   @$core.override
-  GetAccountAddressResponse createEmptyInstance() => create();
+  GetAccountAddressResponse createEmptyInstance() =>
+      GetAccountAddressResponse._();
   @$core.pragma('dart2js:noInline')
   static GetAccountAddressResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetAccountAddressResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetAccountAddressResponse>(
+          GetAccountAddressResponse.$_createMessage);
   static GetAccountAddressResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1206,21 +1452,21 @@ class GetAccountAddressResponse extends $pb.GeneratedMessage {
 }
 
 class AccountExportRequest extends $pb.GeneratedMessage {
-  factory AccountExportRequest() => create();
+  factory AccountExportRequest() => AccountExportRequest._();
 
   AccountExportRequest._();
 
   factory AccountExportRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountExportRequest()..mergeFromBuffer(data, registry);
   factory AccountExportRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountExportRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountExportRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountExportRequest.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1234,12 +1480,16 @@ class AccountExportRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AccountExportRequest() / AccountExportRequest.new instead')
   static AccountExportRequest create() => AccountExportRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AccountExportRequest._();
   @$core.override
-  AccountExportRequest createEmptyInstance() => create();
+  AccountExportRequest createEmptyInstance() => AccountExportRequest._();
   @$core.pragma('dart2js:noInline')
   static AccountExportRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountExportRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountExportRequest>(
+          AccountExportRequest.$_createMessage);
   static AccountExportRequest? _defaultInstance;
 }
 
@@ -1247,7 +1497,7 @@ class AccountExportResponse extends $pb.GeneratedMessage {
   factory AccountExportResponse({
     $core.Iterable<AccountExport>? items,
   }) {
-    final result = create();
+    final result = AccountExportResponse._();
     if (items != null) result.items.addAll(items);
     return result;
   }
@@ -1256,17 +1506,17 @@ class AccountExportResponse extends $pb.GeneratedMessage {
 
   factory AccountExportResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountExportResponse()..mergeFromBuffer(data, registry);
   factory AccountExportResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountExportResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountExportResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountExportResponse.$_createMessage)
     ..pPM<AccountExport>(1, _omitFieldNames ? '' : 'items',
-        subBuilder: AccountExport.create)
+        subBuilder: AccountExport.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1281,12 +1531,16 @@ class AccountExportResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AccountExportResponse() / AccountExportResponse.new instead')
   static AccountExportResponse create() => AccountExportResponse._();
+  static $pb.GeneratedMessage $_createMessage() => AccountExportResponse._();
   @$core.override
-  AccountExportResponse createEmptyInstance() => create();
+  AccountExportResponse createEmptyInstance() => AccountExportResponse._();
   @$core.pragma('dart2js:noInline')
   static AccountExportResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountExportResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountExportResponse>(
+          AccountExportResponse.$_createMessage);
   static AccountExportResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1294,21 +1548,21 @@ class AccountExportResponse extends $pb.GeneratedMessage {
 }
 
 class GetNotificationsRequest extends $pb.GeneratedMessage {
-  factory GetNotificationsRequest() => create();
+  factory GetNotificationsRequest() => GetNotificationsRequest._();
 
   GetNotificationsRequest._();
 
   factory GetNotificationsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetNotificationsRequest()..mergeFromBuffer(data, registry);
   factory GetNotificationsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetNotificationsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetNotificationsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetNotificationsRequest.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1323,12 +1577,16 @@ class GetNotificationsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetNotificationsRequest() / GetNotificationsRequest.new instead')
   static GetNotificationsRequest create() => GetNotificationsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetNotificationsRequest._();
   @$core.override
-  GetNotificationsRequest createEmptyInstance() => create();
+  GetNotificationsRequest createEmptyInstance() => GetNotificationsRequest._();
   @$core.pragma('dart2js:noInline')
   static GetNotificationsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetNotificationsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetNotificationsRequest>(
+          GetNotificationsRequest.$_createMessage);
   static GetNotificationsRequest? _defaultInstance;
 }
 
@@ -1337,7 +1595,7 @@ class GetNotificationsResponse extends $pb.GeneratedMessage {
     $core.Iterable<Notification>? items,
     $fixnum.Int64? unreadCount,
   }) {
-    final result = create();
+    final result = GetNotificationsResponse._();
     if (items != null) result.items.addAll(items);
     if (unreadCount != null) result.unreadCount = unreadCount;
     return result;
@@ -1347,17 +1605,17 @@ class GetNotificationsResponse extends $pb.GeneratedMessage {
 
   factory GetNotificationsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetNotificationsResponse()..mergeFromBuffer(data, registry);
   factory GetNotificationsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetNotificationsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetNotificationsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetNotificationsResponse.$_createMessage)
     ..pPM<Notification>(1, _omitFieldNames ? '' : 'items',
-        subBuilder: Notification.create)
+        subBuilder: Notification.$_createMessage)
     ..aInt64(2, _omitFieldNames ? '' : 'unreadCount')
     ..hasRequiredFields = false;
 
@@ -1373,12 +1631,17 @@ class GetNotificationsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetNotificationsResponse() / GetNotificationsResponse.new instead')
   static GetNotificationsResponse create() => GetNotificationsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetNotificationsResponse._();
   @$core.override
-  GetNotificationsResponse createEmptyInstance() => create();
+  GetNotificationsResponse createEmptyInstance() =>
+      GetNotificationsResponse._();
   @$core.pragma('dart2js:noInline')
   static GetNotificationsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetNotificationsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetNotificationsResponse>(
+          GetNotificationsResponse.$_createMessage);
   static GetNotificationsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1398,7 +1661,7 @@ class MarkNotificationReadRequest extends $pb.GeneratedMessage {
   factory MarkNotificationReadRequest({
     $fixnum.Int64? id,
   }) {
-    final result = create();
+    final result = MarkNotificationReadRequest._();
     if (id != null) result.id = id;
     return result;
   }
@@ -1407,15 +1670,15 @@ class MarkNotificationReadRequest extends $pb.GeneratedMessage {
 
   factory MarkNotificationReadRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      MarkNotificationReadRequest()..mergeFromBuffer(data, registry);
   factory MarkNotificationReadRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      MarkNotificationReadRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'MarkNotificationReadRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: MarkNotificationReadRequest.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
@@ -1432,13 +1695,19 @@ class MarkNotificationReadRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use MarkNotificationReadRequest() / MarkNotificationReadRequest.new instead')
   static MarkNotificationReadRequest create() =>
       MarkNotificationReadRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      MarkNotificationReadRequest._();
   @$core.override
-  MarkNotificationReadRequest createEmptyInstance() => create();
+  MarkNotificationReadRequest createEmptyInstance() =>
+      MarkNotificationReadRequest._();
   @$core.pragma('dart2js:noInline')
   static MarkNotificationReadRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<MarkNotificationReadRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<MarkNotificationReadRequest>(
+          MarkNotificationReadRequest.$_createMessage);
   static MarkNotificationReadRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1452,21 +1721,21 @@ class MarkNotificationReadRequest extends $pb.GeneratedMessage {
 }
 
 class MarkNotificationReadResponse extends $pb.GeneratedMessage {
-  factory MarkNotificationReadResponse() => create();
+  factory MarkNotificationReadResponse() => MarkNotificationReadResponse._();
 
   MarkNotificationReadResponse._();
 
   factory MarkNotificationReadResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      MarkNotificationReadResponse()..mergeFromBuffer(data, registry);
   factory MarkNotificationReadResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      MarkNotificationReadResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'MarkNotificationReadResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: MarkNotificationReadResponse.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1482,32 +1751,39 @@ class MarkNotificationReadResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use MarkNotificationReadResponse() / MarkNotificationReadResponse.new instead')
   static MarkNotificationReadResponse create() =>
       MarkNotificationReadResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      MarkNotificationReadResponse._();
   @$core.override
-  MarkNotificationReadResponse createEmptyInstance() => create();
+  MarkNotificationReadResponse createEmptyInstance() =>
+      MarkNotificationReadResponse._();
   @$core.pragma('dart2js:noInline')
   static MarkNotificationReadResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<MarkNotificationReadResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<MarkNotificationReadResponse>(
+          MarkNotificationReadResponse.$_createMessage);
   static MarkNotificationReadResponse? _defaultInstance;
 }
 
 class MarkAllNotificationsReadRequest extends $pb.GeneratedMessage {
-  factory MarkAllNotificationsReadRequest() => create();
+  factory MarkAllNotificationsReadRequest() =>
+      MarkAllNotificationsReadRequest._();
 
   MarkAllNotificationsReadRequest._();
 
   factory MarkAllNotificationsReadRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      MarkAllNotificationsReadRequest()..mergeFromBuffer(data, registry);
   factory MarkAllNotificationsReadRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      MarkAllNotificationsReadRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'MarkAllNotificationsReadRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: MarkAllNotificationsReadRequest.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1523,34 +1799,40 @@ class MarkAllNotificationsReadRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use MarkAllNotificationsReadRequest() / MarkAllNotificationsReadRequest.new instead')
   static MarkAllNotificationsReadRequest create() =>
       MarkAllNotificationsReadRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      MarkAllNotificationsReadRequest._();
   @$core.override
-  MarkAllNotificationsReadRequest createEmptyInstance() => create();
+  MarkAllNotificationsReadRequest createEmptyInstance() =>
+      MarkAllNotificationsReadRequest._();
   @$core.pragma('dart2js:noInline')
   static MarkAllNotificationsReadRequest getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<MarkAllNotificationsReadRequest>(
-          create);
+          MarkAllNotificationsReadRequest.$_createMessage);
   static MarkAllNotificationsReadRequest? _defaultInstance;
 }
 
 class MarkAllNotificationsReadResponse extends $pb.GeneratedMessage {
-  factory MarkAllNotificationsReadResponse() => create();
+  factory MarkAllNotificationsReadResponse() =>
+      MarkAllNotificationsReadResponse._();
 
   MarkAllNotificationsReadResponse._();
 
   factory MarkAllNotificationsReadResponse.fromBuffer(
           $core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      MarkAllNotificationsReadResponse()..mergeFromBuffer(data, registry);
   factory MarkAllNotificationsReadResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      MarkAllNotificationsReadResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'MarkAllNotificationsReadResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: MarkAllNotificationsReadResponse.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1566,14 +1848,19 @@ class MarkAllNotificationsReadResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use MarkAllNotificationsReadResponse() / MarkAllNotificationsReadResponse.new instead')
   static MarkAllNotificationsReadResponse create() =>
       MarkAllNotificationsReadResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      MarkAllNotificationsReadResponse._();
   @$core.override
-  MarkAllNotificationsReadResponse createEmptyInstance() => create();
+  MarkAllNotificationsReadResponse createEmptyInstance() =>
+      MarkAllNotificationsReadResponse._();
   @$core.pragma('dart2js:noInline')
   static MarkAllNotificationsReadResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<MarkAllNotificationsReadResponse>(
-          create);
+          MarkAllNotificationsReadResponse.$_createMessage);
   static MarkAllNotificationsReadResponse? _defaultInstance;
 }
 
@@ -1582,7 +1869,7 @@ class SearchLocal extends $pb.GeneratedMessage {
     $fixnum.Int64? id,
     $core.String? name,
   }) {
-    final result = create();
+    final result = SearchLocal._();
     if (id != null) result.id = id;
     if (name != null) result.name = name;
     return result;
@@ -1592,15 +1879,15 @@ class SearchLocal extends $pb.GeneratedMessage {
 
   factory SearchLocal.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SearchLocal()..mergeFromBuffer(data, registry);
   factory SearchLocal.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SearchLocal()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SearchLocal',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: SearchLocal.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'id')
     ..aOS(2, _omitFieldNames ? '' : 'name')
     ..hasRequiredFields = false;
@@ -1616,12 +1903,15 @@ class SearchLocal extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SearchLocal() / SearchLocal.new instead')
   static SearchLocal create() => SearchLocal._();
+  static $pb.GeneratedMessage $_createMessage() => SearchLocal._();
   @$core.override
-  SearchLocal createEmptyInstance() => create();
+  SearchLocal createEmptyInstance() => SearchLocal._();
   @$core.pragma('dart2js:noInline')
-  static SearchLocal getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SearchLocal>(create);
+  static SearchLocal getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SearchLocal>(
+          SearchLocal.$_createMessage);
   static SearchLocal? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1648,7 +1938,7 @@ class SearchDaData extends $pb.GeneratedMessage {
     $core.String? name,
     $1.Point? geom,
   }) {
-    final result = create();
+    final result = SearchDaData._();
     if (name != null) result.name = name;
     if (geom != null) result.geom = geom;
     return result;
@@ -1658,18 +1948,18 @@ class SearchDaData extends $pb.GeneratedMessage {
 
   factory SearchDaData.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SearchDaData()..mergeFromBuffer(data, registry);
   factory SearchDaData.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SearchDaData()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SearchDaData',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: SearchDaData.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..aOM<$1.Point>(2, _omitFieldNames ? '' : 'geom',
-        subBuilder: $1.Point.create)
+        subBuilder: $1.Point.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1683,12 +1973,15 @@ class SearchDaData extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SearchDaData() / SearchDaData.new instead')
   static SearchDaData create() => SearchDaData._();
+  static $pb.GeneratedMessage $_createMessage() => SearchDaData._();
   @$core.override
-  SearchDaData createEmptyInstance() => create();
+  SearchDaData createEmptyInstance() => SearchDaData._();
   @$core.pragma('dart2js:noInline')
-  static SearchDaData getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SearchDaData>(create);
+  static SearchDaData getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SearchDaData>(
+          SearchDaData.$_createMessage);
   static SearchDaData? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1719,7 +2012,7 @@ class AccountSearchItem extends $pb.GeneratedMessage {
     SearchLocal? local,
     SearchDaData? dadata,
   }) {
-    final result = create();
+    final result = AccountSearchItem._();
     if (local != null) result.local = local;
     if (dadata != null) result.dadata = dadata;
     return result;
@@ -1729,10 +2022,10 @@ class AccountSearchItem extends $pb.GeneratedMessage {
 
   factory AccountSearchItem.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountSearchItem()..mergeFromBuffer(data, registry);
   factory AccountSearchItem.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountSearchItem()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, AccountSearchItem_SearchItem>
       _AccountSearchItem_SearchItemByTag = {
@@ -1743,12 +2036,12 @@ class AccountSearchItem extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountSearchItem',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountSearchItem.$_createMessage)
     ..oo(0, [1, 2])
     ..aOM<SearchLocal>(1, _omitFieldNames ? '' : 'local',
-        subBuilder: SearchLocal.create)
+        subBuilder: SearchLocal.$_createMessage)
     ..aOM<SearchDaData>(2, _omitFieldNames ? '' : 'dadata',
-        subBuilder: SearchDaData.create)
+        subBuilder: SearchDaData.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1762,12 +2055,15 @@ class AccountSearchItem extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AccountSearchItem() / AccountSearchItem.new instead')
   static AccountSearchItem create() => AccountSearchItem._();
+  static $pb.GeneratedMessage $_createMessage() => AccountSearchItem._();
   @$core.override
-  AccountSearchItem createEmptyInstance() => create();
+  AccountSearchItem createEmptyInstance() => AccountSearchItem._();
   @$core.pragma('dart2js:noInline')
-  static AccountSearchItem getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountSearchItem>(create);
+  static AccountSearchItem getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountSearchItem>(
+          AccountSearchItem.$_createMessage);
   static AccountSearchItem? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1809,7 +2105,7 @@ class AccountSearchRequest extends $pb.GeneratedMessage {
     $core.String? local,
     $core.String? dadata,
   }) {
-    final result = create();
+    final result = AccountSearchRequest._();
     if (pagination != null) result.pagination = pagination;
     if (local != null) result.local = local;
     if (dadata != null) result.dadata = dadata;
@@ -1820,10 +2116,10 @@ class AccountSearchRequest extends $pb.GeneratedMessage {
 
   factory AccountSearchRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountSearchRequest()..mergeFromBuffer(data, registry);
   factory AccountSearchRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountSearchRequest()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, AccountSearchRequest_Search>
       _AccountSearchRequest_SearchByTag = {
@@ -1834,10 +2130,10 @@ class AccountSearchRequest extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountSearchRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountSearchRequest.$_createMessage)
     ..oo(0, [2, 3])
     ..aOM<$1.Pagination>(1, _omitFieldNames ? '' : 'pagination',
-        subBuilder: $1.Pagination.create)
+        subBuilder: $1.Pagination.$_createMessage)
     ..aOS(2, _omitFieldNames ? '' : 'local')
     ..aOS(3, _omitFieldNames ? '' : 'dadata')
     ..hasRequiredFields = false;
@@ -1853,12 +2149,16 @@ class AccountSearchRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AccountSearchRequest() / AccountSearchRequest.new instead')
   static AccountSearchRequest create() => AccountSearchRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AccountSearchRequest._();
   @$core.override
-  AccountSearchRequest createEmptyInstance() => create();
+  AccountSearchRequest createEmptyInstance() => AccountSearchRequest._();
   @$core.pragma('dart2js:noInline')
   static AccountSearchRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountSearchRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountSearchRequest>(
+          AccountSearchRequest.$_createMessage);
   static AccountSearchRequest? _defaultInstance;
 
   @$pb.TagNumber(2)
@@ -1904,7 +2204,7 @@ class AccountSearchResponse extends $pb.GeneratedMessage {
     $fixnum.Int64? total,
     $core.Iterable<AccountSearchItem>? items,
   }) {
-    final result = create();
+    final result = AccountSearchResponse._();
     if (total != null) result.total = total;
     if (items != null) result.items.addAll(items);
     return result;
@@ -1914,18 +2214,18 @@ class AccountSearchResponse extends $pb.GeneratedMessage {
 
   factory AccountSearchResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountSearchResponse()..mergeFromBuffer(data, registry);
   factory AccountSearchResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountSearchResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountSearchResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountSearchResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'total')
     ..pPM<AccountSearchItem>(2, _omitFieldNames ? '' : 'items',
-        subBuilder: AccountSearchItem.create)
+        subBuilder: AccountSearchItem.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1940,12 +2240,16 @@ class AccountSearchResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AccountSearchResponse() / AccountSearchResponse.new instead')
   static AccountSearchResponse create() => AccountSearchResponse._();
+  static $pb.GeneratedMessage $_createMessage() => AccountSearchResponse._();
   @$core.override
-  AccountSearchResponse createEmptyInstance() => create();
+  AccountSearchResponse createEmptyInstance() => AccountSearchResponse._();
   @$core.pragma('dart2js:noInline')
   static AccountSearchResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountSearchResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountSearchResponse>(
+          AccountSearchResponse.$_createMessage);
   static AccountSearchResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1962,21 +2266,21 @@ class AccountSearchResponse extends $pb.GeneratedMessage {
 }
 
 class AccountSubscribeRequest extends $pb.GeneratedMessage {
-  factory AccountSubscribeRequest() => create();
+  factory AccountSubscribeRequest() => AccountSubscribeRequest._();
 
   AccountSubscribeRequest._();
 
   factory AccountSubscribeRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountSubscribeRequest()..mergeFromBuffer(data, registry);
   factory AccountSubscribeRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountSubscribeRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountSubscribeRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountSubscribeRequest.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1991,12 +2295,16 @@ class AccountSubscribeRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AccountSubscribeRequest() / AccountSubscribeRequest.new instead')
   static AccountSubscribeRequest create() => AccountSubscribeRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AccountSubscribeRequest._();
   @$core.override
-  AccountSubscribeRequest createEmptyInstance() => create();
+  AccountSubscribeRequest createEmptyInstance() => AccountSubscribeRequest._();
   @$core.pragma('dart2js:noInline')
   static AccountSubscribeRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountSubscribeRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountSubscribeRequest>(
+          AccountSubscribeRequest.$_createMessage);
   static AccountSubscribeRequest? _defaultInstance;
 }
 
@@ -2006,7 +2314,7 @@ class AccountEvent extends $pb.GeneratedMessage {
   factory AccountEvent({
     $2.ChatEvent? chat,
   }) {
-    final result = create();
+    final result = AccountEvent._();
     if (chat != null) result.chat = chat;
     return result;
   }
@@ -2015,10 +2323,10 @@ class AccountEvent extends $pb.GeneratedMessage {
 
   factory AccountEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountEvent()..mergeFromBuffer(data, registry);
   factory AccountEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, AccountEvent_Payload>
       _AccountEvent_PayloadByTag = {
@@ -2028,10 +2336,10 @@ class AccountEvent extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountEvent.$_createMessage)
     ..oo(0, [1])
     ..aOM<$2.ChatEvent>(1, _omitFieldNames ? '' : 'chat',
-        subBuilder: $2.ChatEvent.create)
+        subBuilder: $2.ChatEvent.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2045,12 +2353,15 @@ class AccountEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AccountEvent() / AccountEvent.new instead')
   static AccountEvent create() => AccountEvent._();
+  static $pb.GeneratedMessage $_createMessage() => AccountEvent._();
   @$core.override
-  AccountEvent createEmptyInstance() => create();
+  AccountEvent createEmptyInstance() => AccountEvent._();
   @$core.pragma('dart2js:noInline')
-  static AccountEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountEvent>(create);
+  static AccountEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountEvent>(
+          AccountEvent.$_createMessage);
   static AccountEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2077,7 +2388,7 @@ class AccountClientEvent extends $pb.GeneratedMessage {
   factory AccountClientEvent({
     $2.ChatClientEvent? chat,
   }) {
-    final result = create();
+    final result = AccountClientEvent._();
     if (chat != null) result.chat = chat;
     return result;
   }
@@ -2086,10 +2397,10 @@ class AccountClientEvent extends $pb.GeneratedMessage {
 
   factory AccountClientEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AccountClientEvent()..mergeFromBuffer(data, registry);
   factory AccountClientEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AccountClientEvent()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, AccountClientEvent_Payload>
       _AccountClientEvent_PayloadByTag = {
@@ -2099,10 +2410,10 @@ class AccountClientEvent extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AccountClientEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: AccountClientEvent.$_createMessage)
     ..oo(0, [1])
     ..aOM<$2.ChatClientEvent>(1, _omitFieldNames ? '' : 'chat',
-        subBuilder: $2.ChatClientEvent.create)
+        subBuilder: $2.ChatClientEvent.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2116,12 +2427,15 @@ class AccountClientEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AccountClientEvent() / AccountClientEvent.new instead')
   static AccountClientEvent create() => AccountClientEvent._();
+  static $pb.GeneratedMessage $_createMessage() => AccountClientEvent._();
   @$core.override
-  AccountClientEvent createEmptyInstance() => create();
+  AccountClientEvent createEmptyInstance() => AccountClientEvent._();
   @$core.pragma('dart2js:noInline')
   static AccountClientEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AccountClientEvent>(create);
+      $pb.GeneratedMessage.$_defaultFor<AccountClientEvent>(
+          AccountClientEvent.$_createMessage);
   static AccountClientEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2146,7 +2460,7 @@ class UpdateAllowedLoginIpsRequest extends $pb.GeneratedMessage {
   factory UpdateAllowedLoginIpsRequest({
     $core.Iterable<$core.String>? ips,
   }) {
-    final result = create();
+    final result = UpdateAllowedLoginIpsRequest._();
     if (ips != null) result.ips.addAll(ips);
     return result;
   }
@@ -2155,15 +2469,15 @@ class UpdateAllowedLoginIpsRequest extends $pb.GeneratedMessage {
 
   factory UpdateAllowedLoginIpsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateAllowedLoginIpsRequest()..mergeFromBuffer(data, registry);
   factory UpdateAllowedLoginIpsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateAllowedLoginIpsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateAllowedLoginIpsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateAllowedLoginIpsRequest.$_createMessage)
     ..pPS(1, _omitFieldNames ? '' : 'ips')
     ..hasRequiredFields = false;
 
@@ -2180,17 +2494,346 @@ class UpdateAllowedLoginIpsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UpdateAllowedLoginIpsRequest() / UpdateAllowedLoginIpsRequest.new instead')
   static UpdateAllowedLoginIpsRequest create() =>
       UpdateAllowedLoginIpsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      UpdateAllowedLoginIpsRequest._();
   @$core.override
-  UpdateAllowedLoginIpsRequest createEmptyInstance() => create();
+  UpdateAllowedLoginIpsRequest createEmptyInstance() =>
+      UpdateAllowedLoginIpsRequest._();
   @$core.pragma('dart2js:noInline')
   static UpdateAllowedLoginIpsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateAllowedLoginIpsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<UpdateAllowedLoginIpsRequest>(
+          UpdateAllowedLoginIpsRequest.$_createMessage);
   static UpdateAllowedLoginIpsRequest? _defaultInstance;
 
   @$pb.TagNumber(1)
   $pb.PbList<$core.String> get ips => $_getList(0);
+}
+
+class AccountBillingItem extends $pb.GeneratedMessage {
+  factory AccountBillingItem({
+    $core.String? name,
+    $core.String? type,
+    $core.String? host,
+    $core.String? username,
+    $core.bool? hasPassword,
+  }) {
+    final result = AccountBillingItem._();
+    if (name != null) result.name = name;
+    if (type != null) result.type = type;
+    if (host != null) result.host = host;
+    if (username != null) result.username = username;
+    if (hasPassword != null) result.hasPassword = hasPassword;
+    return result;
+  }
+
+  AccountBillingItem._();
+
+  factory AccountBillingItem.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AccountBillingItem()..mergeFromBuffer(data, registry);
+  factory AccountBillingItem.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AccountBillingItem()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AccountBillingItem',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
+      createEmptyInstance: AccountBillingItem.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'name')
+    ..aOS(2, _omitFieldNames ? '' : 'type')
+    ..aOS(3, _omitFieldNames ? '' : 'host')
+    ..aOS(4, _omitFieldNames ? '' : 'username')
+    ..aOB(5, _omitFieldNames ? '' : 'hasPassword')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AccountBillingItem clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AccountBillingItem copyWith(void Function(AccountBillingItem) updates) =>
+      super.copyWith((message) => updates(message as AccountBillingItem))
+          as AccountBillingItem;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AccountBillingItem() / AccountBillingItem.new instead')
+  static AccountBillingItem create() => AccountBillingItem._();
+  static $pb.GeneratedMessage $_createMessage() => AccountBillingItem._();
+  @$core.override
+  AccountBillingItem createEmptyInstance() => AccountBillingItem._();
+  @$core.pragma('dart2js:noInline')
+  static AccountBillingItem getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AccountBillingItem>(
+          AccountBillingItem.$_createMessage);
+  static AccountBillingItem? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get name => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set name($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearName() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get type => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set type($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasType() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearType() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get host => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set host($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasHost() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearHost() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get username => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set username($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasUsername() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearUsername() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get hasPassword => $_getBF(4);
+  @$pb.TagNumber(5)
+  set hasPassword($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasHasPassword() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearHasPassword() => $_clearField(5);
+}
+
+class ListAccountBillingsRequest extends $pb.GeneratedMessage {
+  factory ListAccountBillingsRequest() => ListAccountBillingsRequest._();
+
+  ListAccountBillingsRequest._();
+
+  factory ListAccountBillingsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListAccountBillingsRequest()..mergeFromBuffer(data, registry);
+  factory ListAccountBillingsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListAccountBillingsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListAccountBillingsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
+      createEmptyInstance: ListAccountBillingsRequest.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListAccountBillingsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListAccountBillingsRequest copyWith(
+          void Function(ListAccountBillingsRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ListAccountBillingsRequest))
+          as ListAccountBillingsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListAccountBillingsRequest() / ListAccountBillingsRequest.new instead')
+  static ListAccountBillingsRequest create() => ListAccountBillingsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListAccountBillingsRequest._();
+  @$core.override
+  ListAccountBillingsRequest createEmptyInstance() =>
+      ListAccountBillingsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ListAccountBillingsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListAccountBillingsRequest>(
+          ListAccountBillingsRequest.$_createMessage);
+  static ListAccountBillingsRequest? _defaultInstance;
+}
+
+class ListAccountBillingsResponse extends $pb.GeneratedMessage {
+  factory ListAccountBillingsResponse({
+    $core.Iterable<AccountBillingItem>? items,
+    $core.bool? billingEnabled,
+    $core.String? credentialsMode,
+    $core.bool? profileCredentialsEnabled,
+  }) {
+    final result = ListAccountBillingsResponse._();
+    if (items != null) result.items.addAll(items);
+    if (billingEnabled != null) result.billingEnabled = billingEnabled;
+    if (credentialsMode != null) result.credentialsMode = credentialsMode;
+    if (profileCredentialsEnabled != null)
+      result.profileCredentialsEnabled = profileCredentialsEnabled;
+    return result;
+  }
+
+  ListAccountBillingsResponse._();
+
+  factory ListAccountBillingsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListAccountBillingsResponse()..mergeFromBuffer(data, registry);
+  factory ListAccountBillingsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListAccountBillingsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListAccountBillingsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
+      createEmptyInstance: ListAccountBillingsResponse.$_createMessage)
+    ..pPM<AccountBillingItem>(1, _omitFieldNames ? '' : 'items',
+        subBuilder: AccountBillingItem.$_createMessage)
+    ..aOB(2, _omitFieldNames ? '' : 'billingEnabled')
+    ..aOS(3, _omitFieldNames ? '' : 'credentialsMode')
+    ..aOB(4, _omitFieldNames ? '' : 'profileCredentialsEnabled')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListAccountBillingsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListAccountBillingsResponse copyWith(
+          void Function(ListAccountBillingsResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ListAccountBillingsResponse))
+          as ListAccountBillingsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListAccountBillingsResponse() / ListAccountBillingsResponse.new instead')
+  static ListAccountBillingsResponse create() =>
+      ListAccountBillingsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListAccountBillingsResponse._();
+  @$core.override
+  ListAccountBillingsResponse createEmptyInstance() =>
+      ListAccountBillingsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ListAccountBillingsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListAccountBillingsResponse>(
+          ListAccountBillingsResponse.$_createMessage);
+  static ListAccountBillingsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<AccountBillingItem> get items => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $core.bool get billingEnabled => $_getBF(1);
+  @$pb.TagNumber(2)
+  set billingEnabled($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasBillingEnabled() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearBillingEnabled() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get credentialsMode => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set credentialsMode($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCredentialsMode() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCredentialsMode() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get profileCredentialsEnabled => $_getBF(3);
+  @$pb.TagNumber(4)
+  set profileCredentialsEnabled($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasProfileCredentialsEnabled() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearProfileCredentialsEnabled() => $_clearField(4);
+}
+
+class SetAccountBillingCredentialsRequest extends $pb.GeneratedMessage {
+  factory SetAccountBillingCredentialsRequest({
+    $core.String? username,
+    $core.String? password,
+  }) {
+    final result = SetAccountBillingCredentialsRequest._();
+    if (username != null) result.username = username;
+    if (password != null) result.password = password;
+    return result;
+  }
+
+  SetAccountBillingCredentialsRequest._();
+
+  factory SetAccountBillingCredentialsRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetAccountBillingCredentialsRequest()..mergeFromBuffer(data, registry);
+  factory SetAccountBillingCredentialsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetAccountBillingCredentialsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetAccountBillingCredentialsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'katan'),
+      createEmptyInstance: SetAccountBillingCredentialsRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'username')
+    ..aOS(2, _omitFieldNames ? '' : 'password')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetAccountBillingCredentialsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetAccountBillingCredentialsRequest copyWith(
+          void Function(SetAccountBillingCredentialsRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as SetAccountBillingCredentialsRequest))
+          as SetAccountBillingCredentialsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SetAccountBillingCredentialsRequest() / SetAccountBillingCredentialsRequest.new instead')
+  static SetAccountBillingCredentialsRequest create() =>
+      SetAccountBillingCredentialsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SetAccountBillingCredentialsRequest._();
+  @$core.override
+  SetAccountBillingCredentialsRequest createEmptyInstance() =>
+      SetAccountBillingCredentialsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static SetAccountBillingCredentialsRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
+              SetAccountBillingCredentialsRequest>(
+          SetAccountBillingCredentialsRequest.$_createMessage);
+  static SetAccountBillingCredentialsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get username => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set username($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasUsername() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearUsername() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get password => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set password($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPassword() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPassword() => $_clearField(2);
 }
 
 const $core.bool _omitFieldNames =

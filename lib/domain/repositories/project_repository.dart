@@ -9,8 +9,6 @@ abstract class ProjectRepository {
     String query = '',
   });
 
-  Future<ProjectSummary> getProject(int id);
-
   Future<ProjectKanban> getProjectKanban(int projectId);
 
   Future<void> moveTask({

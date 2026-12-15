@@ -9,23 +9,26 @@ import 'package:katan/domain/entities/task.dart';
 import 'package:katan/domain/entities/task_comment.dart';
 import 'package:katan/domain/entities/task_history_entry.dart';
 import 'package:katan/domain/entities/task_tag.dart';
-import 'package:katan/domain/repositories/file_repository.dart';
+import 'package:katan/domain/entities/task_workflow_actions.dart';
 import 'package:katan/domain/usecases/add_task_comment_usecase.dart';
 import 'package:katan/domain/usecases/create_task_label_usecase.dart';
+import 'package:katan/domain/usecases/delete_task_usecase.dart';
 import 'package:katan/domain/usecases/delete_task_comment_usecase.dart';
 import 'package:katan/domain/usecases/delete_task_file_usecase.dart';
 import 'package:katan/domain/usecases/delete_task_label_usecase.dart';
-import 'package:katan/domain/usecases/delete_task_usecase.dart';
+import 'package:katan/domain/usecases/file_download_url_usecase.dart';
+import 'package:katan/domain/usecases/get_files_usecase.dart';
+import 'package:katan/domain/usecases/get_task_usecase.dart';
 import 'package:katan/domain/usecases/get_task_comments_usecase.dart';
 import 'package:katan/domain/usecases/get_task_files_usecase.dart';
 import 'package:katan/domain/usecases/get_task_history_usecase.dart';
 import 'package:katan/domain/usecases/get_task_labels_usecase.dart';
-import 'package:katan/domain/usecases/get_task_usecase.dart';
 import 'package:katan/domain/usecases/run_task_workflow_action_usecase.dart';
 import 'package:katan/domain/usecases/set_task_assignee_usecase.dart';
 import 'package:katan/domain/usecases/set_task_observers_usecase.dart';
 import 'package:katan/domain/usecases/set_task_tags_usecase.dart';
 import 'package:katan/domain/usecases/update_task_usecase.dart';
+import 'package:katan/domain/usecases/upload_file_usecase.dart';
 import 'package:katan/domain/usecases/upload_task_file_usecase.dart';
 import 'package:katan/presentation/cubit/auth_cubit.dart';
 
@@ -141,65 +144,71 @@ class TaskDetailFailure extends TaskDetailState {
 class TaskDetailCubit extends Cubit<TaskDetailState> {
   TaskDetailCubit({
     required this.taskId,
+    required AddTaskCommentUseCase addTaskCommentUseCase,
+    required CreateTaskLabelUseCase createTaskLabelUseCase,
+    required DeleteTaskUseCase deleteTaskUseCase,
+    required DeleteTaskCommentUseCase deleteTaskCommentUseCase,
+    required DeleteTaskFileUseCase deleteTaskFileUseCase,
+    required DeleteTaskLabelUseCase deleteTaskLabelUseCase,
+    required FileDownloadUrlUseCase fileDownloadUrlUseCase,
+    required GetFilesUseCase getFilesUseCase,
     required GetTaskUseCase getTaskUseCase,
     required GetTaskCommentsUseCase getTaskCommentsUseCase,
-    required AddTaskCommentUseCase addTaskCommentUseCase,
-    required DeleteTaskCommentUseCase deleteTaskCommentUseCase,
-    required GetTaskHistoryUseCase getTaskHistoryUseCase,
     required GetTaskFilesUseCase getTaskFilesUseCase,
-    required UploadTaskFileUseCase uploadTaskFileUseCase,
-    required DeleteTaskFileUseCase deleteTaskFileUseCase,
-    required UpdateTaskUseCase updateTaskUseCase,
-    required DeleteTaskUseCase deleteTaskUseCase,
+    required GetTaskHistoryUseCase getTaskHistoryUseCase,
+    required GetTaskLabelsUseCase getTaskLabelsUseCase,
     required RunTaskWorkflowActionUseCase runTaskWorkflowActionUseCase,
     required SetTaskAssigneeUseCase setTaskAssigneeUseCase,
     required SetTaskObserversUseCase setTaskObserversUseCase,
     required SetTaskTagsUseCase setTaskTagsUseCase,
-    required GetTaskLabelsUseCase getTaskLabelsUseCase,
-    required CreateTaskLabelUseCase createTaskLabelUseCase,
-    required DeleteTaskLabelUseCase deleteTaskLabelUseCase,
-    required FileRepository fileRepository,
+    required UpdateTaskUseCase updateTaskUseCase,
+    required UploadFileUseCase uploadFileUseCase,
+    required UploadTaskFileUseCase uploadTaskFileUseCase,
     required AuthCubit authCubit,
-  })  : _getTaskUseCase = getTaskUseCase,
-        _getTaskCommentsUseCase = getTaskCommentsUseCase,
-        _addTaskCommentUseCase = addTaskCommentUseCase,
-        _deleteTaskCommentUseCase = deleteTaskCommentUseCase,
-        _getTaskHistoryUseCase = getTaskHistoryUseCase,
-        _getTaskFilesUseCase = getTaskFilesUseCase,
-        _uploadTaskFileUseCase = uploadTaskFileUseCase,
-        _deleteTaskFileUseCase = deleteTaskFileUseCase,
-        _updateTaskUseCase = updateTaskUseCase,
+  })  : _addTaskCommentUseCase = addTaskCommentUseCase,
+        _createTaskLabelUseCase = createTaskLabelUseCase,
         _deleteTaskUseCase = deleteTaskUseCase,
+        _deleteTaskCommentUseCase = deleteTaskCommentUseCase,
+        _deleteTaskFileUseCase = deleteTaskFileUseCase,
+        _deleteTaskLabelUseCase = deleteTaskLabelUseCase,
+        _fileDownloadUrlUseCase = fileDownloadUrlUseCase,
+        _getFilesUseCase = getFilesUseCase,
+        _getTaskUseCase = getTaskUseCase,
+        _getTaskCommentsUseCase = getTaskCommentsUseCase,
+        _getTaskFilesUseCase = getTaskFilesUseCase,
+        _getTaskHistoryUseCase = getTaskHistoryUseCase,
+        _getTaskLabelsUseCase = getTaskLabelsUseCase,
         _runTaskWorkflowActionUseCase = runTaskWorkflowActionUseCase,
         _setTaskAssigneeUseCase = setTaskAssigneeUseCase,
         _setTaskObserversUseCase = setTaskObserversUseCase,
         _setTaskTagsUseCase = setTaskTagsUseCase,
-        _getTaskLabelsUseCase = getTaskLabelsUseCase,
-        _createTaskLabelUseCase = createTaskLabelUseCase,
-        _deleteTaskLabelUseCase = deleteTaskLabelUseCase,
-        _fileRepository = fileRepository,
+        _updateTaskUseCase = updateTaskUseCase,
+        _uploadFileUseCase = uploadFileUseCase,
+        _uploadTaskFileUseCase = uploadTaskFileUseCase,
         _authCubit = authCubit,
         super(const TaskDetailInitial());
 
   final int taskId;
+  final AddTaskCommentUseCase _addTaskCommentUseCase;
+  final CreateTaskLabelUseCase _createTaskLabelUseCase;
+  final DeleteTaskUseCase _deleteTaskUseCase;
+  final DeleteTaskCommentUseCase _deleteTaskCommentUseCase;
+  final DeleteTaskFileUseCase _deleteTaskFileUseCase;
+  final DeleteTaskLabelUseCase _deleteTaskLabelUseCase;
+  final FileDownloadUrlUseCase _fileDownloadUrlUseCase;
+  final GetFilesUseCase _getFilesUseCase;
   final GetTaskUseCase _getTaskUseCase;
   final GetTaskCommentsUseCase _getTaskCommentsUseCase;
-  final AddTaskCommentUseCase _addTaskCommentUseCase;
-  final DeleteTaskCommentUseCase _deleteTaskCommentUseCase;
-  final GetTaskHistoryUseCase _getTaskHistoryUseCase;
   final GetTaskFilesUseCase _getTaskFilesUseCase;
-  final UploadTaskFileUseCase _uploadTaskFileUseCase;
-  final DeleteTaskFileUseCase _deleteTaskFileUseCase;
-  final UpdateTaskUseCase _updateTaskUseCase;
-  final DeleteTaskUseCase _deleteTaskUseCase;
+  final GetTaskHistoryUseCase _getTaskHistoryUseCase;
+  final GetTaskLabelsUseCase _getTaskLabelsUseCase;
   final RunTaskWorkflowActionUseCase _runTaskWorkflowActionUseCase;
   final SetTaskAssigneeUseCase _setTaskAssigneeUseCase;
   final SetTaskObserversUseCase _setTaskObserversUseCase;
   final SetTaskTagsUseCase _setTaskTagsUseCase;
-  final GetTaskLabelsUseCase _getTaskLabelsUseCase;
-  final CreateTaskLabelUseCase _createTaskLabelUseCase;
-  final DeleteTaskLabelUseCase _deleteTaskLabelUseCase;
-  final FileRepository _fileRepository;
+  final UpdateTaskUseCase _updateTaskUseCase;
+  final UploadFileUseCase _uploadFileUseCase;
+  final UploadTaskFileUseCase _uploadTaskFileUseCase;
   final AuthCubit _authCubit;
 
   Timer? _workTimer;
@@ -215,7 +224,7 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
     try {
       final task = await _getTaskUseCase(taskId);
       final comments = await _getTaskCommentsUseCase(taskId);
-      final files = await _getTaskFilesUseCase(taskId);
+      final files = await _getTaskFilesUseCase(taskId: taskId);
       final history = await _safeHistory();
       final commentFiles = await _loadCommentFiles(comments);
 
@@ -443,7 +452,7 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       );
 
       for (final attachment in attachments) {
-        await _fileRepository.uploadFile(
+        await _uploadFileUseCase(
           objectType: FileObjectType.taskComment,
           objectId: comment.id,
           fileName: attachment.fileName,
@@ -524,7 +533,7 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
         fileName: fileName,
         bytes: bytes,
       );
-      final files = await _getTaskFilesUseCase(taskId);
+      final files = await _getTaskFilesUseCase(taskId: taskId);
       final latest = state;
       if (latest is TaskDetailLoaded) {
         emit(latest.copyWith(
@@ -550,8 +559,8 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
     }
 
     try {
-      await _deleteTaskFileUseCase(attachmentId);
-      final files = await _getTaskFilesUseCase(taskId);
+      await _deleteTaskFileUseCase(attachmentId: attachmentId);
+      final files = await _getTaskFilesUseCase(taskId: taskId);
       final latest = state;
       if (latest is TaskDetailLoaded) {
         emit(latest.copyWith(
@@ -576,9 +585,7 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
     }
   }
 
-  String downloadUrl(String fileUrl) => _fileRepository.downloadUrl(fileUrl);
-
-  String viewUrl(String fileUrl) => _fileRepository.viewUrl(fileUrl);
+  String downloadUrl(String fileUrl) => _fileDownloadUrlUseCase(fileUrl);
 
   Future<bool> _mutate(
     String action,
@@ -679,7 +686,7 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
     final result = <int, List<FileAttachment>>{};
     for (final comment in comments) {
       try {
-        final files = await _fileRepository.getFiles(
+        final files = await _getFilesUseCase(
           objectType: FileObjectType.taskComment,
           objectId: comment.id,
         );

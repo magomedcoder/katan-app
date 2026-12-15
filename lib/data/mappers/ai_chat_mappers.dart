@@ -1,7 +1,6 @@
 import 'package:fixnum/fixnum.dart';
-import 'package:katan/core/utils/ai_chat_assistant_sanitize.dart';
-import 'package:katan/core/utils/ai_chat_strip_tool_action.dart';
-import 'package:katan/core/utils/ai_chat_tool_steps_ui.dart';
+import 'package:katan/core/utils/ai_chat_redacted_thinking.dart';
+import 'package:katan/core/utils/ai_chat_tool_steps.dart';
 import 'package:katan/domain/entities/ai_chat.dart';
 import 'package:katan/generated/pb/ai_chat.pb.dart' as pb;
 import 'package:katan/generated/pb/ai_chat.pbenum.dart' as pb_enum;
@@ -41,21 +40,26 @@ pb.AiChatMapContext? toPbMapContext(AiChatMapContext? ctx) {
   );
 }
 
-AiChatToolStep mapAiChatToolStep(pb.AiChatToolStep step) {
-  return AiChatToolStep(
-    displayName: step.displayName,
-    status: step.status,
-    category: step.category,
+AiChatToolField mapAiChatToolField(pb.AiChatToolField field) {
+  return AiChatToolField(
+    label: field.label,
+    value: field.value,
   );
 }
 
-AiChatSessionTemplate mapAiChatSessionTemplate(pb.AiChatSessionTemplate item) {
-  return AiChatSessionTemplate(
-    id: item.id,
-    title: item.title,
-    description: item.description,
-    systemPrompt: item.systemPrompt,
+AiChatProcessStep mapAiChatToolStep(pb.AiChatToolStep step) {
+  return AiChatProcessStep(
+    toolName: step.toolName,
+    displayName: step.displayName,
+    status: step.status,
+    category: step.category,
+    summary: step.summary,
+    fields: step.fields.map(mapAiChatToolField).toList(),
   );
+}
+
+List<AiChatProcessStep> mapAiChatToolSteps(Iterable<pb.AiChatToolStep> steps) {
+  return toolProcessStepsFromProto(steps.map(mapAiChatToolStep).toList());
 }
 
 AiChatQuickPrompt mapAiChatQuickPrompt(pb.AiChatQuickPrompt item) {
@@ -82,9 +86,7 @@ AiChatStatus mapAiChatStatus(pb.AiChatStatusResponse response) {
     hideAskAiButton: response.hideAskAiButton,
     imageUploadAvailable: response.imageUploadAvailable,
     mcpAvailable: response.mcpAvailable,
-    webSearchAvailable: response.webSearchAvailable,
     integrationsAvailable: response.integrationsAvailable,
-    sessionTemplates: response.sessionTemplates.map(mapAiChatSessionTemplate).toList(),
     quickPrompts: response.customQuickPrompts.map(mapAiChatQuickPrompt).toList(),
     proactiveChips: response.proactiveChips.map(mapAiChatProactiveChip).toList(),
   );
@@ -101,33 +103,23 @@ AiChatSession mapAiChatSession(pb.AiChatSession item) {
 }
 
 AiChatMessage mapAiChatMessage(pb.AiChatMessage item) {
-  final peeled = peelStreamAssistantContent(item.content);
-  final content = sanitizeAssistantResponseForUser(peeled.visible);
-  final reasoning = combineAiChatReasoning(item.reasoning, peeled.thinking);
-
   return AiChatMessage(
     id: item.id.toInt(),
     role: item.role,
-    content: content,
-    reasoning: reasoning,
+    content: peelRedactedThinking(item.content),
     createdAt: _mapUnix(item.createdAt),
-    toolSteps: item.toolSteps.map(mapAiChatToolStep)
-        .where((step) => !isAiChatPrepToolStepName(step.displayName))
-        .map((step) => AiChatToolStep(
-          displayName: step.displayName,
-          status: normalizeAiChatToolStepStatus(step.status).name,
-          category: normalizeAiChatToolCategory(step.category).name,
-        ))
-        .toList(),
+    processSteps: mapAiChatToolSteps(item.toolSteps),
     attachmentFileId: item.attachmentFileId == Int64.ZERO ? null : item.attachmentFileId.toInt(),
     attachmentName: item.attachmentName.isEmpty ? null : item.attachmentName,
   );
 }
 
+List<AiChatMessage> mapAiChatMessages(Iterable<pb.AiChatMessage> items) {
+  return mergeToolOnlyAssistants(items.map(mapAiChatMessage).toList());
+}
+
 AiChatChunkKind mapAiChatChunkKind(pb_enum.AiChatChunkKind kind) {
   return switch (kind) {
-    pb_enum.AiChatChunkKind.AI_CHAT_CHUNK_REASONING => AiChatChunkKind.reasoning,
-    pb_enum.AiChatChunkKind.AI_CHAT_CHUNK_NOTICE => AiChatChunkKind.notice,
     pb_enum.AiChatChunkKind.AI_CHAT_CHUNK_TOOL_STATUS => AiChatChunkKind.toolStatus,
     _ => AiChatChunkKind.text,
   };
@@ -136,7 +128,6 @@ AiChatChunkKind mapAiChatChunkKind(pb_enum.AiChatChunkKind kind) {
 AiChatChunk mapAiChatChunk(pb.AiChatChunk chunk) {
   return AiChatChunk(
     content: chunk.content,
-    reasoning: chunk.reasoning,
     done: chunk.done,
     sessionId: chunk.sessionId.toInt(),
     sessionTitle: chunk.sessionTitle,
@@ -145,18 +136,13 @@ AiChatChunk mapAiChatChunk(pb.AiChatChunk chunk) {
     toolName: chunk.toolName.isEmpty ? null : chunk.toolName,
     toolStatus: chunk.toolStatus.isEmpty ? null : chunk.toolStatus,
     toolCategory: chunk.toolCategory.isEmpty ? null : chunk.toolCategory,
+    toolFields: chunk.toolFields.map(mapAiChatToolField).toList(),
     assistantFinalText: chunk.hasAssistantFinal() ? chunk.assistantFinal.text : null,
-    assistantFinalReasoning: chunk.hasAssistantFinal() ? chunk.assistantFinal.reasoning : null,
+    assistantFinalMessageId: chunk.hasAssistantFinal() && chunk.assistantFinal.assistantMessageId != Int64.ZERO
+        ? chunk.assistantFinal.assistantMessageId.toInt()
+        : null,
     assistantFinalToolSteps: chunk.hasAssistantFinal()
-        ? chunk.assistantFinal.toolSteps
-            .map(mapAiChatToolStep)
-            .where((step) => !isAiChatPrepToolStepName(step.displayName))
-            .map((step) => AiChatToolStep(
-              displayName: step.displayName,
-              status: normalizeAiChatToolStepStatus(step.status).name,
-              category: normalizeAiChatToolCategory(step.category).name,
-            ))
-            .toList()
+        ? mapAiChatToolSteps(chunk.assistantFinal.toolSteps)
         : const [],
   );
 }

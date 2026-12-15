@@ -11,9 +11,5 @@ class GetProjectsUseCase {
     required int page,
     int limit = 20,
     String query = '',
-  }) => _repository.getProjects(
-      page: page,
-      limit: limit,
-      query: query
-  );
+  }) => _repository.getProjects(page: page, limit: limit, query: query);
 }

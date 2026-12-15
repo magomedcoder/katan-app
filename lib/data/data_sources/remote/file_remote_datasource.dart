@@ -9,7 +9,6 @@ import 'package:katan/core/storage/session_storage.dart';
 import 'package:katan/data/mappers/entity_mappers.dart';
 import 'package:katan/domain/entities/file_attachment.dart';
 import 'package:katan/domain/entities/paged_result.dart';
-import 'package:katan/domain/repositories/file_repository.dart';
 import 'package:katan/generated/pb/common.pb.dart';
 import 'package:katan/generated/pb/file.pbgrpc.dart';
 
@@ -128,8 +127,6 @@ class FileRemoteDataSource {
   }
 
   String downloadUrl(String fileUrl) => '${_httpBaseUrl()}/uploads/download/$fileUrl';
-
-  String viewUrl(String fileUrl) => '${_httpBaseUrl()}/uploads/view/$fileUrl';
 
   String _httpBaseUrl() {
     final host = _storage.host;

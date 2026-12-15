@@ -98,16 +98,16 @@ class ProjectDetailCubit extends Cubit<ProjectDetailState> {
   ProjectDetailCubit({
     required this.projectId,
     required GetProjectKanbanUseCase getProjectKanbanUseCase,
-    required MoveTaskUseCase moveTaskUseCase,
     required GetProjectMembersUseCase getProjectMembersUseCase,
     required SetProjectMembersUseCase setProjectMembersUseCase,
+    required MoveTaskUseCase moveTaskUseCase,
     required CloseProjectUseCase closeProjectUseCase,
     required DeleteProjectUseCase deleteProjectUseCase,
     required AuthCubit authCubit,
   })  : _getProjectKanbanUseCase = getProjectKanbanUseCase,
-        _moveTaskUseCase = moveTaskUseCase,
         _getProjectMembersUseCase = getProjectMembersUseCase,
         _setProjectMembersUseCase = setProjectMembersUseCase,
+        _moveTaskUseCase = moveTaskUseCase,
         _closeProjectUseCase = closeProjectUseCase,
         _deleteProjectUseCase = deleteProjectUseCase,
         _authCubit = authCubit,
@@ -115,9 +115,9 @@ class ProjectDetailCubit extends Cubit<ProjectDetailState> {
 
   final int projectId;
   final GetProjectKanbanUseCase _getProjectKanbanUseCase;
-  final MoveTaskUseCase _moveTaskUseCase;
   final GetProjectMembersUseCase _getProjectMembersUseCase;
   final SetProjectMembersUseCase _setProjectMembersUseCase;
+  final MoveTaskUseCase _moveTaskUseCase;
   final CloseProjectUseCase _closeProjectUseCase;
   final DeleteProjectUseCase _deleteProjectUseCase;
   final AuthCubit _authCubit;
@@ -176,7 +176,10 @@ class ProjectDetailCubit extends Cubit<ProjectDetailState> {
 
     emit(current.copyWith(busy: true, clearActionError: true));
     try {
-      await _setProjectMembersUseCase(projectId: projectId, members: members);
+      await _setProjectMembersUseCase(
+        projectId: projectId,
+        members: members,
+      );
       final fresh = await _getProjectMembersUseCase(projectId);
       final latest = state;
       if (latest is ProjectDetailLoaded) {

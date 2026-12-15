@@ -14,14 +14,11 @@ class ProjectRepositoryImpl implements ProjectRepository {
     required int page,
     required int limit,
     String query = '',
-  }) => _remote.getProjects(
+  }  ) => _remote.getProjects(
       page: page,
       limit: limit,
       query: query
   );
-
-  @override
-  Future<ProjectSummary> getProject(int id) => _remote.getProject(id);
 
   @override
   Future<ProjectKanban> getProjectKanban(int projectId) => _remote.getProjectKanban(projectId);

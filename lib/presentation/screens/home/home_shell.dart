@@ -91,12 +91,12 @@ class _HomeShellView extends StatelessWidget {
               ? _ChatRealtimeHost(
                 child: BlocProvider(
                   create: (context) => ChatRoomsCubit(
-                    listRoomsUseCase: getIt<ListChatRoomsUseCase>(),
-                    getUnreadCountsUseCase: getIt<GetChatUnreadCountsUseCase>(),
+                    listChatRoomsUseCase: getIt<ListChatRoomsUseCase>(),
+                    getChatUnreadCountsUseCase: getIt<GetChatUnreadCountsUseCase>(),
                     searchChatUseCase: getIt<SearchChatUseCase>(),
-                    createDirectUseCase: getIt<CreateDirectChatUseCase>(),
-                    createGroupUseCase: getIt<CreateGroupChatUseCase>(),
-                    leaveRoomUseCase: getIt<LeaveChatRoomUseCase>(),
+                    createDirectChatUseCase: getIt<CreateDirectChatUseCase>(),
+                    createGroupChatUseCase: getIt<CreateGroupChatUseCase>(),
+                    leaveChatRoomUseCase: getIt<LeaveChatRoomUseCase>(),
                     realtime: getIt<AccountRealtimeService>(),
                     authCubit: context.read<AuthCubit>(),
                   )..load(),

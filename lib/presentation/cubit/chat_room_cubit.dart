@@ -7,8 +7,9 @@ import 'package:katan/core/utils/chat_attachments.dart';
 import 'package:katan/data/realtime/account_realtime_service.dart';
 import 'package:katan/domain/entities/chat.dart';
 import 'package:katan/domain/entities/user_ref.dart';
-import 'package:katan/domain/repositories/chat_repository.dart';
 import 'package:katan/domain/usecases/add_chat_members_usecase.dart';
+import 'package:katan/domain/usecases/chat_attachment_download_url_usecase.dart';
+import 'package:katan/domain/usecases/chat_attachment_view_url_usecase.dart';
 import 'package:katan/domain/usecases/delete_chat_message_usecase.dart';
 import 'package:katan/domain/usecases/edit_chat_message_usecase.dart';
 import 'package:katan/domain/usecases/get_chat_room_usecase.dart';
@@ -170,36 +171,38 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     required this.currentUsername,
     required this.canWrite,
     required this.canManage,
-    required GetChatRoomUseCase getRoomUseCase,
-    required ListChatMessagesUseCase listMessagesUseCase,
-    required SendChatMessageUseCase sendMessageUseCase,
-    required MarkChatReadUseCase markReadUseCase,
-    required EditChatMessageUseCase editMessageUseCase,
-    required DeleteChatMessageUseCase deleteMessageUseCase,
-    required RefreshChatMessageUseCase refreshMessageUseCase,
-    required UploadChatAttachmentUseCase uploadAttachmentUseCase,
-    required UpdateGroupChatUseCase updateGroupUseCase,
-    required AddChatMembersUseCase addMembersUseCase,
-    required RemoveChatMemberUseCase removeMemberUseCase,
-    required LeaveChatRoomUseCase leaveRoomUseCase,
+    required ChatAttachmentViewUrlUseCase chatAttachmentViewUrlUseCase,
+    required ChatAttachmentDownloadUrlUseCase chatAttachmentDownloadUrlUseCase,
+    required GetChatRoomUseCase getChatRoomUseCase,
+    required ListChatMessagesUseCase listChatMessagesUseCase,
+    required SendChatMessageUseCase sendChatMessageUseCase,
+    required UploadChatAttachmentUseCase uploadChatAttachmentUseCase,
+    required RefreshChatMessageUseCase refreshChatMessageUseCase,
+    required EditChatMessageUseCase editChatMessageUseCase,
+    required DeleteChatMessageUseCase deleteChatMessageUseCase,
+    required UpdateGroupChatUseCase updateGroupChatUseCase,
+    required AddChatMembersUseCase addChatMembersUseCase,
+    required RemoveChatMemberUseCase removeChatMemberUseCase,
+    required LeaveChatRoomUseCase leaveChatRoomUseCase,
     required SearchChatUseCase searchChatUseCase,
-    required ChatRepository chatRepository,
+    required MarkChatReadUseCase markChatReadUseCase,
     required AccountRealtimeService realtime,
     required AuthCubit authCubit,
-  })  : _getRoomUseCase = getRoomUseCase,
-        _listMessagesUseCase = listMessagesUseCase,
-        _sendMessageUseCase = sendMessageUseCase,
-        _markReadUseCase = markReadUseCase,
-        _editMessageUseCase = editMessageUseCase,
-        _deleteMessageUseCase = deleteMessageUseCase,
-        _refreshMessageUseCase = refreshMessageUseCase,
-        _uploadAttachmentUseCase = uploadAttachmentUseCase,
-        _updateGroupUseCase = updateGroupUseCase,
-        _addMembersUseCase = addMembersUseCase,
-        _removeMemberUseCase = removeMemberUseCase,
-        _leaveRoomUseCase = leaveRoomUseCase,
+  })  : _chatAttachmentViewUrlUseCase = chatAttachmentViewUrlUseCase,
+        _chatAttachmentDownloadUrlUseCase = chatAttachmentDownloadUrlUseCase,
+        _getChatRoomUseCase = getChatRoomUseCase,
+        _listChatMessagesUseCase = listChatMessagesUseCase,
+        _sendChatMessageUseCase = sendChatMessageUseCase,
+        _uploadChatAttachmentUseCase = uploadChatAttachmentUseCase,
+        _refreshChatMessageUseCase = refreshChatMessageUseCase,
+        _editChatMessageUseCase = editChatMessageUseCase,
+        _deleteChatMessageUseCase = deleteChatMessageUseCase,
+        _updateGroupChatUseCase = updateGroupChatUseCase,
+        _addChatMembersUseCase = addChatMembersUseCase,
+        _removeChatMemberUseCase = removeChatMemberUseCase,
+        _leaveChatRoomUseCase = leaveChatRoomUseCase,
         _searchChatUseCase = searchChatUseCase,
-        _chatRepository = chatRepository,
+        _markChatReadUseCase = markChatReadUseCase,
         _realtime = realtime,
         _authCubit = authCubit,
         super(const ChatRoomInitial()) {
@@ -210,20 +213,21 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
   final String currentUsername;
   final bool canWrite;
   final bool canManage;
-  final GetChatRoomUseCase _getRoomUseCase;
-  final ListChatMessagesUseCase _listMessagesUseCase;
-  final SendChatMessageUseCase _sendMessageUseCase;
-  final MarkChatReadUseCase _markReadUseCase;
-  final EditChatMessageUseCase _editMessageUseCase;
-  final DeleteChatMessageUseCase _deleteMessageUseCase;
-  final RefreshChatMessageUseCase _refreshMessageUseCase;
-  final UploadChatAttachmentUseCase _uploadAttachmentUseCase;
-  final UpdateGroupChatUseCase _updateGroupUseCase;
-  final AddChatMembersUseCase _addMembersUseCase;
-  final RemoveChatMemberUseCase _removeMemberUseCase;
-  final LeaveChatRoomUseCase _leaveRoomUseCase;
+  final ChatAttachmentViewUrlUseCase _chatAttachmentViewUrlUseCase;
+  final ChatAttachmentDownloadUrlUseCase _chatAttachmentDownloadUrlUseCase;
+  final GetChatRoomUseCase _getChatRoomUseCase;
+  final ListChatMessagesUseCase _listChatMessagesUseCase;
+  final SendChatMessageUseCase _sendChatMessageUseCase;
+  final UploadChatAttachmentUseCase _uploadChatAttachmentUseCase;
+  final RefreshChatMessageUseCase _refreshChatMessageUseCase;
+  final EditChatMessageUseCase _editChatMessageUseCase;
+  final DeleteChatMessageUseCase _deleteChatMessageUseCase;
+  final UpdateGroupChatUseCase _updateGroupChatUseCase;
+  final AddChatMembersUseCase _addChatMembersUseCase;
+  final RemoveChatMemberUseCase _removeChatMemberUseCase;
+  final LeaveChatRoomUseCase _leaveChatRoomUseCase;
   final SearchChatUseCase _searchChatUseCase;
-  final ChatRepository _chatRepository;
+  final MarkChatReadUseCase _markChatReadUseCase;
   final AccountRealtimeService _realtime;
   final AuthCubit _authCubit;
 
@@ -232,16 +236,16 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
   DateTime _lastTypingAt = DateTime.fromMillisecondsSinceEpoch(0);
   static const _pageLimit = 50;
 
-  String attachmentViewUrl(String fileId) => _chatRepository.attachmentViewUrl(fileId);
+  String attachmentViewUrl(String fileId) => _chatAttachmentViewUrlUseCase(fileId);
 
   String attachmentDownloadUrl(String fileId) =>
-      _chatRepository.attachmentDownloadUrl(fileId);
+      _chatAttachmentDownloadUrlUseCase(fileId);
 
   Future<void> load() async {
     emit(const ChatRoomLoading());
     try {
-      final room = await _getRoomUseCase(roomId);
-      final messages = await _listMessagesUseCase(
+      final room = await _getChatRoomUseCase(roomId);
+      final messages = await _listChatMessagesUseCase(
         roomId: roomId,
         limit: _pageLimit,
       );
@@ -277,7 +281,7 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
 
     emit(current.copyWith(loadingMore: true, clearActionError: true));
     try {
-      final older = await _listMessagesUseCase(
+      final older = await _listChatMessagesUseCase(
         roomId: roomId,
         beforeId: current.messages.first.id,
         limit: _pageLimit,
@@ -395,7 +399,7 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     emit(current.copyWith(sending: true, clearActionError: true));
 
     try {
-      final message = await _sendMessageUseCase(
+      final message = await _sendChatMessageUseCase(
         roomId: roomId,
         body: body,
         replyToId: current.replyTo?.id ?? 0,
@@ -405,14 +409,14 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
       var finalMessage = message;
       if (files.isNotEmpty) {
         for (final file in files) {
-          await _uploadAttachmentUseCase(
+          await _uploadChatAttachmentUseCase(
             messageId: message.id,
             filename: file.name,
             mimeType: file.mimeType,
             bytes: file.bytes,
           );
         }
-        finalMessage = await _refreshMessageUseCase(message.id);
+        finalMessage = await _refreshChatMessageUseCase(message.id);
       }
 
       final stateNow = state;
@@ -461,7 +465,7 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
 
     emit(current.copyWith(sending: true, clearActionError: true));
     try {
-      final message = await _editMessageUseCase(messageId: messageId, body: body);
+      final message = await _editChatMessageUseCase(messageId: messageId, body: body);
       final stateNow = state;
       if (stateNow is! ChatRoomLoaded) {
         return;
@@ -489,7 +493,7 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     }
 
     try {
-      await _deleteMessageUseCase(messageId);
+      await _deleteChatMessageUseCase(messageId);
       final stateNow = state;
       if (stateNow is ChatRoomLoaded) {
         emit(stateNow.copyWith(
@@ -520,7 +524,7 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     }
 
     try {
-      final room = await _updateGroupUseCase(roomId: roomId, title: trimmed);
+      final room = await _updateGroupChatUseCase(roomId: roomId, title: trimmed);
       final stateNow = state;
       if (stateNow is ChatRoomLoaded) {
         emit(stateNow.copyWith(room: room));
@@ -542,7 +546,7 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     }
 
     try {
-      final room = await _addMembersUseCase(roomId: roomId, userIds: userIds);
+      final room = await _addChatMembersUseCase(roomId: roomId, userIds: userIds);
       final stateNow = state;
       if (stateNow is ChatRoomLoaded) {
         emit(stateNow.copyWith(room: room));
@@ -564,7 +568,7 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     }
 
     try {
-      await _removeMemberUseCase(roomId: roomId, userId: userId);
+      await _removeChatMemberUseCase(roomId: roomId, userId: userId);
       await _refreshRoom();
     } on AuthFailure catch (e) {
       emit(current.copyWith(actionError: e.message));
@@ -583,7 +587,7 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     }
 
     try {
-      await _leaveRoomUseCase(roomId);
+      await _leaveChatRoomUseCase(roomId);
       final stateNow = state;
       if (stateNow is ChatRoomLoaded) {
         emit(stateNow.copyWith(left: true));
@@ -730,7 +734,7 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     }
 
     try {
-      final room = await _getRoomUseCase(roomId);
+      final room = await _getChatRoomUseCase(roomId);
       final stateNow = state;
       if (stateNow is ChatRoomLoaded) {
         emit(stateNow.copyWith(room: room));
@@ -758,7 +762,7 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     }
 
     try {
-      await _markReadUseCase(
+      await _markChatReadUseCase(
         roomId: roomId,
         messageId: messages.last.id,
       );
