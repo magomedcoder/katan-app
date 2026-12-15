@@ -6,9 +6,7 @@ class DeleteTaskFileUseCase {
 
   final FileRepository _repository;
 
-  Future<void> call({
-    required int attachmentId,
-  }) => _repository.deleteFile(
+  Future<void> call({required int attachmentId}) => _repository.deleteFile(
     objectType: FileObjectType.task,
     attachmentId: attachmentId,
   );

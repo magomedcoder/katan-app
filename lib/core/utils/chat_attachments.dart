@@ -1,20 +1,6 @@
-const chatImageExtensions = [
-  'png',
-  'jpg',
-  'jpeg',
-  'webp',
-  'gif',
-  'bmp',
-  'svg',
-];
+const chatImageExtensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'svg'];
 
-const chatVideoExtensions = [
-  'mp4',
-  'webm',
-  'ogg',
-  'mov',
-  'm4v',
-];
+const chatVideoExtensions = ['mp4', 'webm', 'ogg', 'mov', 'm4v'];
 
 const chatDocumentExtensions = [
   'pdf',
@@ -63,10 +49,7 @@ bool isChatVideoAttachment(String name, [String mimeType = '']) {
   return mimeType.startsWith('video/');
 }
 
-bool isChatAttachmentFile({
-  required String name,
-  required int size,
-}) {
+bool isChatAttachmentFile({required String name, required int size}) {
   final normalized = name.trim().toLowerCase();
   if (normalized.isEmpty || size <= 0) {
     return false;
@@ -95,9 +78,11 @@ String guessMimeType(String name) {
     'rar' => 'application/vnd.rar',
     '7z' => 'application/x-7z-compressed',
     'doc' => 'application/msword',
-    'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'docx' =>
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     'xls' => 'application/vnd.ms-excel',
-    'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'xlsx' =>
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     _ => 'application/octet-stream',
   };
 }

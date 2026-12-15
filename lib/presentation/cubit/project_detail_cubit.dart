@@ -67,9 +67,13 @@ class ProjectDetailLoaded extends ProjectDetailState {
       columns: columns ?? this.columns,
       members: members ?? this.members,
       busy: busy ?? this.busy,
-      movingTaskId: clearMovingTaskId ? null : (movingTaskId ?? this.movingTaskId),
+      movingTaskId: clearMovingTaskId
+          ? null
+          : (movingTaskId ?? this.movingTaskId),
       actionError: clearActionError ? null : (actionError ?? this.actionError),
-      actionMessage: clearActionMessage ? null : (actionMessage ?? this.actionMessage),
+      actionMessage: clearActionMessage
+          ? null
+          : (actionMessage ?? this.actionMessage),
     );
   }
 
@@ -97,21 +101,14 @@ class ProjectDetailFailure extends ProjectDetailState {
 class ProjectDetailCubit extends Cubit<ProjectDetailState> {
   ProjectDetailCubit({
     required this.projectId,
-    required GetProjectKanbanUseCase getProjectKanbanUseCase,
-    required GetProjectMembersUseCase getProjectMembersUseCase,
-    required SetProjectMembersUseCase setProjectMembersUseCase,
-    required MoveTaskUseCase moveTaskUseCase,
-    required CloseProjectUseCase closeProjectUseCase,
-    required DeleteProjectUseCase deleteProjectUseCase,
-    required AuthCubit authCubit,
-  })  : _getProjectKanbanUseCase = getProjectKanbanUseCase,
-        _getProjectMembersUseCase = getProjectMembersUseCase,
-        _setProjectMembersUseCase = setProjectMembersUseCase,
-        _moveTaskUseCase = moveTaskUseCase,
-        _closeProjectUseCase = closeProjectUseCase,
-        _deleteProjectUseCase = deleteProjectUseCase,
-        _authCubit = authCubit,
-        super(const ProjectDetailInitial());
+    required this._getProjectKanbanUseCase,
+    required this._getProjectMembersUseCase,
+    required this._setProjectMembersUseCase,
+    required this._moveTaskUseCase,
+    required this._closeProjectUseCase,
+    required this._deleteProjectUseCase,
+    required this._authCubit,
+  }) : super(const ProjectDetailInitial());
 
   final int projectId;
   final GetProjectKanbanUseCase _getProjectKanbanUseCase;
@@ -131,11 +128,13 @@ class ProjectDetailCubit extends Cubit<ProjectDetailState> {
     try {
       final kanban = await _getProjectKanbanUseCase(projectId);
       final latest = state;
-      emit(ProjectDetailLoaded(
-        project: kanban.project,
-        columns: kanban.columns,
-        members: latest is ProjectDetailLoaded ? latest.members : const [],
-      ));
+      emit(
+        ProjectDetailLoaded(
+          project: kanban.project,
+          columns: kanban.columns,
+          members: latest is ProjectDetailLoaded ? latest.members : const [],
+        ),
+      );
     } on AuthFailure catch (e) {
       emit(ProjectDetailFailure(e.message));
       await _authCubit.logout();
@@ -176,18 +175,17 @@ class ProjectDetailCubit extends Cubit<ProjectDetailState> {
 
     emit(current.copyWith(busy: true, clearActionError: true));
     try {
-      await _setProjectMembersUseCase(
-        projectId: projectId,
-        members: members,
-      );
+      await _setProjectMembersUseCase(projectId: projectId, members: members);
       final fresh = await _getProjectMembersUseCase(projectId);
       final latest = state;
       if (latest is ProjectDetailLoaded) {
-        emit(latest.copyWith(
-          members: fresh,
-          busy: false,
-          actionMessage: 'Участники сохранены',
-        ));
+        emit(
+          latest.copyWith(
+            members: fresh,
+            busy: false,
+            actionMessage: 'Участники сохранены',
+          ),
+        );
       }
       return true;
     } on AuthFailure catch (e) {
@@ -207,10 +205,7 @@ class ProjectDetailCubit extends Cubit<ProjectDetailState> {
     return detectTaskStatusFromColumn(column.title) != TaskStatuses.complete;
   }
 
-  Future<bool> moveTask({
-    required int taskId,
-    required int columnId,
-  }) async {
+  Future<bool> moveTask({required int taskId, required int columnId}) async {
     final current = state;
     if (current is! ProjectDetailLoaded) {
       return false;
@@ -222,12 +217,14 @@ class ProjectDetailCubit extends Cubit<ProjectDetailState> {
       final kanban = await _getProjectKanbanUseCase(projectId);
       final latest = state;
       if (latest is ProjectDetailLoaded) {
-        emit(latest.copyWith(
-          project: kanban.project,
-          columns: kanban.columns,
-          clearMovingTaskId: true,
-          actionMessage: 'Задача перемещена',
-        ));
+        emit(
+          latest.copyWith(
+            project: kanban.project,
+            columns: kanban.columns,
+            clearMovingTaskId: true,
+            actionMessage: 'Задача перемещена',
+          ),
+        );
       }
       return true;
     } on AuthFailure catch (e) {
@@ -255,12 +252,14 @@ class ProjectDetailCubit extends Cubit<ProjectDetailState> {
       final kanban = await _getProjectKanbanUseCase(projectId);
       final latest = state;
       if (latest is ProjectDetailLoaded) {
-        emit(latest.copyWith(
-          project: kanban.project,
-          columns: kanban.columns,
-          busy: false,
-          actionMessage: 'Проект закрыт',
-        ));
+        emit(
+          latest.copyWith(
+            project: kanban.project,
+            columns: kanban.columns,
+            busy: false,
+            actionMessage: 'Проект закрыт',
+          ),
+        );
       }
       return true;
     } on AuthFailure catch (e) {
@@ -307,18 +306,16 @@ class ProjectDetailCubit extends Cubit<ProjectDetailState> {
     }
   }
 
-  void _fail(
-    String message, {
-    bool? busy,
-    bool clearMovingTaskId = false,
-  }) {
+  void _fail(String message, {bool? busy, bool clearMovingTaskId = false}) {
     final latest = state;
     if (latest is ProjectDetailLoaded) {
-      emit(latest.copyWith(
-        actionError: message,
-        busy: busy,
-        clearMovingTaskId: clearMovingTaskId,
-      ));
+      emit(
+        latest.copyWith(
+          actionError: message,
+          busy: busy,
+          clearMovingTaskId: clearMovingTaskId,
+        ),
+      );
     }
   }
 }

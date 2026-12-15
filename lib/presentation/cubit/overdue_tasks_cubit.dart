@@ -3,11 +3,8 @@ import 'package:katan/core/utils/task_status.dart';
 import 'package:katan/domain/usecases/get_tasks_usecase.dart';
 
 class OverdueTasksCubit extends Cubit<int> {
-  OverdueTasksCubit({
-    required GetTasksUseCase getTasksUseCase,
-    required this.username,
-  })  : _getTasksUseCase = getTasksUseCase,
-        super(0);
+  OverdueTasksCubit({required this._getTasksUseCase, required this.username})
+    : super(0);
 
   static const _scanLimit = 100;
 

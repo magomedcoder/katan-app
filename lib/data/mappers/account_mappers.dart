@@ -15,7 +15,9 @@ AppNotification mapAppNotification(pb.Notification item) {
   );
 }
 
-AppNotificationsPage mapAppNotificationsPage(pb.GetNotificationsResponse response) {
+AppNotificationsPage mapAppNotificationsPage(
+  pb.GetNotificationsResponse response,
+) {
   return AppNotificationsPage(
     items: response.items.map(mapAppNotification).toList(),
     unreadCount: response.unreadCount.toInt(),

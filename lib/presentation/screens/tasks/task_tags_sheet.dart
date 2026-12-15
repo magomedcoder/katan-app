@@ -118,9 +118,8 @@ class _TaskTagsSheetState extends State<_TaskTagsSheet> {
       });
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString())),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
       }
     }
   }
@@ -138,9 +137,8 @@ class _TaskTagsSheetState extends State<_TaskTagsSheet> {
       });
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString())),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
       }
     }
   }
@@ -175,16 +173,18 @@ class _TaskTagsSheetState extends State<_TaskTagsSheet> {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
               child: Row(
                 children: [
-                  Expanded(child: Text('Теги', style: theme.textTheme.titleLarge)),
+                  Expanded(
+                    child: Text('Теги', style: theme.textTheme.titleLarge),
+                  ),
                   TextButton(
                     onPressed: _saving ? null : _save,
                     child: _saving
-                      ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                      : const Text('Сохранить'),
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Text('Сохранить'),
                   ),
                 ],
               ),
@@ -195,8 +195,8 @@ class _TaskTagsSheetState extends State<_TaskTagsSheet> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   widget.projectId > 0
-                    ? 'Доступны только теги этого проекта'
-                    : 'Доступны ваши личные теги для задач без проекта',
+                      ? 'Доступны только теги этого проекта'
+                      : 'Доступны ваши личные теги для задач без проекта',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -210,49 +210,49 @@ class _TaskTagsSheetState extends State<_TaskTagsSheet> {
                 child: CircularProgressIndicator(),
               )
             else if (_error != null)
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(_error!),
-              )
+              Padding(padding: const EdgeInsets.all(16), child: Text(_error!))
             else
               Flexible(
                 child: _labels.isEmpty
-                  ? Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      'Меток пока нет',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textSecondary,
+                    ? Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Text(
+                          'Меток пока нет',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      )
+                    : ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: _labels.length,
+                        itemBuilder: (context, index) {
+                          final label = _labels[index];
+                          final selected = _selected.contains(label.id);
+                          return CheckboxListTile(
+                            value: selected,
+                            title: Text(label.name),
+                            controlAffinity: ListTileControlAffinity.leading,
+                            secondary: widget.canManage
+                                ? IconButton(
+                                    tooltip: 'Удалить метку',
+                                    onPressed: () => _deleteLabel(label),
+                                    icon: const Icon(
+                                      Icons.delete_outline,
+                                      size: 20,
+                                    ),
+                                  )
+                                : null,
+                            onChanged: (value) => setState(() {
+                              if (value == true) {
+                                _selected.add(label.id);
+                              } else {
+                                _selected.remove(label.id);
+                              }
+                            }),
+                          );
+                        },
                       ),
-                    ),
-                  )
-                  : ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: _labels.length,
-                    itemBuilder: (context, index) {
-                      final label = _labels[index];
-                      final selected = _selected.contains(label.id);
-                      return CheckboxListTile(
-                        value: selected,
-                        title: Text(label.name),
-                        controlAffinity: ListTileControlAffinity.leading,
-                        secondary: widget.canManage
-                          ? IconButton(
-                            tooltip: 'Удалить метку',
-                            onPressed: () => _deleteLabel(label),
-                            icon: const Icon(Icons.delete_outline, size: 20),
-                          )
-                          : null,
-                        onChanged: (value) => setState(() {
-                          if (value == true) {
-                            _selected.add(label.id);
-                          } else {
-                            _selected.remove(label.id);
-                          }
-                        }),
-                      );
-                    },
-                  ),
               ),
             if (widget.canManage)
               Padding(

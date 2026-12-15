@@ -26,7 +26,11 @@ class ChatAvatar extends StatelessWidget {
   ];
 
   static String initials(String label) {
-    final parts = label.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    final parts = label
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .toList();
     if (parts.length >= 2) {
       final a = parts[0].isNotEmpty ? parts[0][0] : '';
       final b = parts[1].isNotEmpty ? parts[1][0] : '';

@@ -17,8 +17,8 @@ String buildObjectQrUrl({required String kind, required int id}) {
   final scheme = endpoint.useTls ? 'https' : 'http';
   final defaultPort = endpoint.useTls ? 443 : 80;
   final origin = endpoint.port == defaultPort
-    ? '$scheme://${endpoint.host}'
-    : '$scheme://${endpoint.host}:${endpoint.port}';
+      ? '$scheme://${endpoint.host}'
+      : '$scheme://${endpoint.host}:${endpoint.port}';
 
   return '$origin$path';
 }
@@ -49,9 +49,8 @@ Future<void> showObjectQrDialog(
           const SizedBox(height: 4),
           Text(
             '$kindLabel #$id',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.textSecondary),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
@@ -65,9 +64,8 @@ Future<void> showObjectQrDialog(
           const SizedBox(height: 16),
           SelectableText(
             url,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.textSecondary),
             textAlign: TextAlign.center,
           ),
         ],

@@ -14,28 +14,23 @@ class ProjectRepositoryImpl implements ProjectRepository {
     required int page,
     required int limit,
     String query = '',
-  }  ) => _remote.getProjects(
-      page: page,
-      limit: limit,
-      query: query
-  );
+  }) => _remote.getProjects(page: page, limit: limit, query: query);
 
   @override
-  Future<ProjectKanban> getProjectKanban(int projectId) => _remote.getProjectKanban(projectId);
+  Future<ProjectKanban> getProjectKanban(int projectId) =>
+      _remote.getProjectKanban(projectId);
 
   @override
   Future<void> moveTask({
     required int taskId,
     required int columnId,
     int position = 0,
-  }) => _remote.moveTask(
-    taskId: taskId,
-    columnId: columnId,
-    position: position,
-  );
+  }) =>
+      _remote.moveTask(taskId: taskId, columnId: columnId, position: position);
 
   @override
-  Future<List<ProjectMember>> getProjectMembers(int projectId) => _remote.getProjectMembers(projectId);
+  Future<List<ProjectMember>> getProjectMembers(int projectId) =>
+      _remote.getProjectMembers(projectId);
 
   @override
   Future<void> setProjectMembers({

@@ -57,20 +57,14 @@ abstract class TaskRepository {
     required String action,
   });
 
-  Future<void> setTaskAssignee({
-    required int taskId,
-    required int assigneeId,
-  });
+  Future<void> setTaskAssignee({required int taskId, required int assigneeId});
 
   Future<void> setTaskObservers({
     required int taskId,
     required List<int> observerIds,
   });
 
-  Future<void> setTaskTags({
-    required int taskId,
-    required List<int> tagIds,
-  });
+  Future<void> setTaskTags({required int taskId, required List<int> tagIds});
 
   Future<List<TaskLabel>> getTaskLabels({int projectId = 0});
 

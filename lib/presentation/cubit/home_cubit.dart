@@ -39,12 +39,8 @@ class HomeFailure extends HomeState {
 }
 
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit({
-    required GetAccountUseCase getAccountUseCase,
-    required AuthCubit authCubit,
-  })  : _getAccountUseCase = getAccountUseCase,
-        _authCubit = authCubit,
-        super(const HomeInitial());
+  HomeCubit({required this._getAccountUseCase, required this._authCubit})
+    : super(const HomeInitial());
 
   final GetAccountUseCase _getAccountUseCase;
   final AuthCubit _authCubit;

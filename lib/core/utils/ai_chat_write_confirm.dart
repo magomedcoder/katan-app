@@ -2,9 +2,7 @@ import 'package:katan/domain/entities/ai_chat.dart';
 
 const writeConfirmApplyPromptId = 'write-confirm-apply';
 
-const internalQuickPromptIds = {
-  writeConfirmApplyPromptId,
-};
+const internalQuickPromptIds = {writeConfirmApplyPromptId};
 
 bool isInternalQuickPromptId(String id) =>
     internalQuickPromptIds.contains(id.trim());

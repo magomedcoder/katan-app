@@ -1,10 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 class TaskTag extends Equatable {
-  const TaskTag({
-    required this.id,
-    required this.name,
-  });
+  const TaskTag({required this.id, required this.name});
 
   final int id;
   final String name;
@@ -14,11 +11,7 @@ class TaskTag extends Equatable {
 }
 
 class TaskLabel extends Equatable {
-  const TaskLabel({
-    required this.id,
-    required this.name,
-    required this.color,
-  });
+  const TaskLabel({required this.id, required this.name, required this.color});
 
   final int id;
   final String name;

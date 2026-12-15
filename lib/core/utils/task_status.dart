@@ -29,7 +29,10 @@ String taskStatusLabel(String status, {String? columnTitle}) {
     'open' || 'todo' => 'Открыта',
     'done' || 'closed' || 'completed' => 'Завершена',
     'paused' => 'Пауза',
-    '' => columnTitle?.trim().isNotEmpty == true ? columnTitle!.trim() : 'Без статуса',
+    '' =>
+      columnTitle?.trim().isNotEmpty == true
+          ? columnTitle!.trim()
+          : 'Без статуса',
     _ => columnTitle?.trim().isNotEmpty == true ? columnTitle!.trim() : status,
   };
 }
@@ -66,7 +69,10 @@ String detectTaskStatusFromColumn(String? columnTitle) {
     return TaskStatuses.postpone;
   }
 
-  if (title.contains('готов') || title.contains('заверш') || title.contains('done') || title.contains('complete')) {
+  if (title.contains('готов') ||
+      title.contains('заверш') ||
+      title.contains('done') ||
+      title.contains('complete')) {
     return TaskStatuses.complete;
   }
 

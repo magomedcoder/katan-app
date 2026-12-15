@@ -6,5 +6,6 @@ class ClearDeviceCoverUseCase {
 
   final ArObjectsRepository _repository;
 
-  Future<ArMapObject> call(int deviceId) => _repository.clearDeviceCover(deviceId);
+  Future<ArMapObject> call(int deviceId) =>
+      _repository.clearDeviceCover(deviceId);
 }

@@ -10,7 +10,10 @@ DateTime? _mapUnix(Int64 value) {
     return null;
   }
 
-  return DateTime.fromMillisecondsSinceEpoch(value.toInt() * 1000, isUtc: true).toLocal();
+  return DateTime.fromMillisecondsSinceEpoch(
+    value.toInt() * 1000,
+    isUtc: true,
+  ).toLocal();
 }
 
 AiChatMapContext? mapAiChatMapContext(pb.AiChatMapContext? ctx) {
@@ -41,10 +44,7 @@ pb.AiChatMapContext? toPbMapContext(AiChatMapContext? ctx) {
 }
 
 AiChatToolField mapAiChatToolField(pb.AiChatToolField field) {
-  return AiChatToolField(
-    label: field.label,
-    value: field.value,
-  );
+  return AiChatToolField(label: field.label, value: field.value);
 }
 
 AiChatProcessStep mapAiChatToolStep(pb.AiChatToolStep step) {
@@ -63,11 +63,7 @@ List<AiChatProcessStep> mapAiChatToolSteps(Iterable<pb.AiChatToolStep> steps) {
 }
 
 AiChatQuickPrompt mapAiChatQuickPrompt(pb.AiChatQuickPrompt item) {
-  return AiChatQuickPrompt(
-    id: item.id,
-    label: item.label,
-    text: item.text,
-  );
+  return AiChatQuickPrompt(id: item.id, label: item.label, text: item.text);
 }
 
 AiChatProactiveChip mapAiChatProactiveChip(pb.AiChatProactiveChip item) {
@@ -87,8 +83,12 @@ AiChatStatus mapAiChatStatus(pb.AiChatStatusResponse response) {
     imageUploadAvailable: response.imageUploadAvailable,
     mcpAvailable: response.mcpAvailable,
     integrationsAvailable: response.integrationsAvailable,
-    quickPrompts: response.customQuickPrompts.map(mapAiChatQuickPrompt).toList(),
-    proactiveChips: response.proactiveChips.map(mapAiChatProactiveChip).toList(),
+    quickPrompts: response.customQuickPrompts
+        .map(mapAiChatQuickPrompt)
+        .toList(),
+    proactiveChips: response.proactiveChips
+        .map(mapAiChatProactiveChip)
+        .toList(),
   );
 }
 
@@ -98,7 +98,9 @@ AiChatSession mapAiChatSession(pb.AiChatSession item) {
     title: item.title,
     updatedAt: _mapUnix(item.updatedAt),
     systemPrompt: item.systemPrompt,
-    mapContext: item.hasMapContext() ? mapAiChatMapContext(item.mapContext) : null,
+    mapContext: item.hasMapContext()
+        ? mapAiChatMapContext(item.mapContext)
+        : null,
   );
 }
 
@@ -109,7 +111,9 @@ AiChatMessage mapAiChatMessage(pb.AiChatMessage item) {
     content: peelRedactedThinking(item.content),
     createdAt: _mapUnix(item.createdAt),
     processSteps: mapAiChatToolSteps(item.toolSteps),
-    attachmentFileId: item.attachmentFileId == Int64.ZERO ? null : item.attachmentFileId.toInt(),
+    attachmentFileId: item.attachmentFileId == Int64.ZERO
+        ? null
+        : item.attachmentFileId.toInt(),
     attachmentName: item.attachmentName.isEmpty ? null : item.attachmentName,
   );
 }
@@ -120,7 +124,8 @@ List<AiChatMessage> mapAiChatMessages(Iterable<pb.AiChatMessage> items) {
 
 AiChatChunkKind mapAiChatChunkKind(pb_enum.AiChatChunkKind kind) {
   return switch (kind) {
-    pb_enum.AiChatChunkKind.AI_CHAT_CHUNK_TOOL_STATUS => AiChatChunkKind.toolStatus,
+    pb_enum.AiChatChunkKind.AI_CHAT_CHUNK_TOOL_STATUS =>
+      AiChatChunkKind.toolStatus,
     _ => AiChatChunkKind.text,
   };
 }
@@ -132,13 +137,19 @@ AiChatChunk mapAiChatChunk(pb.AiChatChunk chunk) {
     sessionId: chunk.sessionId.toInt(),
     sessionTitle: chunk.sessionTitle,
     kind: mapAiChatChunkKind(chunk.kind),
-    toolDisplayName: chunk.toolDisplayName.isEmpty ? null : chunk.toolDisplayName,
+    toolDisplayName: chunk.toolDisplayName.isEmpty
+        ? null
+        : chunk.toolDisplayName,
     toolName: chunk.toolName.isEmpty ? null : chunk.toolName,
     toolStatus: chunk.toolStatus.isEmpty ? null : chunk.toolStatus,
     toolCategory: chunk.toolCategory.isEmpty ? null : chunk.toolCategory,
     toolFields: chunk.toolFields.map(mapAiChatToolField).toList(),
-    assistantFinalText: chunk.hasAssistantFinal() ? chunk.assistantFinal.text : null,
-    assistantFinalMessageId: chunk.hasAssistantFinal() && chunk.assistantFinal.assistantMessageId != Int64.ZERO
+    assistantFinalText: chunk.hasAssistantFinal()
+        ? chunk.assistantFinal.text
+        : null,
+    assistantFinalMessageId:
+        chunk.hasAssistantFinal() &&
+            chunk.assistantFinal.assistantMessageId != Int64.ZERO
         ? chunk.assistantFinal.assistantMessageId.toInt()
         : null,
     assistantFinalToolSteps: chunk.hasAssistantFinal()

@@ -6,5 +6,6 @@ class GetTaskHistoryUseCase {
 
   final TaskRepository _repository;
 
-  Future<List<TaskHistoryEntry>> call(int taskId) => _repository.getTaskHistory(taskId);
+  Future<List<TaskHistoryEntry>> call(int taskId) =>
+      _repository.getTaskHistory(taskId);
 }

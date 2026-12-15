@@ -27,22 +27,26 @@ class ArWorldTracker {
 
     _running = true;
     try {
-      _accSub = accelerometerEventStream(
-        samplingPeriod: SensorInterval.uiInterval,
-      ).listen((event) {
-        sensorsLive = true;
-        final pitch = ArWorldMath.pitchFromGravity(x: event.x, y: event.y, z: event.z);
-        pose = ArWorldPose(
-          eastM: pose.eastM,
-          northM: pose.northM,
-          upM: pose.upM,
-          yawDeg: pose.yawDeg,
-          pitchDeg: _lerp(pose.pitchDeg, pitch, 0.18),
-          quality: pose.quality,
-          sigmaCm: pose.sigmaCm,
-        );
-        _maybeStep(event);
-      });
+      _accSub =
+          accelerometerEventStream(samplingPeriod: SensorInterval.uiInterval)
+              .listen((event) {
+                sensorsLive = true;
+                final pitch = ArWorldMath.pitchFromGravity(
+                  x: event.x,
+                  y: event.y,
+                  z: event.z,
+                );
+                pose = ArWorldPose(
+                  eastM: pose.eastM,
+                  northM: pose.northM,
+                  upM: pose.upM,
+                  yawDeg: pose.yawDeg,
+                  pitchDeg: _lerp(pose.pitchDeg, pitch, 0.18),
+                  quality: pose.quality,
+                  sigmaCm: pose.sigmaCm,
+                );
+                _maybeStep(event);
+              });
     } catch (_) {
       sensorsLive = false;
     }
@@ -68,8 +72,16 @@ class ArWorldTracker {
     required double sigmaCm,
   }) {
     pose = ArWorldPose(
-      eastM: _lerp(pose.eastM, eastM, quality == ArTrackingQuality.good ? 0.35 : 0.12),
-      northM: _lerp(pose.northM, northM, quality == ArTrackingQuality.good ? 0.35 : 0.12),
+      eastM: _lerp(
+        pose.eastM,
+        eastM,
+        quality == ArTrackingQuality.good ? 0.35 : 0.12,
+      ),
+      northM: _lerp(
+        pose.northM,
+        northM,
+        quality == ArTrackingQuality.good ? 0.35 : 0.12,
+      ),
       upM: _lerp(pose.upM, upM, 0.2),
       yawDeg: pose.yawDeg,
       pitchDeg: pose.pitchDeg,
@@ -111,8 +123,8 @@ class ArWorldTracker {
       lng: lng,
     );
     final quality = accuracyM <= 8
-      ? ArTrackingQuality.good
-      : accuracyM <= 25
+        ? ArTrackingQuality.good
+        : accuracyM <= 25
         ? ArTrackingQuality.weak
         : ArTrackingQuality.lost;
     final sigma = math.max(12.0, accuracyM * 100);
@@ -138,14 +150,17 @@ class ArWorldTracker {
   }
 
   void _maybeStep(AccelerometerEvent event) {
-    final mag = math.sqrt(event.x * event.x + event.y * event.y + event.z * event.z);
+    final mag = math.sqrt(
+      event.x * event.x + event.y * event.y + event.z * event.z,
+    );
     _stepFilter = _lerp(_stepFilter, mag, 0.2);
     final now = DateTime.now();
     if ((mag - _stepFilter).abs() < 1.8) {
       return;
     }
 
-    if (_lastStepAt != null && now.difference(_lastStepAt!).inMilliseconds < 380) {
+    if (_lastStepAt != null &&
+        now.difference(_lastStepAt!).inMilliseconds < 380) {
       return;
     }
 
@@ -156,7 +171,9 @@ class ArWorldTracker {
       eastM: pose.eastM + math.sin(yaw) * stride,
       northM: pose.northM + math.cos(yaw) * stride,
       upM: pose.upM,
-      quality: pose.quality == ArTrackingQuality.lost ? ArTrackingQuality.weak : pose.quality,
+      quality: pose.quality == ArTrackingQuality.lost
+          ? ArTrackingQuality.weak
+          : pose.quality,
       sigmaCm: math.min(120, pose.sigmaCm + 4),
     );
   }

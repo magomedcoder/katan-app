@@ -15,7 +15,12 @@ abstract final class GeoMath {
   }) {
     final dLat = _toRad(lat2 - lat1);
     final dLng = _toRad(lng2 - lng1);
-    final a = math.sin(dLat / 2) * math.sin(dLat / 2) + math.cos(_toRad(lat1)) * math.cos(_toRad(lat2)) * math.sin(dLng / 2) * math.sin(dLng / 2);
+    final a =
+        math.sin(dLat / 2) * math.sin(dLat / 2) +
+        math.cos(_toRad(lat1)) *
+            math.cos(_toRad(lat2)) *
+            math.sin(dLng / 2) *
+            math.sin(dLng / 2);
     final c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
     return earthRadiusM * c;
   }
@@ -31,7 +36,9 @@ abstract final class GeoMath {
     final lat2Rad = _toRad(lat2);
     final dLng = _toRad(lng2 - lng1);
     final y = math.sin(dLng) * math.cos(lat2Rad);
-    final x = math.cos(lat1Rad) * math.sin(lat2Rad) - math.sin(lat1Rad) * math.cos(lat2Rad) * math.cos(dLng);
+    final x =
+        math.cos(lat1Rad) * math.sin(lat2Rad) -
+        math.sin(lat1Rad) * math.cos(lat2Rad) * math.cos(dLng);
     return (_toDeg(math.atan2(y, x)) + 360) % 360;
   }
 
@@ -45,7 +52,7 @@ abstract final class GeoMath {
     while (d < -180) {
       d += 360;
     }
-    
+
     return d;
   }
 
@@ -60,11 +67,16 @@ abstract final class GeoMath {
     final bearing = _toRad(bearingDeg);
     final lat1 = _toRad(lat);
     final lng1 = _toRad(lng);
-    final lat2 = math.asin(math.sin(lat1) * math.cos(angularDist) + math.cos(lat1) * math.sin(angularDist) * math.cos(bearing));
-    final lng2 = lng1 + math.atan2(
-      math.sin(bearing) * math.sin(angularDist) * math.cos(lat1),
-      math.cos(angularDist) - math.sin(lat1) * math.sin(lat2),
+    final lat2 = math.asin(
+      math.sin(lat1) * math.cos(angularDist) +
+          math.cos(lat1) * math.sin(angularDist) * math.cos(bearing),
     );
+    final lng2 =
+        lng1 +
+        math.atan2(
+          math.sin(bearing) * math.sin(angularDist) * math.cos(lat1),
+          math.cos(angularDist) - math.sin(lat1) * math.sin(lat2),
+        );
 
     return (_toDeg(lat2), (_toDeg(lng2) + 540) % 360 - 180);
   }

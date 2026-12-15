@@ -240,10 +240,7 @@ class ChatMessage extends Equatable {
 }
 
 class ChatSearchResult extends Equatable {
-  const ChatSearchResult({
-    required this.rooms,
-    required this.users,
-  });
+  const ChatSearchResult({required this.rooms, required this.users});
 
   final List<ChatRoom> rooms;
   final List<UserRef> users;
@@ -270,10 +267,7 @@ class ChatPendingAttachment extends Equatable {
 }
 
 class ChatUnreadCounts extends Equatable {
-  const ChatUnreadCounts({
-    required this.total,
-    required this.byRoom,
-  });
+  const ChatUnreadCounts({required this.total, required this.byRoom});
 
   final int total;
   final Map<int, int> byRoom;

@@ -9,13 +9,17 @@ Failure mapGrpcFailure(GrpcError error, {required String fallback}) {
         'Сервер недоступен. Проверьте хост, порт и сеть.',
       );
     case StatusCode.unauthenticated:
-      return AuthFailure(error.message?.trim().isNotEmpty == true
-          ? error.message!.trim()
-          : 'Ошибка авторизации');
+      return AuthFailure(
+        error.message?.trim().isNotEmpty == true
+            ? error.message!.trim()
+            : 'Ошибка авторизации',
+      );
     case StatusCode.permissionDenied:
-      return AuthFailure(error.message?.trim().isNotEmpty == true
-          ? error.message!.trim()
-          : 'Доступ запрещён');
+      return AuthFailure(
+        error.message?.trim().isNotEmpty == true
+            ? error.message!.trim()
+            : 'Доступ запрещён',
+      );
     case StatusCode.invalidArgument:
     case StatusCode.failedPrecondition:
     case StatusCode.notFound:

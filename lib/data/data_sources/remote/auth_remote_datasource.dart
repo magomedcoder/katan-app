@@ -37,11 +37,7 @@ class AuthRemoteDataSource {
       AppLog.e('ошибка входа: ${e.message}', tag: 'вход', error: e);
       rethrow;
     } on GrpcError catch (e) {
-      AppLog.e(
-        'ошибка входа (код ${e.code})',
-        tag: 'вход',
-        error: e,
-      );
+      AppLog.e('ошибка входа (код ${e.code})', tag: 'вход', error: e);
       throw mapGrpcFailure(e, fallback: 'Не удалось войти');
     } on FormatException catch (e) {
       AppLog.e('некорректный хост: ${e.message}', tag: 'вход', error: e);
@@ -49,7 +45,12 @@ class AuthRemoteDataSource {
         mapThrownErrorMessage(e, fallback: 'Некорректный хост'),
       );
     } catch (e, st) {
-      AppLog.e('неожиданная ошибка входа', tag: 'вход', error: e, stackTrace: st);
+      AppLog.e(
+        'неожиданная ошибка входа',
+        tag: 'вход',
+        error: e,
+        stackTrace: st,
+      );
       throw NetworkFailure(
         mapThrownErrorMessage(e, fallback: 'Не удалось войти'),
       );

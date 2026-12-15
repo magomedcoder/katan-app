@@ -19,13 +19,15 @@ class Account extends Equatable {
     return permissions.contains('-1') || permissions.contains(permission);
   }
 
-  bool get canReadChat => hasPermission('chat|read') || hasPermission('chat|write');
+  bool get canReadChat =>
+      hasPermission('chat|read') || hasPermission('chat|write');
 
   bool get canWriteChat => hasPermission('chat|write');
 
   bool get canManageChat => hasPermission('chat|manage');
 
-  bool get canReadTask => hasPermission('task|read') || hasPermission('task|write');
+  bool get canReadTask =>
+      hasPermission('task|read') || hasPermission('task|write');
 
   bool get canWriteTask => hasPermission('task|write');
 

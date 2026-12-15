@@ -10,11 +10,7 @@ import 'package:katan/domain/entities/chat.dart';
 import 'package:katan/generated/pb/account.pbgrpc.dart';
 import 'package:katan/generated/pb/chat.pb.dart' as chat_pb;
 
-enum ChatEmitAction {
-  subscribeRoom,
-  unsubscribeRoom,
-  typing,
-}
+enum ChatEmitAction { subscribeRoom, unsubscribeRoom, typing }
 
 class AccountRealtimeService {
   AccountRealtimeService(this._factory, this._storage);
@@ -74,8 +70,12 @@ class AccountRealtimeService {
       final client = AccountServiceClient(_factory.requireChannel());
       final room = chat_pb.ChatRoomRef(roomId: Int64(roomId));
       final chatEvent = switch (action) {
-        ChatEmitAction.subscribeRoom => chat_pb.ChatClientEvent(subscribeRoom: room),
-        ChatEmitAction.unsubscribeRoom => chat_pb.ChatClientEvent(unsubscribeRoom: room),
+        ChatEmitAction.subscribeRoom => chat_pb.ChatClientEvent(
+          subscribeRoom: room,
+        ),
+        ChatEmitAction.unsubscribeRoom => chat_pb.ChatClientEvent(
+          unsubscribeRoom: room,
+        ),
         ChatEmitAction.typing => chat_pb.ChatClientEvent(typing: room),
       };
 

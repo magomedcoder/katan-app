@@ -52,10 +52,7 @@ class _ArQrScanScreenState extends State<ArQrScanScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          MobileScanner(
-            controller: _controller,
-            onDetect: _onDetect,
-          ),
+          MobileScanner(controller: _controller, onDetect: _onDetect),
           Align(
             alignment: Alignment.bottomCenter,
             child: SafeArea(
@@ -88,9 +85,8 @@ class _ArQrScanScreenState extends State<ArQrScanScreen> {
 }
 
 Future<String?> openArQrScan(BuildContext context) {
-  return Navigator.of(context).push<String>(
-    MaterialPageRoute(builder: (_) => const ArQrScanScreen()),
-  );
+  return Navigator.of(context)
+      .push<String>(MaterialPageRoute(builder: (_) => const ArQrScanScreen()));
 }
 
 ({ArObjectRef? ref, String? error}) parseArQrPayload(String raw) {

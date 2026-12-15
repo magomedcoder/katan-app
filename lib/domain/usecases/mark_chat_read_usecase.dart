@@ -5,8 +5,6 @@ class MarkChatReadUseCase {
 
   final ChatRepository _repository;
 
-  Future<void> call({
-    required int roomId,
-    required int messageId,
-  }) => _repository.markRead(roomId: roomId, messageId: messageId);
+  Future<void> call({required int roomId, required int messageId}) =>
+      _repository.markRead(roomId: roomId, messageId: messageId);
 }

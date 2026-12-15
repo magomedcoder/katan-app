@@ -36,7 +36,8 @@ class TaskRepositoryImpl implements TaskRepository {
   Future<TaskDetail> getTask(int id) => _remote.getTask(id);
 
   @override
-  Future<List<TaskComment>> getTaskComments(int taskId) => _remote.getTaskComments(taskId);
+  Future<List<TaskComment>> getTaskComments(int taskId) =>
+      _remote.getTaskComments(taskId);
 
   @override
   Future<TaskComment> addTaskComment({
@@ -45,10 +46,12 @@ class TaskRepositoryImpl implements TaskRepository {
   }) => _remote.addTaskComment(taskId: taskId, content: content);
 
   @override
-  Future<void> deleteTaskComment(int commentId) => _remote.deleteTaskComment(commentId);
+  Future<void> deleteTaskComment(int commentId) =>
+      _remote.deleteTaskComment(commentId);
 
   @override
-  Future<List<TaskHistoryEntry>> getTaskHistory(int taskId) => _remote.getTaskHistory(taskId);
+  Future<List<TaskHistoryEntry>> getTaskHistory(int taskId) =>
+      _remote.getTaskHistory(taskId);
 
   @override
   Future<TaskDetail> createTask({
@@ -112,13 +115,12 @@ class TaskRepositoryImpl implements TaskRepository {
   }) => _remote.setTaskObservers(taskId: taskId, observerIds: observerIds);
 
   @override
-  Future<void> setTaskTags({
-    required int taskId,
-    required List<int> tagIds,
-  }) => _remote.setTaskTags(taskId: taskId, tagIds: tagIds);
+  Future<void> setTaskTags({required int taskId, required List<int> tagIds}) =>
+      _remote.setTaskTags(taskId: taskId, tagIds: tagIds);
 
   @override
-  Future<List<TaskLabel>> getTaskLabels({int projectId = 0}) => _remote.getTaskLabels(projectId: projectId);
+  Future<List<TaskLabel>> getTaskLabels({int projectId = 0}) =>
+      _remote.getTaskLabels(projectId: projectId);
 
   @override
   Future<TaskLabel> createTaskLabel({

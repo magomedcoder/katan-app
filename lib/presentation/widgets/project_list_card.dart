@@ -42,13 +42,17 @@ class ProjectListCard extends StatelessWidget {
                 height: 40,
                 decoration: BoxDecoration(
                   color: project.isClosed
-                    ? AppColors.fill
-                    : const Color(0xFFECF5FF),
+                      ? AppColors.fill
+                      : const Color(0xFFECF5FF),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
-                  project.isClosed ? Icons.folder_off_outlined : Icons.folder_outlined,
-                  color: project.isClosed ? AppColors.textSecondary : AppColors.primary,
+                  project.isClosed
+                      ? Icons.folder_off_outlined
+                      : Icons.folder_outlined,
+                  color: project.isClosed
+                      ? AppColors.textSecondary
+                      : AppColors.primary,
                 ),
               ),
               const SizedBox(width: 12),
@@ -68,7 +72,10 @@ class ProjectListCard extends StatelessWidget {
                         ),
                         if (project.isClosed)
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.fill,
                               borderRadius: BorderRadius.circular(6),
@@ -105,10 +112,7 @@ class ProjectListCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              Icon(
-                Icons.chevron_right,
-                color: theme.colorScheme.outline,
-              ),
+              Icon(Icons.chevron_right, color: theme.colorScheme.outline),
             ],
           ),
         ),

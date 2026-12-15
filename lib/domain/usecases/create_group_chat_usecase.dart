@@ -6,8 +6,6 @@ class CreateGroupChatUseCase {
 
   final ChatRepository _repository;
 
-  Future<ChatRoom> call({
-    required String title,
-    required List<int> userIds,
-  }) => _repository.createGroup(title: title, userIds: userIds);
+  Future<ChatRoom> call({required String title, required List<int> userIds}) =>
+      _repository.createGroup(title: title, userIds: userIds);
 }

@@ -152,7 +152,11 @@ class _TasksViewState extends State<_TasksView> {
 
     switch (action) {
       case TaskAction.delegate:
-        await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TaskDetailScreen(taskId: task.id)));
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => TaskDetailScreen(taskId: task.id),
+          ),
+        );
         if (mounted) {
           await cubit.load();
         }
@@ -175,12 +179,12 @@ class _TasksViewState extends State<_TasksView> {
   Widget build(BuildContext context) {
     final title = widget.projectTitle ?? 'Задачи';
     final body = BlocListener<TasksCubit, TasksState>(
-      listenWhen: (prev, next) => next is TasksLoaded && next.actionError != null,
+      listenWhen: (prev, next) =>
+          next is TasksLoaded && next.actionError != null,
       listener: (context, state) {
         if (state is TasksLoaded && state.actionError != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.actionError!)),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.actionError!)));
         }
       },
       child: Column(
@@ -245,12 +249,12 @@ class _TasksViewState extends State<_TasksView> {
         onRefresh: () => context.read<TasksCubit>().load(),
       ),
       floatingActionButton: widget.canWriteTask
-        ? FloatingActionButton(
-          heroTag: 'create-task',
-          onPressed: _createTask,
-          child: const Icon(Icons.add),
-        )
-        : null,
+          ? FloatingActionButton(
+              heroTag: 'create-task',
+              onPressed: _createTask,
+              child: const Icon(Icons.add),
+            )
+          : null,
       body: body,
     );
   }
@@ -292,9 +296,12 @@ class _TasksViewState extends State<_TasksView> {
     if (items.isEmpty) {
       return EmptyState(
         icon: Icons.task_alt,
-        message: state.query.isNotEmpty || state.status.isNotEmpty || state.hasClientFilters
-          ? 'Задач по фильтрам не найдено'
-          : 'Задач пока нет',
+        message:
+            state.query.isNotEmpty ||
+                state.status.isNotEmpty ||
+                state.hasClientFilters
+            ? 'Задач по фильтрам не найдено'
+            : 'Задач пока нет',
         actionLabel: canWrite ? 'Создать задачу' : null,
         onAction: canWrite ? _createTask : null,
       );
@@ -317,9 +324,8 @@ class _TasksViewState extends State<_TasksView> {
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
                   child: Text(
                     'Найдено: $shownTotal',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: AppColors.textSecondary),
                   ),
                 );
               }
@@ -336,18 +342,19 @@ class _TasksViewState extends State<_TasksView> {
                 isRunning: task.isRunning,
                 isPaused: task.isPaused,
                 canWrite: canWrite,
-                canDelete: account?.canDeleteTaskOf(task.creator?.username) ?? false,
+                canDelete:
+                    account?.canDeleteTaskOf(task.creator?.username) ?? false,
               );
 
               return TaskListCard(
                 task: task,
                 menu: actions.isEmpty
-                  ? null
-                  : TaskActionsMenu(
-                    actions: actions,
-                    busy: state.actionTaskId == task.id,
-                    onAction: (action) => _handleAction(action, task),
-                  ),
+                    ? null
+                    : TaskActionsMenu(
+                        actions: actions,
+                        busy: state.actionTaskId == task.id,
+                        onAction: (action) => _handleAction(action, task),
+                      ),
                 onTap: () async {
                   await Navigator.of(context).push(
                     MaterialPageRoute<void>(
@@ -382,16 +389,16 @@ class _StatusFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final options = showProjectLess
-      ? TaskStatuses.filterOptions
-      : TaskStatuses.filterOptions
-        .where((o) => o.value != TaskStatuses.noProject)
-        .toList();
+        ? TaskStatuses.filterOptions
+        : TaskStatuses.filterOptions
+              .where((o) => o.value != TaskStatuses.noProject)
+              .toList();
 
     return BlocBuilder<TasksCubit, TasksState>(
       builder: (context, state) {
         final selected = state is TasksLoaded
-          ? state.status
-          : context.read<TasksCubit>().status;
+            ? state.status
+            : context.read<TasksCubit>().status;
         return SizedBox(
           height: 48,
           child: ListView.separated(
@@ -406,10 +413,13 @@ class _StatusFilterBar extends StatelessWidget {
                 selected: isSelected,
                 label: Text(option.label),
                 showCheckmark: false,
-                onSelected: (_) => context.read<TasksCubit>().setStatus(option.value),
+                onSelected: (_) =>
+                    context.read<TasksCubit>().setStatus(option.value),
                 selectedColor: AppColors.primary.withValues(alpha: 0.15),
                 labelStyle: TextStyle(
-                  color: isSelected ? AppColors.primaryDark : AppColors.textRegular,
+                  color: isSelected
+                      ? AppColors.primaryDark
+                      : AppColors.textRegular,
                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                   fontSize: 13,
                 ),
@@ -445,12 +455,17 @@ class _ProjectFilterBar extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
           child: DropdownButtonFormField<int?>(
-            initialValue: projects.any((project) => project.id == selected) ? selected : null,
+            initialValue: projects.any((project) => project.id == selected)
+                ? selected
+                : null,
             isExpanded: true,
             decoration: const InputDecoration(
               isDense: true,
               labelText: 'Проект',
-              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 10,
+              ),
             ),
             items: [
               const DropdownMenuItem<int?>(child: Text('Все проекты')),
@@ -458,12 +473,15 @@ class _ProjectFilterBar extends StatelessWidget {
                 DropdownMenuItem<int?>(
                   value: project.id,
                   child: Text(
-                    project.title.isEmpty ? 'Проект #${project.id}' : project.title,
+                    project.title.isEmpty
+                        ? 'Проект #${project.id}'
+                        : project.title,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
             ],
-            onChanged: (value) => context.read<TasksCubit>().setProjectFilter(value),
+            onChanged: (value) =>
+                context.read<TasksCubit>().setProjectFilter(value),
           ),
         );
       },
@@ -490,10 +508,13 @@ class _ExtraFilterBar extends StatelessWidget {
                 showCheckmark: false,
                 avatar: const Icon(Icons.person_outline, size: 16),
                 label: const Text('Мои'),
-                onSelected: (value) => context.read<TasksCubit>().setMineOnly(value),
+                onSelected: (value) =>
+                    context.read<TasksCubit>().setMineOnly(value),
                 selectedColor: AppColors.primary.withValues(alpha: 0.15),
                 backgroundColor: Colors.white,
-                side: BorderSide(color: mineOnly ? AppColors.primary : AppColors.border),
+                side: BorderSide(
+                  color: mineOnly ? AppColors.primary : AppColors.border,
+                ),
                 visualDensity: VisualDensity.compact,
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
@@ -503,10 +524,13 @@ class _ExtraFilterBar extends StatelessWidget {
                 showCheckmark: false,
                 avatar: const Icon(Icons.warning_amber_outlined, size: 16),
                 label: const Text('Просроченные'),
-                onSelected: (value) => context.read<TasksCubit>().setOverdueOnly(value),
+                onSelected: (value) =>
+                    context.read<TasksCubit>().setOverdueOnly(value),
                 selectedColor: AppColors.danger.withValues(alpha: 0.15),
                 backgroundColor: Colors.white,
-                side: BorderSide(color: overdueOnly ? AppColors.danger : AppColors.border),
+                side: BorderSide(
+                  color: overdueOnly ? AppColors.danger : AppColors.border,
+                ),
                 visualDensity: VisualDensity.compact,
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),

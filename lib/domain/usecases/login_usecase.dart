@@ -10,9 +10,5 @@ class LoginUseCase {
     required String host,
     required String username,
     required String password,
-  }) => _repository.login(
-    host: host,
-    username: username,
-    password: password,
-  );
+  }) => _repository.login(host: host, username: username, password: password);
 }

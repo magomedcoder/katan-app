@@ -86,10 +86,7 @@ class ProjectMember extends Equatable {
 }
 
 class ProjectMemberInput extends Equatable {
-  const ProjectMemberInput({
-    required this.userId,
-    required this.role,
-  });
+  const ProjectMemberInput({required this.userId, required this.role});
 
   final int userId;
   final String role;

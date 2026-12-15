@@ -32,7 +32,8 @@ class _AiChatTaskInsertDialog extends StatefulWidget {
   final String? taskTitle;
 
   @override
-  State<_AiChatTaskInsertDialog> createState() => _AiChatTaskInsertDialogState();
+  State<_AiChatTaskInsertDialog> createState() =>
+      _AiChatTaskInsertDialogState();
 }
 
 class _AiChatTaskInsertDialogState extends State<_AiChatTaskInsertDialog> {
@@ -63,7 +64,8 @@ class _AiChatTaskInsertDialogState extends State<_AiChatTaskInsertDialog> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
       }
     } finally {
       if (mounted) {
@@ -74,7 +76,9 @@ class _AiChatTaskInsertDialogState extends State<_AiChatTaskInsertDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final title = widget.taskTitle?.trim().isNotEmpty == true ? 'В задачу: ${widget.taskTitle}' : 'В задачу';
+    final title = widget.taskTitle?.trim().isNotEmpty == true
+        ? 'В задачу: ${widget.taskTitle}'
+        : 'В задачу';
 
     return AlertDialog(
       title: Text(title),
@@ -96,13 +100,19 @@ class _AiChatTaskInsertDialogState extends State<_AiChatTaskInsertDialog> {
                 ),
               ],
               selected: {_mode},
-              onSelectionChanged: _saving ? null : (value) => setState(() => _mode = value.first),
+              onSelectionChanged: _saving
+                  ? null
+                  : (value) => setState(() => _mode = value.first),
             ),
             const SizedBox(height: 12),
             ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 240),
               child: SingleChildScrollView(
-                child: SelectableText(widget.content.trim().isEmpty ? 'Нет текста для вставки' : widget.content.trim()),
+                child: SelectableText(
+                  widget.content.trim().isEmpty
+                      ? 'Нет текста для вставки'
+                      : widget.content.trim(),
+                ),
               ),
             ),
           ],

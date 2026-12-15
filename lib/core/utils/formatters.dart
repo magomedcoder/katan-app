@@ -18,7 +18,9 @@ String formatChatTime(DateTime? value) {
   }
 
   final now = DateTime.now();
-  if (now.year == value.year && now.month == value.month && now.day == value.day) {
+  if (now.year == value.year &&
+      now.month == value.month &&
+      now.day == value.day) {
     return _timeFormat.format(value);
   }
 

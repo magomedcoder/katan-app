@@ -6,8 +6,6 @@ class EditChatMessageUseCase {
 
   final ChatRepository _repository;
 
-  Future<ChatMessage> call({
-    required int messageId,
-    required String body,
-  }) => _repository.editMessage(messageId: messageId, body: body);
+  Future<ChatMessage> call({required int messageId, required String body}) =>
+      _repository.editMessage(messageId: messageId, body: body);
 }

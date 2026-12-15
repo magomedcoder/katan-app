@@ -17,10 +17,7 @@ class AiChatRepositoryImpl implements AiChatRepository {
   Future<AiChatSession> createSession({
     String title = '',
     AiChatMapContext? mapContext,
-  }) => _remote.createSession(
-    title: title,
-    mapContext: mapContext,
-  );
+  }) => _remote.createSession(title: title, mapContext: mapContext);
 
   @override
   Future<void> deleteSession(int sessionId) => _remote.deleteSession(sessionId);
@@ -32,10 +29,12 @@ class AiChatRepositoryImpl implements AiChatRepository {
   }) => _remote.updateSessionTitle(sessionId: sessionId, title: title);
 
   @override
-  Future<AiChatSession> forkSession(int sessionId) => _remote.forkSession(sessionId);
+  Future<AiChatSession> forkSession(int sessionId) =>
+      _remote.forkSession(sessionId);
 
   @override
-  Future<List<AiChatMessage>> getMessages(int sessionId) => _remote.getMessages(sessionId);
+  Future<List<AiChatMessage>> getMessages(int sessionId) =>
+      _remote.getMessages(sessionId);
 
   @override
   Future<int> listAssistantRegenerationCount({
@@ -114,8 +113,5 @@ class AiChatRepositoryImpl implements AiChatRepository {
   Future<AiChatSessionFile> getSessionFile({
     required int sessionId,
     required int fileId,
-  }) => _remote.getSessionFile(
-      sessionId: sessionId,
-      fileId: fileId
-  );
+  }) => _remote.getSessionFile(sessionId: sessionId, fileId: fileId);
 }

@@ -89,11 +89,15 @@ class TasksLoaded extends TasksState {
       query: query ?? this.query,
       status: status ?? this.status,
       loadingMore: loadingMore ?? this.loadingMore,
-      projectFilterId: clearProjectFilter ? null : (projectFilterId ?? this.projectFilterId),
+      projectFilterId: clearProjectFilter
+          ? null
+          : (projectFilterId ?? this.projectFilterId),
       mineOnly: mineOnly ?? this.mineOnly,
       overdueOnly: overdueOnly ?? this.overdueOnly,
       refreshing: refreshing ?? this.refreshing,
-      actionTaskId: clearActionTaskId ? null : (actionTaskId ?? this.actionTaskId),
+      actionTaskId: clearActionTaskId
+          ? null
+          : (actionTaskId ?? this.actionTaskId),
       actionError: clearActionError ? null : (actionError ?? this.actionError),
     );
   }
@@ -125,20 +129,15 @@ class TasksFailure extends TasksState {
 
 class TasksCubit extends Cubit<TasksState> {
   TasksCubit({
-    required GetTasksUseCase getTasksUseCase,
-    required RunTaskWorkflowActionUseCase runTaskWorkflowActionUseCase,
-    required DeleteTaskUseCase deleteTaskUseCase,
-    required AuthCubit authCubit,
-    required SessionStorage storage,
+    required this._getTasksUseCase,
+    required this._runTaskWorkflowActionUseCase,
+    required this._deleteTaskUseCase,
+    required this._authCubit,
+    required this._storage,
     this.projectId,
     this.currentUsername = '',
     this.persistStatusFilter = false,
-  })  : _getTasksUseCase = getTasksUseCase,
-        _runTaskWorkflowActionUseCase = runTaskWorkflowActionUseCase,
-        _deleteTaskUseCase = deleteTaskUseCase,
-        _authCubit = authCubit,
-        _storage = storage,
-        super(const TasksInitial()) {
+  }) : super(const TasksInitial()) {
     if (persistStatusFilter) {
       _status = _storage.taskStatusFilter ?? '';
     }
@@ -197,16 +196,18 @@ class TasksCubit extends Cubit<TasksState> {
         status: _status,
       );
 
-      emit(TasksLoaded(
-        items: _applyMineFilter(result.items),
-        total: result.total,
-        query: _query,
-        status: _status,
-        loadingMore: false,
-        projectFilterId: _projectFilterId,
-        mineOnly: _mineOnly,
-        overdueOnly: _overdueOnly,
-      ));
+      emit(
+        TasksLoaded(
+          items: _applyMineFilter(result.items),
+          total: result.total,
+          query: _query,
+          status: _status,
+          loadingMore: false,
+          projectFilterId: _projectFilterId,
+          mineOnly: _mineOnly,
+          overdueOnly: _overdueOnly,
+        ),
+      );
     } on AuthFailure catch (e) {
       emit(TasksFailure(e.message));
       await _authCubit.logout();
@@ -235,11 +236,13 @@ class TasksCubit extends Cubit<TasksState> {
         status: _status,
       );
       _page = nextPage;
-      emit(current.copyWith(
-        items: [...current.items, ..._applyMineFilter(result.items)],
-        total: result.total,
-        loadingMore: false,
-      ));
+      emit(
+        current.copyWith(
+          items: [...current.items, ..._applyMineFilter(result.items)],
+          total: result.total,
+          loadingMore: false,
+        ),
+      );
     } on AuthFailure catch (e) {
       emit(TasksFailure(e.message));
       await _authCubit.logout();
@@ -250,7 +253,8 @@ class TasksCubit extends Cubit<TasksState> {
     }
   }
 
-  Future<void> search(String query) => load(query: query.trim(), showSkeleton: true);
+  Future<void> search(String query) =>
+      load(query: query.trim(), showSkeleton: true);
 
   Future<void> setStatus(String status) async {
     if (persistStatusFilter) {
@@ -280,10 +284,7 @@ class TasksCubit extends Cubit<TasksState> {
     return Future.value();
   }
 
-  Future<bool> runAction({
-    required int taskId,
-    required String action,
-  }) async {
+  Future<bool> runAction({required int taskId, required String action}) async {
     final current = state;
     if (current is! TasksLoaded) {
       return false;
@@ -298,8 +299,8 @@ class TasksCubit extends Cubit<TasksState> {
       if (!result.changed) {
         _emitActionDone(
           error: result.message.trim().isEmpty
-            ? 'Изменений не требуется'
-            : result.message.trim(),
+              ? 'Изменений не требуется'
+              : result.message.trim(),
         );
         return false;
       }
@@ -346,11 +347,13 @@ class TasksCubit extends Cubit<TasksState> {
   void _emitActionDone({String? error}) {
     final latest = state;
     if (latest is TasksLoaded) {
-      emit(latest.copyWith(
-        clearActionTaskId: true,
-        actionError: error,
-        clearActionError: error == null,
-      ));
+      emit(
+        latest.copyWith(
+          clearActionTaskId: true,
+          actionError: error,
+          clearActionError: error == null,
+        ),
+      );
     }
   }
 
@@ -371,16 +374,18 @@ class TasksCubit extends Cubit<TasksState> {
       total = result.total;
     }
 
-    emit(TasksLoaded(
-      items: items,
-      total: total,
-      query: _query,
-      status: _status,
-      loadingMore: false,
-      projectFilterId: _projectFilterId,
-      mineOnly: _mineOnly,
-      overdueOnly: _overdueOnly,
-    ));
+    emit(
+      TasksLoaded(
+        items: items,
+        total: total,
+        query: _query,
+        status: _status,
+        loadingMore: false,
+        projectFilterId: _projectFilterId,
+        mineOnly: _mineOnly,
+        overdueOnly: _overdueOnly,
+      ),
+    );
   }
 
   List<TaskSummary> _applyMineFilter(List<TaskSummary> items) {
@@ -393,6 +398,8 @@ class TasksCubit extends Cubit<TasksState> {
       return items;
     }
 
-    return items.where((task) => task.assignee?.username.trim().toLowerCase() == me).toList();
+    return items
+        .where((task) => task.assignee?.username.trim().toLowerCase() == me)
+        .toList();
   }
 }

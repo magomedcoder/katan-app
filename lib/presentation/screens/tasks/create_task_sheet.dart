@@ -90,8 +90,11 @@ class _CreateTaskForm extends StatefulWidget {
 }
 
 class _CreateTaskFormState extends State<_CreateTaskForm> {
-  late final TextEditingController _titleController = TextEditingController(text: widget.initialTitle?.trim() ?? '');
-  late final TextEditingController _descriptionController = TextEditingController(text: widget.initialDescription?.trim() ?? '');
+  late final TextEditingController _titleController = TextEditingController(
+    text: widget.initialTitle?.trim() ?? '',
+  );
+  late final TextEditingController _descriptionController =
+      TextEditingController(text: widget.initialDescription?.trim() ?? '');
   final _objectIdController = TextEditingController();
   final _storyPointsController = TextEditingController(text: '0');
 
@@ -196,9 +199,8 @@ class _CreateTaskFormState extends State<_CreateTaskForm> {
     final title = _titleController.text.trim();
     if (title.isEmpty || _submitting) {
       if (title.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Укажите название')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Укажите название')));
       }
       return;
     }
@@ -235,9 +237,8 @@ class _CreateTaskFormState extends State<_CreateTaskForm> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString())),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
         setState(() => _submitting = false);
       }
     }
@@ -266,7 +267,10 @@ class _CreateTaskFormState extends State<_CreateTaskForm> {
               if (_isSubtask) ...[
                 const SizedBox(height: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.fill,
                     borderRadius: BorderRadius.circular(8),
@@ -303,32 +307,33 @@ class _CreateTaskFormState extends State<_CreateTaskForm> {
               const SizedBox(height: 12),
               if (!widget.lockProject && !_isSubtask) ...[
                 DropdownButtonFormField<int?>(
-                  initialValue: _projects.any((project) => project.id == _projectId)
-                    ? _projectId
-                    : null,
+                  initialValue:
+                      _projects.any((project) => project.id == _projectId)
+                      ? _projectId
+                      : null,
                   isExpanded: true,
                   decoration: InputDecoration(
                     labelText: 'Проект',
                     suffixIcon: _projectsLoading
-                      ? const Padding(
-                        padding: EdgeInsets.all(12),
-                        child: SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ),
-                      )
-                      : null,
+                        ? const Padding(
+                            padding: EdgeInsets.all(12),
+                            child: SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                          )
+                        : null,
                   ),
                   items: [
-                    const DropdownMenuItem<int?>(
-                      child: Text('Без проекта'),
-                    ),
+                    const DropdownMenuItem<int?>(child: Text('Без проекта')),
                     for (final project in _projects)
                       DropdownMenuItem<int?>(
                         value: project.id,
                         child: Text(
-                          project.title.isEmpty ? 'Проект #${project.id}' : project.title,
+                          project.title.isEmpty
+                              ? 'Проект #${project.id}'
+                              : project.title,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -352,14 +357,18 @@ class _CreateTaskFormState extends State<_CreateTaskForm> {
                 value: _assignee?.displayName ?? 'Не назначен',
                 icon: Icons.person_outline,
                 onTap: _pickAssignee,
-                onClear: _assignee == null ? null : () => setState(() => _assignee = null),
+                onClear: _assignee == null
+                    ? null
+                    : () => setState(() => _assignee = null),
               ),
               _FieldTile(
                 label: 'Крайний срок',
                 value: _dueAt == null ? 'Не задан' : formatDateTime(_dueAt),
                 icon: Icons.event_outlined,
                 onTap: _pickDueDate,
-                onClear: _dueAt == null ? null : () => setState(() => _dueAt = null),
+                onClear: _dueAt == null
+                    ? null
+                    : () => setState(() => _dueAt = null),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -374,9 +383,7 @@ class _CreateTaskFormState extends State<_CreateTaskForm> {
                   isExpanded: true,
                   decoration: const InputDecoration(labelText: 'Тип объекта'),
                   items: [
-                    const DropdownMenuItem<int?>(
-                      child: Text('Без объекта'),
-                    ),
+                    const DropdownMenuItem<int?>(child: Text('Без объекта')),
                     for (final option in TaskObjectTypes.options)
                       DropdownMenuItem<int?>(
                         value: option.value,
@@ -401,12 +408,12 @@ class _CreateTaskFormState extends State<_CreateTaskForm> {
               FilledButton(
                 onPressed: _submitting ? null : _submit,
                 child: _submitting
-                  ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                  : Text(_isSubtask ? 'Создать подзадачу' : 'Создать задачу'),
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(_isSubtask ? 'Создать подзадачу' : 'Создать задачу'),
               ),
             ],
           ),
@@ -440,12 +447,12 @@ class _FieldTile extends StatelessWidget {
       title: Text(label, style: theme.textTheme.bodySmall),
       subtitle: Text(value, style: theme.textTheme.bodyMedium),
       trailing: onClear == null
-        ? const Icon(Icons.chevron_right)
-        : IconButton(
-          tooltip: 'Очистить',
-          onPressed: onClear,
-          icon: const Icon(Icons.close, size: 18),
-        ),
+          ? const Icon(Icons.chevron_right)
+          : IconButton(
+              tooltip: 'Очистить',
+              onPressed: onClear,
+              icon: const Icon(Icons.close, size: 18),
+            ),
       onTap: onTap,
     );
   }

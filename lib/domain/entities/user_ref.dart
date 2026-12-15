@@ -25,7 +25,8 @@ class UserRef extends Equatable {
     return '';
   }
 
-  bool get isEmpty => id == 0 && username.isEmpty && name.isEmpty && surname.isEmpty;
+  bool get isEmpty =>
+      id == 0 && username.isEmpty && name.isEmpty && surname.isEmpty;
 
   @override
   List<Object?> get props => [id, username, name, surname];

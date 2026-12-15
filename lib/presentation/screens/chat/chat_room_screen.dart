@@ -54,7 +54,8 @@ class ChatRoomScreen extends StatelessWidget {
         canWrite: canWrite,
         canManage: canManage,
         chatAttachmentViewUrlUseCase: getIt<ChatAttachmentViewUrlUseCase>(),
-        chatAttachmentDownloadUrlUseCase: getIt<ChatAttachmentDownloadUrlUseCase>(),
+        chatAttachmentDownloadUrlUseCase:
+            getIt<ChatAttachmentDownloadUrlUseCase>(),
         getChatRoomUseCase: getIt<GetChatRoomUseCase>(),
         listChatMessagesUseCase: getIt<ListChatMessagesUseCase>(),
         sendChatMessageUseCase: getIt<SendChatMessageUseCase>(),
@@ -156,11 +157,13 @@ class _ChatRoomViewState extends State<_ChatRoomView> {
         continue;
       }
 
-      cubit.addPendingAttachment(ChatPendingAttachment(
-        name: file.name,
-        mimeType: guessMimeType(file.name),
-        bytes: bytes,
-      ));
+      cubit.addPendingAttachment(
+        ChatPendingAttachment(
+          name: file.name,
+          mimeType: guessMimeType(file.name),
+          bytes: bytes,
+        ),
+      );
     }
   }
 
@@ -194,58 +197,64 @@ class _ChatRoomViewState extends State<_ChatRoomView> {
       builder: (context) => _MembersSheet(
         state: state,
         onAddMembers: state.canManage && state.room.isGroup
-          ? () async {
-            Navigator.pop(context);
-            final users = await showChatUserPicker(
-              context: this.context,
-              title: 'Добавить участников',
-              search: this.context.read<ChatRoomCubit>().searchUsers,
-              excludeIds: {
-                for (final member in state.room.members) member.user.id,
-              },
-            );
-            if (users != null && users.isNotEmpty && mounted) {
-              await this.context.read<ChatRoomCubit>().addMembers(
-                users.map((u) => u.id).toList(),
-              );
-            }
-          }
-          : null,
-        onRename: state.canManage && state.room.isGroup
-          ? () async {
-              Navigator.pop(context);
-              final controller = TextEditingController(text: state.room.title);
-              final title = await showDialog<String>(
-                context: this.context,
-                builder: (context) => AlertDialog(
-                  title: const Text('Название группы'),
-                  content: TextField(
-                    controller: controller,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('Отмена'),
-                    ),
-                    FilledButton(
-                      onPressed: () => Navigator.pop(context, controller.text.trim()),
-                      child: const Text('Сохранить'),
-                    ),
-                  ],
-                ),
-              );
-              controller.dispose();
-              if (title != null && title.isNotEmpty && mounted) {
-                await this.context.read<ChatRoomCubit>().updateGroupTitle(title);
+            ? () async {
+                Navigator.pop(context);
+                final users = await showChatUserPicker(
+                  context: this.context,
+                  title: 'Добавить участников',
+                  search: this.context.read<ChatRoomCubit>().searchUsers,
+                  excludeIds: {
+                    for (final member in state.room.members) member.user.id,
+                  },
+                );
+                if (users != null && users.isNotEmpty && mounted) {
+                  await this.context.read<ChatRoomCubit>().addMembers(
+                    users.map((u) => u.id).toList(),
+                  );
+                }
               }
-            }
-          : null,
+            : null,
+        onRename: state.canManage && state.room.isGroup
+            ? () async {
+                Navigator.pop(context);
+                final controller = TextEditingController(
+                  text: state.room.title,
+                );
+                final title = await showDialog<String>(
+                  context: this.context,
+                  builder: (context) => AlertDialog(
+                    title: const Text('Название группы'),
+                    content: TextField(
+                      controller: controller,
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('Отмена'),
+                      ),
+                      FilledButton(
+                        onPressed: () =>
+                            Navigator.pop(context, controller.text.trim()),
+                        child: const Text('Сохранить'),
+                      ),
+                    ],
+                  ),
+                );
+                controller.dispose();
+                if (title != null && title.isNotEmpty && mounted) {
+                  await this.context.read<ChatRoomCubit>().updateGroupTitle(
+                    title,
+                  );
+                }
+              }
+            : null,
         onRemove: state.canManage && state.room.isGroup
-          ? (userId) => this.context.read<ChatRoomCubit>().removeMember(userId)
-          : null,
+            ? (userId) =>
+                  this.context.read<ChatRoomCubit>().removeMember(userId)
+            : null,
       ),
     );
   }
@@ -258,18 +267,25 @@ class _ChatRoomViewState extends State<_ChatRoomView> {
           return true;
         }
 
-        if (current is ChatRoomLoaded && current.editingMessageId != null && (previous is! ChatRoomLoaded || previous.editingMessageId != current.editingMessageId)) {
+        if (current is ChatRoomLoaded &&
+            current.editingMessageId != null &&
+            (previous is! ChatRoomLoaded ||
+                previous.editingMessageId != current.editingMessageId)) {
           return true;
         }
 
-        if (current is ChatRoomLoaded && current.editingMessageId == null && previous is ChatRoomLoaded && previous.editingMessageId != null) {
+        if (current is ChatRoomLoaded &&
+            current.editingMessageId == null &&
+            previous is ChatRoomLoaded &&
+            previous.editingMessageId != null) {
           return true;
         }
 
         if (current is! ChatRoomLoaded || current.actionError == null) {
           return false;
         }
-        return previous is! ChatRoomLoaded || previous.actionError != current.actionError;
+        return previous is! ChatRoomLoaded ||
+            previous.actionError != current.actionError;
       },
       listener: (context, state) {
         if (state is ChatRoomLoaded && state.left) {
@@ -294,9 +310,8 @@ class _ChatRoomViewState extends State<_ChatRoomView> {
         }
 
         if (state is ChatRoomLoaded && state.actionError != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.actionError!)),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.actionError!)));
         }
       },
       builder: (context, state) {
@@ -306,8 +321,10 @@ class _ChatRoomViewState extends State<_ChatRoomView> {
           _ => 'Чат',
         };
         final subtitle = switch (state) {
-          final ChatRoomLoaded loaded when loaded.typingUsers.isNotEmpty => loaded.typingLabel,
-          ChatRoomLoaded(:final room, :final currentUsername) => _presenceSubtitle(room, currentUsername),
+          final ChatRoomLoaded loaded when loaded.typingUsers.isNotEmpty =>
+            loaded.typingLabel,
+          ChatRoomLoaded(:final room, :final currentUsername) =>
+            _presenceSubtitle(room, currentUsername),
           _ => '',
         };
 
@@ -344,7 +361,8 @@ class _ChatRoomViewState extends State<_ChatRoomView> {
                               title: const Text('Покинуть чат?'),
                               actions: [
                                 TextButton(
-                                  onPressed: () => Navigator.pop(context, false),
+                                  onPressed: () =>
+                                      Navigator.pop(context, false),
                                   child: const Text('Отмена'),
                                 ),
                                 FilledButton(
@@ -379,7 +397,8 @@ class _ChatRoomViewState extends State<_ChatRoomView> {
             ),
             ChatRoomLoaded() => Column(
               children: [
-                if (state.loadingMore) const LinearProgressIndicator(minHeight: 2),
+                if (state.loadingMore)
+                  const LinearProgressIndicator(minHeight: 2),
                 Expanded(
                   child: state.messages.isEmpty
                       ? const EmptyState(
@@ -398,14 +417,29 @@ class _ChatRoomViewState extends State<_ChatRoomView> {
                             final previous = chronologicalIndex > 0
                                 ? state.messages[chronologicalIndex - 1]
                                 : null;
-                            final next = chronologicalIndex < state.messages.length - 1
+                            final next =
+                                chronologicalIndex < state.messages.length - 1
                                 ? state.messages[chronologicalIndex + 1]
                                 : null;
-                            final showDate = previous == null ||
-                                !_sameDay(previous.createdAt, message.createdAt);
+                            final showDate =
+                                previous == null ||
+                                !_sameDay(
+                                  previous.createdAt,
+                                  message.createdAt,
+                                );
                             final isOwn = message.isOwn(state.currentUsername);
-                            final showAuthor = !isOwn && (previous == null || previous.author?.id != message.author?.id || !_sameDay(previous.createdAt, message.createdAt));
-                            final isLastInGroup = next == null || next.author?.id != message.author?.id || !_sameDay(next.createdAt, message.createdAt);
+                            final showAuthor =
+                                !isOwn &&
+                                (previous == null ||
+                                    previous.author?.id != message.author?.id ||
+                                    !_sameDay(
+                                      previous.createdAt,
+                                      message.createdAt,
+                                    ));
+                            final isLastInGroup =
+                                next == null ||
+                                next.author?.id != message.author?.id ||
+                                !_sameDay(next.createdAt, message.createdAt);
 
                             return Column(
                               children: [
@@ -417,37 +451,62 @@ class _ChatRoomViewState extends State<_ChatRoomView> {
                                   isOwn: isOwn,
                                   showAuthor: showAuthor,
                                   isLastInGroup: isLastInGroup,
-                                  showRead: isOwn && state.room.othersLastReadMessageId != null && message.id <= state.room.othersLastReadMessageId!,
+                                  showRead:
+                                      isOwn &&
+                                      state.room.othersLastReadMessageId !=
+                                          null &&
+                                      message.id <=
+                                          state.room.othersLastReadMessageId!,
                                   canWrite: state.canWrite,
-                                  viewUrl: context.read<ChatRoomCubit>().attachmentViewUrl,
-                                  downloadUrl: context.read<ChatRoomCubit>().attachmentDownloadUrl,
-                                  onReply: () => context.read<ChatRoomCubit>().setReplyTo(message),
+                                  viewUrl: context
+                                      .read<ChatRoomCubit>()
+                                      .attachmentViewUrl,
+                                  downloadUrl: context
+                                      .read<ChatRoomCubit>()
+                                      .attachmentDownloadUrl,
+                                  onReply: () => context
+                                      .read<ChatRoomCubit>()
+                                      .setReplyTo(message),
                                   onEdit: isOwn
-                                    ? () => context.read<ChatRoomCubit>().startEdit(message)
-                                    : null,
+                                      ? () => context
+                                            .read<ChatRoomCubit>()
+                                            .startEdit(message)
+                                      : null,
                                   onDelete: isOwn
-                                    ? () async {
-                                        final ok = await showDialog<bool>(
-                                          context: context,
-                                          builder: (context) => AlertDialog(
-                                            title: const Text('Удалить сообщение?'),
-                                            actions: [
-                                              TextButton(
-                                                onPressed: () => Navigator.pop(context, false),
-                                                child: const Text('Отмена'),
+                                      ? () async {
+                                          final ok = await showDialog<bool>(
+                                            context: context,
+                                            builder: (context) => AlertDialog(
+                                              title: const Text(
+                                                'Удалить сообщение?',
                                               ),
-                                              FilledButton(
-                                                onPressed: () => Navigator.pop(context, true),
-                                                child: const Text('Удалить'),
-                                              ),
-                                            ],
-                                          ),
-                                        );
-                                        if (ok == true && context.mounted) {
-                                          await context.read<ChatRoomCubit>().deleteMessage(message.id);
+                                              actions: [
+                                                TextButton(
+                                                  onPressed: () =>
+                                                      Navigator.pop(
+                                                        context,
+                                                        false,
+                                                      ),
+                                                  child: const Text('Отмена'),
+                                                ),
+                                                FilledButton(
+                                                  onPressed: () =>
+                                                      Navigator.pop(
+                                                        context,
+                                                        true,
+                                                      ),
+                                                  child: const Text('Удалить'),
+                                                ),
+                                              ],
+                                            ),
+                                          );
+                                          if (ok == true && context.mounted) {
+                                            await context
+                                                .read<ChatRoomCubit>()
+                                                .deleteMessage(message.id);
+                                          }
                                         }
-                                      }
-                                    : null,
+                                      : null,
                                 ),
                               ],
                             );
@@ -463,13 +522,16 @@ class _ChatRoomViewState extends State<_ChatRoomView> {
                     pending: state.pendingAttachments,
                     onSend: _send,
                     onAttach: _pickFiles,
-                    onClearReply: () => context.read<ChatRoomCubit>().setReplyTo(null),
+                    onClearReply: () =>
+                        context.read<ChatRoomCubit>().setReplyTo(null),
                     onCancelEdit: () {
                       context.read<ChatRoomCubit>().cancelEdit();
                       _composerController.clear();
                       _filledEditId = null;
                     },
-                    onRemovePending: context.read<ChatRoomCubit>().removePendingAttachment,
+                    onRemovePending: context
+                        .read<ChatRoomCubit>()
+                        .removePendingAttachment,
                   )
                 else
                   SafeArea(
@@ -523,10 +585,7 @@ class _DateDivider extends StatelessWidget {
             color: Theme.of(context).colorScheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Text(
-            label,
-            style: Theme.of(context).textTheme.labelSmall,
-          ),
+          child: Text(label, style: Theme.of(context).textTheme.labelSmall),
         ),
       ),
     );
@@ -574,10 +633,11 @@ class _Composer extends StatelessWidget {
                 leading: Icon(editing ? Icons.edit : Icons.reply),
                 title: Text(editing ? 'Редактирование' : 'Ответ'),
                 subtitle: Text(
-                  editing ? controller.text
-                    : (replyTo?.body.trim().isNotEmpty == true
-                      ? replyTo!.body
-                      : 'Медиа'),
+                  editing
+                      ? controller.text
+                      : (replyTo?.body.trim().isNotEmpty == true
+                            ? replyTo!.body
+                            : 'Медиа'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -632,12 +692,12 @@ class _Composer extends StatelessWidget {
                   tooltip: editing ? 'Сохранить' : 'Отправить',
                   onPressed: sending ? null : onSend,
                   icon: sending
-                    ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                    : Icon(editing ? Icons.check : Icons.send),
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Icon(editing ? Icons.check : Icons.send),
                 ),
               ],
             ),
@@ -681,12 +741,14 @@ class _MessageBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final background = isOwn ? scheme.primaryContainer : scheme.surfaceContainerHighest;
+    final background = isOwn
+        ? scheme.primaryContainer
+        : scheme.surfaceContainerHighest;
     final foreground = isOwn ? scheme.onPrimaryContainer : scheme.onSurface;
     final author = message.author?.displayName ?? '';
     final body = message.body.trim().isEmpty && message.attachments.isNotEmpty
-      ? ''
-      : message.body;
+        ? ''
+        : message.body;
 
     return Align(
       alignment: isOwn ? Alignment.centerRight : Alignment.centerLeft,
@@ -696,45 +758,51 @@ class _MessageBubble extends StatelessWidget {
         ),
         child: GestureDetector(
           onLongPress: canWrite
-            ? () async {
-                final action = await showModalBottomSheet<String>(
-                  context: context,
-                  showDragHandle: true,
-                  builder: (context) => SafeArea(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ListTile(
-                          leading: const Icon(Icons.reply),
-                          title: const Text('Ответить'),
-                          onTap: () => Navigator.pop(context, 'reply'),
-                        ),
-                        if (onEdit != null)
+              ? () async {
+                  final action = await showModalBottomSheet<String>(
+                    context: context,
+                    showDragHandle: true,
+                    builder: (context) => SafeArea(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
                           ListTile(
-                            leading: const Icon(Icons.edit_outlined),
-                            title: const Text('Изменить'),
-                            onTap: () => Navigator.pop(context, 'edit'),
+                            leading: const Icon(Icons.reply),
+                            title: const Text('Ответить'),
+                            onTap: () => Navigator.pop(context, 'reply'),
                           ),
-                        if (onDelete != null)
-                          ListTile(
-                            leading: Icon(Icons.delete_outline, color: scheme.error),
-                            title: Text('Удалить', style: TextStyle(color: scheme.error)),
-                            onTap: () => Navigator.pop(context, 'delete'),
-                          ),
-                      ],
+                          if (onEdit != null)
+                            ListTile(
+                              leading: const Icon(Icons.edit_outlined),
+                              title: const Text('Изменить'),
+                              onTap: () => Navigator.pop(context, 'edit'),
+                            ),
+                          if (onDelete != null)
+                            ListTile(
+                              leading: Icon(
+                                Icons.delete_outline,
+                                color: scheme.error,
+                              ),
+                              title: Text(
+                                'Удалить',
+                                style: TextStyle(color: scheme.error),
+                              ),
+                              onTap: () => Navigator.pop(context, 'delete'),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                );
-                switch (action) {
-                  case 'reply':
-                    onReply();
-                  case 'edit':
-                    onEdit?.call();
-                  case 'delete':
-                    onDelete?.call();
+                  );
+                  switch (action) {
+                    case 'reply':
+                      onReply();
+                    case 'edit':
+                      onEdit?.call();
+                    case 'delete':
+                      onDelete?.call();
+                  }
                 }
-              }
-            : null,
+              : null,
           child: Container(
             margin: EdgeInsets.only(
               top: showAuthor ? 8 : 2,
@@ -746,8 +814,12 @@ class _MessageBubble extends StatelessWidget {
               borderRadius: BorderRadius.only(
                 topLeft: const Radius.circular(16),
                 topRight: const Radius.circular(16),
-                bottomLeft: Radius.circular(isOwn ? 16 : (isLastInGroup ? 4 : 12)),
-                bottomRight: Radius.circular(isOwn ? (isLastInGroup ? 4 : 12) : 16),
+                bottomLeft: Radius.circular(
+                  isOwn ? 16 : (isLastInGroup ? 4 : 12),
+                ),
+                bottomRight: Radius.circular(
+                  isOwn ? (isLastInGroup ? 4 : 12) : 16,
+                ),
               ),
             ),
             child: Column(
@@ -770,7 +842,9 @@ class _MessageBubble extends StatelessWidget {
                     margin: const EdgeInsets.only(bottom: 6),
                     padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
                     decoration: BoxDecoration(
-                      border: Border(left: BorderSide(color: scheme.primary, width: 3)),
+                      border: Border(
+                        left: BorderSide(color: scheme.primary, width: 3),
+                      ),
                       color: scheme.surface.withValues(alpha: 0.35),
                     ),
                     child: Column(
@@ -784,10 +858,14 @@ class _MessageBubble extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          replyTo!.body.trim().isEmpty ? 'Медиа' : replyTo!.body,
+                          replyTo!.body.trim().isEmpty
+                              ? 'Медиа'
+                              : replyTo!.body,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall?.copyWith(color: foreground.withValues(alpha: 0.85)),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: foreground.withValues(alpha: 0.85),
+                          ),
                         ),
                       ],
                     ),
@@ -795,7 +873,9 @@ class _MessageBubble extends StatelessWidget {
                 if (body.isNotEmpty)
                   Text(
                     body,
-                    style: theme.textTheme.bodyMedium?.copyWith(color: foreground),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: foreground,
+                    ),
                   ),
                 if (message.attachments.isNotEmpty) ...[
                   if (body.isNotEmpty) const SizedBox(height: 6),
@@ -866,7 +946,10 @@ class _AttachmentsBlock extends StatelessWidget {
     return {'Authorization': token};
   }
 
-  Future<void> _openImage(BuildContext context, ChatAttachment attachment) async {
+  Future<void> _openImage(
+    BuildContext context,
+    ChatAttachment attachment,
+  ) async {
     final headers = await _authHeaders();
     if (!context.mounted) {
       return;
@@ -890,7 +973,10 @@ class _AttachmentsBlock extends StatelessWidget {
     );
   }
 
-  Future<void> _download(BuildContext context, ChatAttachment attachment) async {
+  Future<void> _download(
+    BuildContext context,
+    ChatAttachment attachment,
+  ) async {
     final headers = await _authHeaders();
     final response = await http.get(
       Uri.parse(downloadUrl(attachment.id)),
@@ -947,9 +1033,15 @@ class _AttachmentsBlock extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               dense: true,
               leading: Icon(
-                isChatVideoAttachment(attachment.name, attachment.mimeType) ? Icons.videocam_outlined : Icons.attach_file,
+                isChatVideoAttachment(attachment.name, attachment.mimeType)
+                    ? Icons.videocam_outlined
+                    : Icons.attach_file,
               ),
-              title: Text(attachment.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+              title: Text(
+                attachment.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               subtitle: Text(formatAttachmentSize(attachment.size)),
               onTap: () => _download(context, attachment),
             ),
@@ -1025,12 +1117,12 @@ class _MembersSheet extends StatelessWidget {
                     ].toString(),
                   ),
                   trailing: onRemove != null && !isSelf
-                    ? IconButton(
-                      tooltip: 'Удалить',
-                      onPressed: () => onRemove!(member.user.id),
-                      icon: const Icon(Icons.remove_circle_outline),
-                    )
-                    : null,
+                      ? IconButton(
+                          tooltip: 'Удалить',
+                          onPressed: () => onRemove!(member.user.id),
+                          icon: const Icon(Icons.remove_circle_outline),
+                        )
+                      : null,
                 );
               },
             ),

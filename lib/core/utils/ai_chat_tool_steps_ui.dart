@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum AiChatToolStepStatus {
-  running,
-  ok,
-  error,
-}
+enum AiChatToolStepStatus { running, ok, error }
 
 AiChatToolStepStatus normalizeAiChatToolStepStatus(String? raw) {
   switch (raw) {

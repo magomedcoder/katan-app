@@ -6,8 +6,6 @@ class UpdateGroupChatUseCase {
 
   final ChatRepository _repository;
 
-  Future<ChatRoom> call({
-    required int roomId,
-    required String title,
-  }) => _repository.updateGroup(roomId: roomId, title: title);
+  Future<ChatRoom> call({required int roomId, required String title}) =>
+      _repository.updateGroup(roomId: roomId, title: title);
 }

@@ -13,7 +13,8 @@ class ArPlacementBar extends StatelessWidget {
 
   final ArPlacementDraft draft;
   final VoidCallback onHit;
-  final void Function({double dx, double dy, double dz, double dHeading}) onNudge;
+  final void Function({double dx, double dy, double dz, double dHeading})
+  onNudge;
   final VoidCallback onCommit;
   final VoidCallback onCancel;
 
@@ -32,7 +33,11 @@ class ArPlacementBar extends StatelessWidget {
           children: [
             Text(
               '${draft.reposition ? 'Переставить' : 'Закрыть'} ${draft.xyzLabel}  ${draft.headingDeg.round()}°  ${draft.plane}',
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+                fontSize: 13,
+              ),
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -55,7 +60,10 @@ class ArPlacementBar extends StatelessWidget {
                 TextButton(onPressed: onHit, child: const Text('Луч')),
                 TextButton(onPressed: onCancel, child: const Text('Отмена')),
                 const Spacer(),
-                FilledButton(onPressed: onCommit, child: const Text('Записать')),
+                FilledButton(
+                  onPressed: onCommit,
+                  child: const Text('Записать'),
+                ),
               ],
             ),
           ],

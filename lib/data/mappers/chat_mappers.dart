@@ -20,19 +20,16 @@ ChatRoomPreview? mapChatRoomPreview(pb.ChatRoomPreview? item) {
 
 ChatMember mapChatMember(pb.ChatMember item) {
   return ChatMember(
-    user: mapUser(item.hasUser() ? item.user : null) ?? const UserRef(
-        id: 0,
-        username: '',
-        name: '',
-        surname: '',
-    ),
+    user:
+        mapUser(item.hasUser() ? item.user : null) ??
+        const UserRef(id: 0, username: '', name: '', surname: ''),
     role: item.role,
     isOnline: item.isOnline,
     lastVisitAt: item.lastVisitAt,
     joinedAt: mapUnix(item.joinedAt),
     lastReadMessageId: item.lastReadMessageId == Int64.ZERO
-      ? null
-      : item.lastReadMessageId.toInt(),
+        ? null
+        : item.lastReadMessageId.toInt(),
     lastReadAt: mapUnix(item.lastReadAt),
   );
 }
@@ -44,11 +41,13 @@ ChatRoom mapChatRoom(pb.ChatRoom item) {
     title: item.title,
     memberCount: item.memberCount,
     unreadCount: item.unreadCount,
-    lastMessage: item.hasLastMessage() ? mapChatRoomPreview(item.lastMessage) : null,
+    lastMessage: item.hasLastMessage()
+        ? mapChatRoomPreview(item.lastMessage)
+        : null,
     members: item.members.map(mapChatMember).toList(),
     othersLastReadMessageId: item.othersLastReadMessageId == Int64.ZERO
-      ? null
-      : item.othersLastReadMessageId.toInt(),
+        ? null
+        : item.othersLastReadMessageId.toInt(),
     othersLastReadAt: mapUnix(item.othersLastReadAt),
   );
 }
@@ -79,7 +78,8 @@ ChatUnreadCounts mapChatUnreadCounts(pb.ChatGetUnreadCountsResponse response) {
   return ChatUnreadCounts(
     total: response.total,
     byRoom: {
-      for (final entry in response.byRoom.entries) entry.key.toInt(): entry.value,
+      for (final entry in response.byRoom.entries)
+        entry.key.toInt(): entry.value,
     },
   );
 }

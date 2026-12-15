@@ -61,15 +61,11 @@ class NotificationsFailure extends NotificationsState {
 
 class NotificationsCubit extends Cubit<NotificationsState> {
   NotificationsCubit({
-    required GetNotificationsUseCase getNotificationsUseCase,
-    required MarkNotificationReadUseCase markNotificationReadUseCase,
-    required MarkAllNotificationsReadUseCase markAllNotificationsReadUseCase,
-    required AuthCubit authCubit,
-  })  : _getNotificationsUseCase = getNotificationsUseCase,
-        _markNotificationReadUseCase = markNotificationReadUseCase,
-        _markAllNotificationsReadUseCase = markAllNotificationsReadUseCase,
-        _authCubit = authCubit,
-        super(const NotificationsInitial());
+    required this._getNotificationsUseCase,
+    required this._markNotificationReadUseCase,
+    required this._markAllNotificationsReadUseCase,
+    required this._authCubit,
+  }) : super(const NotificationsInitial());
 
   final GetNotificationsUseCase _getNotificationsUseCase;
   final MarkNotificationReadUseCase _markNotificationReadUseCase;
@@ -83,10 +79,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
     try {
       final page = await _getNotificationsUseCase();
-      emit(NotificationsLoaded(
-        items: page.items,
-        unreadCount: page.unreadCount,
-      ));
+      emit(
+        NotificationsLoaded(items: page.items, unreadCount: page.unreadCount),
+      );
     } on AuthFailure catch (e) {
       emit(NotificationsFailure(e.message));
       await _authCubit.logout();
@@ -112,11 +107,13 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       await _markNotificationReadUseCase(id);
       final items = [...current.items];
       items[index] = items[index].copyWith(read: true);
-      emit(current.copyWith(
-        items: items,
-        unreadCount: current.unreadCount > 0 ? current.unreadCount - 1 : 0,
-        clearActionError: true,
-      ));
+      emit(
+        current.copyWith(
+          items: items,
+          unreadCount: current.unreadCount > 0 ? current.unreadCount - 1 : 0,
+          clearActionError: true,
+        ),
+      );
     } on AuthFailure catch (e) {
       emit(current.copyWith(actionError: e.message));
       await _authCubit.logout();
@@ -135,14 +132,16 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
     try {
       await _markAllNotificationsReadUseCase();
-      emit(current.copyWith(
-        items: [
-          for (final item in current.items)
-            item.id > 0 ? item.copyWith(read: true) : item,
-        ],
-        unreadCount: 0,
-        clearActionError: true,
-      ));
+      emit(
+        current.copyWith(
+          items: [
+            for (final item in current.items)
+              item.id > 0 ? item.copyWith(read: true) : item,
+          ],
+          unreadCount: 0,
+          clearActionError: true,
+        ),
+      );
     } on AuthFailure catch (e) {
       emit(current.copyWith(actionError: e.message));
       await _authCubit.logout();

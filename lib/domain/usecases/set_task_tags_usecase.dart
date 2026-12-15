@@ -5,8 +5,6 @@ class SetTaskTagsUseCase {
 
   final TaskRepository _repository;
 
-  Future<void> call({
-    required int taskId,
-    required List<int> tagIds,
-  }) => _repository.setTaskTags(taskId: taskId, tagIds: tagIds);
+  Future<void> call({required int taskId, required List<int> tagIds}) =>
+      _repository.setTaskTags(taskId: taskId, tagIds: tagIds);
 }

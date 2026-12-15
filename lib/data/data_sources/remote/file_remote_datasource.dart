@@ -27,10 +27,7 @@ class FileRemoteDataSource {
     try {
       final client = await _client();
       final request = GetFilesRequest(
-        pagination: Pagination(
-          page: Int64(page),
-          limit: Int64(limit),
-        ),
+        pagination: Pagination(page: Int64(page), limit: Int64(limit)),
       );
       switch (objectType) {
         case FileObjectType.task:
@@ -75,21 +72,21 @@ class FileRemoteDataSource {
         }
         ..fields['id'] = objectId.toString()
         ..files.add(
-          http.MultipartFile.fromBytes(
-            'file',
-            bytes,
-            filename: fileName,
-          ),
+          http.MultipartFile.fromBytes('file', bytes, filename: fileName),
         );
 
-      final streamed = await request.send().timeout(const Duration(seconds: 60));
+      final streamed = await request.send().timeout(
+        const Duration(seconds: 60),
+      );
       final response = await http.Response.fromStream(streamed);
       if (response.statusCode == 401 || response.statusCode == 403) {
         throw const AuthFailure('Сессия истекла');
       }
 
       if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw ServerFailure('Не удалось загрузить файл (${response.statusCode})');
+        throw ServerFailure(
+          'Не удалось загрузить файл (${response.statusCode})',
+        );
       }
     } on Failure {
       rethrow;
@@ -113,10 +110,7 @@ class FileRemoteDataSource {
           request.taskComment = TaskCommentFile(id: Int64(attachmentId));
       }
 
-      await client.deleteFile(
-        request,
-        options: await _authOptions(),
-      );
+      await client.deleteFile(request, options: await _authOptions());
     } on Failure {
       rethrow;
     } on GrpcError catch (e) {
@@ -126,7 +120,8 @@ class FileRemoteDataSource {
     }
   }
 
-  String downloadUrl(String fileUrl) => '${_httpBaseUrl()}/uploads/download/$fileUrl';
+  String downloadUrl(String fileUrl) =>
+      '${_httpBaseUrl()}/uploads/download/$fileUrl';
 
   String _httpBaseUrl() {
     final host = _storage.host;

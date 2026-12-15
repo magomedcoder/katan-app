@@ -27,7 +27,10 @@ List<Map<String, dynamic>> _asRows(Object? value) {
     return const [];
   }
 
-  return value.whereType<Map>().map((item) => Map<String, dynamic>.from(item)).toList();
+  return value
+      .whereType<Map>()
+      .map((item) => Map<String, dynamic>.from(item))
+      .toList();
 }
 
 String _cell(Object? value) {
@@ -46,14 +49,21 @@ AiChatWriteDiffTable? _tableFromPreview(Map<String, dynamic> payload) {
   final preview = _asRows(payload['preview']);
   final updated = _asRows(payload['updated']);
   final created = _asRows(payload['created']);
-  final rowsSrc = updated.isNotEmpty ? updated : (created.isNotEmpty ? created : preview);
+  final rowsSrc = updated.isNotEmpty
+      ? updated
+      : (created.isNotEmpty ? created : preview);
   if (rowsSrc.isEmpty) {
     return null;
   }
 
   final dryRun = payload['dry_run'] == true;
-  final isLabels = rowsSrc.any((row) => row.containsKey('current_label') || row.containsKey('proposed_label'));
-  final isTasks = rowsSrc.any((row) => row.containsKey('title') || row.containsKey('task_id'));
+  final isLabels = rowsSrc.any(
+    (row) =>
+        row.containsKey('current_label') || row.containsKey('proposed_label'),
+  );
+  final isTasks = rowsSrc.any(
+    (row) => row.containsKey('title') || row.containsKey('task_id'),
+  );
 
   if (isLabels) {
     return AiChatWriteDiffTable(
@@ -65,7 +75,9 @@ AiChatWriteDiffTable? _tableFromPreview(Map<String, dynamic> payload) {
           'object': '${_cell(row['kind'])} #${_cell(row['object_id'])}',
           'was': _cell(row['current_label']),
           'will': _cell(row['proposed_label']),
-          'status': _cell(row['status']).isEmpty ? (dryRun ? 'dry_run' : 'preview') : _cell(row['status']),
+          'status': _cell(row['status']).isEmpty
+              ? (dryRun ? 'dry_run' : 'preview')
+              : _cell(row['status']),
         };
       }).toList(),
     );
@@ -73,7 +85,9 @@ AiChatWriteDiffTable? _tableFromPreview(Map<String, dynamic> payload) {
 
   if (isTasks) {
     return AiChatWriteDiffTable(
-      title: created.isNotEmpty || updated.isNotEmpty ? 'Задачи: результат' : 'Задачи: preview',
+      title: created.isNotEmpty || updated.isNotEmpty
+          ? 'Задачи: результат'
+          : 'Задачи: preview',
       dryRun: dryRun,
       columns: const ['title', 'object', 'task', 'status'],
       rows: rowsSrc.take(40).map((row) {
@@ -92,7 +106,9 @@ AiChatWriteDiffTable? _tableFromPreview(Map<String, dynamic> payload) {
           'title': _cell(row['title']),
           'object': object,
           'task': row['task_id'] != null ? '#${_cell(row['task_id'])}' : '-',
-          'status': _cell(row['status']).isEmpty ? (dryRun ? 'dry_run' : 'preview') : _cell(row['status']),
+          'status': _cell(row['status']).isEmpty
+              ? (dryRun ? 'dry_run' : 'preview')
+              : _cell(row['status']),
         };
       }).toList(),
     );

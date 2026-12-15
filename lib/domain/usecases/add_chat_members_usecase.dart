@@ -6,8 +6,6 @@ class AddChatMembersUseCase {
 
   final ChatRepository _repository;
 
-  Future<ChatRoom> call({
-    required int roomId,
-    required List<int> userIds,
-  }) => _repository.addMembers(roomId: roomId, userIds: userIds);
+  Future<ChatRoom> call({required int roomId, required List<int> userIds}) =>
+      _repository.addMembers(roomId: roomId, userIds: userIds);
 }

@@ -39,12 +39,8 @@ class ProfileFailure extends ProfileState {
 }
 
 class ProfileCubit extends Cubit<ProfileState> {
-  ProfileCubit({
-    required GetAccountUseCase getAccountUseCase,
-    required AuthCubit authCubit,
-  })  : _getAccountUseCase = getAccountUseCase,
-        _authCubit = authCubit,
-        super(const ProfileInitial());
+  ProfileCubit({required this._getAccountUseCase, required this._authCubit})
+    : super(const ProfileInitial());
 
   final GetAccountUseCase _getAccountUseCase;
   final AuthCubit _authCubit;

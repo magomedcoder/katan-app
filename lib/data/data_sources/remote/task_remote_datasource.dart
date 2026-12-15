@@ -32,10 +32,7 @@ class TaskRemoteDataSource {
       final client = await _client();
       final response = await client.getTasks(
         GetTasksRequest(
-          pagination: Pagination(
-            page: Int64(page),
-            limit: Int64(limit),
-          ),
+          pagination: Pagination(page: Int64(page), limit: Int64(limit)),
           query: query,
           projectId: projectId != null ? Int64(projectId) : Int64.ZERO,
           status: status,
@@ -100,10 +97,7 @@ class TaskRemoteDataSource {
     try {
       final client = await _client();
       final response = await client.addTaskComment(
-        AddTaskCommentRequest(
-          taskId: Int64(taskId),
-          content: content,
-        ),
+        AddTaskCommentRequest(taskId: Int64(taskId), content: content),
         options: await _authOptions(),
       );
       return mapTaskComment(response);
@@ -257,10 +251,7 @@ class TaskRemoteDataSource {
     try {
       final client = await _client();
       final response = await client.runTaskWorkflowAction(
-        RunTaskWorkflowActionRequest(
-          taskId: Int64(taskId),
-          action: action,
-        ),
+        RunTaskWorkflowActionRequest(taskId: Int64(taskId), action: action),
         options: await _authOptions(),
       );
       return TaskWorkflowResult(
@@ -414,7 +405,9 @@ class TaskRemoteDataSource {
       );
       final task = current.task;
       final prev = task.description.trim();
-      final merged = prev.isEmpty ? text.trim() : '$prev\n\n---\n\n${text.trim()}';
+      final merged = prev.isEmpty
+          ? text.trim()
+          : '$prev\n\n---\n\n${text.trim()}';
 
       await client.updateTask(
         UpdateTaskRequest(

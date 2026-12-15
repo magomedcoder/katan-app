@@ -1,7 +1,9 @@
 import 'package:katan/core/utils/ai_chat_tool_steps_ui.dart';
 import 'package:katan/domain/entities/ai_chat.dart';
 
-List<AiChatProcessStep> toolProcessStepsFromProto(List<AiChatProcessStep> steps) {
+List<AiChatProcessStep> toolProcessStepsFromProto(
+  List<AiChatProcessStep> steps,
+) {
   return steps
       .where(
         (step) => !isAiChatPrepToolStep(
@@ -17,7 +19,11 @@ List<AiChatProcessStep> toolProcessStepsFromProto(List<AiChatProcessStep> steps)
           category: step.category.trim(),
           summary: step.summary.trim(),
           fields: step.fields
-              .where((field) => field.label.trim().isNotEmpty && field.value.trim().isNotEmpty)
+              .where(
+                (field) =>
+                    field.label.trim().isNotEmpty &&
+                    field.value.trim().isNotEmpty,
+              )
               .toList(),
         ),
       )
@@ -35,7 +41,10 @@ List<AiChatProcessStep> mergeToolSteps(
   return existing ?? const [];
 }
 
-List<AiChatToolField> _mergeToolFields(List<AiChatToolField> prev, List<AiChatToolField> next) {
+List<AiChatToolField> _mergeToolFields(
+  List<AiChatToolField> prev,
+  List<AiChatToolField> next,
+) {
   if (prev.isEmpty && next.isEmpty) {
     return const [];
   }
@@ -67,7 +76,9 @@ List<AiChatProcessStep> upsertProcessStep(
   List<AiChatProcessStep> steps,
   AiChatProcessStep step,
 ) {
-  final matchIdx = steps.indexWhere((existing) => _sameToolStep(existing, step));
+  final matchIdx = steps.indexWhere(
+    (existing) => _sameToolStep(existing, step),
+  );
   if (matchIdx >= 0) {
     final next = [...steps];
     final prev = steps[matchIdx];
@@ -81,15 +92,16 @@ List<AiChatProcessStep> upsertProcessStep(
   return [...steps, step];
 }
 
-List<AiChatProcessStep> finalizeRunningToolSteps(List<AiChatProcessStep> steps) {
-  return steps
-      .map((step) {
-        if (normalizeAiChatToolStepStatus(step.status) != AiChatToolStepStatus.running) {
-          return step;
-        }
-        return step.copyWith(status: AiChatToolStepStatus.ok.name);
-      })
-      .toList();
+List<AiChatProcessStep> finalizeRunningToolSteps(
+  List<AiChatProcessStep> steps,
+) {
+  return steps.map((step) {
+    if (normalizeAiChatToolStepStatus(step.status) !=
+        AiChatToolStepStatus.running) {
+      return step;
+    }
+    return step.copyWith(status: AiChatToolStepStatus.ok.name);
+  }).toList();
 }
 
 List<AiChatProcessStep> toolStepsForDisplay(AiChatMessage msg) {
@@ -100,7 +112,11 @@ List<AiChatProcessStep> toolStepsForDisplay(AiChatMessage msg) {
           displayName: step.displayName,
         ),
       )
-      .where((step) => step.toolName.trim().isNotEmpty || step.displayName.trim().isNotEmpty)
+      .where(
+        (step) =>
+            step.toolName.trim().isNotEmpty ||
+            step.displayName.trim().isNotEmpty,
+      )
       .toList(growable: false);
 }
 
@@ -109,16 +125,16 @@ List<AiChatMessage> mergeToolOnlyAssistants(List<AiChatMessage> messages) {
   var pendingSteps = <AiChatProcessStep>[];
 
   for (final msg in messages) {
-    if (msg.isAssistant && msg.content.trim().isEmpty && msg.processSteps.isNotEmpty) {
+    if (msg.isAssistant &&
+        msg.content.trim().isEmpty &&
+        msg.processSteps.isNotEmpty) {
       pendingSteps = [...pendingSteps, ...msg.processSteps];
       continue;
     }
 
     if (msg.isAssistant && pendingSteps.isNotEmpty) {
       out.add(
-        msg.copyWith(
-          processSteps: [...pendingSteps, ...msg.processSteps],
-        ),
+        msg.copyWith(processSteps: [...pendingSteps, ...msg.processSteps]),
       );
       pendingSteps = [];
       continue;

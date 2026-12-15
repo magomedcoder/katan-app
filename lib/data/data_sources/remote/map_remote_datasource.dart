@@ -216,9 +216,7 @@ class MapRemoteDataSource {
       return null;
     }
 
-    final line = <(double, double)>[
-      for (final p in item.line) (p.lat, p.lng),
-    ];
+    final line = <(double, double)>[for (final p in item.line) (p.lat, p.lng)];
 
     return ArMapObject(
       ref: ArObjectRef(kind: kind, id: item.id.toInt()),

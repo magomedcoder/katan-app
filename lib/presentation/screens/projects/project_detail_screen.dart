@@ -55,10 +55,7 @@ class ProjectDetailScreen extends StatelessWidget {
 }
 
 class _ProjectDetailView extends StatefulWidget {
-  const _ProjectDetailView({
-    required this.projectId,
-    this.fallbackTitle,
-  });
+  const _ProjectDetailView({required this.projectId, this.fallbackTitle});
 
   final int projectId;
   final String? fallbackTitle;
@@ -67,8 +64,12 @@ class _ProjectDetailView extends StatefulWidget {
   State<_ProjectDetailView> createState() => _ProjectDetailViewState();
 }
 
-class _ProjectDetailViewState extends State<_ProjectDetailView> with SingleTickerProviderStateMixin {
-  late final TabController _tabController = TabController(length: 2, vsync: this);
+class _ProjectDetailViewState extends State<_ProjectDetailView>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController = TabController(
+    length: 2,
+    vsync: this,
+  );
 
   Account? get _account => getIt<GetCachedAccountUseCase>()();
 
@@ -79,7 +80,9 @@ class _ProjectDetailViewState extends State<_ProjectDetailView> with SingleTicke
   }
 
   bool _canCreate(ProjectSummary project) {
-    return (_account?.canWriteTask ?? false) && !project.isClosed && ProjectRoles.canModifyTasks(project.myRole);
+    return (_account?.canWriteTask ?? false) &&
+        !project.isClosed &&
+        ProjectRoles.canModifyTasks(project.myRole);
   }
 
   Future<void> _openMembers(ProjectDetailLoaded state) async {
@@ -179,9 +182,7 @@ class _ProjectDetailViewState extends State<_ProjectDetailView> with SingleTicke
   Future<void> _openTask(int taskId) async {
     final cubit = context.read<ProjectDetailCubit>();
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => TaskDetailScreen(taskId: taskId),
-      ),
+      MaterialPageRoute<void>(builder: (_) => TaskDetailScreen(taskId: taskId)),
     );
 
     if (mounted) {
@@ -201,19 +202,20 @@ class _ProjectDetailViewState extends State<_ProjectDetailView> with SingleTicke
         if (state is ProjectDetailLoaded) {
           final message = state.actionError ?? state.actionMessage;
           if (message != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(message)),
-            );
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(message)));
             context.read<ProjectDetailCubit>().consumeMessages();
           }
         }
       },
       builder: (context, state) {
         final title = switch (state) {
-          ProjectDetailLoaded(:final project) when project.title.isNotEmpty => project.title,
-          _ => widget.fallbackTitle?.isNotEmpty == true
-            ? widget.fallbackTitle!
-            : 'Проект',
+          ProjectDetailLoaded(:final project) when project.title.isNotEmpty =>
+            project.title,
+          _ =>
+            widget.fallbackTitle?.isNotEmpty == true
+                ? widget.fallbackTitle!
+                : 'Проект',
         };
 
         return Scaffold(
@@ -229,17 +231,21 @@ class _ProjectDetailViewState extends State<_ProjectDetailView> with SingleTicke
               ),
             ],
             bottom: state is ProjectDetailLoaded
-              ? TabBar(
-                controller: _tabController,
-                tabs: const [
-                  Tab(text: 'Канбан'),
-                  Tab(text: 'Список'),
-                ],
-              )
-              : null,
+                ? TabBar(
+                    controller: _tabController,
+                    tabs: const [
+                      Tab(text: 'Канбан'),
+                      Tab(text: 'Список'),
+                    ],
+                  )
+                : null,
           ),
           body: switch (state) {
-            ProjectDetailInitial() || ProjectDetailLoading() || ProjectDetailDeleted() => const Center(child: CircularProgressIndicator()),
+            ProjectDetailInitial() ||
+            ProjectDetailLoading() ||
+            ProjectDetailDeleted() => const Center(
+              child: CircularProgressIndicator(),
+            ),
             ProjectDetailFailure(:final message) => ErrorView(
               message: message,
               onRetry: () => context.read<ProjectDetailCubit>().load(),
@@ -253,7 +259,8 @@ class _ProjectDetailViewState extends State<_ProjectDetailView> with SingleTicke
 
   List<Widget> _buildActions(ProjectDetailLoaded state) {
     final account = _account;
-    final canDelete = state.project.isAdmin && (account?.canDeleteTask ?? false);
+    final canDelete =
+        state.project.isAdmin && (account?.canDeleteTask ?? false);
 
     return [
       IconButton(
@@ -291,7 +298,10 @@ class _ProjectDetailViewState extends State<_ProjectDetailView> with SingleTicke
                   dense: true,
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.delete_outline, color: AppColors.danger),
-                  title: Text('Удалить проект', style: TextStyle(color: AppColors.danger)),
+                  title: Text(
+                    'Удалить проект',
+                    style: TextStyle(color: AppColors.danger),
+                  ),
                 ),
               ),
           ],
@@ -316,9 +326,13 @@ class _ProjectDetailViewState extends State<_ProjectDetailView> with SingleTicke
                 columns: state.columns,
                 canMove: canMove,
                 canCreate: canCreate,
-                canDragFrom: context.read<ProjectDetailCubit>().canDragFromColumn,
+                canDragFrom: context
+                    .read<ProjectDetailCubit>()
+                    .canDragFromColumn,
                 movingTaskId: state.movingTaskId,
-                onMove: (taskId, columnId) => context.read<ProjectDetailCubit>().moveTask(taskId: taskId, columnId: columnId),
+                onMove: (taskId, columnId) => context
+                    .read<ProjectDetailCubit>()
+                    .moveTask(taskId: taskId, columnId: columnId),
                 onCreate: (column) => _createInColumn(state, column),
                 onOpenTask: _openTask,
               ),
@@ -461,10 +475,8 @@ class _HeaderChip extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             label,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w600,
-            ),
+            style: Theme.of(context).textTheme.labelSmall
+                ?.copyWith(color: color, fontWeight: FontWeight.w600),
           ),
         ],
       ),

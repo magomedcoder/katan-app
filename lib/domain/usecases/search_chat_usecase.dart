@@ -6,8 +6,6 @@ class SearchChatUseCase {
 
   final ChatRepository _repository;
 
-  Future<ChatSearchResult> call({
-    required String query,
-    int limit = 30,
-  }) => _repository.search(query: query, limit: limit);
+  Future<ChatSearchResult> call({required String query, int limit = 30}) =>
+      _repository.search(query: query, limit: limit);
 }

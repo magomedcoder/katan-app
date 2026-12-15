@@ -6,8 +6,6 @@ class AddTaskCommentUseCase {
 
   final TaskRepository _repository;
 
-  Future<TaskComment> call({
-    required int taskId,
-    required String content,
-  }) => _repository.addTaskComment(taskId: taskId, content: content);
+  Future<TaskComment> call({required int taskId, required String content}) =>
+      _repository.addTaskComment(taskId: taskId, content: content);
 }

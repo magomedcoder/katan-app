@@ -20,10 +20,7 @@ class AiChatMapContext extends Equatable {
 }
 
 class AiChatToolField extends Equatable {
-  const AiChatToolField({
-    required this.label,
-    required this.value,
-  });
+  const AiChatToolField({required this.label, required this.value});
 
   final String label;
   final String value;
@@ -68,7 +65,14 @@ class AiChatProcessStep extends Equatable {
   }
 
   @override
-  List<Object?> get props => [toolName, displayName, status, category, summary, fields];
+  List<Object?> get props => [
+    toolName,
+    displayName,
+    status,
+    category,
+    summary,
+    fields,
+  ];
 }
 
 class AiChatQuickPrompt extends Equatable {
@@ -128,16 +132,16 @@ class AiChatStatus extends Equatable {
 
   @override
   List<Object?> get props => [
-        enabled,
-        llmConnected,
-        attachmentsAvailable,
-        hideAskAiButton,
-        imageUploadAvailable,
-        quickPrompts,
-        proactiveChips,
-        mcpAvailable,
-        integrationsAvailable,
-      ];
+    enabled,
+    llmConnected,
+    attachmentsAvailable,
+    hideAskAiButton,
+    imageUploadAvailable,
+    quickPrompts,
+    proactiveChips,
+    mcpAvailable,
+    integrationsAvailable,
+  ];
 }
 
 class AiChatSession extends Equatable {
@@ -241,26 +245,23 @@ class AiChatMessage extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        role,
-        content,
-        createdAt,
-        processSteps,
-        toolsPhase,
-        attachmentFileId,
-        attachmentName,
-        isStreaming,
-        versionCount,
-        versionIndex,
-        continueOffered,
-      ];
+    id,
+    role,
+    content,
+    createdAt,
+    processSteps,
+    toolsPhase,
+    attachmentFileId,
+    attachmentName,
+    isStreaming,
+    versionCount,
+    versionIndex,
+    continueOffered,
+  ];
 }
 
 class AiChatPendingAttachment extends Equatable {
-  const AiChatPendingAttachment({
-    required this.fileId,
-    required this.name,
-  });
+  const AiChatPendingAttachment({required this.fileId, required this.name});
 
   final int fileId;
   final String name;
@@ -332,27 +333,24 @@ class AiChatChunk extends Equatable {
 
   @override
   List<Object?> get props => [
-        content,
-        done,
-        sessionId,
-        sessionTitle,
-        kind,
-        toolDisplayName,
-        toolName,
-        toolStatus,
-        toolCategory,
-        toolFields,
-        assistantFinalText,
-        assistantFinalMessageId,
-        assistantFinalToolSteps,
-      ];
+    content,
+    done,
+    sessionId,
+    sessionTitle,
+    kind,
+    toolDisplayName,
+    toolName,
+    toolStatus,
+    toolCategory,
+    toolFields,
+    assistantFinalText,
+    assistantFinalMessageId,
+    assistantFinalToolSteps,
+  ];
 }
 
 class AiChatStreamHandle {
-  AiChatStreamHandle({
-    required this.chunks,
-    required this.cancel,
-  });
+  AiChatStreamHandle({required this.chunks, required this.cancel});
 
   final Stream<AiChatChunk> chunks;
   final Future<void> Function() cancel;

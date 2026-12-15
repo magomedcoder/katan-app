@@ -105,17 +105,11 @@ class ChatRemoteDataSource {
     }
   }
 
-  Future<void> markRead({
-    required int roomId,
-    required int messageId,
-  }) async {
+  Future<void> markRead({required int roomId, required int messageId}) async {
     try {
       final client = await _client();
       await client.markRead(
-        ChatMarkReadRequest(
-          roomId: Int64(roomId),
-          messageId: Int64(messageId),
-        ),
+        ChatMarkReadRequest(roomId: Int64(roomId), messageId: Int64(messageId)),
         options: await _authOptions(),
       );
     } on Failure {
@@ -156,12 +150,14 @@ class ChatRemoteDataSource {
       );
       return domain.ChatSearchResult(
         rooms: response.rooms.map(mapChatRoom).toList(),
-        users: response.users.map((user) => mapUser(user) ?? const UserRef(
-          id: 0,
-          username: '',
-          name: '',
-          surname: '',
-        )).where((user) => user.id > 0).toList(),
+        users: response.users
+            .map(
+              (user) =>
+                  mapUser(user) ??
+                  const UserRef(id: 0, username: '', name: '', surname: ''),
+            )
+            .where((user) => user.id > 0)
+            .toList(),
       );
     } on Failure {
       rethrow;
@@ -196,10 +192,7 @@ class ChatRemoteDataSource {
     try {
       final client = await _client();
       final response = await client.createGroup(
-        ChatCreateGroupRequest(
-          title: title,
-          userIds: userIds.map(Int64.new),
-        ),
+        ChatCreateGroupRequest(title: title, userIds: userIds.map(Int64.new)),
         options: await _authOptions(),
       );
       return mapChatRoom(response);
@@ -219,10 +212,7 @@ class ChatRemoteDataSource {
     try {
       final client = await _client();
       final response = await client.updateGroup(
-        ChatUpdateGroupRequest(
-          roomId: Int64(roomId),
-          title: title,
-        ),
+        ChatUpdateGroupRequest(roomId: Int64(roomId), title: title),
         options: await _authOptions(),
       );
       return mapChatRoom(response);
@@ -258,17 +248,11 @@ class ChatRemoteDataSource {
     }
   }
 
-  Future<void> removeMember({
-    required int roomId,
-    required int userId,
-  }) async {
+  Future<void> removeMember({required int roomId, required int userId}) async {
     try {
       final client = await _client();
       await client.removeMember(
-        ChatRemoveMemberRequest(
-          roomId: Int64(roomId),
-          userId: Int64(userId),
-        ),
+        ChatRemoveMemberRequest(roomId: Int64(roomId), userId: Int64(userId)),
         options: await _authOptions(),
       );
     } on Failure {
@@ -303,10 +287,7 @@ class ChatRemoteDataSource {
     try {
       final client = await _client();
       final response = await client.editMessage(
-        ChatEditMessageRequest(
-          messageId: Int64(messageId),
-          body: body,
-        ),
+        ChatEditMessageRequest(messageId: Int64(messageId), body: body),
         options: await _authOptions(),
       );
       return mapChatMessage(response);
@@ -412,9 +393,11 @@ class ChatRemoteDataSource {
     }
   }
 
-  String attachmentViewUrl(String fileId) => '${_httpBaseUrl()}/uploads/view/$fileId';
+  String attachmentViewUrl(String fileId) =>
+      '${_httpBaseUrl()}/uploads/view/$fileId';
 
-  String attachmentDownloadUrl(String fileId) => '${_httpBaseUrl()}/uploads/download/$fileId';
+  String attachmentDownloadUrl(String fileId) =>
+      '${_httpBaseUrl()}/uploads/download/$fileId';
 
   String _httpBaseUrl() {
     final host = _storage.host;

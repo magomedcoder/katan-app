@@ -100,17 +100,20 @@ class _TaskObserversSheetState extends State<_TaskObserversSheet> {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text('Наблюдатели', style: theme.textTheme.titleLarge),
+                    child: Text(
+                      'Наблюдатели',
+                      style: theme.textTheme.titleLarge,
+                    ),
                   ),
                   TextButton(
                     onPressed: _saving ? null : _save,
                     child: _saving
-                      ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                      : const Text('Сохранить'),
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Text('Сохранить'),
                   ),
                 ],
               ),
@@ -135,10 +138,13 @@ class _TaskObserversSheetState extends State<_TaskObserversSheet> {
                     return ListTile(
                       leading: ChatAvatar(label: user.displayName),
                       title: Text(user.displayName),
-                      subtitle: user.username.isEmpty ? null : Text('@${user.username}'),
+                      subtitle: user.username.isEmpty
+                          ? null
+                          : Text('@${user.username}'),
                       trailing: IconButton(
                         tooltip: 'Убрать',
-                        onPressed: () => setState(() => _selected.remove(user.id)),
+                        onPressed: () =>
+                            setState(() => _selected.remove(user.id)),
                         icon: const Icon(Icons.close, size: 18),
                       ),
                     );

@@ -9,12 +9,10 @@ import 'package:katan/domain/repositories/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({
-    required AuthRemoteDataSource remote,
-    required AppRemoteDataSource appRemote,
-    required SessionStorage storage,
-  })  : _remote = remote,
-        _appRemote = appRemote,
-        _storage = storage;
+    required this._remote,
+    required this._appRemote,
+    required this._storage,
+  });
 
   final AuthRemoteDataSource _remote;
   final AppRemoteDataSource _appRemote;
@@ -69,9 +67,7 @@ class AuthRepositoryImpl implements AuthRepository {
       tag: 'вход',
     );
     throw IncompatibleServerFailure(
-      KatanServerCompat.incompatibleMessage(
-        serverVersion: info.version,
-      ),
+      KatanServerCompat.incompatibleMessage(serverVersion: info.version),
     );
   }
 

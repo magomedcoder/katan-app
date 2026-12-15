@@ -112,5 +112,4 @@ class AccountRemoteDataSource {
 
     return ServerFailure(e.message ?? fallback);
   }
-
 }

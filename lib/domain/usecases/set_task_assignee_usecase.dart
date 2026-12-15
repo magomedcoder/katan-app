@@ -5,8 +5,6 @@ class SetTaskAssigneeUseCase {
 
   final TaskRepository _repository;
 
-  Future<void> call({
-    required int taskId,
-    required int assigneeId,
-  }) => _repository.setTaskAssignee(taskId: taskId, assigneeId: assigneeId);
+  Future<void> call({required int taskId, required int assigneeId}) =>
+      _repository.setTaskAssignee(taskId: taskId, assigneeId: assigneeId);
 }

@@ -17,5 +17,7 @@ class ServerFailure extends Failure {
 }
 
 class IncompatibleServerFailure extends Failure {
-  const IncompatibleServerFailure([super.message = 'Несовместимая версия сервера']);
+  const IncompatibleServerFailure([
+    super.message = 'Несовместимая версия сервера',
+  ]);
 }

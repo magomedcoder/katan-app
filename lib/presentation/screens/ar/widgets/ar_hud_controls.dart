@@ -26,13 +26,17 @@ class ArHudControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final kinds = ArObjectKind.values.where((k) => k.isHudLayer && allowed.contains(k)).toList();
+    final kinds = ArObjectKind.values
+        .where((k) => k.isHudLayer && allowed.contains(k))
+        .toList();
     if (kinds.isEmpty) {
       return const SizedBox.shrink();
     }
 
     final enabledCount = kinds.where(enabled.contains).length;
-    final layersLabel = soloKind != null ? '${soloKind!.label} только' : 'Слои $enabledCount';
+    final layersLabel = soloKind != null
+        ? '${soloKind!.label} только'
+        : 'Слои $enabledCount';
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
@@ -40,10 +44,7 @@ class ArHudControls extends StatelessWidget {
         children: [
           Material(
             color: Colors.transparent,
-            child: _RadiusMenu(
-              radiusMeters: radiusMeters,
-              onRadius: onRadius,
-            ),
+            child: _RadiusMenu(radiusMeters: radiusMeters, onRadius: onRadius),
           ),
           const SizedBox(width: 8),
           Material(
@@ -65,10 +66,7 @@ class ArHudControls extends StatelessWidget {
 }
 
 class _RadiusMenu extends StatelessWidget {
-  const _RadiusMenu({
-    required this.radiusMeters,
-    required this.onRadius,
-  });
+  const _RadiusMenu({required this.radiusMeters, required this.onRadius});
 
   final double radiusMeters;
   final ValueChanged<double> onRadius;
@@ -93,10 +91,7 @@ class _RadiusMenu extends StatelessWidget {
             ),
         ];
       },
-      child: _HudChip(
-        icon: Icons.radar,
-        label: _radiusLabel(radiusMeters),
-      ),
+      child: _HudChip(icon: Icons.radar, label: _radiusLabel(radiusMeters)),
     );
   }
 }
@@ -167,19 +162,13 @@ class _LayersMenu extends StatelessWidget {
             ),
         ];
       },
-      child: _HudChip(
-        icon: Icons.layers_outlined,
-        label: label,
-      ),
+      child: _HudChip(icon: Icons.layers_outlined, label: label),
     );
   }
 }
 
 class _HudChip extends StatelessWidget {
-  const _HudChip({
-    required this.icon,
-    required this.label,
-  });
+  const _HudChip({required this.icon, required this.label});
 
   final IconData icon;
   final String label;
@@ -227,12 +216,12 @@ class _MenuRow extends StatelessWidget {
         SizedBox(
           width: 22,
           child: checked
-            ? Icon(
-              Icons.check,
-              size: 18,
-              color: solo ? Colors.amber.shade800 : Colors.black87,
-            )
-            : null,
+              ? Icon(
+                  Icons.check,
+                  size: 18,
+                  color: solo ? Colors.amber.shade800 : Colors.black87,
+                )
+              : null,
         ),
         Expanded(
           child: Text(
@@ -254,17 +243,20 @@ enum _LayerActionKind { toggle, all, solo }
 class _LayerAction {
   const _LayerAction._(this.kind, this.layer);
 
-  const _LayerAction.toggle(ArObjectKind layer) : this._(_LayerActionKind.toggle, layer);
+  const _LayerAction.toggle(ArObjectKind layer)
+    : this._(_LayerActionKind.toggle, layer);
 
   const _LayerAction.all() : this._(_LayerActionKind.all, null);
 
-  const _LayerAction.solo(ArObjectKind layer) : this._(_LayerActionKind.solo, layer);
+  const _LayerAction.solo(ArObjectKind layer)
+    : this._(_LayerActionKind.solo, layer);
 
   final _LayerActionKind kind;
   final ArObjectKind? layer;
 }
 
-bool _isCurrentRadius(double current, double preset) => (current - preset).abs() < 0.5;
+bool _isCurrentRadius(double current, double preset) =>
+    (current - preset).abs() < 0.5;
 
 String _radiusLabel(double meters) {
   if (meters >= 1000) {

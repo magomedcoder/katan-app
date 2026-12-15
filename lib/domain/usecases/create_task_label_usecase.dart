@@ -10,5 +10,9 @@ class CreateTaskLabelUseCase {
     required String name,
     String color = '#409eff',
     int projectId = 0,
-  }) => _repository.createTaskLabel(name: name, color: color, projectId: projectId);
+  }) => _repository.createTaskLabel(
+    name: name,
+    color: color,
+    projectId: projectId,
+  );
 }

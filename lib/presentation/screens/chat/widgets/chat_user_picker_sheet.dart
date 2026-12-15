@@ -108,8 +108,11 @@ class _ChatUserPickerSheetState extends State<_ChatUserPickerSheet> {
                   TextButton(
                     onPressed: _selected.isEmpty
                         ? null
-                        : () => Navigator.pop(context, _selected.values.toList()),
-                    child: Text(widget.multi ? 'Готово (${_selected.length})' : 'Выбрать'),
+                        : () =>
+                              Navigator.pop(context, _selected.values.toList()),
+                    child: Text(
+                      widget.multi ? 'Готово (${_selected.length})' : 'Выбрать',
+                    ),
                   ),
                 ],
               ),
@@ -134,39 +137,36 @@ class _ChatUserPickerSheetState extends State<_ChatUserPickerSheet> {
             else
               const SizedBox(height: 2),
             if (_error != null)
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(_error!),
-              )
+              Padding(padding: const EdgeInsets.all(16), child: Text(_error!))
             else
               Expanded(
                 child: _users.isEmpty
-                  ? const Center(child: Text('Никого не найдено'))
-                  : ListView.builder(
-                      itemCount: _users.length,
-                      itemBuilder: (context, index) {
-                        final user = _users[index];
-                        final selected = _selected.containsKey(user.id);
-                        return ListTile(
-                          leading: ChatAvatar(label: user.displayName),
-                          title: Text(user.displayName),
-                          subtitle: Text('@${user.username}'),
-                          trailing: widget.multi
-                            ? Checkbox(
-                              value: selected,
-                              onChanged: (_) => _toggle(user),
-                            )
-                            : null,
-                          onTap: () {
-                            if (widget.multi) {
-                              _toggle(user);
-                            } else {
-                              Navigator.pop(context, [user]);
-                            }
-                          },
-                        );
-                      },
-                    ),
+                    ? const Center(child: Text('Никого не найдено'))
+                    : ListView.builder(
+                        itemCount: _users.length,
+                        itemBuilder: (context, index) {
+                          final user = _users[index];
+                          final selected = _selected.containsKey(user.id);
+                          return ListTile(
+                            leading: ChatAvatar(label: user.displayName),
+                            title: Text(user.displayName),
+                            subtitle: Text('@${user.username}'),
+                            trailing: widget.multi
+                                ? Checkbox(
+                                    value: selected,
+                                    onChanged: (_) => _toggle(user),
+                                  )
+                                : null,
+                            onTap: () {
+                              if (widget.multi) {
+                                _toggle(user);
+                              } else {
+                                Navigator.pop(context, [user]);
+                              }
+                            },
+                          );
+                        },
+                      ),
               ),
           ],
         ),

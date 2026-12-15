@@ -6,5 +6,6 @@ class GetProjectMembersUseCase {
 
   final ProjectRepository _repository;
 
-  Future<List<ProjectMember>> call(int projectId) => _repository.getProjectMembers(projectId);
+  Future<List<ProjectMember>> call(int projectId) =>
+      _repository.getProjectMembers(projectId);
 }

@@ -52,25 +52,31 @@ List<TaskActionSpec> buildTaskActions({
 
   if (canWrite) {
     if (isComplete) {
-      actions.add(const TaskActionSpec(
-        action: TaskAction.reopen,
-        label: 'Возобновить',
-        icon: Icons.restart_alt,
-        primary: true,
-      ));
+      actions.add(
+        const TaskActionSpec(
+          action: TaskAction.reopen,
+          label: 'Возобновить',
+          icon: Icons.restart_alt,
+          primary: true,
+        ),
+      );
     } else {
       if (isRunning) {
-        actions.add(const TaskActionSpec(
-          action: TaskAction.pause,
-          label: 'Пауза',
-          icon: Icons.pause,
-        ));
+        actions.add(
+          const TaskActionSpec(
+            action: TaskAction.pause,
+            label: 'Пауза',
+            icon: Icons.pause,
+          ),
+        );
       } else {
-        actions.add(TaskActionSpec(
-          action: TaskAction.start,
-          label: isPaused ? 'Продолжить' : 'Начать',
-          icon: Icons.play_arrow,
-        ));
+        actions.add(
+          TaskActionSpec(
+            action: TaskAction.start,
+            label: isPaused ? 'Продолжить' : 'Начать',
+            icon: Icons.play_arrow,
+          ),
+        );
       }
 
       actions.addAll([
@@ -96,12 +102,14 @@ List<TaskActionSpec> buildTaskActions({
   }
 
   if (canDelete && !excludeDelete) {
-    actions.add(const TaskActionSpec(
-      action: TaskAction.delete,
-      label: 'Удалить',
-      icon: Icons.delete_outline,
-      danger: true,
-    ));
+    actions.add(
+      const TaskActionSpec(
+        action: TaskAction.delete,
+        label: 'Удалить',
+        icon: Icons.delete_outline,
+        danger: true,
+      ),
+    );
   }
 
   return actions;
@@ -135,7 +143,10 @@ class TaskActionsBar extends StatelessWidget {
           _ActionButton(
             spec: spec,
             busy: busy,
-            running: runningAction != null && (runningAction == spec.action.workflowAction || runningAction == spec.action.name),
+            running:
+                runningAction != null &&
+                (runningAction == spec.action.workflowAction ||
+                    runningAction == spec.action.name),
             onPressed: () => onAction(spec.action),
           ),
       ],
@@ -159,12 +170,12 @@ class _ActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final icon = running
-      ? const SizedBox(
-        width: 16,
-        height: 16,
-        child: CircularProgressIndicator(strokeWidth: 2),
-      )
-      : Icon(spec.icon, size: 18);
+        ? const SizedBox(
+            width: 16,
+            height: 16,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : Icon(spec.icon, size: 18);
 
     if (spec.primary) {
       return FilledButton.icon(
@@ -185,7 +196,9 @@ class _ActionButton extends StatelessWidget {
       label: Text(spec.label),
       style: OutlinedButton.styleFrom(
         foregroundColor: spec.danger ? AppColors.danger : AppColors.primary,
-        side: BorderSide(color: spec.danger ? AppColors.danger : AppColors.primary),
+        side: BorderSide(
+          color: spec.danger ? AppColors.danger : AppColors.primary,
+        ),
         minimumSize: const Size(0, 40),
         padding: const EdgeInsets.symmetric(horizontal: 14),
       ),
@@ -242,7 +255,9 @@ class TaskActionsMenu extends StatelessWidget {
                 Text(
                   spec.label,
                   style: TextStyle(
-                    color: spec.danger ? AppColors.danger : AppColors.textPrimary,
+                    color: spec.danger
+                        ? AppColors.danger
+                        : AppColors.textPrimary,
                   ),
                 ),
               ],
@@ -258,7 +273,11 @@ Future<bool> confirmTaskDelete(BuildContext context, {String? title}) async {
     context: context,
     builder: (context) => AlertDialog(
       title: const Text('Удалить задачу?'),
-      content: Text(title?.trim().isNotEmpty == true ? title!.trim() : 'Действие нельзя отменить'),
+      content: Text(
+        title?.trim().isNotEmpty == true
+            ? title!.trim()
+            : 'Действие нельзя отменить',
+      ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),

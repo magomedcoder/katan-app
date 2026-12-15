@@ -121,165 +121,311 @@ Future<void> configureDependencies() async {
 
   getIt
     ..registerSingleton<SessionStorage>(SessionStorage(prefs: prefs))
-    ..registerSingleton<GrpcClientFactory>(GrpcClientFactory(
-      getIt<SessionStorage>(),
-    ))
-    ..registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSource(
-      getIt<GrpcClientFactory>(),
-      getIt<SessionStorage>(),
-    ))
-    ..registerLazySingleton<AppRemoteDataSource>(() => AppRemoteDataSource(
-      getIt<GrpcClientFactory>(),
-    ))
-    ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(
-      remote: getIt<AuthRemoteDataSource>(),
-      appRemote: getIt<AppRemoteDataSource>(),
-      storage: getIt<SessionStorage>(),
-    ))
-    ..registerLazySingleton<AccountRemoteDataSource>(() => AccountRemoteDataSource(
-      getIt<GrpcClientFactory>(),
-      getIt<SessionStorage>(),
-    ))
-    ..registerLazySingleton<AccountRepository>(() => AccountRepositoryImpl(
-      getIt<AccountRemoteDataSource>(),
-    ))
-    ..registerLazySingleton<AccountRealtimeService>(() => AccountRealtimeService(
-      getIt<GrpcClientFactory>(),
-      getIt<SessionStorage>(),
-    ))
-    ..registerLazySingleton<TaskRemoteDataSource>(() => TaskRemoteDataSource(
-      getIt<GrpcClientFactory>(),
-      getIt<SessionStorage>(),
-    ))
-    ..registerLazySingleton<TaskRepository>(() => TaskRepositoryImpl(
-      getIt<TaskRemoteDataSource>(),
-    ))
-    ..registerLazySingleton<ProjectRemoteDataSource>(() => ProjectRemoteDataSource(
-      getIt<GrpcClientFactory>(),
-      getIt<SessionStorage>(),
-    ))
-    ..registerLazySingleton<ProjectRepository>(() => ProjectRepositoryImpl(
-      getIt<ProjectRemoteDataSource>(),
-    ))
-    ..registerLazySingleton<FileRemoteDataSource>(() => FileRemoteDataSource(
-      getIt<GrpcClientFactory>(),
-      getIt<SessionStorage>(),
-    ))
-    ..registerLazySingleton<FileRepository>(() => FileRepositoryImpl(
-      getIt<FileRemoteDataSource>(),
-    ))
-    ..registerLazySingleton<AiChatRemoteDataSource>(() => AiChatRemoteDataSource(
-      getIt<GrpcClientFactory>(),
-      getIt<SessionStorage>(),
-    ))
-    ..registerLazySingleton<AiChatRepository>(() => AiChatRepositoryImpl(
-      getIt<AiChatRemoteDataSource>(),
-    ))
-    ..registerLazySingleton<ChatRemoteDataSource>(() => ChatRemoteDataSource(
-      getIt<GrpcClientFactory>(),
-      getIt<SessionStorage>(),
-    ))
-    ..registerLazySingleton<ChatRepository>(() => ChatRepositoryImpl(
-      getIt<ChatRemoteDataSource>(),
-    ))
-    ..registerLazySingleton<MapRemoteDataSource>(() => MapRemoteDataSource(
-      getIt<GrpcClientFactory>(),
-      getIt<SessionStorage>(),
-    ))
-    ..registerLazySingleton<ArObjectsRepository>(() => ArObjectsRepositoryImpl(
-      getIt<MapRemoteDataSource>(),
-    ))
-    ..registerLazySingleton(() => AddCableReserveUseCase(getIt<ArObjectsRepository>()))
-    ..registerLazySingleton(() => AddChatMembersUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => AddTaskCommentUseCase(getIt<TaskRepository>()))
-    ..registerLazySingleton(() => AppendTaskDescriptionUseCase(getIt<TaskRepository>()))
-    ..registerLazySingleton(() => ChatAttachmentDownloadUrlUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => ChatAttachmentViewUrlUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => ClearDeviceCoverUseCase(getIt<ArObjectsRepository>()))
-    ..registerLazySingleton(() => CloseProjectUseCase(getIt<ProjectRepository>()))
-    ..registerLazySingleton(() => ContinueAiChatAssistantUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => CreateAiChatSessionUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => CreateDirectChatUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => CreateGroupChatUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => CreateProjectUseCase(getIt<ProjectRepository>()))
-    ..registerLazySingleton(() => CreateTaskLabelUseCase(getIt<TaskRepository>()))
+    ..registerSingleton<GrpcClientFactory>(
+      GrpcClientFactory(getIt<SessionStorage>()),
+    )
+    ..registerLazySingleton<AuthRemoteDataSource>(
+      () => AuthRemoteDataSource(
+        getIt<GrpcClientFactory>(),
+        getIt<SessionStorage>(),
+      ),
+    )
+    ..registerLazySingleton<AppRemoteDataSource>(
+      () => AppRemoteDataSource(getIt<GrpcClientFactory>()),
+    )
+    ..registerLazySingleton<AuthRepository>(
+      () => AuthRepositoryImpl(
+        remote: getIt<AuthRemoteDataSource>(),
+        appRemote: getIt<AppRemoteDataSource>(),
+        storage: getIt<SessionStorage>(),
+      ),
+    )
+    ..registerLazySingleton<AccountRemoteDataSource>(
+      () => AccountRemoteDataSource(
+        getIt<GrpcClientFactory>(),
+        getIt<SessionStorage>(),
+      ),
+    )
+    ..registerLazySingleton<AccountRepository>(
+      () => AccountRepositoryImpl(getIt<AccountRemoteDataSource>()),
+    )
+    ..registerLazySingleton<AccountRealtimeService>(
+      () => AccountRealtimeService(
+        getIt<GrpcClientFactory>(),
+        getIt<SessionStorage>(),
+      ),
+    )
+    ..registerLazySingleton<TaskRemoteDataSource>(
+      () => TaskRemoteDataSource(
+        getIt<GrpcClientFactory>(),
+        getIt<SessionStorage>(),
+      ),
+    )
+    ..registerLazySingleton<TaskRepository>(
+      () => TaskRepositoryImpl(getIt<TaskRemoteDataSource>()),
+    )
+    ..registerLazySingleton<ProjectRemoteDataSource>(
+      () => ProjectRemoteDataSource(
+        getIt<GrpcClientFactory>(),
+        getIt<SessionStorage>(),
+      ),
+    )
+    ..registerLazySingleton<ProjectRepository>(
+      () => ProjectRepositoryImpl(getIt<ProjectRemoteDataSource>()),
+    )
+    ..registerLazySingleton<FileRemoteDataSource>(
+      () => FileRemoteDataSource(
+        getIt<GrpcClientFactory>(),
+        getIt<SessionStorage>(),
+      ),
+    )
+    ..registerLazySingleton<FileRepository>(
+      () => FileRepositoryImpl(getIt<FileRemoteDataSource>()),
+    )
+    ..registerLazySingleton<AiChatRemoteDataSource>(
+      () => AiChatRemoteDataSource(
+        getIt<GrpcClientFactory>(),
+        getIt<SessionStorage>(),
+      ),
+    )
+    ..registerLazySingleton<AiChatRepository>(
+      () => AiChatRepositoryImpl(getIt<AiChatRemoteDataSource>()),
+    )
+    ..registerLazySingleton<ChatRemoteDataSource>(
+      () => ChatRemoteDataSource(
+        getIt<GrpcClientFactory>(),
+        getIt<SessionStorage>(),
+      ),
+    )
+    ..registerLazySingleton<ChatRepository>(
+      () => ChatRepositoryImpl(getIt<ChatRemoteDataSource>()),
+    )
+    ..registerLazySingleton<MapRemoteDataSource>(
+      () => MapRemoteDataSource(
+        getIt<GrpcClientFactory>(),
+        getIt<SessionStorage>(),
+      ),
+    )
+    ..registerLazySingleton<ArObjectsRepository>(
+      () => ArObjectsRepositoryImpl(getIt<MapRemoteDataSource>()),
+    )
+    ..registerLazySingleton(
+      () => AddCableReserveUseCase(getIt<ArObjectsRepository>()),
+    )
+    ..registerLazySingleton(
+      () => AddChatMembersUseCase(getIt<ChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => AddTaskCommentUseCase(getIt<TaskRepository>()),
+    )
+    ..registerLazySingleton(
+      () => AppendTaskDescriptionUseCase(getIt<TaskRepository>()),
+    )
+    ..registerLazySingleton(
+      () => ChatAttachmentDownloadUrlUseCase(getIt<ChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => ChatAttachmentViewUrlUseCase(getIt<ChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => ClearDeviceCoverUseCase(getIt<ArObjectsRepository>()),
+    )
+    ..registerLazySingleton(
+      () => CloseProjectUseCase(getIt<ProjectRepository>()),
+    )
+    ..registerLazySingleton(
+      () => ContinueAiChatAssistantUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => CreateAiChatSessionUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => CreateDirectChatUseCase(getIt<ChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => CreateGroupChatUseCase(getIt<ChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => CreateProjectUseCase(getIt<ProjectRepository>()),
+    )
+    ..registerLazySingleton(
+      () => CreateTaskLabelUseCase(getIt<TaskRepository>()),
+    )
     ..registerLazySingleton(() => CreateTaskUseCase(getIt<TaskRepository>()))
-    ..registerLazySingleton(() => DeleteAiChatSessionUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => DeleteChatMessageUseCase(getIt<ChatRepository>()))
+    ..registerLazySingleton(
+      () => DeleteAiChatSessionUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => DeleteChatMessageUseCase(getIt<ChatRepository>()),
+    )
     ..registerLazySingleton(() => DeleteFileUseCase(getIt<FileRepository>()))
-    ..registerLazySingleton(() => DeleteProjectUseCase(getIt<ProjectRepository>()))
-    ..registerLazySingleton(() => DeleteTaskCommentUseCase(getIt<TaskRepository>()))
-    ..registerLazySingleton(() => DeleteTaskFileUseCase(getIt<FileRepository>()))
-    ..registerLazySingleton(() => DeleteTaskLabelUseCase(getIt<TaskRepository>()))
+    ..registerLazySingleton(
+      () => DeleteProjectUseCase(getIt<ProjectRepository>()),
+    )
+    ..registerLazySingleton(
+      () => DeleteTaskCommentUseCase(getIt<TaskRepository>()),
+    )
+    ..registerLazySingleton(
+      () => DeleteTaskFileUseCase(getIt<FileRepository>()),
+    )
+    ..registerLazySingleton(
+      () => DeleteTaskLabelUseCase(getIt<TaskRepository>()),
+    )
     ..registerLazySingleton(() => DeleteTaskUseCase(getIt<TaskRepository>()))
-    ..registerLazySingleton(() => EditAiChatUserMessageUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => EditChatMessageUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => EnsureServerCompatibleUseCase(getIt<AuthRepository>()))
-    ..registerLazySingleton(() => FileDownloadUrlUseCase(getIt<FileRepository>()))
-    ..registerLazySingleton(() => ForkAiChatSessionUseCase(getIt<AiChatRepository>()))
+    ..registerLazySingleton(
+      () => EditAiChatUserMessageUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => EditChatMessageUseCase(getIt<ChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => EnsureServerCompatibleUseCase(getIt<AuthRepository>()),
+    )
+    ..registerLazySingleton(
+      () => FileDownloadUrlUseCase(getIt<FileRepository>()),
+    )
+    ..registerLazySingleton(
+      () => ForkAiChatSessionUseCase(getIt<AiChatRepository>()),
+    )
     ..registerLazySingleton(() => GetAccountUseCase(getIt<AccountRepository>()))
-    ..registerLazySingleton(() => GetAiChatMessagesAtVersionUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => GetAiChatMessagesUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => GetAiChatSessionFileUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => GetAiChatSessionsUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => GetAiChatStatusUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => GetArByRefUseCase(getIt<ArObjectsRepository>()))
-    ..registerLazySingleton(() => GetArSchemeHintUseCase(getIt<ArObjectsRepository>()))
-    ..registerLazySingleton(() => GetCachedAccountUseCase(getIt<AccountRepository>()))
+    ..registerLazySingleton(
+      () => GetAiChatMessagesAtVersionUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetAiChatMessagesUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetAiChatSessionFileUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetAiChatSessionsUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetAiChatStatusUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetArByRefUseCase(getIt<ArObjectsRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetArSchemeHintUseCase(getIt<ArObjectsRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetCachedAccountUseCase(getIt<AccountRepository>()),
+    )
     ..registerLazySingleton(() => GetChatRoomUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => GetChatUnreadCountsUseCase(getIt<ChatRepository>()))
+    ..registerLazySingleton(
+      () => GetChatUnreadCountsUseCase(getIt<ChatRepository>()),
+    )
     ..registerLazySingleton(() => GetFilesUseCase(getIt<FileRepository>()))
-    ..registerLazySingleton(() => GetNotificationsUseCase(getIt<AccountRepository>()))
-    ..registerLazySingleton(() => GetProjectKanbanUseCase(getIt<ProjectRepository>()))
-    ..registerLazySingleton(() => GetProjectMembersUseCase(getIt<ProjectRepository>()))
-    ..registerLazySingleton(() => GetProjectsUseCase(getIt<ProjectRepository>()))
+    ..registerLazySingleton(
+      () => GetNotificationsUseCase(getIt<AccountRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetProjectKanbanUseCase(getIt<ProjectRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetProjectMembersUseCase(getIt<ProjectRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetProjectsUseCase(getIt<ProjectRepository>()),
+    )
     ..registerLazySingleton(() => GetSavedHostUseCase(getIt<AuthRepository>()))
-    ..registerLazySingleton(() => GetSavedUsernameUseCase(getIt<AuthRepository>()))
-    ..registerLazySingleton(() => GetTaskCommentsUseCase(getIt<TaskRepository>()))
+    ..registerLazySingleton(
+      () => GetSavedUsernameUseCase(getIt<AuthRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetTaskCommentsUseCase(getIt<TaskRepository>()),
+    )
     ..registerLazySingleton(() => GetTaskFilesUseCase(getIt<FileRepository>()))
-    ..registerLazySingleton(() => GetTaskHistoryUseCase(getIt<TaskRepository>()))
+    ..registerLazySingleton(
+      () => GetTaskHistoryUseCase(getIt<TaskRepository>()),
+    )
     ..registerLazySingleton(() => GetTaskLabelsUseCase(getIt<TaskRepository>()))
     ..registerLazySingleton(() => GetTaskUseCase(getIt<TaskRepository>()))
     ..registerLazySingleton(() => GetTasksUseCase(getIt<TaskRepository>()))
     ..registerLazySingleton(() => HasSessionUseCase(getIt<AuthRepository>()))
     ..registerLazySingleton(() => LeaveChatRoomUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => ListAiChatAssistantRegenerationsUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => ListChatMessagesUseCase(getIt<ChatRepository>()))
+    ..registerLazySingleton(
+      () => ListAiChatAssistantRegenerationsUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => ListChatMessagesUseCase(getIt<ChatRepository>()),
+    )
     ..registerLazySingleton(() => ListChatRoomsUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => LoadArAroundUseCase(getIt<ArObjectsRepository>()))
+    ..registerLazySingleton(
+      () => LoadArAroundUseCase(getIt<ArObjectsRepository>()),
+    )
     ..registerLazySingleton(() => LoginUseCase(getIt<AuthRepository>()))
     ..registerLazySingleton(() => LogoutUseCase(getIt<AuthRepository>()))
-    ..registerLazySingleton(() => MarkAllNotificationsReadUseCase(getIt<AccountRepository>()))
+    ..registerLazySingleton(
+      () => MarkAllNotificationsReadUseCase(getIt<AccountRepository>()),
+    )
     ..registerLazySingleton(() => MarkChatReadUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => MarkNotificationReadUseCase(getIt<AccountRepository>()))
+    ..registerLazySingleton(
+      () => MarkNotificationReadUseCase(getIt<AccountRepository>()),
+    )
     ..registerLazySingleton(() => MoveTaskUseCase(getIt<ProjectRepository>()))
-    ..registerLazySingleton(() => PutAiChatSessionFileUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => RefreshChatMessageUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => RegenerateAiChatAssistantUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => RemoveChatMemberUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => RunTaskWorkflowActionUseCase(getIt<TaskRepository>()))
+    ..registerLazySingleton(
+      () => PutAiChatSessionFileUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => RefreshChatMessageUseCase(getIt<ChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => RegenerateAiChatAssistantUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => RemoveChatMemberUseCase(getIt<ChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => RunTaskWorkflowActionUseCase(getIt<TaskRepository>()),
+    )
     ..registerLazySingleton(() => SearchChatUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => SendAiChatMessageUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => SendChatMessageUseCase(getIt<ChatRepository>()))
-    ..registerLazySingleton(() => SetDeviceCoverUseCase(getIt<ArObjectsRepository>()))
-    ..registerLazySingleton(() => SetNodeHereUseCase(getIt<ArObjectsRepository>()))
-    ..registerLazySingleton(() => SetProjectMembersUseCase(getIt<ProjectRepository>()))
-    ..registerLazySingleton(() => SetTaskAssigneeUseCase(getIt<TaskRepository>()))
-    ..registerLazySingleton(() => SetTaskObserversUseCase(getIt<TaskRepository>()))
+    ..registerLazySingleton(
+      () => SendAiChatMessageUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => SendChatMessageUseCase(getIt<ChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => SetDeviceCoverUseCase(getIt<ArObjectsRepository>()),
+    )
+    ..registerLazySingleton(
+      () => SetNodeHereUseCase(getIt<ArObjectsRepository>()),
+    )
+    ..registerLazySingleton(
+      () => SetProjectMembersUseCase(getIt<ProjectRepository>()),
+    )
+    ..registerLazySingleton(
+      () => SetTaskAssigneeUseCase(getIt<TaskRepository>()),
+    )
+    ..registerLazySingleton(
+      () => SetTaskObserversUseCase(getIt<TaskRepository>()),
+    )
     ..registerLazySingleton(() => SetTaskTagsUseCase(getIt<TaskRepository>()))
-    ..registerLazySingleton(() => UpdateAiChatSessionTitleUseCase(getIt<AiChatRepository>()))
-    ..registerLazySingleton(() => UpdateGroupChatUseCase(getIt<ChatRepository>()))
+    ..registerLazySingleton(
+      () => UpdateAiChatSessionTitleUseCase(getIt<AiChatRepository>()),
+    )
+    ..registerLazySingleton(
+      () => UpdateGroupChatUseCase(getIt<ChatRepository>()),
+    )
     ..registerLazySingleton(() => UpdateTaskUseCase(getIt<TaskRepository>()))
-    ..registerLazySingleton(() => UploadChatAttachmentUseCase(getIt<ChatRepository>()))
+    ..registerLazySingleton(
+      () => UploadChatAttachmentUseCase(getIt<ChatRepository>()),
+    )
     ..registerLazySingleton(() => UploadFileUseCase(getIt<FileRepository>()))
-    ..registerLazySingleton(() => UploadTaskFileUseCase(getIt<FileRepository>()))
-    ..registerFactory(() => AuthCubit(
-      loginUseCase: getIt<LoginUseCase>(),
-      logoutUseCase: getIt<LogoutUseCase>(),
-      ensureServerCompatibleUseCase: getIt<EnsureServerCompatibleUseCase>(),
-      hasSessionUseCase: getIt<HasSessionUseCase>(),
-      getSavedHostUseCase: getIt<GetSavedHostUseCase>(),
-      getSavedUsernameUseCase: getIt<GetSavedUsernameUseCase>(),
-      realtime: getIt<AccountRealtimeService>(),
-    ));
+    ..registerLazySingleton(
+      () => UploadTaskFileUseCase(getIt<FileRepository>()),
+    )
+    ..registerFactory(
+      () => AuthCubit(
+        loginUseCase: getIt<LoginUseCase>(),
+        logoutUseCase: getIt<LogoutUseCase>(),
+        ensureServerCompatibleUseCase: getIt<EnsureServerCompatibleUseCase>(),
+        hasSessionUseCase: getIt<HasSessionUseCase>(),
+        getSavedHostUseCase: getIt<GetSavedHostUseCase>(),
+        getSavedUsernameUseCase: getIt<GetSavedUsernameUseCase>(),
+        realtime: getIt<AccountRealtimeService>(),
+      ),
+    );
 }

@@ -6,5 +6,6 @@ class GetAiChatMessagesUseCase {
 
   final AiChatRepository _repository;
 
-  Future<List<AiChatMessage>> call(int sessionId) => _repository.getMessages(sessionId);
+  Future<List<AiChatMessage>> call(int sessionId) =>
+      _repository.getMessages(sessionId);
 }

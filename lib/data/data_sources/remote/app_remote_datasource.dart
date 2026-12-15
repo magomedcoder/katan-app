@@ -25,7 +25,9 @@ class AppRemoteDataSource {
         version: response.version.trim(),
         build: response.build.toInt(),
         demo: response.demo,
-        authMode: response.authMode.trim().isEmpty ? 'local' : response.authMode.trim(),
+        authMode: response.authMode.trim().isEmpty
+            ? 'local'
+            : response.authMode.trim(),
       );
       AppLog.d(
         'сервер ответил: ${info.version}, build ${info.build}',
@@ -36,22 +38,20 @@ class AppRemoteDataSource {
       AppLog.e('сервер недоступен: ${e.message}', tag: 'вход', error: e);
       rethrow;
     } on GrpcError catch (e) {
-      AppLog.e(
-        'нет связи с сервером (код ${e.code})',
-        tag: 'вход',
-        error: e,
-      );
-      throw mapGrpcFailure(
-        e,
-        fallback: 'Не удалось подключиться к серверу',
-      );
+      AppLog.e('нет связи с сервером (код ${e.code})', tag: 'вход', error: e);
+      throw mapGrpcFailure(e, fallback: 'Не удалось подключиться к серверу');
     } on FormatException catch (e) {
       AppLog.e('некорректный хост: ${e.message}', tag: 'вход', error: e);
       throw NetworkFailure(
         mapThrownErrorMessage(e, fallback: 'Некорректный хост'),
       );
     } catch (e, st) {
-      AppLog.e('ошибка проверки сервера', tag: 'вход', error: e, stackTrace: st);
+      AppLog.e(
+        'ошибка проверки сервера',
+        tag: 'вход',
+        error: e,
+        stackTrace: st,
+      );
       throw NetworkFailure(
         mapThrownErrorMessage(e, fallback: 'Не удалось подключиться к серверу'),
       );

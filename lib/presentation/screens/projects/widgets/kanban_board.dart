@@ -33,9 +33,8 @@ class KanbanBoard extends StatelessWidget {
           padding: const EdgeInsets.all(24),
           child: Text(
             'В проекте пока нет колонок',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: AppColors.textSecondary),
           ),
         ),
       );
@@ -118,7 +117,8 @@ class _KanbanColumnViewState extends State<_KanbanColumnView> {
     final tasks = widget.column.tasks;
 
     return DragTarget<_KanbanDragData>(
-      onWillAcceptWithDetails: (details) => widget.canMove && details.data.fromColumnId != widget.column.id,
+      onWillAcceptWithDetails: (details) =>
+          widget.canMove && details.data.fromColumnId != widget.column.id,
       onAcceptWithDetails: (details) {
         setState(() => _hovered = false);
         widget.onMove(details.data.taskId, widget.column.id);
@@ -132,10 +132,14 @@ class _KanbanColumnViewState extends State<_KanbanColumnView> {
       builder: (context, candidate, rejected) {
         return Container(
           decoration: BoxDecoration(
-            color: _hovered ? AppColors.primary.withValues(alpha: 0.06) : AppColors.fill,
+            color: _hovered
+                ? AppColors.primary.withValues(alpha: 0.06)
+                : AppColors.fill,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: _hovered ? AppColors.primary : theme.colorScheme.outlineVariant,
+              color: _hovered
+                  ? AppColors.primary
+                  : theme.colorScheme.outlineVariant,
             ),
           ),
           child: Column(
@@ -144,7 +148,9 @@ class _KanbanColumnViewState extends State<_KanbanColumnView> {
                 padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.surface,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(13)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(13),
+                  ),
                   border: Border(
                     top: BorderSide(color: _accent, width: 3),
                     bottom: BorderSide(color: theme.colorScheme.outlineVariant),
@@ -171,7 +177,10 @@ class _KanbanColumnViewState extends State<_KanbanColumnView> {
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.fill,
                         borderRadius: BorderRadius.circular(10),
@@ -224,10 +233,7 @@ class _KanbanColumnViewState extends State<_KanbanColumnView> {
 }
 
 class _KanbanDragData {
-  const _KanbanDragData({
-    required this.taskId,
-    required this.fromColumnId,
-  });
+  const _KanbanDragData({required this.taskId, required this.fromColumnId});
 
   final int taskId;
   final int fromColumnId;
@@ -328,7 +334,10 @@ class _KanbanCard extends StatelessWidget {
               if (task.storyPoints > 0) ...[
                 const SizedBox(height: 6),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFFFBEB),
                     borderRadius: BorderRadius.circular(6),
@@ -381,7 +390,9 @@ class _MoveMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final targets = columns.where((column) => column.id != currentColumnId).toList();
+    final targets = columns
+        .where((column) => column.id != currentColumnId)
+        .toList();
     if (targets.isEmpty) {
       return const SizedBox.shrink();
     }
@@ -393,10 +404,7 @@ class _MoveMenu extends StatelessWidget {
       onSelected: onSelected,
       itemBuilder: (context) => [
         for (final column in targets)
-          PopupMenuItem<int>(
-            value: column.id,
-            child: Text(column.title),
-          ),
+          PopupMenuItem<int>(value: column.id, child: Text(column.title)),
       ],
     );
   }

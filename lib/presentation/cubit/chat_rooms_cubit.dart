@@ -101,23 +101,15 @@ class ChatRoomsFailure extends ChatRoomsState {
 
 class ChatRoomsCubit extends Cubit<ChatRoomsState> {
   ChatRoomsCubit({
-    required ListChatRoomsUseCase listChatRoomsUseCase,
-    required GetChatUnreadCountsUseCase getChatUnreadCountsUseCase,
-    required SearchChatUseCase searchChatUseCase,
-    required CreateDirectChatUseCase createDirectChatUseCase,
-    required CreateGroupChatUseCase createGroupChatUseCase,
-    required LeaveChatRoomUseCase leaveChatRoomUseCase,
-    required AccountRealtimeService realtime,
-    required AuthCubit authCubit,
-  })  : _listChatRoomsUseCase = listChatRoomsUseCase,
-        _getChatUnreadCountsUseCase = getChatUnreadCountsUseCase,
-        _searchChatUseCase = searchChatUseCase,
-        _createDirectChatUseCase = createDirectChatUseCase,
-        _createGroupChatUseCase = createGroupChatUseCase,
-        _leaveChatRoomUseCase = leaveChatRoomUseCase,
-        _realtime = realtime,
-        _authCubit = authCubit,
-        super(const ChatRoomsInitial()) {
+    required this._listChatRoomsUseCase,
+    required this._getChatUnreadCountsUseCase,
+    required this._searchChatUseCase,
+    required this._createDirectChatUseCase,
+    required this._createGroupChatUseCase,
+    required this._leaveChatRoomUseCase,
+    required this._realtime,
+    required this._authCubit,
+  }) : super(const ChatRoomsInitial()) {
     _eventsSub = _realtime.chatEvents.listen(_onChatEvent);
   }
 
@@ -151,16 +143,17 @@ class ChatRoomsCubit extends Cubit<ChatRoomsState> {
 
       final current = state;
       if (current is ChatRoomsLoaded) {
-        emit(current.copyWith(
-          rooms: _sortRooms(rooms),
-          unreadTotal: unreadTotal,
-          clearActionError: true,
-        ));
+        emit(
+          current.copyWith(
+            rooms: _sortRooms(rooms),
+            unreadTotal: unreadTotal,
+            clearActionError: true,
+          ),
+        );
       } else {
-        emit(ChatRoomsLoaded(
-          rooms: _sortRooms(rooms),
-          unreadTotal: unreadTotal,
-        ));
+        emit(
+          ChatRoomsLoaded(rooms: _sortRooms(rooms), unreadTotal: unreadTotal),
+        );
       }
     } on AuthFailure catch (e) {
       emit(ChatRoomsFailure(e.message));
@@ -183,12 +176,14 @@ class ChatRoomsCubit extends Cubit<ChatRoomsState> {
 
     _searchDebounce?.cancel();
     if (query.trim().isEmpty) {
-      emit(current.copyWith(
-        query: '',
-        searching: false,
-        searchRooms: const [],
-        searchUsers: const [],
-      ));
+      emit(
+        current.copyWith(
+          query: '',
+          searching: false,
+          searchRooms: const [],
+          searchUsers: const [],
+        ),
+      );
       return;
     }
 
@@ -213,11 +208,13 @@ class ChatRoomsCubit extends Cubit<ChatRoomsState> {
         return;
       }
 
-      emit(stateNow.copyWith(
-        searching: false,
-        searchRooms: result.rooms,
-        searchUsers: result.users,
-      ));
+      emit(
+        stateNow.copyWith(
+          searching: false,
+          searchRooms: result.rooms,
+          searchUsers: result.users,
+        ),
+      );
     } on AuthFailure catch (e) {
       emit(ChatRoomsFailure(e.message));
       await _authCubit.logout();
@@ -246,7 +243,14 @@ class ChatRoomsCubit extends Cubit<ChatRoomsState> {
       await load();
       final stateNow = state;
       if (stateNow is ChatRoomsLoaded) {
-        emit(stateNow.copyWith(actionBusy: false, query: '', searchRooms: const [], searchUsers: const []));
+        emit(
+          stateNow.copyWith(
+            actionBusy: false,
+            query: '',
+            searchRooms: const [],
+            searchUsers: const [],
+          ),
+        );
       }
       return room;
     } on AuthFailure catch (e) {
@@ -278,7 +282,10 @@ class ChatRoomsCubit extends Cubit<ChatRoomsState> {
 
     emit(current.copyWith(actionBusy: true, clearActionError: true));
     try {
-      final room = await _createGroupChatUseCase(title: trimmed, userIds: userIds);
+      final room = await _createGroupChatUseCase(
+        title: trimmed,
+        userIds: userIds,
+      );
       await load();
       final stateNow = state;
       if (stateNow is ChatRoomsLoaded) {
@@ -379,7 +386,9 @@ class ChatRoomsCubit extends Cubit<ChatRoomsState> {
         changed = true;
         return member.copyWith(
           isOnline: isOnline,
-          lastVisitAt: lastVisitAt.isNotEmpty ? lastVisitAt : member.lastVisitAt,
+          lastVisitAt: lastVisitAt.isNotEmpty
+              ? lastVisitAt
+              : member.lastVisitAt,
         );
       }).toList();
       return changed ? room.copyWith(members: members) : room;

@@ -5,8 +5,6 @@ class SetTaskObserversUseCase {
 
   final TaskRepository _repository;
 
-  Future<void> call({
-    required int taskId,
-    required List<int> observerIds,
-  }) => _repository.setTaskObservers(taskId: taskId, observerIds: observerIds);
+  Future<void> call({required int taskId, required List<int> observerIds}) =>
+      _repository.setTaskObservers(taskId: taskId, observerIds: observerIds);
 }

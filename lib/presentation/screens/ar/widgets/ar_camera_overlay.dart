@@ -92,7 +92,11 @@ class ArCameraOverlay extends StatelessWidget {
         Positioned(
           left: (hit.x.clamp(24, size.width - 24)) - 48,
           top: 72,
-          child: _MarkerBubble(item: item, occluded: true, axes: selected?.object.ref == item.object.ref),
+          child: _MarkerBubble(
+            item: item,
+            occluded: true,
+            axes: selected?.object.ref == item.object.ref,
+          ),
         ),
       ];
     }
@@ -103,7 +107,9 @@ class ArCameraOverlay extends StatelessWidget {
         child: _MarkerBubble(
           item: item,
           occluded: hit.behind,
-          axes: selected?.object.ref == item.object.ref && item.object.coveredInside,
+          axes:
+              selected?.object.ref == item.object.ref &&
+              item.object.coveredInside,
         ),
       ),
     ];
@@ -137,7 +143,11 @@ class ArCameraOverlay extends StatelessWidget {
               const Icon(Icons.blur_on, color: Colors.white, size: 20),
               Text(
                 'Призрак ${draft.plane}',
-                style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               Text(
                 draft.xyzLabel,
@@ -198,8 +208,8 @@ class _CableLinePainter extends CustomPainter {
       final paint = Paint()
         ..color = color.withValues(alpha: isCoverage ? 0.45 : 0.85)
         ..strokeWidth = isCoverage
-          ? 2
-          : object.subtitle.contains('план')
+            ? 2
+            : object.subtitle.contains('план')
             ? 2
             : 3
         ..style = PaintingStyle.stroke;
@@ -250,8 +260,8 @@ class _CableLinePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _CableLinePainter oldDelegate) {
     return oldDelegate.nearby != nearby ||
-      oldDelegate.polygons != polygons ||
-      oldDelegate.pose != pose;
+        oldDelegate.polygons != polygons ||
+        oldDelegate.pose != pose;
   }
 }
 
@@ -319,8 +329,8 @@ class _MarkerBubble extends StatelessWidget {
             ),
             Text(
               item.object.coveredInside
-                ? item.object.localXyzLabel
-                : item.object.canEnterInside && item.object.coveredCount > 0
+                  ? item.object.localXyzLabel
+                  : item.object.canEnterInside && item.object.coveredCount > 0
                   ? 'внутри ${item.object.coveredCount} ${GeoMath.formatDistance(item.distanceMeters)}'
                   : GeoMath.formatDistance(item.distanceMeters),
               style: const TextStyle(color: Colors.white70, fontSize: 10),
@@ -333,7 +343,11 @@ class _MarkerBubble extends StatelessWidget {
             if (item.isCluster)
               Text(
                 '*${item.clusterSize}',
-                style: TextStyle(color: _color, fontSize: 11, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                  color: _color,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
           ],
         ),

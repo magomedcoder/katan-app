@@ -54,17 +54,21 @@ class AiChatScreen extends StatelessWidget {
         getAiChatSessionsUseCase: getIt<GetAiChatSessionsUseCase>(),
         createAiChatSessionUseCase: getIt<CreateAiChatSessionUseCase>(),
         deleteAiChatSessionUseCase: getIt<DeleteAiChatSessionUseCase>(),
-        updateAiChatSessionTitleUseCase: getIt<UpdateAiChatSessionTitleUseCase>(),
+        updateAiChatSessionTitleUseCase:
+            getIt<UpdateAiChatSessionTitleUseCase>(),
         forkAiChatSessionUseCase: getIt<ForkAiChatSessionUseCase>(),
         putAiChatSessionFileUseCase: getIt<PutAiChatSessionFileUseCase>(),
         getAiChatSessionFileUseCase: getIt<GetAiChatSessionFileUseCase>(),
         sendAiChatMessageUseCase: getIt<SendAiChatMessageUseCase>(),
-        regenerateAiChatAssistantUseCase: getIt<RegenerateAiChatAssistantUseCase>(),
+        regenerateAiChatAssistantUseCase:
+            getIt<RegenerateAiChatAssistantUseCase>(),
         continueAiChatAssistantUseCase: getIt<ContinueAiChatAssistantUseCase>(),
         editAiChatUserMessageUseCase: getIt<EditAiChatUserMessageUseCase>(),
-        getAiChatMessagesAtVersionUseCase: getIt<GetAiChatMessagesAtVersionUseCase>(),
+        getAiChatMessagesAtVersionUseCase:
+            getIt<GetAiChatMessagesAtVersionUseCase>(),
         getAiChatMessagesUseCase: getIt<GetAiChatMessagesUseCase>(),
-        listAiChatAssistantRegenerationsUseCase: getIt<ListAiChatAssistantRegenerationsUseCase>(),
+        listAiChatAssistantRegenerationsUseCase:
+            getIt<ListAiChatAssistantRegenerationsUseCase>(),
         authCubit: context.read<AuthCubit>(),
         initialMapContext: initialMapContext,
       )..bootstrap(),
@@ -112,8 +116,12 @@ class _AiChatViewState extends State<_AiChatView> {
       return;
     }
 
-    final allowed = status.imageUploadAvailable ? aiChatAttachmentExtensions : aiChatDocumentExtensions;
-    final extensions = allowed.map((ext) => ext.startsWith('.') ? ext.substring(1) : ext).toList();
+    final allowed = status.imageUploadAvailable
+        ? aiChatAttachmentExtensions
+        : aiChatDocumentExtensions;
+    final extensions = allowed
+        .map((ext) => ext.startsWith('.') ? ext.substring(1) : ext)
+        .toList();
 
     final files = await FilePicker.pickFiles(
       type: FileType.custom,
@@ -133,7 +141,9 @@ class _AiChatViewState extends State<_AiChatView> {
           return;
         }
 
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Не удалось прочитать ${file.name}')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Не удалось прочитать ${file.name}')),
+        );
         continue;
       }
       if (bytes.isEmpty) {
@@ -141,13 +151,12 @@ class _AiChatViewState extends State<_AiChatView> {
           return;
         }
 
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Не удалось прочитать ${file.name}')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Не удалось прочитать ${file.name}')),
+        );
         continue;
       }
-      await cubit.uploadAttachment(
-          filename: file.name,
-          content: bytes
-      );
+      await cubit.uploadAttachment(filename: file.name, content: bytes);
     }
   }
 
@@ -297,9 +306,8 @@ class _AiChatViewState extends State<_AiChatView> {
       taskTitle: taskTitle,
     );
     if (ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Сохранено в задачу')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Сохранено в задачу')));
     }
   }
 
@@ -324,16 +332,14 @@ class _AiChatViewState extends State<_AiChatView> {
 
   List<_ComposerChip> _composerChips(AiChatStatus status) {
     return [
-      ...status.proactiveChips.map((chip) => _ComposerChip(
-          label: chip.label,
-          text: chip.prompt,
-      )),
+      ...status.proactiveChips.map(
+        (chip) => _ComposerChip(label: chip.label, text: chip.prompt),
+      ),
       ...status.quickPrompts
           .where((prompt) => !isInternalQuickPromptId(prompt.id))
-          .map((prompt) => _ComposerChip(
-              label: prompt.label,
-              text: prompt.text,
-          )),
+          .map(
+            (prompt) => _ComposerChip(label: prompt.label, text: prompt.text),
+          ),
     ];
   }
 
@@ -341,15 +347,23 @@ class _AiChatViewState extends State<_AiChatView> {
   Widget build(BuildContext context) {
     return BlocConsumer<AiChatCubit, AiChatState>(
       listenWhen: (prev, next) {
-        if (next is AiChatReady && next.actionError != null && (prev is! AiChatReady || prev.actionError != next.actionError)) {
+        if (next is AiChatReady &&
+            next.actionError != null &&
+            (prev is! AiChatReady || prev.actionError != next.actionError)) {
           return true;
         }
 
-        if (next is AiChatReady && prev is AiChatReady && next.messages.length != prev.messages.length) {
+        if (next is AiChatReady &&
+            prev is AiChatReady &&
+            next.messages.length != prev.messages.length) {
           return true;
         }
 
-        if (next is AiChatReady && prev is AiChatReady && next.streaming && next.messages.isNotEmpty && next.messages.last.content != prev.messages.last.content) {
+        if (next is AiChatReady &&
+            prev is AiChatReady &&
+            next.streaming &&
+            next.messages.isNotEmpty &&
+            next.messages.last.content != prev.messages.last.content) {
           return true;
         }
 
@@ -381,10 +395,7 @@ class _AiChatViewState extends State<_AiChatView> {
               automaticallyImplyLeading: widget.showCloseButton,
               title: const Text('AI-чат'),
             ),
-            body: EmptyState(
-              icon: Icons.smart_toy_outlined,
-              message: message,
-            ),
+            body: EmptyState(icon: Icons.smart_toy_outlined, message: message),
           ),
           AiChatFailure(:final message) => Scaffold(
             appBar: AppBar(
@@ -406,253 +417,318 @@ class _AiChatViewState extends State<_AiChatView> {
             :final streaming,
             :final loadingMessages,
             :final status,
-          ) => Scaffold(
-            appBar: AppBar(
-              automaticallyImplyLeading: widget.showCloseButton,
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    selectedSession?.title.isNotEmpty == true
-                      ? selectedSession!.title
-                      : 'AI-чат',
-                  ),
-                  if (mapContext != null)
+          ) =>
+            Scaffold(
+              appBar: AppBar(
+                automaticallyImplyLeading: widget.showCloseButton,
+                title: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      mapContext.title.isNotEmpty ? mapContext.title : '${mapContext.kind} #${mapContext.objectId}',
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                      selectedSession?.title.isNotEmpty == true
+                          ? selectedSession!.title
+                          : 'AI-чат',
                     ),
+                    if (mapContext != null)
+                      Text(
+                        mapContext.title.isNotEmpty
+                            ? mapContext.title
+                            : '${mapContext.kind} #${mapContext.objectId}',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                  ],
+                ),
+                actions: [
+                  IconButton(
+                    tooltip: 'Сессии',
+                    onPressed: streaming ? null : _openSessionsSheet,
+                    icon: const Icon(Icons.forum_outlined),
+                  ),
+                  IconButton(
+                    tooltip: 'Новая сессия',
+                    onPressed: streaming
+                        ? null
+                        : () => context.read<AiChatCubit>().createSession(),
+                    icon: const Icon(Icons.add),
+                  ),
+                  IconButton(
+                    tooltip: 'Обновить',
+                    onPressed: streaming
+                        ? null
+                        : () => context.read<AiChatCubit>().bootstrap(),
+                    icon: const Icon(Icons.refresh),
+                  ),
                 ],
               ),
-              actions: [
-                IconButton(
-                  tooltip: 'Сессии',
-                  onPressed: streaming ? null : _openSessionsSheet,
-                  icon: const Icon(Icons.forum_outlined),
-                ),
-                IconButton(
-                  tooltip: 'Новая сессия',
-                  onPressed: streaming
-                    ? null
-                    : () => context.read<AiChatCubit>().createSession(),
-                  icon: const Icon(Icons.add),
-                ),
-                IconButton(
-                  tooltip: 'Обновить',
-                  onPressed: streaming
-                    ? null
-                    : () => context.read<AiChatCubit>().bootstrap(),
-                  icon: const Icon(Icons.refresh),
-                ),
-              ],
-            ),
-            body: Column(
-              children: [
-                if (status.mcpAvailable || status.integrationsAvailable)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-                    child: Wrap(
-                      spacing: 6,
-                      runSpacing: 4,
-                      children: [
-                        if (status.mcpAvailable)
-                          const Chip(
-                            visualDensity: VisualDensity.compact,
-                            label: Text('MCP'),
-                            avatar: Icon(Icons.extension, size: 16),
-                          ),
-                        if (status.integrationsAvailable)
-                          const Chip(
-                            visualDensity: VisualDensity.compact,
-                            label: Text('Интеграции'),
-                            avatar: Icon(Icons.hub_outlined, size: 16),
-                          ),
-                      ],
+              body: Column(
+                children: [
+                  if (status.mcpAvailable || status.integrationsAvailable)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                      child: Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: [
+                          if (status.mcpAvailable)
+                            const Chip(
+                              visualDensity: VisualDensity.compact,
+                              label: Text('MCP'),
+                              avatar: Icon(Icons.extension, size: 16),
+                            ),
+                          if (status.integrationsAvailable)
+                            const Chip(
+                              visualDensity: VisualDensity.compact,
+                              label: Text('Интеграции'),
+                              avatar: Icon(Icons.hub_outlined, size: 16),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                if (sessions.isEmpty)
-                  const Expanded(
-                    child: EmptyState(
-                      icon: Icons.chat_bubble_outline,
-                      message: 'Создайте сессию, чтобы начать диалог',
+                  if (sessions.isEmpty)
+                    const Expanded(
+                      child: EmptyState(
+                        icon: Icons.chat_bubble_outline,
+                        message: 'Создайте сессию, чтобы начать диалог',
+                      ),
+                    )
+                  else if (loadingMessages)
+                    const Expanded(
+                      child: Center(child: CircularProgressIndicator()),
+                    )
+                  else
+                    Expanded(
+                      child: messages.isEmpty
+                          ? EmptyState(
+                              icon: Icons.smart_toy_outlined,
+                              message: 'Напишите сообщение AI',
+                            )
+                          : ListView.builder(
+                              controller: _scrollController,
+                              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+                              itemCount: messages.length,
+                              itemBuilder: (context, index) {
+                                final message = messages[index];
+                                final lastAssistant = messages.lastWhere(
+                                  (m) => m.isAssistant,
+                                  orElse: () => message,
+                                );
+                                final isLastAssistant =
+                                    message.isAssistant &&
+                                    message.id == lastAssistant.id;
+                                return _MessageBubble(
+                                  key: ValueKey('ai-msg-$index-${message.id}'),
+                                  message: message,
+                                  isLastAssistant: isLastAssistant,
+                                  onRegenerate:
+                                      isLastAssistant &&
+                                          !streaming &&
+                                          message.id > 0
+                                      ? () => context
+                                            .read<AiChatCubit>()
+                                            .regenerateAssistant()
+                                      : null,
+                                  onContinue:
+                                      isLastAssistant &&
+                                          !streaming &&
+                                          message.id > 0 &&
+                                          (message.continueOffered ||
+                                              message.content.trim().isNotEmpty)
+                                      ? () => context
+                                            .read<AiChatCubit>()
+                                            .continueAssistant()
+                                      : null,
+                                  onEdit:
+                                      message.isUser &&
+                                          !streaming &&
+                                          message.id > 0
+                                      ? () => _editUserMessage(message)
+                                      : null,
+                                  onVersionPrev:
+                                      isLastAssistant &&
+                                          !streaming &&
+                                          message.versionIndex > 0
+                                      ? () => context
+                                            .read<AiChatCubit>()
+                                            .shiftAssistantVersion(
+                                              message.id,
+                                              -1,
+                                            )
+                                      : null,
+                                  onVersionNext:
+                                      isLastAssistant &&
+                                          !streaming &&
+                                          message.versionIndex <
+                                              message.versionCount - 1
+                                      ? () => context
+                                            .read<AiChatCubit>()
+                                            .shiftAssistantVersion(
+                                              message.id,
+                                              1,
+                                            )
+                                      : null,
+                                  onInsertToTask:
+                                      message.isAssistant &&
+                                          !message.isStreaming &&
+                                          message.content.trim().isNotEmpty &&
+                                          mapContext?.kind == 'task' &&
+                                          (mapContext?.objectId ?? 0) > 0
+                                      ? () => _insertToTask(
+                                          content: message.content,
+                                          taskId: mapContext!.objectId,
+                                          taskTitle: mapContext.title,
+                                        )
+                                      : null,
+                                  onCreateTask:
+                                      message.isAssistant &&
+                                          !message.isStreaming &&
+                                          message.content.trim().isNotEmpty
+                                      ? () => _createTaskDraft(
+                                          content: message.content,
+                                          mapContext: mapContext,
+                                        )
+                                      : null,
+                                  onOpenAttachment:
+                                      message.attachmentFileId != null &&
+                                          (message.attachmentFileId ?? 0) > 0
+                                      ? () => _openSessionFile(message)
+                                      : null,
+                                );
+                              },
+                            ),
                     ),
-                  )
-                else if (loadingMessages)
-                  const Expanded(child: Center(child: CircularProgressIndicator()))
-                else
-                  Expanded(
-                    child: messages.isEmpty
-                      ? EmptyState(
-                        icon: Icons.smart_toy_outlined,
-                        message: 'Напишите сообщение AI',
-                      )
-                      : ListView.builder(
-                        controller: _scrollController,
-                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                        itemCount: messages.length,
+                  if (_composerChips(status).isNotEmpty && !streaming)
+                    SizedBox(
+                      height: 44,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        itemCount: _composerChips(status).length,
+                        separatorBuilder: (_, index) =>
+                            const SizedBox(width: 8),
                         itemBuilder: (context, index) {
-                          final message = messages[index];
-                          final lastAssistant = messages.lastWhere((m) => m.isAssistant, orElse: () => message);
-                          final isLastAssistant = message.isAssistant && message.id == lastAssistant.id;
-                          return _MessageBubble(
-                            key: ValueKey('ai-msg-$index-${message.id}'),
-                            message: message,
-                            isLastAssistant: isLastAssistant,
-                            onRegenerate: isLastAssistant && !streaming && message.id > 0
-                              ? () => context.read<AiChatCubit>().regenerateAssistant()
-                              : null,
-                            onContinue: isLastAssistant && !streaming && message.id > 0 && (message.continueOffered || message.content.trim().isNotEmpty)
-                              ? () => context.read<AiChatCubit>().continueAssistant()
-                              : null,
-                            onEdit: message.isUser && !streaming && message.id > 0
-                              ? () => _editUserMessage(message)
-                              : null,
-                            onVersionPrev: isLastAssistant && !streaming && message.versionIndex > 0
-                              ? () => context.read<AiChatCubit>().shiftAssistantVersion(message.id, -1)
-                              : null,
-                            onVersionNext: isLastAssistant && !streaming && message.versionIndex < message.versionCount - 1
-                              ? () => context.read<AiChatCubit>().shiftAssistantVersion(message.id, 1)
-                              : null,
-                            onInsertToTask: message.isAssistant && !message.isStreaming && message.content.trim().isNotEmpty && mapContext?.kind == 'task' && (mapContext?.objectId ?? 0) > 0
-                              ? () => _insertToTask(
-                                content: message.content,
-                                taskId: mapContext!.objectId,
-                                taskTitle: mapContext.title,
-                              )
-                              : null,
-                            onCreateTask: message.isAssistant && !message.isStreaming && message.content.trim().isNotEmpty
-                              ? () => _createTaskDraft(content: message.content, mapContext: mapContext)
-                              : null,
-                            onOpenAttachment: message.attachmentFileId != null && (message.attachmentFileId ?? 0) > 0
-                              ? () => _openSessionFile(message)
-                              : null,
+                          final chip = _composerChips(status)[index];
+                          return ActionChip(
+                            label: Text(chip.label),
+                            onPressed: () {
+                              context.read<AiChatCubit>().sendMessage(
+                                chip.text,
+                              );
+                            },
                           );
                         },
                       ),
-                  ),
-                if (_composerChips(status).isNotEmpty && !streaming)
-                  SizedBox(
-                    height: 44,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      itemCount: _composerChips(status).length,
-                      separatorBuilder: (_, index) => const SizedBox(width: 8),
-                      itemBuilder: (context, index) {
-                        final chip = _composerChips(status)[index];
-                        return ActionChip(
-                          label: Text(chip.label),
-                          onPressed: () {
-                            context.read<AiChatCubit>().sendMessage(chip.text);
-                          },
-                        );
-                      },
                     ),
-                  ),
-                if (shouldShowWriteConfirmBar(
-                  messages: messages,
-                  streaming: streaming,
-                  status: status,
-                ))
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
-                    child: _WriteConfirmBar(
-                      enabled: !streaming && !uploadingAttachment,
-                      onApply: () => context.read<AiChatCubit>().sendMessage(
-                        writeConfirmPromptText(
-                          status: status,
-                          id: writeConfirmApplyPromptId,
+                  if (shouldShowWriteConfirmBar(
+                    messages: messages,
+                    streaming: streaming,
+                    status: status,
+                  ))
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+                      child: _WriteConfirmBar(
+                        enabled: !streaming && !uploadingAttachment,
+                        onApply: () => context.read<AiChatCubit>().sendMessage(
+                          writeConfirmPromptText(
+                            status: status,
+                            id: writeConfirmApplyPromptId,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                if (pendingAttachments.isNotEmpty || uploadingAttachment)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        ...pendingAttachments.map(
-                          (item) => InputChip(
-                            avatar: Icon(
-                              isAiChatImageFileName(item.name)
-                                ? Icons.image_outlined
-                                : Icons.attach_file,
-                              size: 16,
-                            ),
-                            label: Text(item.name),
-                            onDeleted: streaming
-                              ? null
-                              : () => context.read<AiChatCubit>().removePendingAttachment(item.fileId),
-                          ),
-                        ),
-                        if (uploadingAttachment)
-                          const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          ),
-                      ],
-                    ),
-                  ),
-                SafeArea(
-                  top: false,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        if (status.attachmentsAvailable && !streaming)
-                          IconButton(
-                            tooltip: 'Прикрепить файл',
-                            onPressed: uploadingAttachment
-                              ? null
-                              : () => _pickAttachments(status),
-                            icon: const Icon(Icons.attach_file),
-                          ),
-                        Expanded(
-                          child: TextField(
-                            controller: _composerController,
-                            enabled: !streaming,
-                            minLines: 1,
-                            maxLines: 5,
-                            textInputAction: TextInputAction.newline,
-                            decoration: const InputDecoration(
-                              hintText: 'Сообщение ...',
-                              border: OutlineInputBorder(),
+                  if (pendingAttachments.isNotEmpty || uploadingAttachment)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          ...pendingAttachments.map(
+                            (item) => InputChip(
+                              avatar: Icon(
+                                isAiChatImageFileName(item.name)
+                                    ? Icons.image_outlined
+                                    : Icons.attach_file,
+                                size: 16,
+                              ),
+                              label: Text(item.name),
+                              onDeleted: streaming
+                                  ? null
+                                  : () => context
+                                        .read<AiChatCubit>()
+                                        .removePendingAttachment(item.fileId),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        if (streaming)
-                          IconButton.filled(
-                            tooltip: 'Остановить',
-                            onPressed: () => context.read<AiChatCubit>().stopStreaming(),
-                            icon: const Icon(Icons.stop),
-                          )
-                        else
-                          IconButton.filled(
-                            tooltip: 'Отправить',
-                            onPressed: uploadingAttachment
-                              ? null
-                              : () async {
-                                final text = _composerController.text;
-                                await context.read<AiChatCubit>().sendMessage(text);
-                                if (mounted) {
-                                  _composerController.clear();
-                                }
-                              },
-                            icon: const Icon(Icons.send),
+                          if (uploadingAttachment)
+                            const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                        ],
+                      ),
+                    ),
+                  SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          if (status.attachmentsAvailable && !streaming)
+                            IconButton(
+                              tooltip: 'Прикрепить файл',
+                              onPressed: uploadingAttachment
+                                  ? null
+                                  : () => _pickAttachments(status),
+                              icon: const Icon(Icons.attach_file),
+                            ),
+                          Expanded(
+                            child: TextField(
+                              controller: _composerController,
+                              enabled: !streaming,
+                              minLines: 1,
+                              maxLines: 5,
+                              textInputAction: TextInputAction.newline,
+                              decoration: const InputDecoration(
+                                hintText: 'Сообщение ...',
+                                border: OutlineInputBorder(),
+                              ),
+                            ),
                           ),
-                      ],
+                          const SizedBox(width: 8),
+                          if (streaming)
+                            IconButton.filled(
+                              tooltip: 'Остановить',
+                              onPressed: () =>
+                                  context.read<AiChatCubit>().stopStreaming(),
+                              icon: const Icon(Icons.stop),
+                            )
+                          else
+                            IconButton.filled(
+                              tooltip: 'Отправить',
+                              onPressed: uploadingAttachment
+                                  ? null
+                                  : () async {
+                                      final text = _composerController.text;
+                                      await context
+                                          .read<AiChatCubit>()
+                                          .sendMessage(text);
+                                      if (mounted) {
+                                        _composerController.clear();
+                                      }
+                                    },
+                              icon: const Icon(Icons.send),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
         };
       },
     );
@@ -660,10 +736,7 @@ class _AiChatViewState extends State<_AiChatView> {
 }
 
 class _ComposerChip {
-  const _ComposerChip({
-    required this.label,
-    required this.text,
-  });
+  const _ComposerChip({required this.label, required this.text});
 
   final String label;
   final String text;
@@ -797,33 +870,41 @@ class _SessionsPage extends StatelessWidget {
           children: [
             Expanded(
               child: sessions.isEmpty
-                ? const EmptyState(
-                  icon: Icons.forum_outlined,
-                  message: 'Сессий пока нет',
-                )
-                : ListView.builder(
-                  itemCount: sessions.length,
-                  itemBuilder: (context, index) {
-                    final session = sessions[index];
-                    final selected = session.id == selectedSessionId;
-                    return ListTile(
-                      selected: selected,
-                      title: Text(session.title.isEmpty ? 'Сессия #${session.id}' : session.title),
-                      subtitle: Text(formatDateTime(session.updatedAt)),
-                      onTap: streaming
-                        ? null
-                        : () {
-                          context.read<AiChatCubit>().selectSession(session.id);
-                          Navigator.pop(context);
-                        },
-                      trailing: IconButton(
-                        tooltip: 'Действия',
-                        onPressed: streaming ? null : () => _showActions(context, session),
-                        icon: const Icon(Icons.more_vert),
-                      ),
-                    );
-                  },
-                ),
+                  ? const EmptyState(
+                      icon: Icons.forum_outlined,
+                      message: 'Сессий пока нет',
+                    )
+                  : ListView.builder(
+                      itemCount: sessions.length,
+                      itemBuilder: (context, index) {
+                        final session = sessions[index];
+                        final selected = session.id == selectedSessionId;
+                        return ListTile(
+                          selected: selected,
+                          title: Text(
+                            session.title.isEmpty
+                                ? 'Сессия #${session.id}'
+                                : session.title,
+                          ),
+                          subtitle: Text(formatDateTime(session.updatedAt)),
+                          onTap: streaming
+                              ? null
+                              : () {
+                                  context.read<AiChatCubit>().selectSession(
+                                    session.id,
+                                  );
+                                  Navigator.pop(context);
+                                },
+                          trailing: IconButton(
+                            tooltip: 'Действия',
+                            onPressed: streaming
+                                ? null
+                                : () => _showActions(context, session),
+                            icon: const Icon(Icons.more_vert),
+                          ),
+                        );
+                      },
+                    ),
             ),
           ],
         );
@@ -863,18 +944,22 @@ class _MessageBubble extends StatelessWidget {
     final theme = Theme.of(context);
     final isUser = message.isUser;
     final align = isUser ? CrossAxisAlignment.end : CrossAxisAlignment.start;
-    final bg = isUser ? theme.colorScheme.primaryContainer : theme.colorScheme.surfaceContainerHighest;
-    final fg = isUser ? theme.colorScheme.onPrimaryContainer : theme.colorScheme.onSurface;
+    final bg = isUser
+        ? theme.colorScheme.primaryContainer
+        : theme.colorScheme.surfaceContainerHighest;
+    final fg = isUser
+        ? theme.colorScheme.onPrimaryContainer
+        : theme.colorScheme.onSurface;
     final showVersions = isLastAssistant && message.versionCount > 1;
-    final showActions = !message.isStreaming && (
-      onEdit != null ||
-      onRegenerate != null ||
-      onContinue != null ||
-      onInsertToTask != null ||
-      onCreateTask != null ||
-      showVersions ||
-      message.content.isNotEmpty
-    );
+    final showActions =
+        !message.isStreaming &&
+        (onEdit != null ||
+            onRegenerate != null ||
+            onContinue != null ||
+            onInsertToTask != null ||
+            onCreateTask != null ||
+            showVersions ||
+            message.content.isNotEmpty);
     final displayToolSteps = toolStepsForDisplay(message);
 
     return Padding(
@@ -899,7 +984,8 @@ class _MessageBubble extends StatelessWidget {
                   style: theme.textTheme.labelSmall?.copyWith(color: fg),
                 ),
                 const SizedBox(height: 4),
-                if (message.attachmentName != null && message.attachmentName!.isNotEmpty)
+                if (message.attachmentName != null &&
+                    message.attachmentName!.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: InkWell(
@@ -909,8 +995,8 @@ class _MessageBubble extends StatelessWidget {
                         children: [
                           Icon(
                             isAiChatImageFileName(message.attachmentName!)
-                              ? Icons.image_outlined
-                              : Icons.attach_file,
+                                ? Icons.image_outlined
+                                : Icons.attach_file,
                             size: 16,
                             color: fg,
                           ),
@@ -921,8 +1007,8 @@ class _MessageBubble extends StatelessWidget {
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: fg,
                                 decoration: onOpenAttachment != null
-                                  ? TextDecoration.underline
-                                  : null,
+                                    ? TextDecoration.underline
+                                    : null,
                               ),
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -947,7 +1033,9 @@ class _MessageBubble extends StatelessWidget {
                 else ...[
                   if (message.content.isNotEmpty || message.isStreaming)
                     MarkdownBody(
-                      data: message.content.isEmpty && message.isStreaming ? '...' : message.content,
+                      data: message.content.isEmpty && message.isStreaming
+                          ? '...'
+                          : message.content,
                       styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
                         p: theme.textTheme.bodyMedium?.copyWith(color: fg),
                       ),
@@ -1030,7 +1118,9 @@ class _MessageBubble extends StatelessWidget {
                       visualDensity: VisualDensity.compact,
                       tooltip: 'Копировать',
                       onPressed: () async {
-                        await Clipboard.setData(ClipboardData(text: message.content));
+                        await Clipboard.setData(
+                          ClipboardData(text: message.content),
+                        );
                         if (context.mounted) {
                           ScaffoldMessenger.of(context)
                             ..hideCurrentSnackBar()
@@ -1051,10 +1141,7 @@ class _MessageBubble extends StatelessWidget {
 }
 
 class _ToolStepsPanel extends StatefulWidget {
-  const _ToolStepsPanel({
-    required this.steps,
-    required this.streaming,
-  });
+  const _ToolStepsPanel({required this.steps, required this.streaming});
 
   final List<AiChatProcessStep> steps;
   final bool streaming;
@@ -1080,7 +1167,8 @@ class _ToolStepsPanelState extends State<_ToolStepsPanel> {
     return steps.where((step) {
       final raw = step.status.trim();
       final status = normalizeAiChatToolStepStatus(raw);
-      return status == AiChatToolStepStatus.running || (streaming && raw.isEmpty);
+      return status == AiChatToolStepStatus.running ||
+          (streaming && raw.isEmpty);
     }).length;
   }
 
@@ -1104,7 +1192,9 @@ class _ToolStepsPanelState extends State<_ToolStepsPanel> {
     final headerLabel = activeCount > 0
         ? 'Выполняется $activeCount ${pluralAiChatTools(activeCount)}'
         : 'Инструменты ${visible.length}';
-    final toggleLabel = _panelOpen ? 'Свернуть' : 'Развернуть ${visible.length}';
+    final toggleLabel = _panelOpen
+        ? 'Свернуть'
+        : 'Развернуть ${visible.length}';
 
     return Container(
       width: double.infinity,
@@ -1168,12 +1258,12 @@ class _ToolStepsPanelState extends State<_ToolStepsPanel> {
     return InkWell(
       onTap: hasDetails
           ? () => setState(() {
-                if (open) {
-                  _openStepKeys.remove(key);
-                } else {
-                  _openStepKeys.add(key);
-                }
-              })
+              if (open) {
+                _openStepKeys.remove(key);
+              } else {
+                _openStepKeys.add(key);
+              }
+            })
           : null,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -1205,7 +1295,9 @@ class _ToolStepsPanelState extends State<_ToolStepsPanel> {
                   ),
                   Text(
                     aiChatToolStepTitle(step.displayName),
-                    style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   if (open && hasDetails) ...[
                     if (step.summary.trim().isNotEmpty)
@@ -1224,11 +1316,17 @@ class _ToolStepsPanelState extends State<_ToolStepsPanel> {
                         padding: const EdgeInsets.only(top: 4),
                         child: Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 6,
+                          ),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: theme.colorScheme.outlineVariant),
-                            color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+                            border: Border.all(
+                              color: theme.colorScheme.outlineVariant,
+                            ),
+                            color: theme.colorScheme.surfaceContainerHighest
+                                .withValues(alpha: 0.35),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1241,15 +1339,19 @@ class _ToolStepsPanelState extends State<_ToolStepsPanel> {
                                       children: [
                                         TextSpan(
                                           text: '${field.label}: ',
-                                          style: theme.textTheme.labelSmall?.copyWith(
-                                            color: theme.colorScheme.outline,
-                                          ),
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                                color:
+                                                    theme.colorScheme.outline,
+                                              ),
                                         ),
                                         TextSpan(
                                           text: field.value,
-                                          style: theme.textTheme.labelSmall?.copyWith(
-                                            color: theme.colorScheme.onSurface,
-                                          ),
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                                color:
+                                                    theme.colorScheme.onSurface,
+                                              ),
                                         ),
                                       ],
                                     ),
@@ -1279,7 +1381,9 @@ class _ToolStepsPanelState extends State<_ToolStepsPanel> {
                   ),
                 Text(
                   aiChatToolStatusLabel(status),
-                  style: theme.textTheme.labelSmall?.copyWith(color: statusColor),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: statusColor,
+                  ),
                 ),
                 const SizedBox(width: 4),
                 if (status == AiChatToolStepStatus.running)
@@ -1293,7 +1397,9 @@ class _ToolStepsPanelState extends State<_ToolStepsPanel> {
                   )
                 else
                   Icon(
-                    status == AiChatToolStepStatus.error ? Icons.cancel_outlined : Icons.check_circle_outline,
+                    status == AiChatToolStepStatus.error
+                        ? Icons.cancel_outlined
+                        : Icons.check_circle_outline,
                     size: 14,
                     color: statusColor,
                   ),
@@ -1304,14 +1410,10 @@ class _ToolStepsPanelState extends State<_ToolStepsPanel> {
       ),
     );
   }
-
 }
 
 class _WriteConfirmBar extends StatelessWidget {
-  const _WriteConfirmBar({
-    required this.enabled,
-    required this.onApply,
-  });
+  const _WriteConfirmBar({required this.enabled, required this.onApply});
 
   final bool enabled;
   final VoidCallback onApply;
@@ -1389,7 +1491,10 @@ class _WriteDiffCard extends StatelessWidget {
                       ),
                       if (table.dryRun)
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.amber.shade100,
                             borderRadius: BorderRadius.circular(6),
@@ -1412,12 +1517,29 @@ class _WriteDiffCard extends StatelessWidget {
                     dataRowMaxHeight: 44,
                     columnSpacing: 16,
                     horizontalMargin: 10,
-                    columns: table.columns.map((col) => DataColumn(
-                        label: Text(col, style: theme.textTheme.labelSmall),
-                    )).toList(),
-                    rows: table.rows.map((row) => DataRow(
-                      cells: table.columns.map((col) => DataCell(Text(row[col] ?? '-', style: theme.textTheme.bodySmall))).toList(),
-                    )).toList(),
+                    columns: table.columns
+                        .map(
+                          (col) => DataColumn(
+                            label: Text(col, style: theme.textTheme.labelSmall),
+                          ),
+                        )
+                        .toList(),
+                    rows: table.rows
+                        .map(
+                          (row) => DataRow(
+                            cells: table.columns
+                                .map(
+                                  (col) => DataCell(
+                                    Text(
+                                      row[col] ?? '-',
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ),
+                                )
+                                .toList(),
+                          ),
+                        )
+                        .toList(),
                   ),
                 ),
               ],

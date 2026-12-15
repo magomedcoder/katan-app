@@ -77,7 +77,9 @@ class ChatRoomLoaded extends ChatRoomState {
       return '';
     }
 
-    final names = typingUsers.values.where((name) => name.trim().isNotEmpty).toList();
+    final names = typingUsers.values
+        .where((name) => name.trim().isNotEmpty)
+        .toList();
     if (names.isEmpty) {
       return 'печатает...';
     }
@@ -130,7 +132,9 @@ class ChatRoomLoaded extends ChatRoomState {
       hasMore: hasMore ?? this.hasMore,
       left: left ?? this.left,
       replyTo: clearReplyTo ? null : (replyTo ?? this.replyTo),
-      editingMessageId: clearEditing ? null : (editingMessageId ?? this.editingMessageId),
+      editingMessageId: clearEditing
+          ? null
+          : (editingMessageId ?? this.editingMessageId),
       pendingAttachments: pendingAttachments ?? this.pendingAttachments,
       typingUsers: typingUsers ?? this.typingUsers,
       actionError: clearActionError ? null : (actionError ?? this.actionError),
@@ -171,41 +175,24 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     required this.currentUsername,
     required this.canWrite,
     required this.canManage,
-    required ChatAttachmentViewUrlUseCase chatAttachmentViewUrlUseCase,
-    required ChatAttachmentDownloadUrlUseCase chatAttachmentDownloadUrlUseCase,
-    required GetChatRoomUseCase getChatRoomUseCase,
-    required ListChatMessagesUseCase listChatMessagesUseCase,
-    required SendChatMessageUseCase sendChatMessageUseCase,
-    required UploadChatAttachmentUseCase uploadChatAttachmentUseCase,
-    required RefreshChatMessageUseCase refreshChatMessageUseCase,
-    required EditChatMessageUseCase editChatMessageUseCase,
-    required DeleteChatMessageUseCase deleteChatMessageUseCase,
-    required UpdateGroupChatUseCase updateGroupChatUseCase,
-    required AddChatMembersUseCase addChatMembersUseCase,
-    required RemoveChatMemberUseCase removeChatMemberUseCase,
-    required LeaveChatRoomUseCase leaveChatRoomUseCase,
-    required SearchChatUseCase searchChatUseCase,
-    required MarkChatReadUseCase markChatReadUseCase,
-    required AccountRealtimeService realtime,
-    required AuthCubit authCubit,
-  })  : _chatAttachmentViewUrlUseCase = chatAttachmentViewUrlUseCase,
-        _chatAttachmentDownloadUrlUseCase = chatAttachmentDownloadUrlUseCase,
-        _getChatRoomUseCase = getChatRoomUseCase,
-        _listChatMessagesUseCase = listChatMessagesUseCase,
-        _sendChatMessageUseCase = sendChatMessageUseCase,
-        _uploadChatAttachmentUseCase = uploadChatAttachmentUseCase,
-        _refreshChatMessageUseCase = refreshChatMessageUseCase,
-        _editChatMessageUseCase = editChatMessageUseCase,
-        _deleteChatMessageUseCase = deleteChatMessageUseCase,
-        _updateGroupChatUseCase = updateGroupChatUseCase,
-        _addChatMembersUseCase = addChatMembersUseCase,
-        _removeChatMemberUseCase = removeChatMemberUseCase,
-        _leaveChatRoomUseCase = leaveChatRoomUseCase,
-        _searchChatUseCase = searchChatUseCase,
-        _markChatReadUseCase = markChatReadUseCase,
-        _realtime = realtime,
-        _authCubit = authCubit,
-        super(const ChatRoomInitial()) {
+    required this._chatAttachmentViewUrlUseCase,
+    required this._chatAttachmentDownloadUrlUseCase,
+    required this._getChatRoomUseCase,
+    required this._listChatMessagesUseCase,
+    required this._sendChatMessageUseCase,
+    required this._uploadChatAttachmentUseCase,
+    required this._refreshChatMessageUseCase,
+    required this._editChatMessageUseCase,
+    required this._deleteChatMessageUseCase,
+    required this._updateGroupChatUseCase,
+    required this._addChatMembersUseCase,
+    required this._removeChatMemberUseCase,
+    required this._leaveChatRoomUseCase,
+    required this._searchChatUseCase,
+    required this._markChatReadUseCase,
+    required this._realtime,
+    required this._authCubit,
+  }) : super(const ChatRoomInitial()) {
     _eventsSub = _realtime.chatEvents.listen(_onChatEvent);
   }
 
@@ -236,7 +223,8 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
   DateTime _lastTypingAt = DateTime.fromMillisecondsSinceEpoch(0);
   static const _pageLimit = 50;
 
-  String attachmentViewUrl(String fileId) => _chatAttachmentViewUrlUseCase(fileId);
+  String attachmentViewUrl(String fileId) =>
+      _chatAttachmentViewUrlUseCase(fileId);
 
   String attachmentDownloadUrl(String fileId) =>
       _chatAttachmentDownloadUrlUseCase(fileId);
@@ -253,14 +241,16 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
       _realtime.activeRoomId = roomId;
       unawaited(_realtime.emitChat(ChatEmitAction.subscribeRoom, roomId));
 
-      emit(ChatRoomLoaded(
-        room: room,
-        messages: messages,
-        currentUsername: currentUsername,
-        canWrite: canWrite,
-        canManage: canManage,
-        hasMore: messages.length >= _pageLimit,
-      ));
+      emit(
+        ChatRoomLoaded(
+          room: room,
+          messages: messages,
+          currentUsername: currentUsername,
+          canWrite: canWrite,
+          canManage: canManage,
+          hasMore: messages.length >= _pageLimit,
+        ),
+      );
 
       await _markLatestRead(messages);
     } on AuthFailure catch (e) {
@@ -275,7 +265,10 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
 
   Future<void> loadMore() async {
     final current = state;
-    if (current is! ChatRoomLoaded || current.loadingMore || !current.hasMore || current.messages.isEmpty) {
+    if (current is! ChatRoomLoaded ||
+        current.loadingMore ||
+        !current.hasMore ||
+        current.messages.isEmpty) {
       return;
     }
 
@@ -292,11 +285,13 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
       }
 
       final merged = [...older, ...stateNow.messages];
-      emit(stateNow.copyWith(
-        messages: merged,
-        loadingMore: false,
-        hasMore: older.length >= _pageLimit,
-      ));
+      emit(
+        stateNow.copyWith(
+          messages: merged,
+          loadingMore: false,
+          hasMore: older.length >= _pageLimit,
+        ),
+      );
     } on AuthFailure catch (e) {
       emit(current.copyWith(loadingMore: false, actionError: e.message));
       await _authCubit.logout();
@@ -318,23 +313,24 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
       return;
     }
 
-    emit(current.copyWith(
-      replyTo: message,
-      clearEditing: true,
-    ));
+    emit(current.copyWith(replyTo: message, clearEditing: true));
   }
 
   void startEdit(ChatMessage message) {
     final current = state;
-    if (current is! ChatRoomLoaded || !canWrite || !message.isOwn(currentUsername)) {
+    if (current is! ChatRoomLoaded ||
+        !canWrite ||
+        !message.isOwn(currentUsername)) {
       return;
     }
 
-    emit(current.copyWith(
-      editingMessageId: message.id,
-      clearReplyTo: true,
-      pendingAttachments: const [],
-    ));
+    emit(
+      current.copyWith(
+        editingMessageId: message.id,
+        clearReplyTo: true,
+        pendingAttachments: const [],
+      ),
+    );
   }
 
   void cancelEdit() {
@@ -357,11 +353,13 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
       return;
     }
 
-    emit(current.copyWith(
-      pendingAttachments: [...current.pendingAttachments, file],
-      clearEditing: true,
-      clearActionError: true,
-    ));
+    emit(
+      current.copyWith(
+        pendingAttachments: [...current.pendingAttachments, file],
+        clearEditing: true,
+        clearActionError: true,
+      ),
+    );
   }
 
   void removePendingAttachment(int index) {
@@ -425,22 +423,24 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
       }
 
       final messages = _upsertMessage(stateNow.messages, finalMessage);
-      emit(stateNow.copyWith(
-        messages: messages,
-        sending: false,
-        clearReplyTo: true,
-        pendingAttachments: const [],
-        room: stateNow.room.copyWith(
-          unreadCount: 0,
-          lastMessage: ChatRoomPreview(
-            id: finalMessage.id,
-            body: finalMessage.body,
-            userId: finalMessage.author?.id ?? 0,
-            userName: finalMessage.author?.displayName ?? '',
-            createdAt: finalMessage.createdAt,
+      emit(
+        stateNow.copyWith(
+          messages: messages,
+          sending: false,
+          clearReplyTo: true,
+          pendingAttachments: const [],
+          room: stateNow.room.copyWith(
+            unreadCount: 0,
+            lastMessage: ChatRoomPreview(
+              id: finalMessage.id,
+              body: finalMessage.body,
+              userId: finalMessage.author?.id ?? 0,
+              userName: finalMessage.author?.displayName ?? '',
+              createdAt: finalMessage.createdAt,
+            ),
           ),
         ),
-      ));
+      );
       await _markLatestRead(messages);
     } on AuthFailure catch (e) {
       emit(current.copyWith(sending: false, actionError: e.message));
@@ -465,17 +465,22 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
 
     emit(current.copyWith(sending: true, clearActionError: true));
     try {
-      final message = await _editChatMessageUseCase(messageId: messageId, body: body);
+      final message = await _editChatMessageUseCase(
+        messageId: messageId,
+        body: body,
+      );
       final stateNow = state;
       if (stateNow is! ChatRoomLoaded) {
         return;
       }
 
-      emit(stateNow.copyWith(
-        messages: _upsertMessage(stateNow.messages, message),
-        sending: false,
-        clearEditing: true,
-      ));
+      emit(
+        stateNow.copyWith(
+          messages: _upsertMessage(stateNow.messages, message),
+          sending: false,
+          clearEditing: true,
+        ),
+      );
     } on AuthFailure catch (e) {
       emit(current.copyWith(sending: false, actionError: e.message));
       await _authCubit.logout();
@@ -496,11 +501,15 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
       await _deleteChatMessageUseCase(messageId);
       final stateNow = state;
       if (stateNow is ChatRoomLoaded) {
-        emit(stateNow.copyWith(
-          messages: stateNow.messages.where((item) => item.id != messageId).toList(),
-          clearEditing: stateNow.editingMessageId == messageId,
-          clearReplyTo: stateNow.replyTo?.id == messageId,
-        ));
+        emit(
+          stateNow.copyWith(
+            messages: stateNow.messages
+                .where((item) => item.id != messageId)
+                .toList(),
+            clearEditing: stateNow.editingMessageId == messageId,
+            clearReplyTo: stateNow.replyTo?.id == messageId,
+          ),
+        );
       }
     } on AuthFailure catch (e) {
       emit(current.copyWith(actionError: e.message));
@@ -524,7 +533,10 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     }
 
     try {
-      final room = await _updateGroupChatUseCase(roomId: roomId, title: trimmed);
+      final room = await _updateGroupChatUseCase(
+        roomId: roomId,
+        title: trimmed,
+      );
       final stateNow = state;
       if (stateNow is ChatRoomLoaded) {
         emit(stateNow.copyWith(room: room));
@@ -541,12 +553,18 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
 
   Future<void> addMembers(List<int> userIds) async {
     final current = state;
-    if (current is! ChatRoomLoaded || !canManage || !current.room.isGroup || userIds.isEmpty) {
+    if (current is! ChatRoomLoaded ||
+        !canManage ||
+        !current.room.isGroup ||
+        userIds.isEmpty) {
       return;
     }
 
     try {
-      final room = await _addChatMembersUseCase(roomId: roomId, userIds: userIds);
+      final room = await _addChatMembersUseCase(
+        roomId: roomId,
+        userIds: userIds,
+      );
       final stateNow = state;
       if (stateNow is ChatRoomLoaded) {
         emit(stateNow.copyWith(room: room));
@@ -609,9 +627,10 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
   Future<List<UserRef>> searchUsers(String query) async {
     final result = await _searchChatUseCase(query: query.trim());
     final memberIds = {
-      for (final member in (state is ChatRoomLoaded
-          ? (state as ChatRoomLoaded).room.members
-          : const <ChatMember>[]))
+      for (final member
+          in (state is ChatRoomLoaded
+              ? (state as ChatRoomLoaded).room.members
+              : const <ChatMember>[]))
         member.user.id,
     };
     return result.users.where((user) => !memberIds.contains(user.id)).toList();
@@ -651,19 +670,25 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
           return;
         }
 
-        emit(current.copyWith(messages: _upsertMessage(current.messages, message)));
+        emit(
+          current.copyWith(messages: _upsertMessage(current.messages, message)),
+        );
       case ChatEventKind.messageDeleted:
         if (event.deletedRoomId != roomId || event.deletedMessageId == null) {
           return;
         }
 
-        emit(current.copyWith(
-          messages: current.messages
-              .where((item) => item.id != event.deletedMessageId)
-              .toList(),
-        ));
+        emit(
+          current.copyWith(
+            messages: current.messages
+                .where((item) => item.id != event.deletedMessageId)
+                .toList(),
+          ),
+        );
       case ChatEventKind.typing:
-        if (event.roomId != roomId || event.userId == null || event.userId! <= 0) {
+        if (event.roomId != roomId ||
+            event.userId == null ||
+            event.userId! <= 0) {
           return;
         }
 
@@ -745,7 +770,10 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     } catch (_) {}
   }
 
-  List<ChatMessage> _upsertMessage(List<ChatMessage> messages, ChatMessage message) {
+  List<ChatMessage> _upsertMessage(
+    List<ChatMessage> messages,
+    ChatMessage message,
+  ) {
     final index = messages.indexWhere((item) => item.id == message.id);
     if (index < 0) {
       return [...messages, message];
@@ -762,10 +790,7 @@ class ChatRoomCubit extends Cubit<ChatRoomState> {
     }
 
     try {
-      await _markChatReadUseCase(
-        roomId: roomId,
-        messageId: messages.last.id,
-      );
+      await _markChatReadUseCase(roomId: roomId, messageId: messages.last.id);
     } on AuthFailure {
       rethrow;
     } catch (_) {}

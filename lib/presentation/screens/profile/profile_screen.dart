@@ -86,8 +86,8 @@ class _ProfileView extends StatelessWidget {
                 const SizedBox(height: 20),
                 Text(
                   account.fullName.isEmpty
-                    ? account.username
-                    : account.fullName,
+                      ? account.username
+                      : account.fullName,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),

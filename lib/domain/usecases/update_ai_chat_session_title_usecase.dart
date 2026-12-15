@@ -6,8 +6,6 @@ class UpdateAiChatSessionTitleUseCase {
 
   final AiChatRepository _repository;
 
-  Future<AiChatSession> call({
-    required int sessionId,
-    required String title,
-  }) => _repository.updateSessionTitle(sessionId: sessionId, title: title);
+  Future<AiChatSession> call({required int sessionId, required String title}) =>
+      _repository.updateSessionTitle(sessionId: sessionId, title: title);
 }

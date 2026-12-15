@@ -155,8 +155,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               },
                               icon: Icon(
                                 _obscurePassword
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined,
                               ),
                             ),
                           ),
@@ -168,7 +168,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             return null;
                           },
                         ),
-                        if (errorMessage != null && errorMessage.isNotEmpty) ...[
+                        if (errorMessage != null &&
+                            errorMessage.isNotEmpty) ...[
                           const SizedBox(height: 16),
                           Text(
                             errorMessage,
@@ -182,14 +183,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         FilledButton(
                           onPressed: loading ? null : _submit,
                           child: loading
-                            ? const SizedBox(
-                              height: 22,
-                              width: 22,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
-                            )
-                            : const Text('Войти'),
+                              ? const SizedBox(
+                                  height: 22,
+                                  width: 22,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Text('Войти'),
                         ),
                       ],
                     ),

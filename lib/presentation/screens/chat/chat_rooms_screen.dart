@@ -12,10 +12,7 @@ import 'package:katan/presentation/widgets/empty_state.dart';
 import 'package:katan/presentation/widgets/error_view.dart';
 
 class ChatRoomsScreen extends StatelessWidget {
-  const ChatRoomsScreen({
-    super.key,
-    required this.account,
-  });
+  const ChatRoomsScreen({super.key, required this.account});
 
   final Account account;
 
@@ -55,7 +52,8 @@ class ChatRoomsScreen extends StatelessWidget {
             child: const Text('Отмена'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(context, titleController.text.trim()),
+            onPressed: () =>
+                Navigator.pop(context, titleController.text.trim()),
             child: const Text('Далее'),
           ),
         ],
@@ -102,13 +100,13 @@ class ChatRoomsScreen extends StatelessWidget {
         if (current is! ChatRoomsLoaded || current.actionError == null) {
           return false;
         }
-        return previous is! ChatRoomsLoaded || previous.actionError != current.actionError;
+        return previous is! ChatRoomsLoaded ||
+            previous.actionError != current.actionError;
       },
       listener: (context, state) {
         if (state is ChatRoomsLoaded && state.actionError != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.actionError!)),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.actionError!)));
         }
       },
       child: Scaffold(
@@ -211,29 +209,31 @@ class _RoomsBody extends StatelessWidget {
               title: room.displayTitle(account.username),
               onTap: () => onOpenRoom(room.id),
               onLeave: room.isGlobal
-                ? null
-                : () async {
-                    final ok = await showDialog<bool>(
-                      context: context,
-                      builder: (context) => AlertDialog(
-                        title: const Text('Покинуть чат?'),
-                        content: Text("Выйти из '${room.displayTitle(account.username)}'?"),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(context, false),
-                            child: const Text('Отмена'),
+                  ? null
+                  : () async {
+                      final ok = await showDialog<bool>(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: const Text('Покинуть чат?'),
+                          content: Text(
+                            "Выйти из '${room.displayTitle(account.username)}'?",
                           ),
-                          FilledButton(
-                            onPressed: () => Navigator.pop(context, true),
-                            child: const Text('Покинуть'),
-                          ),
-                        ],
-                      ),
-                    );
-                    if (ok == true && context.mounted) {
-                      await context.read<ChatRoomsCubit>().leaveRoom(room.id);
-                    }
-                  },
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context, false),
+                              child: const Text('Отмена'),
+                            ),
+                            FilledButton(
+                              onPressed: () => Navigator.pop(context, true),
+                              child: const Text('Покинуть'),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (ok == true && context.mounted) {
+                        await context.read<ChatRoomsCubit>().leaveRoom(room.id);
+                      }
+                    },
             ),
           if (state.isSearching && users.isNotEmpty) ...[
             const _SectionHeader('Люди'),
@@ -303,26 +303,22 @@ class _RoomTile extends StatelessWidget {
         return 'Медиа';
       }
 
-      final prefix = preview.userName.trim().isEmpty ? '' : '${preview.userName}: ';
+      final prefix = preview.userName.trim().isEmpty
+          ? ''
+          : '${preview.userName}: ';
       return '$prefix$body';
     }();
 
-    final online = room.isDirect &&
+    final online =
+        room.isDirect &&
         room.members.any((m) => m.isOnline && m.user.username.isNotEmpty);
 
     return ListTile(
       onTap: onTap,
       onLongPress: onLeave,
       isThreeLine: true,
-      leading: ChatAvatar(
-        label: title,
-        online: online,
-      ),
-      title: Text(
-        title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      leading: ChatAvatar(label: title, online: online),
+      title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Text(
         '${room.typeLabel()} $previewText',
         maxLines: 2,

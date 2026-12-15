@@ -53,9 +53,7 @@ class AiChatRemoteDataSource {
   }) async {
     try {
       final client = await _client();
-      final request = AiChatCreateSessionRequest(
-        title: title,
-      );
+      final request = AiChatCreateSessionRequest(title: title);
       final pbContext = toPbMapContext(mapContext);
       if (pbContext != null) {
         request.mapContext = pbContext;

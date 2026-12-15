@@ -50,10 +50,7 @@ class AppNotification extends Equatable {
 }
 
 class AppNotificationsPage extends Equatable {
-  const AppNotificationsPage({
-    required this.items,
-    required this.unreadCount
-  });
+  const AppNotificationsPage({required this.items, required this.unreadCount});
 
   final List<AppNotification> items;
   final int unreadCount;

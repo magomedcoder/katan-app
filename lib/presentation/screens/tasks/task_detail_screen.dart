@@ -106,7 +106,10 @@ class _TaskDetailViewState extends State<_TaskDetailView>
   final _commentController = TextEditingController();
   final _pendingAttachments = <({String fileName, Uint8List bytes})>[];
 
-  late final TabController _tabController = TabController(length: 5, vsync: this);
+  late final TabController _tabController = TabController(
+    length: 5,
+    vsync: this,
+  );
 
   Account? get _account => getIt<GetCachedAccountUseCase>()();
 
@@ -157,16 +160,18 @@ class _TaskDetailViewState extends State<_TaskDetailView>
       return;
     }
 
-    setState(() => _pendingAttachments.add((fileName: file.name, bytes: bytes)));
+    setState(
+      () => _pendingAttachments.add((fileName: file.name, bytes: bytes)),
+    );
   }
 
   Future<void> _openUrl(String url) async {
     final uri = Uri.parse(url);
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Не удалось открыть файл')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Не удалось открыть файл')));
     }
   }
 
@@ -175,15 +180,16 @@ class _TaskDetailViewState extends State<_TaskDetailView>
       final status = await getIt<GetAiChatStatusUseCase>()();
       if (!status.canUse || status.hideAskAiButton) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('AI-чат сейчас недоступен')));
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('AI-чат сейчас недоступен')),
+          );
         }
         return;
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString())),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
       }
       return;
     }
@@ -256,7 +262,9 @@ class _TaskDetailViewState extends State<_TaskDetailView>
     final canWrite = account?.canWriteTask ?? false;
 
     return BlocConsumer<TaskDetailCubit, TaskDetailState>(
-      listenWhen: (prev, next) => next is TaskDetailLoaded && (next.actionError != null || next.actionMessage != null),
+      listenWhen: (prev, next) =>
+          next is TaskDetailLoaded &&
+          (next.actionError != null || next.actionMessage != null),
       listener: (context, state) {
         if (state is! TaskDetailLoaded) {
           return;
@@ -264,9 +272,8 @@ class _TaskDetailViewState extends State<_TaskDetailView>
 
         final message = state.actionError ?? state.actionMessage;
         if (message != null && message.isNotEmpty) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(message)),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(message)));
         }
         context.read<TaskDetailCubit>().consumeMessages();
       },
@@ -281,12 +288,12 @@ class _TaskDetailViewState extends State<_TaskDetailView>
             body: const Center(child: Text('Задача удалена')),
           ),
           TaskDetailFailure(:final message) => Scaffold(
-              appBar: AppBar(title: const Text('Задача')),
-              body: ErrorView(
-                message: message,
-                onRetry: () => context.read<TaskDetailCubit>().load(),
-              ),
+            appBar: AppBar(title: const Text('Задача')),
+            body: ErrorView(
+              message: message,
+              onRetry: () => context.read<TaskDetailCubit>().load(),
             ),
+          ),
           TaskDetailLoaded() => _buildLoaded(
             context,
             state,
@@ -319,66 +326,70 @@ class _TaskDetailViewState extends State<_TaskDetailView>
 
     return Scaffold(
       backgroundColor: AppColors.background,
-              appBar: AppBar(
-                title: Text(task.title.isEmpty ? 'Задача' : task.title),
-                actions: [
-                  IconButton(
-                    tooltip: 'Спросить AI',
-                    onPressed: () => _askAi(task),
-                    icon: const Icon(Icons.smart_toy_outlined),
-                  ),
-            if (canEdit)
-                  IconButton(
-                tooltip: 'Изменить',
-                onPressed: () => showEditTaskSheet(
-                  context,
-                  task: task,
-                  onSubmit: ({
-                    required String title,
-                    required String description,
-                    DateTime? dueAt,
-                    int storyPoints = 0,
-                  }) => context.read<TaskDetailCubit>().updateTask(
-                    title: title,
-                    description: description,
-                    dueAt: dueAt,
-                    storyPoints: storyPoints,
+      appBar: AppBar(
+        title: Text(task.title.isEmpty ? 'Задача' : task.title),
+        actions: [
+          IconButton(
+            tooltip: 'Спросить AI',
+            onPressed: () => _askAi(task),
+            icon: const Icon(Icons.smart_toy_outlined),
+          ),
+          if (canEdit)
+            IconButton(
+              tooltip: 'Изменить',
+              onPressed: () => showEditTaskSheet(
+                context,
+                task: task,
+                onSubmit:
+                    ({
+                      required String title,
+                      required String description,
+                      DateTime? dueAt,
+                      int storyPoints = 0,
+                    }) => context.read<TaskDetailCubit>().updateTask(
+                      title: title,
+                      description: description,
+                      dueAt: dueAt,
+                      storyPoints: storyPoints,
+                    ),
+              ),
+              icon: const Icon(Icons.edit_outlined),
+            ),
+          PopupMenuButton<String>(
+            tooltip: 'Ещё',
+            onSelected: (value) async {
+              switch (value) {
+                case 'qr':
+                  await showObjectQrDialog(
+                    context,
+                    kind: 'task',
+                    id: task.id,
+                    kindLabel: 'Задача',
+                    title: task.title,
+                  );
+                case 'refresh':
+                  await context.read<TaskDetailCubit>().load();
+                case 'delete':
+                  await _runAction(TaskAction.delete, task);
+              }
+            },
+            itemBuilder: (context) => [
+              const PopupMenuItem(value: 'qr', child: Text('QR-код')),
+              const PopupMenuItem(value: 'refresh', child: Text('Обновить')),
+              if (canDelete)
+                const PopupMenuItem(
+                  value: 'delete',
+                  child: Text(
+                    'Удалить',
+                    style: TextStyle(color: AppColors.danger),
                   ),
                 ),
-                icon: const Icon(Icons.edit_outlined),
-              ),
-            PopupMenuButton<String>(
-              tooltip: 'Ещё',
-              onSelected: (value) async {
-                switch (value) {
-                  case 'qr':
-                    await showObjectQrDialog(
-                      context,
-                      kind: 'task',
-                      id: task.id,
-                      kindLabel: 'Задача',
-                      title: task.title,
-                    );
-                  case 'refresh':
-                    await context.read<TaskDetailCubit>().load();
-                  case 'delete':
-                    await _runAction(TaskAction.delete, task);
-                }
-              },
-              itemBuilder: (context) => [
-                const PopupMenuItem(value: 'qr', child: Text('QR-код')),
-                const PopupMenuItem(value: 'refresh', child: Text('Обновить')),
-                if (canDelete)
-                  const PopupMenuItem(
-                    value: 'delete',
-                    child: Text('Удалить', style: TextStyle(color: AppColors.danger)),
-                  ),
-              ],
-                  ),
-                ],
-              ),
-              body: Column(
-                children: [
+            ],
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
           _TaskHeader(
             task: task,
             tick: state.tick,
@@ -402,10 +413,10 @@ class _TaskDetailViewState extends State<_TaskDetailView>
               Tab(text: 'Документация'),
             ],
           ),
-                  Expanded(
+          Expanded(
             child: TabBarView(
               controller: _tabController,
-                        children: [
+              children: [
                 _OverviewTab(
                   state: state,
                   canEdit: canEdit,
@@ -443,7 +454,9 @@ class _TaskDetailViewState extends State<_TaskDetailView>
                     ),
                   ),
                   onOpenAr: () async {
-                    final kind = TaskObjectTypes.arKindForTaskObject(task.objectType);
+                    final kind = TaskObjectTypes.arKindForTaskObject(
+                      task.objectType,
+                    );
                     if (kind == null || task.objectId <= 0) {
                       return;
                     }
@@ -458,7 +471,10 @@ class _TaskDetailViewState extends State<_TaskDetailView>
                         MaterialPageRoute<void>(
                           builder: (_) => ArSessionScreen(
                             account: account,
-                            initialRef: ArObjectRef(kind: kind, id: task.objectId),
+                            initialRef: ArObjectRef(
+                              kind: kind,
+                              id: task.objectId,
+                            ),
                           ),
                         ),
                       );
@@ -471,7 +487,8 @@ class _TaskDetailViewState extends State<_TaskDetailView>
                   controller: _commentController,
                   pendingAttachments: _pendingAttachments,
                   onAttach: _pickCommentAttachment,
-                  onRemoveAttachment: (index) => setState(() => _pendingAttachments.removeAt(index)),
+                  onRemoveAttachment: (index) =>
+                      setState(() => _pendingAttachments.removeAt(index)),
                   onSend: () async {
                     final cubit = context.read<TaskDetailCubit>();
                     final ok = await cubit.addComment(
@@ -501,7 +518,9 @@ class _TaskDetailViewState extends State<_TaskDetailView>
                       ),
                     );
                     if (confirmed == true && context.mounted) {
-                      await context.read<TaskDetailCubit>().deleteComment(comment.id);
+                      await context.read<TaskDetailCubit>().deleteComment(
+                        comment.id,
+                      );
                     }
                   },
                   onOpenFile: (file) {
@@ -512,39 +531,39 @@ class _TaskDetailViewState extends State<_TaskDetailView>
                 _FilesTab(
                   state: state,
                   canEdit: canEdit,
-                            onAttach: _pickAndUpload,
-                            onOpen: (file) {
-                              final cubit = context.read<TaskDetailCubit>();
-                              _openUrl(cubit.downloadUrl(file.url));
-                            },
-                            onDelete: (file) async {
-                              final confirmed = await showDialog<bool>(
-                                context: context,
-                                builder: (context) => AlertDialog(
-                                  title: const Text('Удалить файл?'),
-                                  content: Text(file.name),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () => Navigator.pop(context, false),
-                                      child: const Text('Отмена'),
-                                    ),
-                                    FilledButton(
-                                      onPressed: () => Navigator.pop(context, true),
-                                      child: const Text('Удалить'),
-                                    ),
-                                  ],
-                                ),
-                              );
-                              if (confirmed == true && context.mounted) {
-                                await context.read<TaskDetailCubit>().deleteFile(file.id);
-                              }
-                            },
+                  onAttach: _pickAndUpload,
+                  onOpen: (file) {
+                    final cubit = context.read<TaskDetailCubit>();
+                    _openUrl(cubit.downloadUrl(file.url));
+                  },
+                  onDelete: (file) async {
+                    final confirmed = await showDialog<bool>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: const Text('Удалить файл?'),
+                        content: Text(file.name),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context, false),
+                            child: const Text('Отмена'),
                           ),
-                _HistoryTab(state: state),
-                const _DocsTab(),
+                          FilledButton(
+                            onPressed: () => Navigator.pop(context, true),
+                            child: const Text('Удалить'),
+                          ),
                         ],
                       ),
-                    ),
+                    );
+                    if (confirmed == true && context.mounted) {
+                      await context.read<TaskDetailCubit>().deleteFile(file.id);
+                    }
+                  },
+                ),
+                _HistoryTab(state: state),
+                const _DocsTab(),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -582,14 +601,17 @@ class _TaskHeader extends StatelessWidget {
       color: AppColors.background,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+        children: [
           Wrap(
             spacing: 8,
             runSpacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: taskStatusBackground(task.status),
                   borderRadius: BorderRadius.circular(6),
@@ -612,21 +634,27 @@ class _TaskHeader extends StatelessWidget {
                 formatWorkDuration(seconds),
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: task.isRunning ? AppColors.warning : AppColors.textRegular,
+                  color: task.isRunning
+                      ? AppColors.warning
+                      : AppColors.textRegular,
                 ),
               ),
               if (task.isRunning)
                 Text(
                   'идёт учёт',
-                  style: theme.textTheme.bodySmall?.copyWith(color: AppColors.warning),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.warning,
+                  ),
                 )
               else if (task.isPaused)
                 Text(
                   'на паузе',
-                  style: theme.textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
                   ),
-                ],
-              ),
+                ),
+            ],
+          ),
           if (actions.isNotEmpty) ...[
             const SizedBox(height: 12),
             TaskActionsBar(
@@ -677,49 +705,59 @@ class _OverviewTab extends StatelessWidget {
       onRefresh: () => context.read<TaskDetailCubit>().load(),
       child: ListView(
         padding: const EdgeInsets.all(16),
-      children: [
-        if (task.parentId > 0 || task.projectId > 0 || objectLabel.isNotEmpty)
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-              if (task.parentId > 0)
-                ActionChip(
-                  avatar: const Icon(Icons.subdirectory_arrow_right, size: 16),
-                  label: Text(
-                    task.parentTitle.trim().isEmpty
-                      ? 'Подзадача #${task.parentId}'
-                      : 'Подзадача ${task.parentTitle.trim()}',
+        children: [
+          if (task.parentId > 0 || task.projectId > 0 || objectLabel.isNotEmpty)
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (task.parentId > 0)
+                  ActionChip(
+                    avatar: const Icon(
+                      Icons.subdirectory_arrow_right,
+                      size: 16,
+                    ),
+                    label: Text(
+                      task.parentTitle.trim().isEmpty
+                          ? 'Подзадача #${task.parentId}'
+                          : 'Подзадача ${task.parentTitle.trim()}',
+                    ),
+                    onPressed: () => onOpenTask(task.parentId),
                   ),
-                  onPressed: () => onOpenTask(task.parentId),
-                ),
-              if (task.projectId > 0)
-              Chip(
-                  avatar: const Icon(Icons.folder_open, size: 16),
-                  label: Text(
-                    task.projectTitle.isEmpty
-                      ? 'Проект #${task.projectId}'
-                      : task.projectTitle,
+                if (task.projectId > 0)
+                  Chip(
+                    avatar: const Icon(Icons.folder_open, size: 16),
+                    label: Text(
+                      task.projectTitle.isEmpty
+                          ? 'Проект #${task.projectId}'
+                          : task.projectTitle,
+                    ),
+                    visualDensity: VisualDensity.compact,
                   ),
-                  visualDensity: VisualDensity.compact,
-                ),
-              if (objectLabel.isNotEmpty)
-                ActionChip(
-                  avatar: const Icon(Icons.view_in_ar, size: 16),
-                  label: Text(objectLabel),
-                  onPressed: TaskObjectTypes.arKindForTaskObject(task.objectType) != null
-                    ? onOpenAr
-                    : null,
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-          Text('Описание', style: theme.textTheme.labelMedium?.copyWith(
-            color: AppColors.textSecondary,
-          )),
+                if (objectLabel.isNotEmpty)
+                  ActionChip(
+                    avatar: const Icon(Icons.view_in_ar, size: 16),
+                    label: Text(objectLabel),
+                    onPressed:
+                        TaskObjectTypes.arKindForTaskObject(task.objectType) !=
+                            null
+                        ? onOpenAr
+                        : null,
+                  ),
+              ],
+            ),
+          const SizedBox(height: 12),
+          Text(
+            'Описание',
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
           const SizedBox(height: 6),
           Text(
-            task.description.trim().isEmpty ? 'Описание не указано' : task.description,
+            task.description.trim().isEmpty
+                ? 'Описание не указано'
+                : task.description,
             style: theme.textTheme.bodyLarge,
           ),
           const SizedBox(height: 20),
@@ -732,48 +770,62 @@ class _OverviewTab extends StatelessWidget {
           const SizedBox(height: 20),
           _SectionHeader(
             title: 'Исполнитель',
-            actionLabel: canEdit ? (task.assignee == null ? 'Назначить' : 'Изменить') : null,
+            actionLabel: canEdit
+                ? (task.assignee == null ? 'Назначить' : 'Изменить')
+                : null,
             onAction: onDelegate,
           ),
           if (task.assignee == null)
             Text(
               'Не назначен',
-              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: AppColors.textSecondary,
+              ),
             )
           else
             _UserTile(user: task.assignee!),
           const SizedBox(height: 12),
           _SectionHeader(title: 'Постановщик'),
           if (task.creator == null)
-          Text(
+            Text(
               'Неизвестен',
-              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: AppColors.textSecondary,
+              ),
             )
           else
             _UserTile(user: task.creator!),
           const SizedBox(height: 12),
           _SectionHeader(
             title: 'Наблюдатели',
-            actionLabel: canEdit ? (task.observers.isEmpty ? 'Добавить' : 'Изменить') : null,
+            actionLabel: canEdit
+                ? (task.observers.isEmpty ? 'Добавить' : 'Изменить')
+                : null,
             onAction: onEditObservers,
           ),
           if (task.observers.isEmpty)
             Text(
               'Наблюдатели не назначены',
-              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: AppColors.textSecondary,
+              ),
             )
           else
             ...task.observers.map((user) => _UserTile(user: user, chat: false)),
           const SizedBox(height: 12),
           _SectionHeader(
             title: 'Теги',
-            actionLabel: canEdit ? (task.tags.isEmpty ? 'Добавить' : 'Изменить') : null,
+            actionLabel: canEdit
+                ? (task.tags.isEmpty ? 'Добавить' : 'Изменить')
+                : null,
             onAction: onEditTags,
           ),
           if (task.tags.isEmpty)
             Text(
               'Не назначены',
-              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: AppColors.textSecondary,
+              ),
             )
           else
             Wrap(
@@ -788,10 +840,10 @@ class _OverviewTab extends StatelessWidget {
               ],
             ),
           const SizedBox(height: 20),
-        _MetaRow(label: 'Срок', value: formatDateTime(task.dueAt)),
-        _MetaRow(label: 'Стори Поинты', value: task.storyPoints.toString()),
-        _MetaRow(label: 'Создана', value: formatDateTime(task.createdAt)),
-        _MetaRow(label: 'Обновлена', value: formatDateTime(task.updatedAt)),
+          _MetaRow(label: 'Срок', value: formatDateTime(task.dueAt)),
+          _MetaRow(label: 'Стори Поинты', value: task.storyPoints.toString()),
+          _MetaRow(label: 'Создана', value: formatDateTime(task.createdAt)),
+          _MetaRow(label: 'Обновлена', value: formatDateTime(task.updatedAt)),
           if (task.workPauses.isNotEmpty) ...[
             const SizedBox(height: 16),
             _SectionHeader(title: 'История пауз (${task.workPauses.length})'),
@@ -869,7 +921,9 @@ class _SubtasksSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final total = task.subtaskCount > 0 ? task.subtaskCount : task.subtasks.length;
+    final total = task.subtaskCount > 0
+        ? task.subtaskCount
+        : task.subtasks.length;
     final completed = task.subtaskCompletedCount;
 
     return Container(
@@ -884,19 +938,19 @@ class _SubtasksSection extends StatelessWidget {
           Row(
             children: [
               Expanded(
-            child: Text(
-                    total > 0 ? 'Подзадачи $completed / $total' : 'Подзадачи',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
+                child: Text(
+                  total > 0 ? 'Подзадачи $completed / $total' : 'Подзадачи',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: AppColors.textSecondary,
                   ),
                 ),
-                if (canEdit)
-                  TextButton.icon(
-                    onPressed: onCreate,
-                    icon: const Icon(Icons.add, size: 18),
-                    label: const Text('Добавить'),
-                  ),
+              ),
+              if (canEdit)
+                TextButton.icon(
+                  onPressed: onCreate,
+                  icon: const Icon(Icons.add, size: 18),
+                  label: const Text('Добавить'),
+                ),
             ],
           ),
           if (total > 0) ...[
@@ -932,7 +986,10 @@ class _SubtasksSection extends StatelessWidget {
                   style: theme.textTheme.bodySmall,
                 ),
                 trailing: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: taskStatusBackground(sub.status),
                     borderRadius: BorderRadius.circular(6),
@@ -986,105 +1043,116 @@ class _CommentsTab extends StatelessWidget {
       children: [
         Expanded(
           child: comments.isEmpty
-            ? Center(
-              child: Text(
-                'Комментариев пока нет',
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            )
-            : ListView.builder(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              itemCount: comments.length,
-              itemBuilder: (context, index) {
-                final comment = comments[index];
-                final files = state.commentFiles[comment.id] ?? const [];
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppColors.fill,
-                    borderRadius: BorderRadius.circular(12),
+              ? Center(
+                  child: Text(
+                    'Комментариев пока нет',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          ChatAvatar(
-                            label: comment.author?.displayName ?? 'Пользователь',
-                            size: 32,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  comment.author?.displayName ?? 'Пользователь',
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                                Text(
-                                  formatDateTime(comment.createdAt),
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: AppColors.textSecondary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (canEdit)
-                            IconButton(
-                              tooltip: 'Удалить',
-                              onPressed: () => onDeleteComment(comment),
-                              icon: const Icon(Icons.delete_outline, size: 18),
-                            ),
-                        ],
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                  itemCount: comments.length,
+                  itemBuilder: (context, index) {
+                    final comment = comments[index];
+                    final files = state.commentFiles[comment.id] ?? const [];
+                    return Container(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.fill,
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      const SizedBox(height: 8),
-                      Text(comment.content),
-                      if (files.isNotEmpty) ...[
-                        const SizedBox(height: 8),
-                        ...files.map(
-                          (file) => InkWell(
-                            onTap: () => onOpenFile(file),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
-                              child: Row(
-                                children: [
-                                  const Icon(Icons.attach_file, size: 16),
-                                  const SizedBox(width: 6),
-                                  Expanded(
-                                    child: Text(
-                                      file.name,
-                                      style: theme.textTheme.bodySmall?.copyWith(
-                                        color: AppColors.primary,
-                                      ),
-                                      overflow: TextOverflow.ellipsis,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              ChatAvatar(
+                                label:
+                                    comment.author?.displayName ??
+                                    'Пользователь',
+                                size: 32,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      comment.author?.displayName ??
+                                          'Пользователь',
+                                      style: theme.textTheme.bodyMedium
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                          ),
                                     ),
+                                    Text(
+                                      formatDateTime(comment.createdAt),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: AppColors.textSecondary,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              if (canEdit)
+                                IconButton(
+                                  tooltip: 'Удалить',
+                                  onPressed: () => onDeleteComment(comment),
+                                  icon: const Icon(
+                                    Icons.delete_outline,
+                                    size: 18,
                                   ),
-                                ],
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Text(comment.content),
+                          if (files.isNotEmpty) ...[
+                            const SizedBox(height: 8),
+                            ...files.map(
+                              (file) => InkWell(
+                                onTap: () => onOpenFile(file),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 4,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      const Icon(Icons.attach_file, size: 16),
+                                      const SizedBox(width: 6),
+                                      Expanded(
+                                        child: Text(
+                                          file.name,
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(
+                                                color: AppColors.primary,
+                                              ),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                );
-              },
-            ),
+                          ],
+                        ],
+                      ),
+                    );
+                  },
+                ),
         ),
         if (!canEdit)
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
               state.task.isComplete
-                ? 'Задача завершена - комментарии недоступны'
-                : 'Нет права комментировать',
+                  ? 'Задача завершена - комментарии недоступны'
+                  : 'Нет права комментировать',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: AppColors.textSecondary,
               ),
@@ -1135,12 +1203,14 @@ class _CommentsTab extends StatelessWidget {
                       IconButton.filled(
                         onPressed: state.submittingComment ? null : onSend,
                         icon: state.submittingComment
-                          ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                          : const Icon(Icons.send),
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.send),
                       ),
                     ],
                   ),
@@ -1172,8 +1242,8 @@ class _FilesTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final commentFiles = state.commentFiles.entries
-      .expand((entry) => entry.value)
-      .toList();
+        .expand((entry) => entry.value)
+        .toList();
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -1181,7 +1251,10 @@ class _FilesTab extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text('Вложения задачи', style: theme.textTheme.titleMedium),
+              child: Text(
+                'Вложения задачи',
+                style: theme.textTheme.titleMedium,
+              ),
             ),
             if (state.uploadingFile)
               const SizedBox(
@@ -1226,11 +1299,11 @@ class _FilesTab extends StatelessWidget {
                     icon: const Icon(Icons.download_outlined),
                   ),
                   if (canEdit)
-                  IconButton(
-                    tooltip: 'Удалить',
-                    onPressed: () => onDelete(file),
-                    icon: const Icon(Icons.delete_outline),
-                  ),
+                    IconButton(
+                      tooltip: 'Удалить',
+                      onPressed: () => onDelete(file),
+                      icon: const Icon(Icons.delete_outline),
+                    ),
                 ],
               ),
             ),
@@ -1310,72 +1383,76 @@ class _HistoryTile extends StatelessWidget {
         ),
       ),
       child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-          Text(
-              taskHistoryActionLabel(entry.action),
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: AppColors.primary,
-                fontWeight: FontWeight.w700,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(
+                taskHistoryActionLabel(entry.action),
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
+              const SizedBox(width: 8),
+              Text(
+                formatDateTime(entry.createdAt),
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ],
+          ),
+          if (entry.message.isNotEmpty) ...[
+            const SizedBox(height: 4),
             Text(
-              formatDateTime(entry.createdAt),
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: AppColors.textSecondary,
+              entry.message,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],
-        ),
-        if (entry.message.isNotEmpty) ...[
-          const SizedBox(height: 4),
-          Text(
-            entry.message,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w500,
+          if (entry.user != null)
+            Text(
+              entry.user!.displayName,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
-          ),
-        ],
-        if (entry.user != null)
-          Text(
-            entry.user!.displayName,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
-        if (entry.oldValue.isNotEmpty || entry.newValue.isNotEmpty) ...[
-          const SizedBox(height: 4),
-          Row(
-            children: [
-              if (entry.oldValue.isNotEmpty)
-                Flexible(
-                  child: Text(
-                    entry.oldValue,
-                    style: theme.textTheme.bodySmall?.copyWith(
+          if (entry.oldValue.isNotEmpty || entry.newValue.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                if (entry.oldValue.isNotEmpty)
+                  Flexible(
+                    child: Text(
+                      entry.oldValue,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                if (entry.oldValue.isNotEmpty && entry.newValue.isNotEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 4),
+                    child: Icon(
+                      Icons.arrow_forward,
+                      size: 12,
                       color: AppColors.textSecondary,
                     ),
                   ),
-                ),
-              if (entry.oldValue.isNotEmpty && entry.newValue.isNotEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 4),
-                  child: Icon(Icons.arrow_forward, size: 12, color: AppColors.textSecondary),
-                ),
-              if (entry.newValue.isNotEmpty)
-                Flexible(
-                  child: Text(
-                    entry.newValue,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w600,
+                if (entry.newValue.isNotEmpty)
+                  Flexible(
+                    child: Text(
+                      entry.newValue,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
-                ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
         ],
       ),
     );
@@ -1391,12 +1468,16 @@ class _DocsTab extends StatelessWidget {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
-              child: Column(
+        child: Column(
           mainAxisSize: MainAxisSize.min,
-                children: [
-            Icon(Icons.menu_book_outlined, size: 40, color: theme.colorScheme.outline),
+          children: [
+            Icon(
+              Icons.menu_book_outlined,
+              size: 40,
+              color: theme.colorScheme.outline,
+            ),
             const SizedBox(height: 12),
-                  Text(
+            Text(
               'Документация задачи скоро появится',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
@@ -1411,11 +1492,7 @@ class _DocsTab extends StatelessWidget {
 }
 
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({
-    required this.title,
-    this.actionLabel,
-    this.onAction,
-  });
+  const _SectionHeader({required this.title, this.actionLabel, this.onAction});
 
   final String title;
   final String? actionLabel;
@@ -1431,16 +1508,13 @@ class _SectionHeader extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-                    style: theme.textTheme.labelMedium?.copyWith(
+              style: theme.textTheme.labelMedium?.copyWith(
                 color: AppColors.textSecondary,
               ),
             ),
           ),
           if (actionLabel != null && onAction != null)
-            TextButton(
-              onPressed: onAction,
-              child: Text(actionLabel!),
-            ),
+            TextButton(onPressed: onAction, child: Text(actionLabel!)),
         ],
       ),
     );
@@ -1463,12 +1537,12 @@ class _UserTile extends StatelessWidget {
       leading: ChatAvatar(label: displayName, size: 34),
       title: Text(displayName),
       trailing: chat && userId > 0
-        ? IconButton(
-          tooltip: 'Написать',
-          onPressed: () => _openDirectChat(context, userId),
-          icon: const Icon(Icons.chat_bubble_outline, size: 20),
-        )
-        : null,
+          ? IconButton(
+              tooltip: 'Написать',
+              onPressed: () => _openDirectChat(context, userId),
+              icon: const Icon(Icons.chat_bubble_outline, size: 20),
+            )
+          : null,
     );
   }
 }
@@ -1476,9 +1550,8 @@ class _UserTile extends StatelessWidget {
 Future<void> _openDirectChat(BuildContext context, int userId) async {
   final account = getIt<GetCachedAccountUseCase>()();
   if (account == null || !account.canWriteChat) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Нет права писать в чат')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Нет права писать в чат')));
     return;
   }
 
@@ -1500,18 +1573,14 @@ Future<void> _openDirectChat(BuildContext context, int userId) async {
     );
   } catch (e) {
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString())),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
     }
   }
 }
 
 class _MetaRow extends StatelessWidget {
-  const _MetaRow({
-    required this.label,
-    required this.value,
-  });
+  const _MetaRow({required this.label, required this.value});
 
   final String label;
   final String value;

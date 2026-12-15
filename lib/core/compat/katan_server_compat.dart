@@ -14,9 +14,7 @@ abstract final class KatanServerCompat {
     return false;
   }
 
-  static String incompatibleMessage({
-    required String serverVersion,
-  }) {
+  static String incompatibleMessage({required String serverVersion}) {
     final serverLabel = serverVersion.isEmpty ? 'unknown' : serverVersion;
 
     return 'Сервер Katan $serverLabel несовместим с этим приложением. Нужен сервер от $minServerVersion или новее.';

@@ -6,8 +6,6 @@ class AppendTaskDescriptionUseCase {
 
   final TaskRepository _repository;
 
-  Future<TaskDetail> call({
-    required int taskId,
-    required String text,
-  }) => _repository.appendTaskDescription(taskId: taskId, text: text);
+  Future<TaskDetail> call({required int taskId, required String text}) =>
+      _repository.appendTaskDescription(taskId: taskId, text: text);
 }

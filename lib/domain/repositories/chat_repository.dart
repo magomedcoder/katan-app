@@ -18,17 +18,11 @@ abstract class ChatRepository {
     bool hasMedia = false,
   });
 
-  Future<void> markRead({
-    required int roomId,
-    required int messageId,
-  });
+  Future<void> markRead({required int roomId, required int messageId});
 
   Future<ChatUnreadCounts> getUnreadCounts();
 
-  Future<ChatSearchResult> search({
-    required String query,
-    int limit = 30,
-  });
+  Future<ChatSearchResult> search({required String query, int limit = 30});
 
   Future<ChatRoom> createDirect(int userId);
 
@@ -37,20 +31,14 @@ abstract class ChatRepository {
     required List<int> userIds,
   });
 
-  Future<ChatRoom> updateGroup({
-    required int roomId,
-    required String title,
-  });
+  Future<ChatRoom> updateGroup({required int roomId, required String title});
 
   Future<ChatRoom> addMembers({
     required int roomId,
     required List<int> userIds,
   });
 
-  Future<void> removeMember({
-    required int roomId,
-    required int userId,
-  });
+  Future<void> removeMember({required int roomId, required int userId});
 
   Future<void> leaveRoom(int roomId);
 

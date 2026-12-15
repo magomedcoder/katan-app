@@ -6,5 +6,6 @@ class GetTaskCommentsUseCase {
 
   final TaskRepository _repository;
 
-  Future<List<TaskComment>> call(int taskId) => _repository.getTaskComments(taskId);
+  Future<List<TaskComment>> call(int taskId) =>
+      _repository.getTaskComments(taskId);
 }

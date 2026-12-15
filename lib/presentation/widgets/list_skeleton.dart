@@ -2,11 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:katan/app/theme.dart';
 
 class ListSkeleton extends StatefulWidget {
-  const ListSkeleton({
-    super.key,
-    this.itemCount = 5,
-    this.itemHeight = 92,
-  });
+  const ListSkeleton({super.key, this.itemCount = 5, this.itemHeight = 92});
 
   final int itemCount;
   final double itemHeight;
@@ -38,10 +34,8 @@ class _ListSkeletonState extends State<ListSkeleton>
           physics: const NeverScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
           itemCount: widget.itemCount,
-          itemBuilder: (context, index) => _SkeletonCard(
-            height: widget.itemHeight,
-            alpha: alpha,
-          ),
+          itemBuilder: (context, index) =>
+              _SkeletonCard(height: widget.itemHeight, alpha: alpha),
         );
       },
     );
@@ -49,10 +43,7 @@ class _ListSkeletonState extends State<ListSkeleton>
 }
 
 class _SkeletonCard extends StatelessWidget {
-  const _SkeletonCard({
-    required this.height,
-    required this.alpha,
-  });
+  const _SkeletonCard({required this.height, required this.alpha});
 
   final double height;
   final double alpha;
@@ -82,7 +73,11 @@ class _SkeletonCard extends StatelessWidget {
     );
   }
 
-  Widget _bar(Color color, {required double widthFactor, required double height}) {
+  Widget _bar(
+    Color color, {
+    required double widthFactor,
+    required double height,
+  }) {
     return FractionallySizedBox(
       alignment: Alignment.centerLeft,
       widthFactor: widthFactor,

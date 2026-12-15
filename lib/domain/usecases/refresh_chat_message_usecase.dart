@@ -6,5 +6,6 @@ class RefreshChatMessageUseCase {
 
   final ChatRepository _repository;
 
-  Future<ChatMessage> call(int messageId) => _repository.refreshMessage(messageId);
+  Future<ChatMessage> call(int messageId) =>
+      _repository.refreshMessage(messageId);
 }

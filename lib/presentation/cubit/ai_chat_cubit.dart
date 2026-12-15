@@ -106,7 +106,9 @@ class AiChatReady extends AiChatState {
       status: status ?? this.status,
       sessions: sessions ?? this.sessions,
       messages: messages ?? this.messages,
-      selectedSessionId: clearSelectedSession ? null : (selectedSessionId ?? this.selectedSessionId),
+      selectedSessionId: clearSelectedSession
+          ? null
+          : (selectedSessionId ?? this.selectedSessionId),
       mapContext: clearMapContext ? null : (mapContext ?? this.mapContext),
       pendingAttachments: pendingAttachments ?? this.pendingAttachments,
       uploadingAttachment: uploadingAttachment ?? this.uploadingAttachment,
@@ -142,41 +144,25 @@ class AiChatFailure extends AiChatState {
 
 class AiChatCubit extends Cubit<AiChatState> {
   AiChatCubit({
-    required GetAiChatStatusUseCase getAiChatStatusUseCase,
-    required GetAiChatSessionsUseCase getAiChatSessionsUseCase,
-    required CreateAiChatSessionUseCase createAiChatSessionUseCase,
-    required DeleteAiChatSessionUseCase deleteAiChatSessionUseCase,
-    required UpdateAiChatSessionTitleUseCase updateAiChatSessionTitleUseCase,
-    required ForkAiChatSessionUseCase forkAiChatSessionUseCase,
-    required PutAiChatSessionFileUseCase putAiChatSessionFileUseCase,
-    required GetAiChatSessionFileUseCase getAiChatSessionFileUseCase,
-    required SendAiChatMessageUseCase sendAiChatMessageUseCase,
-    required RegenerateAiChatAssistantUseCase regenerateAiChatAssistantUseCase,
-    required ContinueAiChatAssistantUseCase continueAiChatAssistantUseCase,
-    required EditAiChatUserMessageUseCase editAiChatUserMessageUseCase,
-    required GetAiChatMessagesAtVersionUseCase getAiChatMessagesAtVersionUseCase,
-    required GetAiChatMessagesUseCase getAiChatMessagesUseCase,
-    required ListAiChatAssistantRegenerationsUseCase listAiChatAssistantRegenerationsUseCase,
-    required AuthCubit authCubit,
+    required this._getAiChatStatusUseCase,
+    required this._getAiChatSessionsUseCase,
+    required this._createAiChatSessionUseCase,
+    required this._deleteAiChatSessionUseCase,
+    required this._updateAiChatSessionTitleUseCase,
+    required this._forkAiChatSessionUseCase,
+    required this._putAiChatSessionFileUseCase,
+    required this._getAiChatSessionFileUseCase,
+    required this._sendAiChatMessageUseCase,
+    required this._regenerateAiChatAssistantUseCase,
+    required this._continueAiChatAssistantUseCase,
+    required this._editAiChatUserMessageUseCase,
+    required this._getAiChatMessagesAtVersionUseCase,
+    required this._getAiChatMessagesUseCase,
+    required this._listAiChatAssistantRegenerationsUseCase,
+    required this._authCubit,
     this.initialMapContext,
-  })  : _getAiChatStatusUseCase = getAiChatStatusUseCase,
-        _getAiChatSessionsUseCase = getAiChatSessionsUseCase,
-        _createAiChatSessionUseCase = createAiChatSessionUseCase,
-        _deleteAiChatSessionUseCase = deleteAiChatSessionUseCase,
-        _updateAiChatSessionTitleUseCase = updateAiChatSessionTitleUseCase,
-        _forkAiChatSessionUseCase = forkAiChatSessionUseCase,
-        _putAiChatSessionFileUseCase = putAiChatSessionFileUseCase,
-        _getAiChatSessionFileUseCase = getAiChatSessionFileUseCase,
-        _sendAiChatMessageUseCase = sendAiChatMessageUseCase,
-        _regenerateAiChatAssistantUseCase = regenerateAiChatAssistantUseCase,
-        _continueAiChatAssistantUseCase = continueAiChatAssistantUseCase,
-        _editAiChatUserMessageUseCase = editAiChatUserMessageUseCase,
-        _getAiChatMessagesAtVersionUseCase = getAiChatMessagesAtVersionUseCase,
-        _getAiChatMessagesUseCase = getAiChatMessagesUseCase,
-        _listAiChatAssistantRegenerationsUseCase = listAiChatAssistantRegenerationsUseCase,
-        _authCubit = authCubit,
-        _mapContext = initialMapContext,
-        super(const AiChatInitial());
+  }) : _mapContext = initialMapContext,
+       super(const AiChatInitial());
 
   final AiChatMapContext? initialMapContext;
   final GetAiChatStatusUseCase _getAiChatStatusUseCase;
@@ -193,7 +179,8 @@ class AiChatCubit extends Cubit<AiChatState> {
   final EditAiChatUserMessageUseCase _editAiChatUserMessageUseCase;
   final GetAiChatMessagesAtVersionUseCase _getAiChatMessagesAtVersionUseCase;
   final GetAiChatMessagesUseCase _getAiChatMessagesUseCase;
-  final ListAiChatAssistantRegenerationsUseCase _listAiChatAssistantRegenerationsUseCase;
+  final ListAiChatAssistantRegenerationsUseCase
+  _listAiChatAssistantRegenerationsUseCase;
   final AuthCubit _authCubit;
 
   AiChatMapContext? _mapContext;
@@ -223,15 +210,17 @@ class AiChatCubit extends Cubit<AiChatState> {
       }
 
       final sessions = await _getAiChatSessionsUseCase();
-      emit(AiChatReady(
-        status: status,
-        sessions: sessions,
-        messages: const [],
-        mapContext: _mapContext,
-        selectedSessionId: _mapContext != null
-          ? null
-          : (sessions.isNotEmpty ? sessions.first.id : null),
-      ));
+      emit(
+        AiChatReady(
+          status: status,
+          sessions: sessions,
+          messages: const [],
+          mapContext: _mapContext,
+          selectedSessionId: _mapContext != null
+              ? null
+              : (sessions.isNotEmpty ? sessions.first.id : null),
+        ),
+      );
 
       if (_mapContext != null) {
         await createSession();
@@ -269,14 +258,16 @@ class AiChatCubit extends Cubit<AiChatState> {
       }
 
       final sessions = [session, ...current.sessions];
-      emit(current.copyWith(
-        sessions: sessions,
-        selectedSessionId: session.id,
-        messages: const [],
-        pendingAttachments: const [],
-        mapContext: _mapContext,
-        clearActionError: true,
-      ));
+      emit(
+        current.copyWith(
+          sessions: sessions,
+          selectedSessionId: session.id,
+          messages: const [],
+          pendingAttachments: const [],
+          mapContext: _mapContext,
+          clearActionError: true,
+        ),
+      );
     } on AuthFailure catch (e) {
       emit(AiChatFailure(e.message));
       await _authCubit.logout();
@@ -295,14 +286,18 @@ class AiChatCubit extends Cubit<AiChatState> {
 
     try {
       await _deleteAiChatSessionUseCase(sessionId);
-      final sessions = current.sessions.where((s) => s.id != sessionId).toList();
+      final sessions = current.sessions
+          .where((s) => s.id != sessionId)
+          .toList();
       final clearedSelection = current.selectedSessionId == sessionId;
-      emit(current.copyWith(
-        sessions: sessions,
-        clearSelectedSession: clearedSelection,
-        messages: clearedSelection ? const [] : null,
-        clearActionError: true,
-      ));
+      emit(
+        current.copyWith(
+          sessions: sessions,
+          clearSelectedSession: clearedSelection,
+          messages: clearedSelection ? const [] : null,
+          clearActionError: true,
+        ),
+      );
       if (clearedSelection && sessions.isNotEmpty) {
         await selectSession(sessions.first.id);
       }
@@ -352,12 +347,17 @@ class AiChatCubit extends Cubit<AiChatState> {
 
     try {
       final session = await _forkAiChatSessionUseCase(sessionId);
-      emit(current.copyWith(
-        sessions: [session, ...current.sessions.where((s) => s.id != session.id)],
-        selectedSessionId: session.id,
-        messages: const [],
-        clearActionError: true,
-      ));
+      emit(
+        current.copyWith(
+          sessions: [
+            session,
+            ...current.sessions.where((s) => s.id != session.id),
+          ],
+          selectedSessionId: session.id,
+          messages: const [],
+          clearActionError: true,
+        ),
+      );
       await selectSession(session.id);
     } on AuthFailure catch (e) {
       emit(AiChatFailure(e.message));
@@ -379,12 +379,14 @@ class AiChatCubit extends Cubit<AiChatState> {
       return;
     }
 
-    emit(current.copyWith(
-      selectedSessionId: sessionId,
-      loadingMessages: true,
-      pendingAttachments: const [],
-      clearActionError: true,
-    ));
+    emit(
+      current.copyWith(
+        selectedSessionId: sessionId,
+        loadingMessages: true,
+        pendingAttachments: const [],
+        clearActionError: true,
+      ),
+    );
 
     try {
       final messages = await _loadMessages(sessionId);
@@ -398,12 +400,14 @@ class AiChatCubit extends Cubit<AiChatState> {
 
       final latest = state;
       if (latest is AiChatReady) {
-        emit(latest.copyWith(
-          messages: messages,
-          loadingMessages: false,
-          selectedSessionId: sessionId,
-          mapContext: _mapContext,
-        ));
+        emit(
+          latest.copyWith(
+            messages: messages,
+            loadingMessages: false,
+            selectedSessionId: sessionId,
+            mapContext: _mapContext,
+          ),
+        );
       }
     } on AuthFailure catch (e) {
       emit(AiChatFailure(e.message));
@@ -411,18 +415,14 @@ class AiChatCubit extends Cubit<AiChatState> {
     } on Failure catch (e) {
       final latest = state;
       if (latest is AiChatReady) {
-        emit(latest.copyWith(
-          loadingMessages: false,
-          actionError: e.message,
-        ));
+        emit(latest.copyWith(loadingMessages: false, actionError: e.message));
       }
     } catch (e) {
       final latest = state;
       if (latest is AiChatReady) {
-        emit(latest.copyWith(
-          loadingMessages: false,
-          actionError: e.toString(),
-        ));
+        emit(
+          latest.copyWith(loadingMessages: false, actionError: e.toString()),
+        );
       }
     }
   }
@@ -432,7 +432,9 @@ class AiChatCubit extends Cubit<AiChatState> {
     required List<int> content,
   }) async {
     final current = state;
-    if (current is! AiChatReady || current.streaming || current.uploadingAttachment) {
+    if (current is! AiChatReady ||
+        current.streaming ||
+        current.uploadingAttachment) {
       return;
     }
 
@@ -441,39 +443,50 @@ class AiChatCubit extends Cubit<AiChatState> {
       return;
     }
 
-    if (isAiChatImageFileName(filename) && !current.status.imageUploadAvailable) {
+    if (isAiChatImageFileName(filename) &&
+        !current.status.imageUploadAvailable) {
       emit(current.copyWith(actionError: 'Загрузка изображений отключена'));
       return;
     }
 
-    if (!isAiChatAttachmentFileName(filename, imageUploadEnabled: current.status.imageUploadAvailable)) {
+    if (!isAiChatAttachmentFileName(
+      filename,
+      imageUploadEnabled: current.status.imageUploadAvailable,
+    )) {
       emit(current.copyWith(actionError: 'Этот тип файла не поддерживается'));
       return;
     }
 
     if (current.pendingAttachments.length >= aiChatMaxPendingAttachments) {
-      emit(current.copyWith(
-        actionError: 'Не более $aiChatMaxPendingAttachments вложений на сообщение',
-      ));
+      emit(
+        current.copyWith(
+          actionError:
+              'Не более $aiChatMaxPendingAttachments вложений на сообщение',
+        ),
+      );
       return;
     }
 
     var sessionId = current.selectedSessionId;
     if (sessionId == null) {
       try {
-        final session = await _createAiChatSessionUseCase(mapContext: _mapContext);
+        final session = await _createAiChatSessionUseCase(
+          mapContext: _mapContext,
+        );
         if (session.mapContext != null) {
           _mapContext = session.mapContext;
         }
 
         sessionId = session.id;
-        emit(current.copyWith(
-          sessions: [session, ...current.sessions],
-          selectedSessionId: session.id,
-          messages: const [],
-          pendingAttachments: const [],
-          mapContext: _mapContext,
-        ));
+        emit(
+          current.copyWith(
+            sessions: [session, ...current.sessions],
+            selectedSessionId: session.id,
+            messages: const [],
+            pendingAttachments: const [],
+            mapContext: _mapContext,
+          ),
+        );
       } on Failure catch (e) {
         emit(current.copyWith(actionError: e.message));
         return;
@@ -495,10 +508,12 @@ class AiChatCubit extends Cubit<AiChatState> {
       );
       final latest = state;
       if (latest is AiChatReady) {
-        emit(latest.copyWith(
-          pendingAttachments: [...latest.pendingAttachments, attached],
-          uploadingAttachment: false,
-        ));
+        emit(
+          latest.copyWith(
+            pendingAttachments: [...latest.pendingAttachments, attached],
+            uploadingAttachment: false,
+          ),
+        );
       }
     } on AuthFailure catch (e) {
       emit(AiChatFailure(e.message));
@@ -506,18 +521,19 @@ class AiChatCubit extends Cubit<AiChatState> {
     } on Failure catch (e) {
       final latest = state;
       if (latest is AiChatReady) {
-        emit(latest.copyWith(
-          uploadingAttachment: false,
-          actionError: e.message,
-        ));
+        emit(
+          latest.copyWith(uploadingAttachment: false, actionError: e.message),
+        );
       }
     } catch (e) {
       final latest = state;
       if (latest is AiChatReady) {
-        emit(latest.copyWith(
-          uploadingAttachment: false,
-          actionError: e.toString(),
-        ));
+        emit(
+          latest.copyWith(
+            uploadingAttachment: false,
+            actionError: e.toString(),
+          ),
+        );
       }
     }
   }
@@ -528,7 +544,13 @@ class AiChatCubit extends Cubit<AiChatState> {
       return;
     }
 
-    emit(current.copyWith(pendingAttachments: current.pendingAttachments.where((item) => item.fileId != fileId).toList()));
+    emit(
+      current.copyWith(
+        pendingAttachments: current.pendingAttachments
+            .where((item) => item.fileId != fileId)
+            .toList(),
+      ),
+    );
   }
 
   Future<AiChatSessionFile?> fetchSessionFile(int fileId) async {
@@ -562,12 +584,16 @@ class AiChatCubit extends Cubit<AiChatState> {
 
   Future<void> sendMessage(String text) async {
     final current = state;
-    if (current is! AiChatReady || current.streaming || current.uploadingAttachment) {
+    if (current is! AiChatReady ||
+        current.streaming ||
+        current.uploadingAttachment) {
       return;
     }
 
     final trimmed = text.trim();
-    final attachments = List<AiChatPendingAttachment>.from(current.pendingAttachments);
+    final attachments = List<AiChatPendingAttachment>.from(
+      current.pendingAttachments,
+    );
     if (trimmed.isEmpty && attachments.isEmpty) {
       return;
     }
@@ -575,18 +601,22 @@ class AiChatCubit extends Cubit<AiChatState> {
     var sessionId = current.selectedSessionId;
     if (sessionId == null) {
       try {
-        final session = await _createAiChatSessionUseCase(mapContext: _mapContext);
+        final session = await _createAiChatSessionUseCase(
+          mapContext: _mapContext,
+        );
         if (session.mapContext != null) {
           _mapContext = session.mapContext;
         }
 
         sessionId = session.id;
-        emit(current.copyWith(
-          sessions: [session, ...current.sessions],
-          selectedSessionId: session.id,
-          messages: const [],
-          mapContext: _mapContext,
-        ));
+        emit(
+          current.copyWith(
+            sessions: [session, ...current.sessions],
+            selectedSessionId: session.id,
+            messages: const [],
+            mapContext: _mapContext,
+          ),
+        );
       } on Failure catch (e) {
         emit(current.copyWith(actionError: e.message));
         return;
@@ -610,7 +640,9 @@ class AiChatCubit extends Cubit<AiChatState> {
       content: trimmed,
       createdAt: DateTime.now(),
       processSteps: const [],
-      attachmentFileId: attachments.length == 1 ? attachments.first.fileId : null,
+      attachmentFileId: attachments.length == 1
+          ? attachments.first.fileId
+          : null,
       attachmentName: attachLabel,
     );
     _streamingMessageId = _draftMessageId;
@@ -623,12 +655,14 @@ class AiChatCubit extends Cubit<AiChatState> {
       isStreaming: true,
     );
 
-    emit(ready.copyWith(
-      messages: [...ready.messages, userMessage, assistantDraft],
-      pendingAttachments: const [],
-      streaming: true,
-      clearActionError: true,
-    ));
+    emit(
+      ready.copyWith(
+        messages: [...ready.messages, userMessage, assistantDraft],
+        pendingAttachments: const [],
+        streaming: true,
+        clearActionError: true,
+      ),
+    );
 
     await _listenToStream(
       () => _sendAiChatMessageUseCase(
@@ -653,21 +687,23 @@ class AiChatCubit extends Cubit<AiChatState> {
     }
 
     _streamingMessageId = assistant.id;
-    emit(current.copyWith(
-      messages: _mapAssistant(
-        current.messages,
-        assistant.id,
-        (m) => m.copyWith(
-          content: '',
-          processSteps: const [],
-          toolsPhase: false,
-          isStreaming: true,
-          continueOffered: false,
+    emit(
+      current.copyWith(
+        messages: _mapAssistant(
+          current.messages,
+          assistant.id,
+          (m) => m.copyWith(
+            content: '',
+            processSteps: const [],
+            toolsPhase: false,
+            isStreaming: true,
+            continueOffered: false,
+          ),
         ),
+        streaming: true,
+        clearActionError: true,
       ),
-      streaming: true,
-      clearActionError: true,
-    ));
+    );
 
     await _listenToStream(
       () => _regenerateAiChatAssistantUseCase(
@@ -695,15 +731,17 @@ class AiChatCubit extends Cubit<AiChatState> {
     }
 
     _streamingMessageId = assistant.id;
-    emit(current.copyWith(
-      messages: _mapAssistant(
-        current.messages,
-        assistant.id,
-        (m) => m.copyWith(isStreaming: true, continueOffered: false),
+    emit(
+      current.copyWith(
+        messages: _mapAssistant(
+          current.messages,
+          assistant.id,
+          (m) => m.copyWith(isStreaming: true, continueOffered: false),
+        ),
+        streaming: true,
+        clearActionError: true,
       ),
-      streaming: true,
-      clearActionError: true,
-    ));
+    );
 
     await _listenToStream(
       () => _continueAiChatAssistantUseCase(
@@ -752,15 +790,17 @@ class AiChatCubit extends Cubit<AiChatState> {
       isStreaming: true,
     );
 
-    emit(current.copyWith(
-      messages: [
-        ...current.messages.take(userIdx),
-        user.copyWith(content: trimmed),
-        assistantDraft,
-      ],
-      streaming: true,
-      clearActionError: true,
-    ));
+    emit(
+      current.copyWith(
+        messages: [
+          ...current.messages.take(userIdx),
+          user.copyWith(content: trimmed),
+          assistantDraft,
+        ],
+        streaming: true,
+        clearActionError: true,
+      ),
+    );
 
     await _listenToStream(
       () => _editAiChatUserMessageUseCase(
@@ -848,10 +888,15 @@ class AiChatCubit extends Cubit<AiChatState> {
 
     final current = state;
     if (current is AiChatReady && current.streaming) {
-      emit(current.copyWith(
-        messages: _stopStreamingMessages(current.messages, offerContinue: true),
-        streaming: false,
-      ));
+      emit(
+        current.copyWith(
+          messages: _stopStreamingMessages(
+            current.messages,
+            offerContinue: true,
+          ),
+          streaming: false,
+        ),
+      );
     }
   }
 
@@ -877,15 +922,21 @@ class AiChatCubit extends Cubit<AiChatState> {
       return;
     }
 
-    final assistant = applyStreamChunkToMessage(messages[index], chunk, _streamCursor);
+    final assistant = applyStreamChunkToMessage(
+      messages[index],
+      chunk,
+      _streamCursor,
+    );
     messages[index] = assistant;
 
     if (chunk.done) {
-      emit(current.copyWith(
-        sessions: sessions,
-        messages: messages,
-        streaming: false,
-      ));
+      emit(
+        current.copyWith(
+          sessions: sessions,
+          messages: messages,
+          streaming: false,
+        ),
+      );
       unawaited(_reloadAfterStream(chunk.sessionId));
       return;
     }
@@ -893,7 +944,9 @@ class AiChatCubit extends Cubit<AiChatState> {
     emit(current.copyWith(sessions: sessions, messages: messages));
   }
 
-  Future<void> _listenToStream(Future<AiChatStreamHandle> Function() start) async {
+  Future<void> _listenToStream(
+    Future<AiChatStreamHandle> Function() start,
+  ) async {
     _streamCursor.reset();
     try {
       final handle = await start();
@@ -930,11 +983,13 @@ class AiChatCubit extends Cubit<AiChatState> {
       final sessions = await _getAiChatSessionsUseCase();
       final latest = state;
       if (latest is AiChatReady) {
-        emit(latest.copyWith(
-          messages: messages,
-          sessions: sessions,
-          streaming: false,
-        ));
+        emit(
+          latest.copyWith(
+            messages: messages,
+            sessions: sessions,
+            streaming: false,
+          ),
+        );
       }
     } catch (_) {}
   }
@@ -947,10 +1002,15 @@ class AiChatCubit extends Cubit<AiChatState> {
   void _onStreamDone() {
     final current = state;
     if (current is AiChatReady && current.streaming) {
-      emit(current.copyWith(
-        messages: _stopStreamingMessages(current.messages, offerContinue: true),
-        streaming: false,
-      ));
+      emit(
+        current.copyWith(
+          messages: _stopStreamingMessages(
+            current.messages,
+            offerContinue: true,
+          ),
+          streaming: false,
+        ),
+      );
     }
     _streamSub = null;
     _streamHandle = null;
@@ -963,11 +1023,16 @@ class AiChatCubit extends Cubit<AiChatState> {
 
     final current = state;
     if (current is AiChatReady) {
-      emit(current.copyWith(
-        messages: _stopStreamingMessages(current.messages, offerContinue: true),
-        streaming: false,
-        actionError: message,
-      ));
+      emit(
+        current.copyWith(
+          messages: _stopStreamingMessages(
+            current.messages,
+            offerContinue: true,
+          ),
+          streaming: false,
+          actionError: message,
+        ),
+      );
     }
   }
 
@@ -1007,10 +1072,14 @@ class AiChatCubit extends Cubit<AiChatState> {
       return;
     }
 
-    emit(current.copyWith(
-      sessions: current.sessions.map((s) => s.id == updated.id ? updated : s).toList(),
-      clearActionError: true,
-    ));
+    emit(
+      current.copyWith(
+        sessions: current.sessions
+            .map((s) => s.id == updated.id ? updated : s)
+            .toList(),
+        clearActionError: true,
+      ),
+    );
   }
 
   AiChatMessage? _lastAssistant(List<AiChatMessage> messages) {

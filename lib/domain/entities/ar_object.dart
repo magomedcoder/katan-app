@@ -67,10 +67,7 @@ enum ArObjectKind {
 }
 
 class ArObjectRef extends Equatable {
-  const ArObjectRef({
-    required this.kind,
-    required this.id,
-  });
+  const ArObjectRef({required this.kind, required this.id});
 
   final ArObjectKind kind;
   final int id;
@@ -84,7 +81,10 @@ class ArObjectRef extends Equatable {
 
   static ArObjectRef? tryParse(String raw) {
     final text = raw.trim();
-    final token = RegExp(r'^katan:v1:([a-z]+):(\d+)$', caseSensitive: false).firstMatch(text);
+    final token = RegExp(
+      r'^katan:v1:([a-z]+):(\d+)$',
+      caseSensitive: false,
+    ).firstMatch(text);
     if (token != null) {
       final kind = ArObjectKind.tryParse(token.group(1)!);
       final id = int.tryParse(token.group(2)!);
@@ -102,11 +102,14 @@ class ArObjectRef extends Equatable {
       return null;
     }
 
-    final m = RegExp(r'^/?o/([a-z]+)/(\d+)/?$', caseSensitive: false).firstMatch(path);
+    final m = RegExp(
+      r'^/?o/([a-z]+)/(\d+)/?$',
+      caseSensitive: false,
+    ).firstMatch(path);
     if (m == null) {
       return null;
     }
-    
+
     final kind = ArObjectKind.tryParse(m.group(1)!);
     final id = int.tryParse(m.group(2)!);
     if (kind == null || id == null || id <= 0) {
@@ -119,7 +122,10 @@ class ArObjectRef extends Equatable {
   static String? unsupportedKindHint(String raw) {
     final text = raw.trim();
     var kindRaw = '';
-    final token = RegExp(r'^katan:v1:([a-z]+):(\d+)$', caseSensitive: false).firstMatch(text);
+    final token = RegExp(
+      r'^katan:v1:([a-z]+):(\d+)$',
+      caseSensitive: false,
+    ).firstMatch(text);
     if (token != null) {
       kindRaw = token.group(1)!;
     } else {
@@ -129,7 +135,10 @@ class ArObjectRef extends Equatable {
           path = Uri.parse(text).path;
         }
       } catch (_) {}
-      final pathMatch = RegExp(r'^/?o/([a-z]+)/(\d+)/?$', caseSensitive: false).firstMatch(path);
+      final pathMatch = RegExp(
+        r'^/?o/([a-z]+)/(\d+)/?$',
+        caseSensitive: false,
+      ).firstMatch(path);
       if (pathMatch != null) {
         kindRaw = pathMatch.group(1)!;
       }
@@ -185,9 +194,12 @@ class ArMapObject extends Equatable {
 
   bool get canEnterInside => kind == ArObjectKind.node;
 
-  bool get isOutage => (colorHex ?? '').toLowerCase().contains('ff0000') || subtitle.toLowerCase().contains('авария');
+  bool get isOutage =>
+      (colorHex ?? '').toLowerCase().contains('ff0000') ||
+      subtitle.toLowerCase().contains('авария');
 
-  String get localXyzLabel => '(${localX.toStringAsFixed(1)}, ${localY.toStringAsFixed(1)}, ${localZ.toStringAsFixed(1)})';
+  String get localXyzLabel =>
+      '(${localX.toStringAsFixed(1)}, ${localY.toStringAsFixed(1)}, ${localZ.toStringAsFixed(1)})';
 
   @override
   List<Object?> get props => [
@@ -295,10 +307,7 @@ class ArCoverParams {
 }
 
 class ArIndoorQuery {
-  const ArIndoorQuery({
-    required this.peerType,
-    required this.peerId,
-  });
+  const ArIndoorQuery({required this.peerType, required this.peerId});
 
   final int peerType;
   final int peerId;

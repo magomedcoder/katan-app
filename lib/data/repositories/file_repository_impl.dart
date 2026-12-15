@@ -40,10 +40,7 @@ class FileRepositoryImpl implements FileRepository {
   Future<void> deleteFile({
     required FileObjectType objectType,
     required int attachmentId,
-  }) => _remote.deleteFile(
-    objectType: objectType,
-    attachmentId: attachmentId,
-  );
+  }) => _remote.deleteFile(objectType: objectType, attachmentId: attachmentId);
 
   @override
   String downloadUrl(String fileUrl) => _remote.downloadUrl(fileUrl);

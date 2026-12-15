@@ -6,5 +6,6 @@ class ForkAiChatSessionUseCase {
 
   final AiChatRepository _repository;
 
-  Future<AiChatSession> call(int sessionId) => _repository.forkSession(sessionId);
+  Future<AiChatSession> call(int sessionId) =>
+      _repository.forkSession(sessionId);
 }

@@ -47,11 +47,7 @@ class HostEndpoint {
     }
 
     final host = parts.sublist(0, parts.length - 1).join(':');
-    return HostEndpoint(
-      host: host,
-      port: port,
-      useTls: useTls,
-    );
+    return HostEndpoint(host: host, port: port, useTls: useTls);
   }
 }
 
@@ -74,8 +70,8 @@ class GrpcClientFactory {
       port: endpoint.port,
       options: ChannelOptions(
         credentials: endpoint.useTls
-          ? const ChannelCredentials.secure()
-          : const ChannelCredentials.insecure(),
+            ? const ChannelCredentials.secure()
+            : const ChannelCredentials.insecure(),
         idleTimeout: const Duration(minutes: 1),
       ),
     );

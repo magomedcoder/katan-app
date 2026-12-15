@@ -69,8 +69,10 @@ class _HomeShellView extends StatelessWidget {
               BlocProvider(
                 create: (context) => NotificationsCubit(
                   getNotificationsUseCase: getIt<GetNotificationsUseCase>(),
-                  markNotificationReadUseCase: getIt<MarkNotificationReadUseCase>(),
-                  markAllNotificationsReadUseCase: getIt<MarkAllNotificationsReadUseCase>(),
+                  markNotificationReadUseCase:
+                      getIt<MarkNotificationReadUseCase>(),
+                  markAllNotificationsReadUseCase:
+                      getIt<MarkAllNotificationsReadUseCase>(),
                   authCubit: context.read<AuthCubit>(),
                 )..load(),
               ),
@@ -88,22 +90,24 @@ class _HomeShellView extends StatelessWidget {
               ),
             ],
             child: account.canReadChat
-              ? _ChatRealtimeHost(
-                child: BlocProvider(
-                  create: (context) => ChatRoomsCubit(
-                    listChatRoomsUseCase: getIt<ListChatRoomsUseCase>(),
-                    getChatUnreadCountsUseCase: getIt<GetChatUnreadCountsUseCase>(),
-                    searchChatUseCase: getIt<SearchChatUseCase>(),
-                    createDirectChatUseCase: getIt<CreateDirectChatUseCase>(),
-                    createGroupChatUseCase: getIt<CreateGroupChatUseCase>(),
-                    leaveChatRoomUseCase: getIt<LeaveChatRoomUseCase>(),
-                    realtime: getIt<AccountRealtimeService>(),
-                    authCubit: context.read<AuthCubit>(),
-                  )..load(),
-                  child: _HomeTabs(account: account, showChat: true),
-                ),
-              )
-              : _HomeTabs(account: account, showChat: false),
+                ? _ChatRealtimeHost(
+                    child: BlocProvider(
+                      create: (context) => ChatRoomsCubit(
+                        listChatRoomsUseCase: getIt<ListChatRoomsUseCase>(),
+                        getChatUnreadCountsUseCase:
+                            getIt<GetChatUnreadCountsUseCase>(),
+                        searchChatUseCase: getIt<SearchChatUseCase>(),
+                        createDirectChatUseCase:
+                            getIt<CreateDirectChatUseCase>(),
+                        createGroupChatUseCase: getIt<CreateGroupChatUseCase>(),
+                        leaveChatRoomUseCase: getIt<LeaveChatRoomUseCase>(),
+                        realtime: getIt<AccountRealtimeService>(),
+                        authCubit: context.read<AuthCubit>(),
+                      )..load(),
+                      child: _HomeTabs(account: account, showChat: true),
+                    ),
+                  )
+                : _HomeTabs(account: account, showChat: false),
           ),
         };
       },
@@ -120,7 +124,8 @@ class _ChatRealtimeHost extends StatefulWidget {
   State<_ChatRealtimeHost> createState() => _ChatRealtimeHostState();
 }
 
-class _ChatRealtimeHostState extends State<_ChatRealtimeHost> with WidgetsBindingObserver {
+class _ChatRealtimeHostState extends State<_ChatRealtimeHost>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -147,10 +152,7 @@ class _ChatRealtimeHostState extends State<_ChatRealtimeHost> with WidgetsBindin
 }
 
 class _HomeTabs extends StatefulWidget {
-  const _HomeTabs({
-    required this.account,
-    required this.showChat,
-  });
+  const _HomeTabs({required this.account, required this.showChat});
 
   final Account account;
   final bool showChat;
@@ -167,7 +169,9 @@ class _HomeTabsState extends State<_HomeTabs> {
   void initState() {
     super.initState();
     if (widget.showChat) {
-      _chatBannerSub = getIt<AccountRealtimeService>().chatEvents.listen(_onChatBanner);
+      _chatBannerSub = getIt<AccountRealtimeService>().chatEvents.listen(
+        _onChatBanner,
+      );
     }
   }
 
@@ -375,7 +379,9 @@ class _NotificationsTabIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = Icon(selected ? Icons.notifications : Icons.notifications_outlined);
+    final icon = Icon(
+      selected ? Icons.notifications : Icons.notifications_outlined,
+    );
 
     return BlocBuilder<NotificationsCubit, NotificationsState>(
       builder: (context, state) {

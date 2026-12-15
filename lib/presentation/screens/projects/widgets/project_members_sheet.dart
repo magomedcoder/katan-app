@@ -65,8 +65,8 @@ class _ProjectMembersSheetState extends State<_ProjectMembersSheet> {
         userId: member.user?.id ?? 0,
         label: member.user?.displayName ?? '#${member.id}',
         role: member.role == ProjectRoles.admin
-          ? ProjectRoles.admin
-          : ProjectRoles.member,
+            ? ProjectRoles.admin
+            : ProjectRoles.member,
         readonly: (member.user?.id ?? 0) == widget.ownerId,
       ),
   ];
@@ -87,11 +87,13 @@ class _ProjectMembersSheetState extends State<_ProjectMembersSheet> {
 
     setState(() {
       for (final UserRef user in picked) {
-        _rows.add(_MemberRow(
-          userId: user.id,
-          label: user.displayName,
-          role: ProjectRoles.member,
-        ));
+        _rows.add(
+          _MemberRow(
+            userId: user.id,
+            label: user.displayName,
+            role: ProjectRoles.member,
+          ),
+        );
       }
     });
   }
@@ -139,12 +141,12 @@ class _ProjectMembersSheetState extends State<_ProjectMembersSheet> {
                     TextButton(
                       onPressed: _saving ? null : _save,
                       child: _saving
-                        ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                        : const Text('Сохранить'),
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Text('Сохранить'),
                     ),
                 ],
               ),
@@ -170,34 +172,35 @@ class _ProjectMembersSheetState extends State<_ProjectMembersSheet> {
                       leading: ChatAvatar(label: row.label, size: 34),
                       title: Text(row.label),
                       subtitle: row.readonly
-                        ? const Text('Владелец проекта')
-                        : null,
+                          ? const Text('Владелец проекта')
+                          : null,
                       trailing: widget.canEdit && !row.readonly
-                        ? Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            DropdownButton<String>(
-                              value: row.role,
-                              underline: const SizedBox.shrink(),
-                              items: [
-                                for (final option in ProjectRoles.options)
-                                  DropdownMenuItem<String>(
-                                    value: option.value,
-                                    child: Text(option.label),
-                                  ),
+                          ? Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                DropdownButton<String>(
+                                  value: row.role,
+                                  underline: const SizedBox.shrink(),
+                                  items: [
+                                    for (final option in ProjectRoles.options)
+                                      DropdownMenuItem<String>(
+                                        value: option.value,
+                                        child: Text(option.label),
+                                      ),
+                                  ],
+                                  onChanged: (value) => setState(() {
+                                    row.role = value ?? ProjectRoles.member;
+                                  }),
+                                ),
+                                IconButton(
+                                  tooltip: 'Убрать',
+                                  onPressed: () =>
+                                      setState(() => _rows.removeAt(index)),
+                                  icon: const Icon(Icons.close, size: 18),
+                                ),
                               ],
-                              onChanged: (value) => setState(() {
-                                row.role = value ?? ProjectRoles.member;
-                              }),
-                            ),
-                            IconButton(
-                              tooltip: 'Убрать',
-                              onPressed: () => setState(() => _rows.removeAt(index)),
-                              icon: const Icon(Icons.close, size: 18),
-                            ),
-                          ],
-                        )
-                        : Text(ProjectRoles.label(row.role)),
+                            )
+                          : Text(ProjectRoles.label(row.role)),
                     );
                   },
                 ),

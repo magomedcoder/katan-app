@@ -31,7 +31,10 @@ DateTime? mapUnix(Int64 value) {
     return null;
   }
 
-  return DateTime.fromMillisecondsSinceEpoch(value.toInt() * 1000, isUtc: true).toLocal();
+  return DateTime.fromMillisecondsSinceEpoch(
+    value.toInt() * 1000,
+    isUtc: true,
+  ).toLocal();
 }
 
 TaskTag mapTaskTag(pb.Tag tag) {
@@ -39,11 +42,7 @@ TaskTag mapTaskTag(pb.Tag tag) {
 }
 
 TaskLabel mapTaskLabel(task_pb.TaskTagLabel label) {
-  return TaskLabel(
-    id: label.id.toInt(),
-    name: label.name,
-    color: label.color,
-  );
+  return TaskLabel(id: label.id.toInt(), name: label.name, color: label.color);
 }
 
 TaskWorkPause mapTaskWorkPause(task_pb.TaskWorkPause pause) {

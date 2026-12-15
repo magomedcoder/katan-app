@@ -41,10 +41,7 @@ class KanbanColumn extends Equatable {
 }
 
 class ProjectKanban extends Equatable {
-  const ProjectKanban({
-    required this.project,
-    required this.columns,
-  });
+  const ProjectKanban({required this.project, required this.columns});
 
   final ProjectSummary project;
   final List<KanbanColumn> columns;

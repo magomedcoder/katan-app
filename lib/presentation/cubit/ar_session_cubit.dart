@@ -166,7 +166,8 @@ class ArPlacementDraft extends Equatable {
   final int peerId;
   final bool reposition;
 
-  String get xyzLabel => '(${localX.toStringAsFixed(1)}, ${localY.toStringAsFixed(1)}, ${localZ.toStringAsFixed(1)})';
+  String get xyzLabel =>
+      '(${localX.toStringAsFixed(1)}, ${localY.toStringAsFixed(1)}, ${localZ.toStringAsFixed(1)})';
 
   @override
   List<Object?> get props => [
@@ -193,24 +194,17 @@ class ArSessionFailure extends ArSessionState {
 
 class ArSessionCubit extends Cubit<ArSessionState> {
   ArSessionCubit({
-    required LoadArAroundUseCase loadArAroundUseCase,
-    required GetArByRefUseCase getArByRefUseCase,
-    required SetDeviceCoverUseCase setDeviceCoverUseCase,
-    required ClearDeviceCoverUseCase clearDeviceCoverUseCase,
-    required SetNodeHereUseCase setNodeHereUseCase,
-    required AddCableReserveUseCase addCableReserveUseCase,
-    required GetArSchemeHintUseCase getArSchemeHintUseCase,
+    required this._loadArAroundUseCase,
+    required this._getArByRefUseCase,
+    required this._setDeviceCoverUseCase,
+    required this._clearDeviceCoverUseCase,
+    required this._setNodeHereUseCase,
+    required this._addCableReserveUseCase,
+    required this._getArSchemeHintUseCase,
     required this.allowedKinds,
     this.canWriteNode = false,
     this.canWriteCable = false,
-  })  : _loadArAroundUseCase = loadArAroundUseCase,
-        _getArByRefUseCase = getArByRefUseCase,
-        _setDeviceCoverUseCase = setDeviceCoverUseCase,
-        _clearDeviceCoverUseCase = clearDeviceCoverUseCase,
-        _setNodeHereUseCase = setNodeHereUseCase,
-        _addCableReserveUseCase = addCableReserveUseCase,
-        _getArSchemeHintUseCase = getArSchemeHintUseCase,
-        super(const ArSessionInitial());
+  }) : super(const ArSessionInitial());
 
   final LoadArAroundUseCase _loadArAroundUseCase;
   final GetArByRefUseCase _getArByRefUseCase;
@@ -272,7 +266,11 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     _soloKind = null;
 
     if (allowedKinds.isEmpty) {
-      emit(const ArSessionFailure('Нет прав на слои AR (node / device / cable / customer)'));
+      emit(
+        const ArSessionFailure(
+          'Нет прав на слои AR (node / device / cable / customer)',
+        ),
+      );
       return;
     }
 
@@ -280,10 +278,12 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     final location = await Permission.locationWhenInUse.request();
 
     if (!camera.isGranted || !location.isGranted) {
-      emit(ArSessionNeedsPermission(
-        cameraDenied: !camera.isGranted,
-        locationDenied: !location.isGranted,
-      ));
+      emit(
+        ArSessionNeedsPermission(
+          cameraDenied: !camera.isGranted,
+          locationDenied: !location.isGranted,
+        ),
+      );
       return;
     }
 
@@ -307,9 +307,13 @@ class ArSessionCubit extends Cubit<ArSessionState> {
           pos = last;
         }
       }
-      
+
       if (pos.latitude == 0 && pos.longitude == 0) {
-        emit(const ArSessionFailure('GPS не определён - подождите или выйдите на открытое место'));
+        emit(
+          const ArSessionFailure(
+            'GPS не определён - подождите или выйдите на открытое место',
+          ),
+        );
         return;
       }
 
@@ -337,24 +341,25 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       return;
     }
 
-    _posSub = Geolocator.getPositionStream(
-      locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.high,
-        distanceFilter: 3,
-      ),
-    ).listen((pos) {
-      if (pos.latitude == 0 && pos.longitude == 0) {
-        return;
-      }
+    _posSub =
+        Geolocator.getPositionStream(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.high,
+            distanceFilter: 3,
+          ),
+        ).listen((pos) {
+          if (pos.latitude == 0 && pos.longitude == 0) {
+            return;
+          }
 
-      _lat = pos.latitude;
-      _lng = pos.longitude;
-      _accuracy = pos.accuracy;
-      _altitudeM = pos.altitude;
-      _syncWorldFromGps();
-      _scheduleReload();
-      _emitReady();
-    });
+          _lat = pos.latitude;
+          _lng = pos.longitude;
+          _accuracy = pos.accuracy;
+          _altitudeM = pos.altitude;
+          _syncWorldFromGps();
+          _scheduleReload();
+          _emitReady();
+        });
 
     final compass = FlutterCompass.events;
     if (compass != null) {
@@ -375,7 +380,9 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       if (_trackingPaused) {
         _trackingPaused = false;
         await _startTracking();
-        unawaited(_reloadObjects().then((_) => _emitReady()).catchError((_) {}));
+        unawaited(
+          _reloadObjects().then((_) => _emitReady()).catchError((_) {}),
+        );
       }
     } else {
       _trackingPaused = true;
@@ -414,7 +421,7 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     if (!allowedKinds.contains(kind)) {
       return;
     }
-    
+
     _soloKind = kind;
     _enabled = {kind};
     _emitReady();
@@ -431,7 +438,9 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       return;
     }
 
-    final next = meters.clamp(radiusPresetsM.first, radiusPresetsM.last).toDouble();
+    final next = meters
+        .clamp(radiusPresetsM.first, radiusPresetsM.last)
+        .toDouble();
     if ((next - _radiusM).abs() < 0.5) {
       return;
     }
@@ -490,12 +499,12 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       _indoorOriginLng = originLng ?? _lng;
       _originAltitudeM = _altitudeM;
       _hasIndoorOrigin = true;
-      _peerOrigins[_peerKey(peerType, peerId)] = (_indoorOriginLat, _indoorOriginLng, _originAltitudeM);
-      _tracker.snapEnu(
-        eastM: 0,
-        northM: 0,
-        upM: ArWorldMath.eyeHeightM,
+      _peerOrigins[_peerKey(peerType, peerId)] = (
+        _indoorOriginLat,
+        _indoorOriginLng,
+        _originAltitudeM,
       );
+      _tracker.snapEnu(eastM: 0, northM: 0, upM: ArWorldMath.eyeHeightM);
     }
     _syncWorldFromGps();
     _selected = null;
@@ -561,7 +570,9 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     bool reposition = false,
   }) {
     if (!_hasIndoorOrigin) {
-      throw const ServerFailure('Нет якоря помещения - войдите внутрь или откалибруйте');
+      throw const ServerFailure(
+        'Нет якоря помещения - войдите внутрь или откалибруйте',
+      );
     }
 
     if (!_tracker.pose.canPlace) {
@@ -605,7 +616,12 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     _emitReady();
   }
 
-  void nudgePlacement({double dx = 0, double dy = 0, double dz = 0, double dHeading = 0}) {
+  void nudgePlacement({
+    double dx = 0,
+    double dy = 0,
+    double dz = 0,
+    double dHeading = 0,
+  }) {
     final p = _placement;
     if (p == null) {
       return;
@@ -663,7 +679,11 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     await _afterCover(covered, p.peerType, p.peerId);
   }
 
-  Future<void> _afterCover(ArMapObject covered, int peerType, int peerId) async {
+  Future<void> _afterCover(
+    ArMapObject covered,
+    int peerType,
+    int peerId,
+  ) async {
     _selected = null;
     final pType = covered.peerType > 0 ? covered.peerType : peerType;
     final pId = covered.peerId > 0 ? covered.peerId : peerId;
@@ -696,11 +716,7 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       _indoorOriginLng,
       _originAltitudeM,
     );
-    _tracker.snapEnu(
-      eastM: 0,
-      northM: 0,
-      upM: ArWorldMath.eyeHeightM,
-    );
+    _tracker.snapEnu(eastM: 0, northM: 0, upM: ArWorldMath.eyeHeightM);
     _emitReady();
   }
 
@@ -736,8 +752,8 @@ class ArSessionCubit extends Cubit<ArSessionState> {
         northM: 0,
         upM: ArWorldMath.eyeHeightM,
         quality: _accuracy <= 8
-          ? ArTrackingQuality.good
-          : _accuracy <= 35
+            ? ArTrackingQuality.good
+            : _accuracy <= 35
             ? ArTrackingQuality.weak
             : ArTrackingQuality.lost,
         sigmaCm: (_accuracy * 100).clamp(20, 2500),
@@ -768,7 +784,10 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     }
     _hasIndoorOrigin = true;
     _originAltitudeM = _altitudeM;
-    _peerOrigins[_peerKey(_indoorPeerType > 0 ? _indoorPeerType : covered.peerType, _indoorPeerId > 0 ? _indoorPeerId : covered.peerId)] = (
+    _peerOrigins[_peerKey(
+      _indoorPeerType > 0 ? _indoorPeerType : covered.peerType,
+      _indoorPeerId > 0 ? _indoorPeerId : covered.peerId,
+    )] = (
       _indoorOriginLat,
       _indoorOriginLng,
       _originAltitudeM,
@@ -796,7 +815,11 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     _emitReady();
   }
 
-  Future<void> addCableReserve({required int cableId, required int meter, String note = ''}) async {
+  Future<void> addCableReserve({
+    required int cableId,
+    required int meter,
+    String note = '',
+  }) async {
     if (!_hasGeoCoords) {
       throw const ServerFailure('Нет GPS');
     }
@@ -875,7 +898,13 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       return;
     }
 
-    if (!force && _indoorPeerId == 0 && _cacheAt != null && _cacheLat != null && _cacheLng != null && _cacheRadius != null && _all.isNotEmpty) {
+    if (!force &&
+        _indoorPeerId == 0 &&
+        _cacheAt != null &&
+        _cacheLat != null &&
+        _cacheLng != null &&
+        _cacheRadius != null &&
+        _all.isNotEmpty) {
       final age = DateTime.now().difference(_cacheAt!);
       final moved = GeoMath.distanceMeters(
         lat1: _cacheLat!,
@@ -890,14 +919,9 @@ class ArSessionCubit extends Cubit<ArSessionState> {
     }
 
     final indoor = _indoorPeerId > 0
-      ? ArIndoorQuery(
-        peerType: _indoorPeerType,
-        peerId: _indoorPeerId,
-      )
-      : null;
-    final kinds = indoor != null
-      ? {ArObjectKind.device}
-      : allowedKinds;
+        ? ArIndoorQuery(peerType: _indoorPeerType, peerId: _indoorPeerId)
+        : null;
+    final kinds = indoor != null ? {ArObjectKind.device} : allowedKinds;
     _all = await _loadArAroundUseCase(
       lat: _lat,
       lng: _lng,
@@ -920,13 +944,13 @@ class ArSessionCubit extends Cubit<ArSessionState> {
   List<ArNearbyItem> _computeNearby() {
     final indoor = _indoorPeerId > 0;
     final filtered = indoor
-      ? _all
-      : _all.where((o) {
-          if (o.kind == ArObjectKind.coverage) {
-            return false;
-          }
-          return _enabled.contains(o.kind.filterKind);
-        }).toList();
+        ? _all
+        : _all.where((o) {
+            if (o.kind == ArObjectKind.coverage) {
+              return false;
+            }
+            return _enabled.contains(o.kind.filterKind);
+          }).toList();
     final items = filtered.map(_toNearbyItem).toList();
 
     items.sort((a, b) => a.distanceMeters.compareTo(b.distanceMeters));
@@ -1019,14 +1043,16 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       } else {
         group.sort((a, b) => a.distanceMeters.compareTo(b.distanceMeters));
         final nearest = group.first;
-        out.add(ArNearbyItem(
-          object: nearest.object,
-          distanceMeters: nearest.distanceMeters,
-          bearingDegrees: nearest.bearingDegrees,
-          relativeDegrees: nearest.relativeDegrees,
-          clusterSize: group.length,
-          clusterItems: group,
-        ));
+        out.add(
+          ArNearbyItem(
+            object: nearest.object,
+            distanceMeters: nearest.distanceMeters,
+            bearingDegrees: nearest.bearingDegrees,
+            relativeDegrees: nearest.relativeDegrees,
+            clusterSize: group.length,
+            clusterItems: group,
+          ),
+        );
       }
     }
     out.sort((a, b) => a.distanceMeters.compareTo(b.distanceMeters));
@@ -1069,33 +1095,35 @@ class ArSessionCubit extends Cubit<ArSessionState> {
       }
     }
 
-    emit(ArSessionReady(
-      lat: _lat,
-      lng: _lng,
-      accuracyMeters: _accuracy,
-      headingDegrees: _heading,
-      objects: _all,
-      nearby: nearby,
-      enabledKinds: {..._enabled},
-      soloKind: _soloKind,
-      cameraAvailable: _cameraAvailable,
-      gpsWeak: _accuracy > _weakGpsThresholdM,
-      trackingPaused: _trackingPaused,
-      radiusMeters: _radiusM,
-      selected: selected,
-      navTarget: nav,
-      indoorPeerType: _indoorPeerType,
-      indoorPeerId: _indoorPeerId,
-      indoorTitle: _indoorTitle,
-      worldPose: _tracker.pose,
-      sensorsLive: _tracker.sensorsLive,
-      placement: _placement,
-      checkedIn: _checkedIn,
-      originLat: _hasIndoorOrigin ? _indoorOriginLat : _lat,
-      originLng: _hasIndoorOrigin ? _indoorOriginLng : _lng,
-      schemeHint: _schemeHint,
-      schemeImpact: _schemeImpact,
-    ));
+    emit(
+      ArSessionReady(
+        lat: _lat,
+        lng: _lng,
+        accuracyMeters: _accuracy,
+        headingDegrees: _heading,
+        objects: _all,
+        nearby: nearby,
+        enabledKinds: {..._enabled},
+        soloKind: _soloKind,
+        cameraAvailable: _cameraAvailable,
+        gpsWeak: _accuracy > _weakGpsThresholdM,
+        trackingPaused: _trackingPaused,
+        radiusMeters: _radiusM,
+        selected: selected,
+        navTarget: nav,
+        indoorPeerType: _indoorPeerType,
+        indoorPeerId: _indoorPeerId,
+        indoorTitle: _indoorTitle,
+        worldPose: _tracker.pose,
+        sensorsLive: _tracker.sensorsLive,
+        placement: _placement,
+        checkedIn: _checkedIn,
+        originLat: _hasIndoorOrigin ? _indoorOriginLat : _lat,
+        originLng: _hasIndoorOrigin ? _indoorOriginLng : _lng,
+        schemeHint: _schemeHint,
+        schemeImpact: _schemeImpact,
+      ),
+    );
   }
 
   @override

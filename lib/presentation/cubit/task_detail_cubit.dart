@@ -108,9 +108,13 @@ class TaskDetailLoaded extends TaskDetailState {
       submittingComment: submittingComment ?? this.submittingComment,
       uploadingFile: uploadingFile ?? this.uploadingFile,
       historyLoading: historyLoading ?? this.historyLoading,
-      runningAction: clearRunningAction ? null : (runningAction ?? this.runningAction),
+      runningAction: clearRunningAction
+          ? null
+          : (runningAction ?? this.runningAction),
       actionError: clearActionError ? null : (actionError ?? this.actionError),
-      actionMessage: clearActionMessage ? null : (actionMessage ?? this.actionMessage),
+      actionMessage: clearActionMessage
+          ? null
+          : (actionMessage ?? this.actionMessage),
       tick: tick ?? this.tick,
     );
   }
@@ -144,49 +148,28 @@ class TaskDetailFailure extends TaskDetailState {
 class TaskDetailCubit extends Cubit<TaskDetailState> {
   TaskDetailCubit({
     required this.taskId,
-    required AddTaskCommentUseCase addTaskCommentUseCase,
-    required CreateTaskLabelUseCase createTaskLabelUseCase,
-    required DeleteTaskUseCase deleteTaskUseCase,
-    required DeleteTaskCommentUseCase deleteTaskCommentUseCase,
-    required DeleteTaskFileUseCase deleteTaskFileUseCase,
-    required DeleteTaskLabelUseCase deleteTaskLabelUseCase,
-    required FileDownloadUrlUseCase fileDownloadUrlUseCase,
-    required GetFilesUseCase getFilesUseCase,
-    required GetTaskUseCase getTaskUseCase,
-    required GetTaskCommentsUseCase getTaskCommentsUseCase,
-    required GetTaskFilesUseCase getTaskFilesUseCase,
-    required GetTaskHistoryUseCase getTaskHistoryUseCase,
-    required GetTaskLabelsUseCase getTaskLabelsUseCase,
-    required RunTaskWorkflowActionUseCase runTaskWorkflowActionUseCase,
-    required SetTaskAssigneeUseCase setTaskAssigneeUseCase,
-    required SetTaskObserversUseCase setTaskObserversUseCase,
-    required SetTaskTagsUseCase setTaskTagsUseCase,
-    required UpdateTaskUseCase updateTaskUseCase,
-    required UploadFileUseCase uploadFileUseCase,
-    required UploadTaskFileUseCase uploadTaskFileUseCase,
-    required AuthCubit authCubit,
-  })  : _addTaskCommentUseCase = addTaskCommentUseCase,
-        _createTaskLabelUseCase = createTaskLabelUseCase,
-        _deleteTaskUseCase = deleteTaskUseCase,
-        _deleteTaskCommentUseCase = deleteTaskCommentUseCase,
-        _deleteTaskFileUseCase = deleteTaskFileUseCase,
-        _deleteTaskLabelUseCase = deleteTaskLabelUseCase,
-        _fileDownloadUrlUseCase = fileDownloadUrlUseCase,
-        _getFilesUseCase = getFilesUseCase,
-        _getTaskUseCase = getTaskUseCase,
-        _getTaskCommentsUseCase = getTaskCommentsUseCase,
-        _getTaskFilesUseCase = getTaskFilesUseCase,
-        _getTaskHistoryUseCase = getTaskHistoryUseCase,
-        _getTaskLabelsUseCase = getTaskLabelsUseCase,
-        _runTaskWorkflowActionUseCase = runTaskWorkflowActionUseCase,
-        _setTaskAssigneeUseCase = setTaskAssigneeUseCase,
-        _setTaskObserversUseCase = setTaskObserversUseCase,
-        _setTaskTagsUseCase = setTaskTagsUseCase,
-        _updateTaskUseCase = updateTaskUseCase,
-        _uploadFileUseCase = uploadFileUseCase,
-        _uploadTaskFileUseCase = uploadTaskFileUseCase,
-        _authCubit = authCubit,
-        super(const TaskDetailInitial());
+    required this._addTaskCommentUseCase,
+    required this._createTaskLabelUseCase,
+    required this._deleteTaskUseCase,
+    required this._deleteTaskCommentUseCase,
+    required this._deleteTaskFileUseCase,
+    required this._deleteTaskLabelUseCase,
+    required this._fileDownloadUrlUseCase,
+    required this._getFilesUseCase,
+    required this._getTaskUseCase,
+    required this._getTaskCommentsUseCase,
+    required this._getTaskFilesUseCase,
+    required this._getTaskHistoryUseCase,
+    required this._getTaskLabelsUseCase,
+    required this._runTaskWorkflowActionUseCase,
+    required this._setTaskAssigneeUseCase,
+    required this._setTaskObserversUseCase,
+    required this._setTaskTagsUseCase,
+    required this._updateTaskUseCase,
+    required this._uploadFileUseCase,
+    required this._uploadTaskFileUseCase,
+    required this._authCubit,
+  }) : super(const TaskDetailInitial());
 
   final int taskId;
   final AddTaskCommentUseCase _addTaskCommentUseCase;
@@ -228,13 +211,15 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       final history = await _safeHistory();
       final commentFiles = await _loadCommentFiles(comments);
 
-      emit(TaskDetailLoaded(
-        task: task,
-        comments: _sortComments(comments),
-        files: files.items,
-        history: history,
-        commentFiles: commentFiles,
-      ));
+      emit(
+        TaskDetailLoaded(
+          task: task,
+          comments: _sortComments(comments),
+          files: files.items,
+          history: history,
+          commentFiles: commentFiles,
+        ),
+      );
       _syncWorkTimer(task);
     } on AuthFailure catch (e) {
       emit(TaskDetailFailure(e.message));
@@ -276,11 +261,13 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       return false;
     }
 
-    emit(current.copyWith(
-      runningAction: action,
-      clearActionError: true,
-      clearActionMessage: true,
-    ));
+    emit(
+      current.copyWith(
+        runningAction: action,
+        clearActionError: true,
+        clearActionMessage: true,
+      ),
+    );
 
     try {
       final result = await _runTaskWorkflowActionUseCase(
@@ -291,12 +278,14 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       if (!result.changed) {
         final latest = state;
         if (latest is TaskDetailLoaded) {
-          emit(latest.copyWith(
-            clearRunningAction: true,
-            actionMessage: result.message.trim().isEmpty
-              ? 'Изменений не требуется'
-              : result.message.trim(),
-          ));
+          emit(
+            latest.copyWith(
+              clearRunningAction: true,
+              actionMessage: result.message.trim().isEmpty
+                  ? 'Изменений не требуется'
+                  : result.message.trim(),
+            ),
+          );
         }
         return false;
       }
@@ -304,12 +293,14 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       final history = await _safeHistory();
       final latest = state;
       if (latest is TaskDetailLoaded) {
-        emit(latest.copyWith(
-          task: result.task,
-          history: history,
-          clearRunningAction: true,
-          actionMessage: _workflowSuccessMessage(action, result.task),
-        ));
+        emit(
+          latest.copyWith(
+            task: result.task,
+            history: history,
+            clearRunningAction: true,
+            actionMessage: _workflowSuccessMessage(action, result.task),
+          ),
+        );
         _syncWorkTimer(result.task);
       }
       return true;
@@ -349,12 +340,14 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       final history = await _safeHistory();
       final latest = state;
       if (latest is TaskDetailLoaded) {
-        emit(latest.copyWith(
-          task: task,
-          history: history,
-          clearRunningAction: true,
-          actionMessage: 'Сохранено',
-        ));
+        emit(
+          latest.copyWith(
+            task: task,
+            history: history,
+            clearRunningAction: true,
+            actionMessage: 'Сохранено',
+          ),
+        );
       }
       return true;
     } on AuthFailure catch (e) {
@@ -395,33 +388,31 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
   }
 
   Future<bool> setAssignee(int assigneeId) async {
-    return _mutate('assignee', () async {
-      await _setTaskAssigneeUseCase(
-          taskId: taskId,
-          assigneeId: assigneeId,
-      );
-    }, successMessage: assigneeId > 0 ? 'Исполнитель назначен' : 'Исполнитель снят');
+    return _mutate(
+      'assignee',
+      () async {
+        await _setTaskAssigneeUseCase(taskId: taskId, assigneeId: assigneeId);
+      },
+      successMessage: assigneeId > 0
+          ? 'Исполнитель назначен'
+          : 'Исполнитель снят',
+    );
   }
 
   Future<bool> setObservers(List<int> observerIds) async {
     return _mutate('observers', () async {
-      await _setTaskObserversUseCase(
-          taskId: taskId,
-          observerIds: observerIds,
-      );
+      await _setTaskObserversUseCase(taskId: taskId, observerIds: observerIds);
     }, successMessage: 'Наблюдатели сохранены');
   }
 
   Future<bool> setTags(List<int> tagIds) async {
     return _mutate('tags', () async {
-      await _setTaskTagsUseCase(
-          taskId: taskId,
-          tagIds: tagIds,
-      );
+      await _setTaskTagsUseCase(taskId: taskId, tagIds: tagIds);
     }, successMessage: 'Теги сохранены');
   }
 
-  Future<List<TaskLabel>> loadLabels(int projectId) => _getTaskLabelsUseCase(projectId: projectId);
+  Future<List<TaskLabel>> loadLabels(int projectId) =>
+      _getTaskLabelsUseCase(projectId: projectId);
 
   Future<TaskLabel> createLabel({
     required String name,
@@ -465,13 +456,15 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       final history = await _safeHistory();
       final latest = state;
       if (latest is TaskDetailLoaded) {
-        emit(latest.copyWith(
-          comments: _sortComments(comments),
-          commentFiles: commentFiles,
-          history: history,
-          submittingComment: false,
-          clearActionError: true,
-        ));
+        emit(
+          latest.copyWith(
+            comments: _sortComments(comments),
+            commentFiles: commentFiles,
+            history: history,
+            submittingComment: false,
+            clearActionError: true,
+          ),
+        );
       }
       return true;
     } on AuthFailure catch (e) {
@@ -500,12 +493,14 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       final history = await _safeHistory();
       final latest = state;
       if (latest is TaskDetailLoaded) {
-        emit(latest.copyWith(
-          comments: _sortComments(comments),
-          commentFiles: commentFiles,
-          history: history,
-          actionMessage: 'Комментарий удалён',
-        ));
+        emit(
+          latest.copyWith(
+            comments: _sortComments(comments),
+            commentFiles: commentFiles,
+            history: history,
+            actionMessage: 'Комментарий удалён',
+          ),
+        );
       }
     } on AuthFailure catch (e) {
       emit(TaskDetailFailure(e.message));
@@ -536,11 +531,13 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       final files = await _getTaskFilesUseCase(taskId: taskId);
       final latest = state;
       if (latest is TaskDetailLoaded) {
-        emit(latest.copyWith(
-          files: files.items,
-          uploadingFile: false,
-          clearActionError: true,
-        ));
+        emit(
+          latest.copyWith(
+            files: files.items,
+            uploadingFile: false,
+            clearActionError: true,
+          ),
+        );
       }
     } on AuthFailure catch (e) {
       emit(TaskDetailFailure(e.message));
@@ -563,10 +560,7 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       final files = await _getTaskFilesUseCase(taskId: taskId);
       final latest = state;
       if (latest is TaskDetailLoaded) {
-        emit(latest.copyWith(
-            files: files.items,
-            clearActionError: true,
-        ));
+        emit(latest.copyWith(files: files.items, clearActionError: true));
       }
     } on AuthFailure catch (e) {
       emit(TaskDetailFailure(e.message));
@@ -604,12 +598,14 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
       final history = await _safeHistory();
       final latest = state;
       if (latest is TaskDetailLoaded) {
-        emit(latest.copyWith(
-          task: task,
-          history: history,
-          clearRunningAction: true,
-          actionMessage: successMessage,
-        ));
+        emit(
+          latest.copyWith(
+            task: task,
+            history: history,
+            clearRunningAction: true,
+            actionMessage: successMessage,
+          ),
+        );
       }
       return true;
     } on AuthFailure catch (e) {
@@ -633,12 +629,14 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
   }) {
     final latest = state;
     if (latest is TaskDetailLoaded) {
-      emit(latest.copyWith(
-        actionError: message,
-        clearRunningAction: clearRunningAction,
-        submittingComment: submittingComment,
-        uploadingFile: uploadingFile,
-      ));
+      emit(
+        latest.copyWith(
+          actionError: message,
+          clearRunningAction: clearRunningAction,
+          submittingComment: submittingComment,
+          uploadingFile: uploadingFile,
+        ),
+      );
     }
   }
 
@@ -658,14 +656,15 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
   }
 
   List<TaskComment> _sortComments(List<TaskComment> comments) {
-    final sorted = [...comments]..sort((a, b) {
-      final left = a.createdAt;
-      final right = b.createdAt;
-      if (left == null || right == null) {
-        return b.id.compareTo(a.id);
-      }
-      return right.compareTo(left);
-    });
+    final sorted = [...comments]
+      ..sort((a, b) {
+        final left = a.createdAt;
+        final right = b.createdAt;
+        if (left == null || right == null) {
+          return b.id.compareTo(a.id);
+        }
+        return right.compareTo(left);
+      });
 
     return sorted;
   }

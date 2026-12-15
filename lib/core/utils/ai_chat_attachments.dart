@@ -1,10 +1,4 @@
-const aiChatImageExtensions = {
-  '.png',
-  '.jpg',
-  '.jpeg',
-  '.webp',
-  '.gif',
-};
+const aiChatImageExtensions = {'.png', '.jpg', '.jpeg', '.webp', '.gif'};
 
 const aiChatDocumentExtensions = {
   '.txt',
@@ -34,12 +28,17 @@ bool isAiChatImageFileName(String fileName) {
   return aiChatImageExtensions.any(name.endsWith);
 }
 
-bool isAiChatAttachmentFileName(String fileName, {required bool imageUploadEnabled}) {
+bool isAiChatAttachmentFileName(
+  String fileName, {
+  required bool imageUploadEnabled,
+}) {
   final name = fileName.trim().toLowerCase();
   if (name.isEmpty) {
     return false;
   }
 
-  final allowed = imageUploadEnabled ? aiChatAttachmentExtensions : aiChatDocumentExtensions;
+  final allowed = imageUploadEnabled
+      ? aiChatAttachmentExtensions
+      : aiChatDocumentExtensions;
   return allowed.any(name.endsWith);
 }

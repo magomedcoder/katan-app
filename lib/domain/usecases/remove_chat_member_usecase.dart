@@ -5,8 +5,6 @@ class RemoveChatMemberUseCase {
 
   final ChatRepository _repository;
 
-  Future<void> call({
-    required int roomId,
-    required int userId,
-  }) => _repository.removeMember(roomId: roomId, userId: userId);
+  Future<void> call({required int roomId, required int userId}) =>
+      _repository.removeMember(roomId: roomId, userId: userId);
 }

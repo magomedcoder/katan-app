@@ -59,12 +59,14 @@ class _ArSessionScreenState extends State<ArSessionScreen> {
       canWriteNode: widget.account.hasPermission('node|write'),
       canWriteCable: widget.account.hasPermission('cable|write'),
     );
-    unawaited(_cubit.start().then((_) {
-      final ref = widget.initialRef;
-      if (ref != null) {
-        unawaited(_cubit.resolveRef(ref));
-      }
-    }));
+    unawaited(
+      _cubit.start().then((_) {
+        final ref = widget.initialRef;
+        if (ref != null) {
+          unawaited(_cubit.resolveRef(ref));
+        }
+      }),
+    );
     if (!widget.isActive) {
       unawaited(_cubit.setActive(false));
     }
@@ -136,7 +138,10 @@ class _ArSessionViewState extends State<_ArSessionView> {
         return;
       }
 
-      final back = cameras.firstWhere((c) => c.lensDirection == CameraLensDirection.back, orElse: () => cameras.first);
+      final back = cameras.firstWhere(
+        (c) => c.lensDirection == CameraLensDirection.back,
+        orElse: () => cameras.first,
+      );
       final controller = CameraController(
         back,
         ResolutionPreset.high,
@@ -191,7 +196,8 @@ class _ArSessionViewState extends State<_ArSessionView> {
       return;
     }
 
-    final mac = RegExp(r'([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}').firstMatch(raw);
+    final mac = RegExp(r'([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}')
+        .firstMatch(raw);
     if (mac != null) {
       await _showCandidates(
         kind: ArObjectKind.customer,
@@ -202,7 +208,9 @@ class _ArSessionViewState extends State<_ArSessionView> {
 
     final parsed = parseArQrPayload(raw);
     if (parsed.error != null || parsed.ref == null) {
-      await _showCandidates(title: parsed.error ?? 'Неоднозначный скан - выберите объект рядом');
+      await _showCandidates(
+        title: parsed.error ?? 'Неоднозначный скан - выберите объект рядом',
+      );
       return;
     }
 
@@ -218,11 +226,15 @@ class _ArSessionViewState extends State<_ArSessionView> {
       if (!mounted) {
         return;
       }
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
-  Future<void> _showCandidates({ArObjectKind? kind, required String title}) async {
+  Future<void> _showCandidates({
+    ArObjectKind? kind,
+    required String title,
+  }) async {
     final cubit = context.read<ArSessionCubit>();
     final items = cubit.nearbyCandidates(kind: kind);
     if (!mounted) {
@@ -230,7 +242,8 @@ class _ArSessionViewState extends State<_ArSessionView> {
     }
 
     if (items.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(title)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(title)));
       return;
     }
 
@@ -262,7 +275,11 @@ class _ArSessionViewState extends State<_ArSessionView> {
     );
   }
 
-  Future<void> _runAction(Future<void> action, {String? ok, required String fail}) async {
+  Future<void> _runAction(
+    Future<void> action, {
+    String? ok,
+    required String fail,
+  }) async {
     try {
       await action;
       if (ok != null && mounted) {
@@ -271,7 +288,8 @@ class _ArSessionViewState extends State<_ArSessionView> {
     } catch (e) {
       if (mounted) {
         final text = e is Failure ? e.message : fail;
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(text)));
       }
     }
   }
@@ -291,7 +309,11 @@ class _ArSessionViewState extends State<_ArSessionView> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: BlocConsumer<ArSessionCubit, ArSessionState>(
-        listenWhen: (prev, next) => next is ArSessionReady && next.selected != null && (prev is! ArSessionReady || prev.selected?.object.ref != next.selected!.object.ref),
+        listenWhen: (prev, next) =>
+            next is ArSessionReady &&
+            next.selected != null &&
+            (prev is! ArSessionReady ||
+                prev.selected?.object.ref != next.selected!.object.ref),
         listener: (context, state) {
           if (state is ArSessionReady && state.selected != null) {
             unawaited(showArPreviewSheet(context, state.selected!));
@@ -306,7 +328,8 @@ class _ArSessionViewState extends State<_ArSessionView> {
               :final cameraDenied,
               :final locationDenied,
               :final message,
-            ) => _PermissionView(
+            ) =>
+              _PermissionView(
                 message: message,
                 cameraDenied: cameraDenied,
                 locationDenied: locationDenied,
@@ -360,8 +383,12 @@ class _ArSessionViewState extends State<_ArSessionView> {
                     placement: placement,
                     selected: selected,
                     polygons: objects
-                      .where((o) => o.kind == ArObjectKind.coverage && enabledKinds.contains(ArObjectKind.node))
-                      .toList(),
+                        .where(
+                          (o) =>
+                              o.kind == ArObjectKind.coverage &&
+                              enabledKinds.contains(ArObjectKind.node),
+                        )
+                        .toList(),
                   ),
                   SafeArea(
                     child: Column(
@@ -373,8 +400,8 @@ class _ArSessionViewState extends State<_ArSessionView> {
                           paused: trackingPaused,
                           indoor: indoorPeerId > 0,
                           trackingLabel: indoorPeerId > 0
-                            ? worldPose.hudLabel
-                            : null,
+                              ? worldPose.hudLabel
+                              : null,
                           compassMode: !sensorsLive,
                           checkedIn: checkedIn,
                           onScanQr: _scanQr,
@@ -382,48 +409,65 @@ class _ArSessionViewState extends State<_ArSessionView> {
                         if (placement != null)
                           ArPlacementBar(
                             draft: placement,
-                            onHit: () => context.read<ArSessionCubit>().refreshPlacementHit(),
+                            onHit: () => context
+                                .read<ArSessionCubit>()
+                                .refreshPlacementHit(),
                             onNudge: ({dx = 0, dy = 0, dz = 0, dHeading = 0}) =>
-                              context.read<ArSessionCubit>().nudgePlacement(
-                                dx: dx,
-                                dy: dy,
-                                dz: dz,
-                                dHeading: dHeading,
-                              ),
+                                context.read<ArSessionCubit>().nudgePlacement(
+                                  dx: dx,
+                                  dy: dy,
+                                  dz: dz,
+                                  dHeading: dHeading,
+                                ),
                             onCommit: () => _runAction(
                               context.read<ArSessionCubit>().commitPlacement(),
                               ok: 'Записано XYZ',
                               fail: 'Не удалось записать',
                             ),
-                            onCancel: () => context.read<ArSessionCubit>().cancelPlacement(),
+                            onCancel: () => context
+                                .read<ArSessionCubit>()
+                                .cancelPlacement(),
                           )
                         else if (indoorPeerId > 0)
                           _IndoorBar(
                             title: indoorTitle,
-                            onExit: () => context.read<ArSessionCubit>().exitIndoor(),
-                            onCalibrate: () => context.read<ArSessionCubit>().calibrateAtAnchor(),
+                            onExit: () =>
+                                context.read<ArSessionCubit>().exitIndoor(),
+                            onCalibrate: () => context
+                                .read<ArSessionCubit>()
+                                .calibrateAtAnchor(),
                           )
                         else ...[
                           if (navTarget != null)
                             ArNavBanner(
                               target: navTarget,
-                              onCancel: () => context.read<ArSessionCubit>().stopNavigation(),
+                              onCancel: () => context
+                                  .read<ArSessionCubit>()
+                                  .stopNavigation(),
                             ),
                           ArHudControls(
                             radiusMeters: radiusMeters,
-                            allowed: context.read<ArSessionCubit>().allowedKinds,
+                            allowed: context
+                                .read<ArSessionCubit>()
+                                .allowedKinds,
                             enabled: enabledKinds,
                             soloKind: soloKind,
-                            onRadius: (r) => context.read<ArSessionCubit>().setRadiusMeters(r),
-                            onToggle: (kind) => context.read<ArSessionCubit>().toggleKind(kind),
-                            onSolo: (kind) => context.read<ArSessionCubit>().soloKind(kind),
-                            onEnableAll: () => context.read<ArSessionCubit>().enableAllKinds(),
+                            onRadius: (r) => context
+                                .read<ArSessionCubit>()
+                                .setRadiusMeters(r),
+                            onToggle: (kind) =>
+                                context.read<ArSessionCubit>().toggleKind(kind),
+                            onSolo: (kind) =>
+                                context.read<ArSessionCubit>().soloKind(kind),
+                            onEnableAll: () =>
+                                context.read<ArSessionCubit>().enableAllKinds(),
                           ),
                         ],
                         const Spacer(),
                         ArNearbySheet(
                           items: nearby.take(8).toList(),
-                          onTap: (item) => context.read<ArSessionCubit>().select(item),
+                          onTap: (item) =>
+                              context.read<ArSessionCubit>().select(item),
                         ),
                       ],
                     ),
@@ -461,8 +505,10 @@ class _CameraBackground extends StatelessWidget {
       return FittedBox(
         fit: BoxFit.cover,
         child: SizedBox(
-          width: c.value.previewSize?.height ?? MediaQuery.sizeOf(context).width,
-          height: c.value.previewSize?.width ?? MediaQuery.sizeOf(context).height,
+          width:
+              c.value.previewSize?.height ?? MediaQuery.sizeOf(context).width,
+          height:
+              c.value.previewSize?.width ?? MediaQuery.sizeOf(context).height,
           child: CameraPreview(c),
         ),
       );
@@ -514,10 +560,7 @@ class _TopHud extends StatelessWidget {
         children: [
           Row(
             children: [
-              _HudChip(
-                icon: Icons.explore,
-                label: '${heading.round()}',
-              ),
+              _HudChip(icon: Icons.explore, label: '${heading.round()}'),
               const SizedBox(width: 8),
               _HudChip(
                 icon: Icons.gps_fixed,
@@ -561,15 +604,16 @@ class _TopHud extends StatelessWidget {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.warning_amber_rounded, size: 18, color: Colors.white),
+                  Icon(
+                    Icons.warning_amber_rounded,
+                    size: 18,
+                    color: Colors.white,
+                  ),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       'Слабый GPS - якоря могут смещаться',
-                      style: TextStyle(
-                        color: Colors.white, 
-                        fontSize: 13,
-                      ),
+                      style: TextStyle(color: Colors.white, fontSize: 13),
                     ),
                   ),
                 ],
@@ -612,15 +656,15 @@ class _IndoorBar extends StatelessWidget {
           TextButton.icon(
             onPressed: onCalibrate,
             icon: const Icon(Icons.my_location, size: 16, color: Colors.white),
-            label: const Text('Я у входа', style: TextStyle(color: Colors.white)),
+            label: const Text(
+              'Я у входа',
+              style: TextStyle(color: Colors.white),
+            ),
           ),
           TextButton.icon(
             onPressed: onExit,
             icon: const Icon(Icons.logout, size: 16, color: Colors.white),
-            label: const Text(
-              'Наружу',
-              style: TextStyle(color: Colors.white),
-            ),
+            label: const Text('Наружу', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -646,7 +690,9 @@ class _HudChip extends StatelessWidget {
     final chip = Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: (danger ? AppColors.danger : Colors.black).withValues(alpha: 0.55),
+        color: (danger ? AppColors.danger : Colors.black).withValues(
+          alpha: 0.55,
+        ),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -654,10 +700,10 @@ class _HudChip extends StatelessWidget {
         children: [
           Icon(icon, size: 16, color: Colors.white),
           const SizedBox(width: 6),
-          Text(label, style: const TextStyle(
-            color: Colors.white, 
-            fontSize: 13,
-          )),
+          Text(
+            label,
+            style: const TextStyle(color: Colors.white, fontSize: 13),
+          ),
         ],
       ),
     );

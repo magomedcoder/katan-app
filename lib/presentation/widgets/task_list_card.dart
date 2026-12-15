@@ -74,11 +74,7 @@ class TaskListCard extends StatelessWidget {
                       ),
                     ),
                   if (menu != null)
-                    SizedBox(
-                      width: 32,
-                      height: 28,
-                      child: menu,
-                    ),
+                    SizedBox(width: 32, height: 28, child: menu),
                 ],
               ),
               const SizedBox(height: 8),
@@ -87,10 +83,16 @@ class TaskListCard extends StatelessWidget {
                 runSpacing: 6,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  _StatusBadge(status: task.status, columnTitle: task.columnTitle),
+                  _StatusBadge(
+                    status: task.status,
+                    columnTitle: task.columnTitle,
+                  ),
                   if (task.isOverdue)
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: theme.colorScheme.errorContainer,
                         borderRadius: BorderRadius.circular(6),
@@ -118,8 +120,8 @@ class TaskListCard extends StatelessWidget {
                   metaParts.toString(),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: task.isOverdue
-                      ? theme.colorScheme.error
-                      : AppColors.textRegular,
+                        ? theme.colorScheme.error
+                        : AppColors.textRegular,
                   ),
                 ),
               ],
@@ -132,10 +134,7 @@ class TaskListCard extends StatelessWidget {
 }
 
 class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({
-    required this.status,
-    this.columnTitle,
-  });
+  const _StatusBadge({required this.status, this.columnTitle});
 
   final String status;
   final String? columnTitle;

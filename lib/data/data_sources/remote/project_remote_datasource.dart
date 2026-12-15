@@ -25,10 +25,7 @@ class ProjectRemoteDataSource {
       final client = await _client();
       final response = await client.getProjects(
         GetProjectsRequest(
-          pagination: Pagination(
-            page: Int64(page),
-            limit: Int64(limit),
-          ),
+          pagination: Pagination(page: Int64(page), limit: Int64(limit)),
           query: query,
         ),
         options: await _authOptions(),
@@ -55,7 +52,8 @@ class ProjectRemoteDataSource {
         options: await _authOptions(),
       );
 
-      final columns = response.columns.map(mapKanbanColumn).toList()..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+      final columns = response.columns.map(mapKanbanColumn).toList()
+        ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
 
       return ProjectKanban(
         project: mapProjectSummary(response.project),
@@ -120,10 +118,12 @@ class ProjectRemoteDataSource {
       await client.setProjectMembers(
         SetProjectMembersRequest(
           projectId: Int64(projectId),
-          members: members.map((member) => ProjectMemberInput(
-            userId: Int64(member.userId),
-            role: member.role,
-          )),
+          members: members.map(
+            (member) => ProjectMemberInput(
+              userId: Int64(member.userId),
+              role: member.role,
+            ),
+          ),
         ),
         options: await _authOptions(),
       );
@@ -149,10 +149,12 @@ class ProjectRemoteDataSource {
           title: title,
           description: description,
           storyPoints: storyPoints,
-          members: members.map((member) => ProjectMemberInput(
-            userId: Int64(member.userId),
-            role: member.role,
-          )),
+          members: members.map(
+            (member) => ProjectMemberInput(
+              userId: Int64(member.userId),
+              role: member.role,
+            ),
+          ),
         ),
         options: await _authOptions(),
       );

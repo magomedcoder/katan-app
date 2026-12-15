@@ -17,10 +17,7 @@ import 'package:katan/presentation/widgets/project_list_card.dart';
 import 'package:katan/presentation/widgets/search_app_bar.dart';
 
 class ProjectsScreen extends StatelessWidget {
-  const ProjectsScreen({
-    super.key,
-    this.embedded = false,
-  });
+  const ProjectsScreen({super.key, this.embedded = false});
 
   final bool embedded;
 
@@ -82,7 +79,8 @@ class _ProjectsViewState extends State<_ProjectsView> {
     });
   }
 
-  bool get _canCreateProject => getIt<GetCachedAccountUseCase>()()?.canWriteTask ?? false;
+  bool get _canCreateProject =>
+      getIt<GetCachedAccountUseCase>()()?.canWriteTask ?? false;
 
   Future<void> _createProject() async {
     final cubit = context.read<ProjectsCubit>();
@@ -110,10 +108,8 @@ class _ProjectsViewState extends State<_ProjectsView> {
     final cubit = context.read<ProjectsCubit>();
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => ProjectDetailScreen(
-          projectId: projectId,
-          projectTitle: title,
-        ),
+        builder: (_) =>
+            ProjectDetailScreen(projectId: projectId, projectTitle: title),
       ),
     );
     if (mounted) {
@@ -181,12 +177,12 @@ class _ProjectsViewState extends State<_ProjectsView> {
         onRefresh: () => context.read<ProjectsCubit>().load(),
       ),
       floatingActionButton: _canCreateProject
-        ? FloatingActionButton(
-          heroTag: 'create-project',
-          onPressed: _createProject,
-          child: const Icon(Icons.add),
-        )
-        : null,
+          ? FloatingActionButton(
+              heroTag: 'create-project',
+              onPressed: _createProject,
+              child: const Icon(Icons.add),
+            )
+          : null,
       body: body,
     );
   }
@@ -215,8 +211,8 @@ class _ProjectsViewState extends State<_ProjectsView> {
       return EmptyState(
         icon: Icons.folder_open,
         message: state.query.isEmpty
-          ? 'Проектов пока нет'
-          : 'Проектов по запросу не найдено',
+            ? 'Проектов пока нет'
+            : 'Проектов по запросу не найдено',
         actionLabel: _canCreateProject ? 'Создать проект' : null,
         onAction: _canCreateProject ? _createProject : null,
       );
@@ -237,9 +233,8 @@ class _ProjectsViewState extends State<_ProjectsView> {
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
                   child: Text(
                     'Найдено: ${state.total}',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: AppColors.textSecondary),
                   ),
                 );
               }

@@ -34,7 +34,13 @@ Future<List<UserRef>> Function(String query) buildTaskUserSearch({
     var users = found.values.toList();
     if (trimmed.isNotEmpty) {
       final needle = trimmed.toLowerCase();
-      users = users.where((user) => user.displayName.toLowerCase().contains(needle) || user.username.toLowerCase().contains(needle)).toList();
+      users = users
+          .where(
+            (user) =>
+                user.displayName.toLowerCase().contains(needle) ||
+                user.username.toLowerCase().contains(needle),
+          )
+          .toList();
     }
 
     users.sort((a, b) => a.displayName.compareTo(b.displayName));

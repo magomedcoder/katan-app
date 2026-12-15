@@ -2,11 +2,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SessionStorage {
-  SessionStorage({
-    required SharedPreferences prefs,
-    FlutterSecureStorage? secureStorage,
-  })  : _prefs = prefs,
-        _secure = secureStorage ?? const FlutterSecureStorage();
+  SessionStorage({required this._prefs, FlutterSecureStorage? secureStorage})
+    : _secure = secureStorage ?? const FlutterSecureStorage();
 
   static const _hostKey = 'host';
   static const _accessTokenKey = 'access_token';
@@ -24,7 +21,9 @@ class SessionStorage {
 
   Future<String?> get accessToken async {
     try {
-      final value = await _secure.read(key: _accessTokenKey).timeout(_secureTimeout);
+      final value = await _secure
+          .read(key: _accessTokenKey)
+          .timeout(_secureTimeout);
       if (value != null) {
         return value;
       }
@@ -34,7 +33,9 @@ class SessionStorage {
 
   Future<String?> get refreshToken async {
     try {
-      final value = await _secure.read(key: _refreshTokenKey).timeout(_secureTimeout);
+      final value = await _secure
+          .read(key: _refreshTokenKey)
+          .timeout(_secureTimeout);
       if (value != null) {
         return value;
       }
@@ -44,11 +45,13 @@ class SessionStorage {
 
   String? get username => _prefs.getString(_usernameKey);
 
-  Future<void> setUsername(String username) => _prefs.setString(_usernameKey, username);
+  Future<void> setUsername(String username) =>
+      _prefs.setString(_usernameKey, username);
 
   String? get taskStatusFilter => _prefs.getString(_taskStatusFilterKey);
 
-  Future<void> setTaskStatusFilter(String status) => _prefs.setString(_taskStatusFilterKey, status);
+  Future<void> setTaskStatusFilter(String status) =>
+      _prefs.setString(_taskStatusFilterKey, status);
 
   Future<void> saveTokens({
     required String accessToken,
@@ -57,8 +60,12 @@ class SessionStorage {
     await _prefs.setString(_accessTokenKey, accessToken);
     await _prefs.setString(_refreshTokenKey, refreshToken);
     try {
-      await _secure.write(key: _accessTokenKey, value: accessToken).timeout(_secureTimeout);
-      await _secure.write(key: _refreshTokenKey, value: refreshToken).timeout(_secureTimeout);
+      await _secure
+          .write(key: _accessTokenKey, value: accessToken)
+          .timeout(_secureTimeout);
+      await _secure
+          .write(key: _refreshTokenKey, value: refreshToken)
+          .timeout(_secureTimeout);
     } catch (_) {}
   }
 

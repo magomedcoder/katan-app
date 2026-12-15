@@ -67,12 +67,8 @@ class ProjectsFailure extends ProjectsState {
 }
 
 class ProjectsCubit extends Cubit<ProjectsState> {
-  ProjectsCubit({
-    required GetProjectsUseCase getProjectsUseCase,
-    required AuthCubit authCubit,
-  })  : _getProjectsUseCase = getProjectsUseCase,
-        _authCubit = authCubit,
-        super(const ProjectsInitial());
+  ProjectsCubit({required this._getProjectsUseCase, required this._authCubit})
+    : super(const ProjectsInitial());
 
   static const _pageSize = 20;
 
@@ -101,12 +97,14 @@ class ProjectsCubit extends Cubit<ProjectsState> {
         limit: _pageSize,
         query: _query,
       );
-      emit(ProjectsLoaded(
-        items: result.items,
-        total: result.total,
-        query: _query,
-        loadingMore: false,
-      ));
+      emit(
+        ProjectsLoaded(
+          items: result.items,
+          total: result.total,
+          query: _query,
+          loadingMore: false,
+        ),
+      );
     } on AuthFailure catch (e) {
       emit(ProjectsFailure(e.message));
       await _authCubit.logout();
@@ -119,18 +117,18 @@ class ProjectsCubit extends Cubit<ProjectsState> {
 
   Future<void> loadMore() async {
     final current = state;
-    if (current is! ProjectsLoaded ||
-        current.loadingMore ||
-        !current.hasMore) {
+    if (current is! ProjectsLoaded || current.loadingMore || !current.hasMore) {
       return;
     }
 
-    emit(ProjectsLoaded(
-      items: current.items,
-      total: current.total,
-      query: current.query,
-      loadingMore: true,
-    ));
+    emit(
+      ProjectsLoaded(
+        items: current.items,
+        total: current.total,
+        query: current.query,
+        loadingMore: true,
+      ),
+    );
 
     try {
       final nextPage = _page + 1;
@@ -140,27 +138,32 @@ class ProjectsCubit extends Cubit<ProjectsState> {
         query: _query,
       );
       _page = nextPage;
-      emit(ProjectsLoaded(
-        items: [...current.items, ...result.items],
-        total: result.total,
-        query: _query,
-        loadingMore: false,
-      ));
+      emit(
+        ProjectsLoaded(
+          items: [...current.items, ...result.items],
+          total: result.total,
+          query: _query,
+          loadingMore: false,
+        ),
+      );
     } on AuthFailure catch (e) {
       emit(ProjectsFailure(e.message));
       await _authCubit.logout();
     } on Failure catch (e) {
-      emit(ProjectsLoaded(
-        items: current.items,
-        total: current.total,
-        query: current.query,
-        loadingMore: false,
-      ));
+      emit(
+        ProjectsLoaded(
+          items: current.items,
+          total: current.total,
+          query: current.query,
+          loadingMore: false,
+        ),
+      );
       emit(ProjectsFailure(e.message));
     } catch (e) {
       emit(ProjectsFailure(e.toString()));
     }
   }
 
-  Future<void> search(String query) => load(query: query.trim(), showSkeleton: true);
+  Future<void> search(String query) =>
+      load(query: query.trim(), showSkeleton: true);
 }

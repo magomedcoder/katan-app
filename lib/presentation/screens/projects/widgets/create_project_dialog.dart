@@ -82,10 +82,7 @@ class _CreateProjectFormState extends State<_CreateProjectForm> {
         storyPoints: int.tryParse(_storyPointsController.text.trim()) ?? 0,
         members: [
           for (final userId in _members.keys)
-            ProjectMemberInput(
-                userId: userId,
-                role: ProjectRoles.member,
-            ),
+            ProjectMemberInput(userId: userId, role: ProjectRoles.member),
         ],
       );
 
@@ -130,7 +127,8 @@ class _CreateProjectFormState extends State<_CreateProjectForm> {
                   labelText: 'Название *',
                   border: OutlineInputBorder(),
                 ),
-                validator: (value) => (value ?? '').trim().isEmpty ? 'Укажите название' : null,
+                validator: (value) =>
+                    (value ?? '').trim().isEmpty ? 'Укажите название' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
@@ -172,7 +170,8 @@ class _CreateProjectFormState extends State<_CreateProjectForm> {
                           for (final user in _members.values)
                             Chip(
                               label: Text(user.displayName),
-                              onDeleted: () => setState(() => _members.remove(user.id)),
+                              onDeleted: () =>
+                                  setState(() => _members.remove(user.id)),
                             ),
                         ],
                       ),
@@ -201,12 +200,12 @@ class _CreateProjectFormState extends State<_CreateProjectForm> {
               FilledButton(
                 onPressed: _saving ? null : _submit,
                 child: _saving
-                  ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                  : const Text('Создать проект'),
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Создать проект'),
               ),
             ],
           ),

@@ -18,13 +18,13 @@ class NotificationsScreen extends StatelessWidget {
           return false;
         }
 
-        return previous is! NotificationsLoaded || previous.actionError != current.actionError;
+        return previous is! NotificationsLoaded ||
+            previous.actionError != current.actionError;
       },
       listener: (context, state) {
         if (state is NotificationsLoaded && state.actionError != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.actionError!)),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.actionError!)));
         }
       },
       builder: (context, state) {
@@ -36,7 +36,8 @@ class NotificationsScreen extends StatelessWidget {
             actions: [
               if (unread > 0)
                 TextButton(
-                  onPressed: () => context.read<NotificationsCubit>().markAllRead(),
+                  onPressed: () =>
+                      context.read<NotificationsCubit>().markAllRead(),
                   child: const Text('Прочитать все'),
                 ),
               IconButton(
@@ -54,22 +55,25 @@ class NotificationsScreen extends StatelessWidget {
               message: message,
               onRetry: () => context.read<NotificationsCubit>().load(),
             ),
-            NotificationsLoaded(:final items) => items.isEmpty
-              ? const EmptyState(
-                icon: Icons.notifications_none,
-                message: 'Нет уведомлений',
-              )
-              : RefreshIndicator(
-                onRefresh: () => context.read<NotificationsCubit>().load(),
-                child: ListView.separated(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: items.length,
-                  separatorBuilder: (context, index) => const Divider(height: 1),
-                  itemBuilder: (context, index) {
-                    return _NotificationTile(item: items[index]);
-                  },
-                ),
-              ),
+            NotificationsLoaded(:final items) =>
+              items.isEmpty
+                  ? const EmptyState(
+                      icon: Icons.notifications_none,
+                      message: 'Нет уведомлений',
+                    )
+                  : RefreshIndicator(
+                      onRefresh: () =>
+                          context.read<NotificationsCubit>().load(),
+                      child: ListView.separated(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        itemCount: items.length,
+                        separatorBuilder: (context, index) =>
+                            const Divider(height: 1),
+                        itemBuilder: (context, index) {
+                          return _NotificationTile(item: items[index]);
+                        },
+                      ),
+                    ),
           },
         );
       },
@@ -91,13 +95,13 @@ class _NotificationTile extends StatelessWidget {
       isThreeLine: item.description.trim().isNotEmpty,
       leading: CircleAvatar(
         backgroundColor: unread
-          ? theme.colorScheme.primaryContainer
-          : theme.colorScheme.surfaceContainerHighest,
+            ? theme.colorScheme.primaryContainer
+            : theme.colorScheme.surfaceContainerHighest,
         child: Icon(
           item.hasTask ? Icons.task_alt : Icons.info_outline,
           color: unread
-            ? theme.colorScheme.onPrimaryContainer
-            : theme.colorScheme.onSurfaceVariant,
+              ? theme.colorScheme.onPrimaryContainer
+              : theme.colorScheme.onSurfaceVariant,
         ),
       ),
       title: Text(
@@ -105,8 +109,8 @@ class _NotificationTile extends StatelessWidget {
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: unread
-          ? theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)
-          : theme.textTheme.titleSmall,
+            ? theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)
+            : theme.textTheme.titleSmall,
       ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,15 +135,15 @@ class _NotificationTile extends StatelessWidget {
         ],
       ),
       trailing: unread
-        ? Container(
-          width: 8,
-          height: 8,
-          decoration: BoxDecoration(
-            color: theme.colorScheme.primary,
-            shape: BoxShape.circle,
-          ),
-        )
-        : null,
+          ? Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primary,
+                shape: BoxShape.circle,
+              ),
+            )
+          : null,
       onTap: () async {
         if (item.canMarkRead) {
           await context.read<NotificationsCubit>().markRead(item.id);
@@ -152,7 +156,9 @@ class _NotificationTile extends StatelessWidget {
         final taskId = item.taskId;
         if (taskId != null && taskId > 0) {
           await Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => TaskDetailScreen(taskId: taskId)),
+            MaterialPageRoute<void>(
+              builder: (_) => TaskDetailScreen(taskId: taskId),
+            ),
           );
         }
       },

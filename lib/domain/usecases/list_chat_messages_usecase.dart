@@ -10,5 +10,9 @@ class ListChatMessagesUseCase {
     required int roomId,
     int beforeId = 0,
     int limit = 50,
-  }) => _repository.listMessages(roomId: roomId, beforeId: beforeId, limit: limit);
+  }) => _repository.listMessages(
+    roomId: roomId,
+    beforeId: beforeId,
+    limit: limit,
+  );
 }

@@ -4,11 +4,7 @@ import 'package:katan/core/utils/geo.dart';
 import 'package:katan/domain/entities/ar_object.dart';
 
 class ArNavBanner extends StatelessWidget {
-  const ArNavBanner({
-    super.key,
-    required this.target,
-    required this.onCancel,
-  });
+  const ArNavBanner({super.key, required this.target, required this.onCancel});
 
   final ArNearbyItem target;
   final VoidCallback onCancel;
@@ -27,11 +23,7 @@ class ArNavBanner extends StatelessWidget {
         children: [
           Transform.rotate(
             angle: turn * 3.1415926535 / 180,
-            child: const Icon(
-              Icons.navigation,
-              color: Colors.white,
-              size: 28,
-            ),
+            child: const Icon(Icons.navigation, color: Colors.white, size: 28),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -49,10 +41,7 @@ class ArNavBanner extends StatelessWidget {
                 ),
                 Text(
                   '${GeoMath.formatDistance(target.distanceMeters)} ${target.directionHint}',
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 13,
-                  ),
+                  style: const TextStyle(color: Colors.white70, fontSize: 13),
                 ),
               ],
             ),

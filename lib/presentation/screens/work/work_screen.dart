@@ -4,10 +4,7 @@ import 'package:katan/presentation/screens/projects/projects_screen.dart';
 import 'package:katan/presentation/screens/tasks/tasks_screen.dart';
 
 class WorkScreen extends StatelessWidget {
-  const WorkScreen({
-    super.key,
-    this.canWriteTask = true,
-  });
+  const WorkScreen({super.key, this.canWriteTask = true});
 
   final bool canWriteTask;
 

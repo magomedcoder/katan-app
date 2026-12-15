@@ -5,11 +5,9 @@ class ListAiChatAssistantRegenerationsUseCase {
 
   final AiChatRepository _repository;
 
-  Future<int> call({
-    required int sessionId,
-    required int assistantMessageId,
-  }) => _repository.listAssistantRegenerationCount(
-    sessionId: sessionId,
-    assistantMessageId: assistantMessageId,
-  );
+  Future<int> call({required int sessionId, required int assistantMessageId}) =>
+      _repository.listAssistantRegenerationCount(
+        sessionId: sessionId,
+        assistantMessageId: assistantMessageId,
+      );
 }

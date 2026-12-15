@@ -6,5 +6,6 @@ class GetProjectKanbanUseCase {
 
   final ProjectRepository _repository;
 
-  Future<ProjectKanban> call(int projectId) => _repository.getProjectKanban(projectId);
+  Future<ProjectKanban> call(int projectId) =>
+      _repository.getProjectKanban(projectId);
 }

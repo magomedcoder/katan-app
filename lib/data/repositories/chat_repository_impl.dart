@@ -18,11 +18,7 @@ class ChatRepositoryImpl implements ChatRepository {
     required int roomId,
     int beforeId = 0,
     int limit = 50,
-  }) => _remote.listMessages(
-    roomId: roomId,
-    beforeId: beforeId,
-    limit: limit,
-  );
+  }) => _remote.listMessages(roomId: roomId, beforeId: beforeId, limit: limit);
 
   @override
   Future<ChatMessage> sendMessage({
@@ -38,19 +34,15 @@ class ChatRepositoryImpl implements ChatRepository {
   );
 
   @override
-  Future<void> markRead({
-    required int roomId,
-    required int messageId,
-  }) => _remote.markRead(roomId: roomId, messageId: messageId);
+  Future<void> markRead({required int roomId, required int messageId}) =>
+      _remote.markRead(roomId: roomId, messageId: messageId);
 
   @override
   Future<ChatUnreadCounts> getUnreadCounts() => _remote.getUnreadCounts();
 
   @override
-  Future<ChatSearchResult> search({
-    required String query,
-    int limit = 30,
-  }) => _remote.search(query: query, limit: limit);
+  Future<ChatSearchResult> search({required String query, int limit = 30}) =>
+      _remote.search(query: query, limit: limit);
 
   @override
   Future<ChatRoom> createDirect(int userId) => _remote.createDirect(userId);
@@ -62,10 +54,8 @@ class ChatRepositoryImpl implements ChatRepository {
   }) => _remote.createGroup(title: title, userIds: userIds);
 
   @override
-  Future<ChatRoom> updateGroup({
-    required int roomId,
-    required String title,
-  }) => _remote.updateGroup(roomId: roomId, title: title);
+  Future<ChatRoom> updateGroup({required int roomId, required String title}) =>
+      _remote.updateGroup(roomId: roomId, title: title);
 
   @override
   Future<ChatRoom> addMembers({
@@ -74,10 +64,8 @@ class ChatRepositoryImpl implements ChatRepository {
   }) => _remote.addMembers(roomId: roomId, userIds: userIds);
 
   @override
-  Future<void> removeMember({
-    required int roomId,
-    required int userId,
-  }) => _remote.removeMember(roomId: roomId, userId: userId);
+  Future<void> removeMember({required int roomId, required int userId}) =>
+      _remote.removeMember(roomId: roomId, userId: userId);
 
   @override
   Future<void> leaveRoom(int roomId) => _remote.leaveRoom(roomId);
@@ -92,7 +80,8 @@ class ChatRepositoryImpl implements ChatRepository {
   Future<void> deleteMessage(int messageId) => _remote.deleteMessage(messageId);
 
   @override
-  Future<ChatMessage> refreshMessage(int messageId) => _remote.refreshMessage(messageId);
+  Future<ChatMessage> refreshMessage(int messageId) =>
+      _remote.refreshMessage(messageId);
 
   @override
   Future<ChatAttachment> uploadMessageAttachment({
@@ -111,5 +100,6 @@ class ChatRepositoryImpl implements ChatRepository {
   String attachmentViewUrl(String fileId) => _remote.attachmentViewUrl(fileId);
 
   @override
-  String attachmentDownloadUrl(String fileId) => _remote.attachmentDownloadUrl(fileId);
+  String attachmentDownloadUrl(String fileId) =>
+      _remote.attachmentDownloadUrl(fileId);
 }

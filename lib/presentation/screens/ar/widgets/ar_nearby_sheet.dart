@@ -4,11 +4,7 @@ import 'package:katan/core/utils/geo.dart';
 import 'package:katan/domain/entities/ar_object.dart';
 
 class ArNearbySheet extends StatelessWidget {
-  const ArNearbySheet({
-    super.key,
-    required this.items,
-    required this.onTap,
-  });
+  const ArNearbySheet({super.key, required this.items, required this.onTap});
 
   final List<ArNearbyItem> items;
   final ValueChanged<ArNearbyItem> onTap;
@@ -29,9 +25,8 @@ class ArNearbySheet extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Text(
               items.isEmpty ? 'Рядом ничего нет' : 'Рядом (${items.length})',
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(context).textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.w700),
             ),
           ),
           if (items.isEmpty)
@@ -53,13 +48,21 @@ class ArNearbySheet extends StatelessWidget {
                   final item = items[index];
                   return ListTile(
                     dense: true,
-                    leading: Icon(_icon(item.object.kind), color: AppColors.primary),
-                    title: Text(item.object.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    subtitle: Text(item.object.coveredInside
-                      ? '${item.object.localXyzLabel} ${item.object.headingDeg.round()} ${GeoMath.formatDistance(item.distanceMeters)}'
-                      : item.object.canEnterInside
-                        ? 'внутри ${item.object.coveredCount} ${GeoMath.formatDistance(item.distanceMeters)} ${item.directionHint}'
-                        : '${item.object.kind.label} ${GeoMath.formatDistance(item.distanceMeters)} ${item.directionHint}',
+                    leading: Icon(
+                      _icon(item.object.kind),
+                      color: AppColors.primary,
+                    ),
+                    title: Text(
+                      item.object.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Text(
+                      item.object.coveredInside
+                          ? '${item.object.localXyzLabel} ${item.object.headingDeg.round()} ${GeoMath.formatDistance(item.distanceMeters)}'
+                          : item.object.canEnterInside
+                          ? 'внутри ${item.object.coveredCount} ${GeoMath.formatDistance(item.distanceMeters)} ${item.directionHint}'
+                          : '${item.object.kind.label} ${GeoMath.formatDistance(item.distanceMeters)} ${item.directionHint}',
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => onTap(item),

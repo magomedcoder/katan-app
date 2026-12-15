@@ -18,7 +18,9 @@ Future<bool> showEditTaskSheet(
   if (task.isComplete) {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Завершённую задачу нельзя изменить - сначала возобновите её'),
+        content: Text(
+          'Завершённую задачу нельзя изменить - сначала возобновите её',
+        ),
       ),
     );
     return false;
@@ -40,10 +42,7 @@ Future<bool> showEditTaskSheet(
 }
 
 class _EditTaskForm extends StatefulWidget {
-  const _EditTaskForm({
-    required this.task,
-    required this.onSubmit,
-  });
+  const _EditTaskForm({required this.task, required this.onSubmit});
 
   final TaskDetail task;
   final TaskUpdateSubmit onSubmit;
@@ -53,9 +52,13 @@ class _EditTaskForm extends StatefulWidget {
 }
 
 class _EditTaskFormState extends State<_EditTaskForm> {
-  late final TextEditingController _titleController = TextEditingController(text: widget.task.title);
-  late final TextEditingController _descriptionController = TextEditingController(text: widget.task.description);
-  late final TextEditingController _storyPointsController = TextEditingController(text: widget.task.storyPoints.toString());
+  late final TextEditingController _titleController = TextEditingController(
+    text: widget.task.title,
+  );
+  late final TextEditingController _descriptionController =
+      TextEditingController(text: widget.task.description);
+  late final TextEditingController _storyPointsController =
+      TextEditingController(text: widget.task.storyPoints.toString());
 
   late DateTime? _dueAt = widget.task.dueAt;
   bool _submitting = false;
@@ -102,9 +105,8 @@ class _EditTaskFormState extends State<_EditTaskForm> {
   Future<void> _submit() async {
     final title = _titleController.text.trim();
     if (title.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Укажите название')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Укажите название')));
       return;
     }
 
@@ -162,19 +164,22 @@ class _EditTaskFormState extends State<_EditTaskForm> {
               const SizedBox(height: 8),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.event_outlined, color: AppColors.textSecondary),
+                leading: const Icon(
+                  Icons.event_outlined,
+                  color: AppColors.textSecondary,
+                ),
                 title: Text('Крайний срок', style: theme.textTheme.bodySmall),
                 subtitle: Text(
                   _dueAt == null ? 'Не задан' : formatDateTime(_dueAt),
                   style: theme.textTheme.bodyMedium,
                 ),
                 trailing: _dueAt == null
-                  ? const Icon(Icons.chevron_right)
-                  : IconButton(
-                    tooltip: 'Очистить',
-                    onPressed: () => setState(() => _dueAt = null),
-                    icon: const Icon(Icons.close, size: 18),
-                  ),
+                    ? const Icon(Icons.chevron_right)
+                    : IconButton(
+                        tooltip: 'Очистить',
+                        onPressed: () => setState(() => _dueAt = null),
+                        icon: const Icon(Icons.close, size: 18),
+                      ),
                 onTap: _pickDueDate,
               ),
               const SizedBox(height: 4),
@@ -187,12 +192,12 @@ class _EditTaskFormState extends State<_EditTaskForm> {
               FilledButton(
                 onPressed: _submitting ? null : _submit,
                 child: _submitting
-                  ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                  : const Text('Сохранить'),
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Сохранить'),
               ),
             ],
           ),

@@ -49,21 +49,14 @@ class AuthUnauthenticated extends AuthState {
 
 class AuthCubit extends Cubit<AuthState> {
   AuthCubit({
-    required LoginUseCase loginUseCase,
-    required LogoutUseCase logoutUseCase,
-    required EnsureServerCompatibleUseCase ensureServerCompatibleUseCase,
-    required HasSessionUseCase hasSessionUseCase,
-    required GetSavedHostUseCase getSavedHostUseCase,
-    required GetSavedUsernameUseCase getSavedUsernameUseCase,
-    AccountRealtimeService? realtime,
-  })  : _loginUseCase = loginUseCase,
-        _logoutUseCase = logoutUseCase,
-        _ensureServerCompatibleUseCase = ensureServerCompatibleUseCase,
-        _hasSessionUseCase = hasSessionUseCase,
-        _getSavedHostUseCase = getSavedHostUseCase,
-        _getSavedUsernameUseCase = getSavedUsernameUseCase,
-        _realtime = realtime,
-        super(const AuthInitial());
+    required this._loginUseCase,
+    required this._logoutUseCase,
+    required this._ensureServerCompatibleUseCase,
+    required this._hasSessionUseCase,
+    required this._getSavedHostUseCase,
+    required this._getSavedUsernameUseCase,
+    this._realtime,
+  }) : super(const AuthInitial());
 
   final LoginUseCase _loginUseCase;
   final LogoutUseCase _logoutUseCase;
@@ -95,10 +88,21 @@ class AuthCubit extends Cubit<AuthState> {
             await _realtime?.stop();
             await _logoutUseCase();
           } catch (_) {}
-          emit(AuthUnauthenticated(host: host, username: username, message: e.message));
+          emit(
+            AuthUnauthenticated(
+              host: host,
+              username: username,
+              message: e.message,
+            ),
+          );
           return;
         } catch (e, st) {
-          AppLog.e('проверка сервера пропущена', tag: 'вход', error: e, stackTrace: st);
+          AppLog.e(
+            'проверка сервера пропущена',
+            tag: 'вход',
+            error: e,
+            stackTrace: st,
+          );
         }
       }
       emit(AuthAuthenticated(host: host, username: username));
@@ -115,34 +119,24 @@ class AuthCubit extends Cubit<AuthState> {
     emit(const AuthLoading());
     AppLog.d('попытка входа: $username @ $host', tag: 'вход');
     try {
-      await _loginUseCase(
-        host: host,
-        username: username,
-        password: password,
-      );
+      await _loginUseCase(host: host, username: username, password: password);
       AppLog.d('вход выполнен', tag: 'вход');
       emit(AuthAuthenticated(host: host.trim(), username: username.trim()));
     } on Failure catch (e) {
       AppLog.e('вход не удался: ${e.message}', tag: 'вход', error: e);
       emit(
-        AuthUnauthenticated(
-          host: host,
-          username: username,
-          message: e.message,
-        ),
+        AuthUnauthenticated(host: host, username: username, message: e.message),
       );
     } catch (e, st) {
-      final message = mapThrownErrorMessage(
-        e,
-        fallback: 'Не удалось войти',
+      final message = mapThrownErrorMessage(e, fallback: 'Не удалось войти');
+      AppLog.e(
+        'вход не удался: $message',
+        tag: 'вход',
+        error: e,
+        stackTrace: st,
       );
-      AppLog.e('вход не удался: $message', tag: 'вход', error: e, stackTrace: st);
       emit(
-        AuthUnauthenticated(
-          host: host,
-          username: username,
-          message: message,
-        ),
+        AuthUnauthenticated(host: host, username: username, message: message),
       );
     }
   }

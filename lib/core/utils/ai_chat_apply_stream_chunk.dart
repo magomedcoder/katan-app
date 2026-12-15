@@ -4,10 +4,7 @@ import 'package:katan/core/utils/ai_chat_tool_steps_ui.dart';
 import 'package:katan/domain/entities/ai_chat.dart';
 
 class AiChatStreamCursor {
-  AiChatStreamCursor({
-    this.streamRaw = '',
-    this.toolsPhase = false,
-  });
+  AiChatStreamCursor({this.streamRaw = '', this.toolsPhase = false});
 
   String streamRaw;
   bool toolsPhase;
@@ -47,12 +44,19 @@ AiChatProcessStep? _toolStepFromChunk(AiChatChunk chunk) {
     category: (chunk.toolCategory ?? '').trim(),
     summary: chunk.content.trim(),
     fields: chunk.toolFields
-        .where((field) => field.label.trim().isNotEmpty && field.value.trim().isNotEmpty)
+        .where(
+          (field) =>
+              field.label.trim().isNotEmpty && field.value.trim().isNotEmpty,
+        )
         .toList(),
   );
 }
 
-AiChatMessage _pushToolStep(AiChatMessage msg, AiChatProcessStep step, AiChatStreamCursor cursor) {
+AiChatMessage _pushToolStep(
+  AiChatMessage msg,
+  AiChatProcessStep step,
+  AiChatStreamCursor cursor,
+) {
   cursor.toolsPhase = true;
   return msg.copyWith(
     processSteps: upsertProcessStep(msg.processSteps, step),
@@ -67,7 +71,8 @@ AiChatMessage _applyAssistantFinal(
 ) {
   var assistant = msg;
 
-  if (chunk.assistantFinalMessageId != null && chunk.assistantFinalMessageId! > 0) {
+  if (chunk.assistantFinalMessageId != null &&
+      chunk.assistantFinalMessageId! > 0) {
     assistant = assistant.copyWith(id: chunk.assistantFinalMessageId);
   }
 
