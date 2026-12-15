@@ -1,3 +1,7 @@
-void main() {
+import 'package:flutter_test/flutter_test.dart';
 
+void main() {
+  test('Окружение тестов работает', () {
+    expect(true, isTrue);
+  });
 }
